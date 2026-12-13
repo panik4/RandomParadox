@@ -1,0 +1,29 @@
+rpx_fp1_propose_nonaggression_runtime = {
+	if = {
+		limit = {
+			is_subject = no
+		}
+		random_neighbor_country = {
+			limit = {
+				exists = yes
+				is_subject = no
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+			country_event = {
+				id = rpx_accommodation.1
+				days = 1
+			}
+		}
+	}
+}
+rpx_fp1_review_claims_runtime = {
+	country_event = {
+		id = rpx_accommodation.2
+		days = 1
+	}
+}

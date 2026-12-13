@@ -1,0 +1,542 @@
+add_namespace = rpx_border_demands
+country_event = {
+	id = rpx_border_demands.1
+	title = rpx_border_demands.1.t
+	desc = rpx_border_demands.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.1.accept
+		trigger = {
+			check_variable = {
+				FROM.rpx_fp1_package_1_target = ROOT.id
+			}
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_country_flag = rpx_fp1_package_1_registered
+				all_of_scopes = {
+					array = rpx_fp1_package_1_states
+					is_owned_by = ROOT
+					is_controlled_by = ROOT
+				}
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				is_in_faction_with = FROM
+			}
+			NOT = {
+				has_government = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 5
+				strength_ratio = {
+					tag = FROM
+					ratio < 0.5
+				}
+			}
+		}
+		FROM = {
+			for_each_loop = {
+				array = rpx_fp1_package_1_states
+				value = rpx_fp1_cession_state_1
+				index = rpx_fp1_cession_index_1
+				var:rpx_fp1_cession_state_1 = {
+					transfer_state_to = PREV
+				}
+			}
+			set_country_flag = rpx_fp1_package_1_settled
+			clr_country_flag = rpx_fp1_package_1_rejected
+			rpx_fp1_package_1_possession_changed = yes
+			country_event = {
+				id = rpx_border_demands.10
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_border_demands.1.refuse
+		trigger = {
+			check_variable = {
+				FROM.rpx_fp1_package_1_target = ROOT.id
+			}
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_country_flag = rpx_fp1_package_1_registered
+				all_of_scopes = {
+					array = rpx_fp1_package_1_states
+					is_owned_by = ROOT
+					is_controlled_by = ROOT
+				}
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				is_in_faction_with = FROM
+			}
+			NOT = {
+				has_government = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 90
+		}
+		FROM = {
+			set_country_flag = rpx_fp1_package_1_rejected
+			country_event = {
+				id = rpx_border_demands.11
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_border_demands.1.invalid
+		trigger = {
+			NOT = {
+				AND = {
+					check_variable = {
+						FROM.rpx_fp1_package_1_target = ROOT.id
+					}
+					FROM = {
+						exists = yes
+						is_subject = no
+						has_country_flag = rpx_fp1_package_1_registered
+						all_of_scopes = {
+							array = rpx_fp1_package_1_states
+							is_owned_by = ROOT
+							is_controlled_by = ROOT
+						}
+					}
+					is_subject = no
+					NOT = {
+						has_war_with = FROM
+					}
+					NOT = {
+						is_in_faction_with = FROM
+					}
+					NOT = {
+						has_government = FROM
+					}
+					NOT = {
+						has_non_aggression_pact_with = FROM
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+		if = {
+			limit = {
+				FROM = {
+					exists = yes
+				}
+			}
+			FROM = {
+				country_event = {
+					id = rpx_border_demands.12
+					days = 1
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_border_demands.21
+	title = rpx_border_demands.21.t
+	desc = rpx_border_demands.21.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.21.ok
+	}
+}
+country_event = {
+	id = rpx_border_demands.2
+	title = rpx_border_demands.2.t
+	desc = rpx_border_demands.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.2.accept
+		trigger = {
+			check_variable = {
+				FROM.rpx_fp1_package_2_target = ROOT.id
+			}
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_country_flag = rpx_fp1_package_2_registered
+				all_of_scopes = {
+					array = rpx_fp1_package_2_states
+					is_owned_by = ROOT
+					is_controlled_by = ROOT
+				}
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				is_in_faction_with = FROM
+			}
+			NOT = {
+				has_government = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 5
+				strength_ratio = {
+					tag = FROM
+					ratio < 0.5
+				}
+			}
+		}
+		FROM = {
+			for_each_loop = {
+				array = rpx_fp1_package_2_states
+				value = rpx_fp1_cession_state_2
+				index = rpx_fp1_cession_index_2
+				var:rpx_fp1_cession_state_2 = {
+					transfer_state_to = PREV
+				}
+			}
+			set_country_flag = rpx_fp1_package_2_settled
+			clr_country_flag = rpx_fp1_package_2_rejected
+			rpx_fp1_package_2_possession_changed = yes
+			country_event = {
+				id = rpx_border_demands.10
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_border_demands.2.refuse
+		trigger = {
+			check_variable = {
+				FROM.rpx_fp1_package_2_target = ROOT.id
+			}
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_country_flag = rpx_fp1_package_2_registered
+				all_of_scopes = {
+					array = rpx_fp1_package_2_states
+					is_owned_by = ROOT
+					is_controlled_by = ROOT
+				}
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				is_in_faction_with = FROM
+			}
+			NOT = {
+				has_government = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 90
+		}
+		FROM = {
+			set_country_flag = rpx_fp1_package_2_rejected
+			country_event = {
+				id = rpx_border_demands.11
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_border_demands.2.invalid
+		trigger = {
+			NOT = {
+				AND = {
+					check_variable = {
+						FROM.rpx_fp1_package_2_target = ROOT.id
+					}
+					FROM = {
+						exists = yes
+						is_subject = no
+						has_country_flag = rpx_fp1_package_2_registered
+						all_of_scopes = {
+							array = rpx_fp1_package_2_states
+							is_owned_by = ROOT
+							is_controlled_by = ROOT
+						}
+					}
+					is_subject = no
+					NOT = {
+						has_war_with = FROM
+					}
+					NOT = {
+						is_in_faction_with = FROM
+					}
+					NOT = {
+						has_government = FROM
+					}
+					NOT = {
+						has_non_aggression_pact_with = FROM
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+		if = {
+			limit = {
+				FROM = {
+					exists = yes
+				}
+			}
+			FROM = {
+				country_event = {
+					id = rpx_border_demands.12
+					days = 1
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_border_demands.22
+	title = rpx_border_demands.22.t
+	desc = rpx_border_demands.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.22.ok
+	}
+}
+country_event = {
+	id = rpx_border_demands.3
+	title = rpx_border_demands.3.t
+	desc = rpx_border_demands.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.3.accept
+		trigger = {
+			check_variable = {
+				FROM.rpx_fp1_package_3_target = ROOT.id
+			}
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_country_flag = rpx_fp1_package_3_registered
+				all_of_scopes = {
+					array = rpx_fp1_package_3_states
+					is_owned_by = ROOT
+					is_controlled_by = ROOT
+				}
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				is_in_faction_with = FROM
+			}
+			NOT = {
+				has_government = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 5
+				strength_ratio = {
+					tag = FROM
+					ratio < 0.5
+				}
+			}
+		}
+		FROM = {
+			for_each_loop = {
+				array = rpx_fp1_package_3_states
+				value = rpx_fp1_cession_state_3
+				index = rpx_fp1_cession_index_3
+				var:rpx_fp1_cession_state_3 = {
+					transfer_state_to = PREV
+				}
+			}
+			set_country_flag = rpx_fp1_package_3_settled
+			clr_country_flag = rpx_fp1_package_3_rejected
+			rpx_fp1_package_3_possession_changed = yes
+			country_event = {
+				id = rpx_border_demands.10
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_border_demands.3.refuse
+		trigger = {
+			check_variable = {
+				FROM.rpx_fp1_package_3_target = ROOT.id
+			}
+			FROM = {
+				exists = yes
+				is_subject = no
+				has_country_flag = rpx_fp1_package_3_registered
+				all_of_scopes = {
+					array = rpx_fp1_package_3_states
+					is_owned_by = ROOT
+					is_controlled_by = ROOT
+				}
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				is_in_faction_with = FROM
+			}
+			NOT = {
+				has_government = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 90
+		}
+		FROM = {
+			set_country_flag = rpx_fp1_package_3_rejected
+			country_event = {
+				id = rpx_border_demands.11
+				days = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_border_demands.3.invalid
+		trigger = {
+			NOT = {
+				AND = {
+					check_variable = {
+						FROM.rpx_fp1_package_3_target = ROOT.id
+					}
+					FROM = {
+						exists = yes
+						is_subject = no
+						has_country_flag = rpx_fp1_package_3_registered
+						all_of_scopes = {
+							array = rpx_fp1_package_3_states
+							is_owned_by = ROOT
+							is_controlled_by = ROOT
+						}
+					}
+					is_subject = no
+					NOT = {
+						has_war_with = FROM
+					}
+					NOT = {
+						is_in_faction_with = FROM
+					}
+					NOT = {
+						has_government = FROM
+					}
+					NOT = {
+						has_non_aggression_pact_with = FROM
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+		if = {
+			limit = {
+				FROM = {
+					exists = yes
+				}
+			}
+			FROM = {
+				country_event = {
+					id = rpx_border_demands.12
+					days = 1
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_border_demands.23
+	title = rpx_border_demands.23.t
+	desc = rpx_border_demands.23.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.23.ok
+	}
+}
+country_event = {
+	id = rpx_border_demands.10
+	title = rpx_border_demands.10.t
+	desc = rpx_border_demands.10.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.10.ok
+	}
+}
+country_event = {
+	id = rpx_border_demands.11
+	title = rpx_border_demands.11.t
+	desc = rpx_border_demands.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.11.ok
+	}
+}
+country_event = {
+	id = rpx_border_demands.12
+	title = rpx_border_demands.12.t
+	desc = rpx_border_demands.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.12.ok
+	}
+}
+country_event = {
+	id = rpx_border_demands.14
+	title = rpx_border_demands.14.t
+	desc = rpx_border_demands.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_border_demands.14.ok
+	}
+}

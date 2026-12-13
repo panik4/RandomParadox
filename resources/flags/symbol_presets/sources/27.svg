@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Nested diamonds</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polygon fill="white" points="26,3 49,26 26,49 3,26"/>
+<polygon fill="black" points="26,11 41,26 26,41 11,26"/>
+<polygon fill="white" points="26,18 34,26 26,34 18,26"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

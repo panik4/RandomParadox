@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Mountain and waves</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polygon fill="white" points="8,27 23,6 40,27"/>
+<polygon fill="black" points="19,20 23,13 28,21 23,18"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="5,35 8,36.247 11,36.95 14,36.802 17,35.868 20,34.555 23,33.436 26,33 29,33.436 32,34.555 35,35.868 38,36.802 41,36.95 44,36.247 47,35"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="5,44 8,45.247 11,45.95 14,45.802 17,44.868 20,43.555 23,42.436 26,42 29,42.436 32,43.555 35,44.868 38,45.802 41,45.95 44,45.247 47,44"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

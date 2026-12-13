@@ -1,0 +1,870 @@
+rpx_monthly_air_production_equipment_production_factor_fighter_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 30
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 50
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 70
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 80
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 100
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_fighter_120 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_fighter
+			value = 120
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 120
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 10
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 30
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 50
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 80
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_heavy_fighter_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_heavy_fighter
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = 100
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 10
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 30
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 50
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 80
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_cas_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_cas
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 100
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 10
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 30
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 50
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 80
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_tactical_bomber_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_tactical_bomber
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = 100
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 10
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 30
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 50
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 80
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_strategic_bomber_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_strategic_bomber
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = 100
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 10
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 30
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 50
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 80
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_naval_bomber_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_naval_bomber
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 100
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_scout_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_scout_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = scout_plane
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_scout_plane_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_scout_plane
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = scout_plane
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_scout_plane_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_scout_plane
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = scout_plane
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_air_transport_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_air_transport
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = air_transport
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_air_transport_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_air_transport
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = air_transport
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_air_transport_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_air_transport
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = air_transport
+		value = 60
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_maritime_patrol_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_maritime_patrol_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = maritime_patrol_plane
+		value = 20
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_maritime_patrol_plane_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_maritime_patrol_plane
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = maritime_patrol_plane
+		value = 40
+	}
+}
+rpx_monthly_air_production_equipment_production_factor_maritime_patrol_plane_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_factor_maritime_patrol_plane
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = maritime_patrol_plane
+		value = 60
+	}
+}

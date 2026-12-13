@@ -1,0 +1,2 @@
+# colourMappings;symbolRole;applySymbol;permittedSchemes;
+0,20,137=field|218,41,28=secondary|255,255,255=separator;symbol;true;maritime,forest,earth,jewel,warm,cool,monochrome,sunset,pastel_warm,pastel_cool,pastel_garden,high_contrast;

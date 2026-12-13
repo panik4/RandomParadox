@@ -1,0 +1,807 @@
+rpx_recalculate_industry_construction = {
+	hidden_effect = {
+		set_variable = {
+			rpx_ai_situation_industry_civilian_construction = 0
+		}
+		set_variable = {
+			rpx_ai_target_industry_civilian_construction_score = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 1
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 3
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 10
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 3
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 5
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 15
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 5
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 8
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 20
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 8
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 12
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 25
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 12
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 18
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 30
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 18
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 26
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 35
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 26
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 36
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 40
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 36
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_civilian_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_civilian_industry
+								value = 50
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 45
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_civilian_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_civilian_industry
+							value = 50
+							compare = greater_than_or_equals
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_civilian_construction_score = 50
+			}
+		}
+		add_to_variable = {
+			rpx_ai_target_industry_civilian_construction_score = rpx_ai_situation_industry_civilian_construction
+		}
+		set_variable = {
+			rpx_ai_situation_industry_military_construction = 0
+		}
+		set_variable = {
+			rpx_ai_target_industry_military_construction_score = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 1
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 3
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 10
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 3
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 5
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 15
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 5
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 8
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 20
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 8
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 12
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 25
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 12
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 18
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 30
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 18
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 26
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 35
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 26
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 36
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 40
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 36
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_military_industry
+							check_variable = {
+								var = rpx_ai_pref_econ_military_industry
+								value = 50
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 45
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_military_industry
+						check_variable = {
+							var = rpx_ai_pref_econ_military_industry
+							value = 50
+							compare = greater_than_or_equals
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_military_construction_score = 50
+			}
+		}
+		add_to_variable = {
+			rpx_ai_target_industry_military_construction_score = rpx_ai_situation_industry_military_construction
+		}
+		set_variable = {
+			rpx_ai_situation_industry_dockyards_construction = 0
+		}
+		set_variable = {
+			rpx_ai_target_industry_dockyards_construction_score = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 1
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 3
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 10
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 3
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 5
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 15
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 5
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 8
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 20
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 8
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 12
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 25
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 12
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 18
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 30
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 18
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 26
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 35
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 26
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 36
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 40
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 36
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_dockyards
+							check_variable = {
+								var = rpx_ai_pref_econ_dockyards
+								value = 50
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 45
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_dockyards
+						check_variable = {
+							var = rpx_ai_pref_econ_dockyards
+							value = 50
+							compare = greater_than_or_equals
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyards_construction_score = 50
+			}
+		}
+		add_to_variable = {
+			rpx_ai_target_industry_dockyards_construction_score = rpx_ai_situation_industry_dockyards_construction
+		}
+		set_variable = {
+			rpx_ai_target_industry_military_to_civilian_ratio = rpx_ai_target_industry_military_construction_score
+		}
+		subtract_from_variable = {
+			rpx_ai_target_industry_military_to_civilian_ratio = rpx_ai_target_industry_civilian_construction_score
+		}
+		clamp_variable = {
+			var = rpx_ai_target_industry_military_to_civilian_ratio
+			min = -50
+			max = 50
+		}
+		set_variable = {
+			rpx_ai_target_industry_dockyard_to_military_ratio = 0
+		}
+		if = {
+			limit = {
+				any_owned_state = {
+					is_coastal = yes
+				}
+			}
+			set_variable = {
+				rpx_ai_target_industry_dockyard_to_military_ratio = rpx_ai_target_industry_dockyards_construction_score
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_target_industry_dockyard_to_military_ratio
+			min = 0
+			max = 50
+		}
+	}
+}

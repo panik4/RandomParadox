@@ -1,0 +1,543 @@
+rpx_founding_update_policy = {
+	save_event_target_as = rpx_founding_actor
+	set_variable = {
+		rpx_founding_credible = 0
+	}
+	set_variable = {
+		rpx_founding_partner_available = 0
+	}
+	set_variable = {
+		rpx_founding_viable_leader = 0
+	}
+	set_variable = {
+		rpx_founding_recent_rejection = 0
+	}
+	clear_array = rpx_founding_preferred_leaders
+	clear_array = rpx_founding_rejected_choices
+	clear_array = rpx_founding_other_leaders
+	clear_array = rpx_founding_partners
+	if = {
+		limit = {
+			rpx_founding_independent = yes
+		}
+		rpx_dip_refresh_strength = yes
+		set_variable = {
+			rpx_founding_stronger = 0
+		}
+		set_variable = {
+			rpx_founding_population = 0
+		}
+		set_variable = {
+			rpx_founding_rank_known = 1
+		}
+		every_country = {
+			limit = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+			}
+			rpx_dip_refresh_strength = yes
+			if = {
+				limit = {
+					NOT = {
+						has_variable = rpx_ai_strength_version
+					}
+				}
+				event_target:rpx_founding_actor = {
+					set_variable = {
+						rpx_founding_rank_known = 0
+					}
+				}
+			}
+			event_target:rpx_founding_actor = {
+				add_to_variable = {
+					rpx_founding_population = 1
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = {
+							rpx_ai_strength_land > event_target:rpx_founding_actor.rpx_ai_strength_land
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_strength_land
+								value = event_target:rpx_founding_actor.rpx_ai_strength_land
+								compare = equals
+							}
+							check_variable = {
+								THIS.id < event_target:rpx_founding_actor.id
+							}
+						}
+					}
+				}
+				event_target:rpx_founding_actor = {
+					add_to_variable = {
+						rpx_founding_stronger = 1
+					}
+				}
+			}
+		}
+		multiply_variable = {
+			rpx_founding_stronger = 4
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_strength_version
+				check_variable = {
+					rpx_ai_strength_land > 0
+				}
+				OR = {
+					is_major = yes
+					AND = {
+						check_variable = {
+							rpx_founding_rank_known = 1
+						}
+						check_variable = {
+							rpx_founding_stronger < rpx_founding_population
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_founding_credible = 1
+			}
+		}
+		every_other_country = {
+			limit = {
+				rpx_founding_partner_available = yes
+			}
+			event_target:rpx_founding_actor = {
+				add_to_array = {
+					rpx_founding_partners = PREV.id
+				}
+				set_variable = {
+					rpx_founding_partner_available = 1
+				}
+			}
+		}
+		every_other_country = {
+			limit = {
+				rpx_founding_leader_candidate = yes
+			}
+			event_target:rpx_founding_actor = {
+				add_to_array = {
+					rpx_founding_other_leaders = PREV.id
+				}
+			}
+			set_variable = {
+				rpx_membership_applicant = event_target:rpx_founding_actor.id
+			}
+			rpx_membership_assess_candidate = yes
+			if = {
+				limit = {
+					rpx_dip_affordable = yes
+				}
+				event_target:rpx_founding_actor = {
+					set_temp_variable = {
+						rpx_founding_leader_id = PREV.id
+					}
+					set_variable = {
+						rpx_founding_viable_leader = 1
+					}
+					if = {
+						limit = {
+							check_variable = {
+								rpx_founding_rejected_days^rpx_founding_leader_id > 0
+							}
+						}
+						add_to_array = {
+							rpx_founding_rejected_choices = rpx_founding_leader_id
+						}
+					}
+					else = {
+						add_to_array = {
+							rpx_founding_preferred_leaders = rpx_founding_leader_id
+						}
+					}
+				}
+			}
+		}
+		for_each_loop = {
+			array = rpx_founding_rejected_leaders
+			if = {
+				limit = {
+					check_variable = {
+						rpx_founding_rejected_days^v > 0
+					}
+				}
+				set_variable = {
+					rpx_founding_recent_rejection = 1
+				}
+			}
+		}
+	}
+}
+rpx_founding_choose_membership = {
+	rpx_founding_update_policy = yes
+	clear_variable = rpx_founding_selected_leader
+	if = {
+		limit = {
+			check_variable = {
+				rpx_founding_preferred_leaders^num > 0
+			}
+		}
+		random_scope_in_array = {
+			array = rpx_founding_preferred_leaders
+			rpx_founding_select_leader = yes
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				rpx_founding_rejected_choices^num > 0
+			}
+		}
+		random_scope_in_array = {
+			array = rpx_founding_rejected_choices
+			rpx_founding_select_leader = yes
+		}
+	}
+	else = {
+		random_scope_in_array = {
+			array = rpx_founding_other_leaders
+			rpx_founding_select_leader = yes
+		}
+	}
+}
+rpx_founding_select_leader = {
+	save_event_target_as = chosen_faction_leader_1
+	save_event_target_as = chosen_faction_leader_5
+	save_event_target_as = chosen_faction_leader_7
+	event_target:rpx_founding_actor = {
+		set_variable = {
+			rpx_founding_selected_leader = PREV.id
+		}
+	}
+}
+rpx_founding_send_application = {
+	if = {
+		limit = {
+			rpx_founding_independent = yes
+		}
+		rpx_founding_choose_membership = yes
+		if = {
+			limit = {
+				has_variable = rpx_founding_selected_leader
+			}
+			rpx_membership_application_presented = yes
+			var:rpx_founding_selected_leader = {
+				country_event = {
+					id = rpx_diplomatic_requests.1
+					days = 1
+				}
+			}
+		}
+	}
+}
+rpx_founding_release = {
+	if = {
+		limit = {
+			has_variable = rpx_founding_partner_id
+		}
+		var:rpx_founding_partner_id = {
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_founding_reserved_by
+						value = event_target:rpx_founding_actor.id
+						compare = equals
+					}
+					check_variable = {
+						var = rpx_founding_reserved_serial
+						value = event_target:rpx_founding_actor.rpx_founding_serial
+						compare = equals
+					}
+				}
+				clr_country_flag = rpx_flag_founding_reserved
+				clear_variable = rpx_founding_reserved_by
+				clear_variable = rpx_founding_reserved_serial
+			}
+		}
+	}
+	clr_country_flag = rpx_flag_founding_pending
+	clr_country_flag = rpx_flag_founding_reserved
+	clear_variable = rpx_founding_partner_id
+	clear_variable = rpx_founding_age
+	set_country_flag = {
+		flag = rpx_flag_founding_cooldown
+		days = 90
+	}
+}
+rpx_founding_cancel = {
+	country_event = {
+		id = rpx_founding.2
+	}
+	rpx_founding_release = yes
+}
+rpx_fp1_create_league_runtime = {
+	if = {
+		limit = {
+			rpx_founding_independent = yes
+			NOT = {
+				has_country_flag = rpx_flag_founding_pending
+			}
+			NOT = {
+				has_country_flag = rpx_flag_founding_reserved
+			}
+			NOT = {
+				has_country_flag = rpx_flag_founding_offer_open
+			}
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			set_rule = {
+				can_create_factions = yes
+			}
+			rpx_create_named_faction = yes
+		}
+		else = {
+			rpx_founding_update_policy = yes
+			if = {
+				limit = {
+					check_variable = {
+						rpx_founding_credible = 1
+					}
+					check_variable = {
+						rpx_founding_partner_available = 1
+					}
+					NOT = {
+						has_country_flag = rpx_flag_founding_cooldown
+					}
+				}
+				random_scope_in_array = {
+					array = rpx_founding_partners
+					event_target:rpx_founding_actor = {
+						set_variable = {
+							rpx_founding_partner_id = PREV.id
+						}
+					}
+				}
+				set_variable = {
+					rpx_membership_applicant = rpx_founding_partner_id
+				}
+				rpx_membership_assess_candidate = yes
+				if = {
+					limit = {
+						rpx_dip_affordable = yes
+					}
+					add_to_variable = {
+						rpx_founding_serial = 1
+					}
+					set_variable = {
+						rpx_founding_age = 0
+					}
+					set_country_flag = rpx_flag_founding_pending
+					set_country_flag = {
+						flag = rpx_flag_founding_reserved
+						days = 40
+					}
+					var:rpx_founding_partner_id = {
+						set_country_flag = {
+							flag = rpx_flag_founding_reserved
+							days = 40
+						}
+						set_variable = {
+							rpx_founding_reserved_by = event_target:rpx_founding_actor.id
+						}
+						set_variable = {
+							rpx_founding_reserved_serial = event_target:rpx_founding_actor.rpx_founding_serial
+						}
+						country_event = {
+							id = rpx_founding.1
+						}
+					}
+				}
+				else = {
+					rpx_founding_cancel = yes
+				}
+			}
+			else = {
+				rpx_founding_cancel = yes
+			}
+		}
+	}
+}
+rpx_founding_accept_charter = {
+	var:rpx_founding_offer_actor = {
+		save_event_target_as = rpx_founding_actor
+	}
+	save_event_target_as = rpx_founding_partner
+	set_variable = {
+		rpx_membership_applicant = rpx_founding_offer_actor
+	}
+	rpx_membership_assess_candidate = yes
+	set_variable = {
+		rpx_founding_recipient_ready = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_dip_known = 1
+			}
+			OR = {
+				is_ai = no
+				rpx_dip_affordable = yes
+			}
+		}
+		set_variable = {
+			rpx_founding_recipient_ready = 1
+		}
+	}
+	event_target:rpx_founding_actor = {
+		rpx_founding_update_policy = yes
+		set_variable = {
+			rpx_membership_applicant = rpx_founding_partner_id
+		}
+		rpx_membership_assess_candidate = yes
+		if = {
+			limit = {
+				rpx_founding_record_valid = yes
+				rpx_dip_affordable = yes
+				event_target:rpx_founding_partner = {
+					check_variable = {
+						rpx_founding_recipient_ready = 1
+					}
+				}
+			}
+			set_rule = {
+				can_create_factions = yes
+			}
+			rpx_create_named_faction = yes
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				add_to_faction = event_target:rpx_founding_partner
+				if = {
+					limit = {
+						is_in_faction_with = event_target:rpx_founding_partner
+					}
+					event_target:rpx_founding_partner = {
+						every_enemy_country = {
+							limit = {
+								PREV = {
+									has_defensive_war_with = PREV
+								}
+								NOT = {
+									has_war_with = event_target:rpx_founding_actor
+								}
+								NOT = {
+									is_in_faction_with = event_target:rpx_founding_actor
+								}
+							}
+							event_target:rpx_founding_actor = {
+								if = {
+									limit = {
+										NOT = {
+											has_non_aggression_pact_with = PREV
+										}
+										NOT = {
+											has_truce_with = PREV
+										}
+									}
+									add_to_war = {
+										targeted_alliance = event_target:rpx_founding_partner
+										enemy = PREV
+										hostility_reason = asked_to_join
+									}
+								}
+							}
+						}
+					}
+					event_target:rpx_founding_actor = {
+						every_enemy_country = {
+							limit = {
+								PREV = {
+									has_defensive_war_with = PREV
+								}
+								NOT = {
+									has_war_with = event_target:rpx_founding_partner
+								}
+								NOT = {
+									is_in_faction_with = event_target:rpx_founding_partner
+								}
+							}
+							event_target:rpx_founding_partner = {
+								if = {
+									limit = {
+										NOT = {
+											has_non_aggression_pact_with = PREV
+										}
+										NOT = {
+											has_truce_with = PREV
+										}
+									}
+									add_to_war = {
+										targeted_alliance = event_target:rpx_founding_actor
+										enemy = PREV
+										hostility_reason = asked_to_join
+									}
+								}
+							}
+						}
+					}
+					every_country = {
+						limit = {
+							is_ai = no
+						}
+						news_event = {
+							id = rpx_founding.3
+						}
+					}
+					rpx_founding_release = yes
+				}
+				else = {
+					dismantle_faction = yes
+					rpx_founding_cancel = yes
+				}
+			}
+			else = {
+				rpx_founding_cancel = yes
+			}
+		}
+		else = {
+			rpx_founding_cancel = yes
+		}
+	}
+}
+rpx_founding_tick = {
+	for_each_loop = {
+		array = rpx_founding_rejected_leaders
+		if = {
+			limit = {
+				check_variable = {
+					rpx_founding_rejected_days^v > 0
+				}
+			}
+			subtract_from_variable = {
+				rpx_founding_rejected_days^v = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_flag_founding_pending
+		}
+		save_event_target_as = rpx_founding_actor
+		add_to_variable = {
+			rpx_founding_age = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					rpx_founding_record_valid = yes
+				}
+			}
+			rpx_founding_cancel = yes
+		}
+	}
+}

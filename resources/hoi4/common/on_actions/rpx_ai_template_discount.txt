@@ -1,0 +1,25 @@
+# Template-edit discounts are active only for AI countries. Monthly attachment
+# also supports existing saves and countries that become AI-controlled later.
+on_actions = {
+    on_startup = {
+        effect = {
+            every_country = {
+                if = {
+                    limit = { is_ai = yes }
+                    add_dynamic_modifier = { modifier = rpx_ai_template_discount }
+                }
+            }
+        }
+    }
+    on_monthly = {
+        effect = {
+            if = {
+                limit = {
+                    is_ai = yes
+                    NOT = { has_dynamic_modifier = rpx_ai_template_discount }
+                }
+                add_dynamic_modifier = { modifier = rpx_ai_template_discount }
+            }
+        }
+    }
+}

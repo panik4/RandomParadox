@@ -1,0 +1,13 @@
+# name;role=families|role=families;
+maritime;field=blue_dark,teal_dark|secondary=gold_medium,red_medium|separator=white,ivory|accent=orange_medium,red_medium|detail=cyan_medium,green_medium|symbol=white,ivory,gold_light;
+forest;field=green_dark,olive_dark|secondary=gold_medium,brown_medium|separator=cream,ivory|accent=red_medium,orange_medium|detail=blue_dark,violet_medium|symbol=cream,gold_light;
+earth;field=olive_dark,brown_medium,red_dark|secondary=gold_medium,orange_medium|separator=cream,ivory|accent=teal_dark,red_medium|detail=blue_medium,green_medium|symbol=ivory,cream,gold_light;
+jewel;field=blue_dark,violet_dark,teal_dark|secondary=magenta_medium,red_medium|separator=white,silver|accent=gold_medium,green_medium|detail=cyan_light,rose_light|symbol=white,silver,gold_light;
+warm;field=red_medium,orange_medium,red_dark|secondary=gold_medium,orange_dark|separator=white,cream|accent=violet_dark,blue_dark|detail=teal_medium,rose_light|symbol=cream,white,gold_light;
+cool;field=blue_medium,teal_medium,cyan_medium|secondary=violet_dark,blue_dark|separator=white,ivory|accent=rose_medium,gold_medium|detail=green_light,magenta_medium|symbol=white,silver,blue_dark;
+monochrome;field=black,charcoal,dark_grey|secondary=light_grey,silver,white|separator=white,ivory|accent=charcoal,dark_grey,black|detail=silver,light_grey,dark_grey|symbol=white,black,silver;
+sunset;field=orange_medium,red_medium,rose_medium|secondary=violet_dark,blue_dark|separator=cream,ivory|accent=gold_medium,magenta_medium|detail=teal_dark,cyan_light|symbol=ivory,gold_light;
+pastel_warm;field=rose_light,orange_light,red_light|secondary=brown_dark,red_dark|separator=white,ivory|accent=gold_medium,violet_medium|detail=blue_light,teal_dark|symbol=red_dark,brown_dark;
+pastel_cool;field=blue_light,cyan_light,violet_light|secondary=teal_dark,blue_dark|separator=white,ivory|accent=rose_medium,gold_medium|detail=green_light,magenta_medium|symbol=blue_dark,violet_dark;
+pastel_garden;field=green_light,rose_light,olive_light|secondary=green_dark,brown_dark|separator=white,cream|accent=violet_medium,red_medium|detail=blue_light,gold_medium|symbol=green_dark,brown_dark;
+high_contrast;field=blue_dark,red_dark,green_dark|secondary=cyan_light,gold_light,rose_light|separator=white,ivory|accent=red_medium,orange_medium|detail=violet_medium,teal_medium|symbol=white,gold_light;

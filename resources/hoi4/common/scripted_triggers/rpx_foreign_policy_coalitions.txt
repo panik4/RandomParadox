@@ -1,0 +1,46 @@
+rpx_fp1_eligible_coalition_target = {
+	exists = yes
+	has_capitulated = no
+	is_subject = no
+	is_faction_leader = yes
+	NOT = {
+		is_in_faction_with = ROOT
+	}
+	NOT = {
+		has_war_with = ROOT
+	}
+	NOT = {
+		has_non_aggression_pact_with = ROOT
+	}
+	NOT = {
+		has_truce_with = ROOT
+	}
+	NOT = {
+		is_guaranteed_by = ROOT
+	}
+	NOT = {
+		has_guaranteed = ROOT
+	}
+	NOT = {
+		has_government = ROOT
+	}
+	any_country = {
+		exists = yes
+		has_capitulated = no
+		OR = {
+			tag = PREV
+			is_in_faction_with = PREV
+		}
+		OR = {
+			is_neighbor_of = ROOT
+			any_neighbor_country = {
+				is_in_faction_with = ROOT
+			}
+		}
+	}
+	ROOT = {
+		NOT = {
+			has_wargoal_against = PREV
+		}
+	}
+}

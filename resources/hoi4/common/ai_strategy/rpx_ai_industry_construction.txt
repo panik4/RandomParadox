@@ -1,0 +1,145 @@
+rpx_construction_added_military_to_civilian_factory_ratio_negative_50 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -50 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -50 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_45 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -45 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -45 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_40 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -40 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -40 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_35 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -35 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -35 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_30 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -30 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -30 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_25 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -25 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -25 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_20 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -20 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -20 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_15 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -15 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -15 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_10 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -10 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -10 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_negative_5 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = -5 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = -5 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_5 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 5 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 5 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_10 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 10 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 10 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_15 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 15 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 15 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_20 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 20 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 20 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_25 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 25 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 25 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_30 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 30 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 30 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_35 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 35 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 35 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_40 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 40 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 40 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_45 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 45 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 45 }
+}
+rpx_construction_added_military_to_civilian_factory_ratio_50 = {
+enable = { check_variable = { var = rpx_ai_target_industry_military_to_civilian_ratio value = 50 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = added_military_to_civilian_factory_ratio value = 50 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_10 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 10 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 10 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_15 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 15 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 15 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_20 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 20 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 20 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_25 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 25 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 25 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_30 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 30 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 30 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_35 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 35 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 35 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_40 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 40 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 40 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_45 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 45 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 45 }
+}
+rpx_construction_dockyard_to_military_factory_ratio_50 = {
+enable = { check_variable = { var = rpx_ai_target_industry_dockyard_to_military_ratio value = 50 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = dockyard_to_military_factory_ratio value = 50 }
+}

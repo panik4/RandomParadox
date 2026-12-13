@@ -1,2 +1,2 @@
-#replaceColour;allowedIdeologies;
-true;none,fascism,democratic,communism,neutrality;
+# replaceColour;allowedIdeologies;minSize;preferredSize;maxSize;
+true;none,fascism,democratic,communism,neutrality;18;30;48;

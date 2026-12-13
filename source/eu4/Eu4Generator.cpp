@@ -1,4 +1,5 @@
 #include "eu4/Eu4Generator.h"
+#include "civilisation/Topography.h"
 namespace Rpx::Eu4 {
 using namespace Fwg;
 using namespace Fwg::Gfx;
@@ -149,12 +150,8 @@ void Generator::generate() {
 
   try {
     // start with the generic stuff in the Scenario Generator
-    mapProvinces();
-    mapRegions();
-
     refreshTerrain();
-    mapContinents();
-    if (!genCivilisationData())
+    if (!genCivilisationData(civilisationGenerationMode))
       throw std::runtime_error("Civilisation generation failed");
 
     auto countryFactory = []() -> std::shared_ptr<Arda::Country> {
@@ -179,14 +176,16 @@ void Generator::generate() {
     formatConverter.dump8BitRivers(terrainData, climateData,
                                    pathcfg.gameModPath + "/map/rivers",
                                    "rivers", false);
-    formatConverter.dump8BitTrees(terrainData, climateData,
+    formatConverter.dump8BitTrees(terrainData, climateData, ardaData.civLayer,
                                   pathcfg.gameModPath + "/map/trees.bmp",
                                   "trees", false);
     formatConverter.dump8BitHeightmap(terrainData.detailedHeightMap,
                                       pathcfg.gameModPath + "/map/heightmap",
                                       "heightmap");
     std::vector<Fwg::Gfx::Image> seasonalColourmaps;
-    genSeasons(Cfg::Values(), seasonalColourmaps);
+    if (!genSeasons(Cfg::Values(), seasonalColourmaps, {},
+                    ardaData.civLayer.effectiveCanopy))
+      throw std::runtime_error("Failed to render effective forest seasons");
     formatConverter.dumpTerrainColourmap(
         seasonalColourmaps[0], ardaData.civLayer, pathcfg.gameModPath,
         "/map/terrain/colormap_spring.dds",

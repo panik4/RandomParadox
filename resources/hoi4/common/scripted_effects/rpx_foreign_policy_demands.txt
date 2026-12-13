@@ -1,0 +1,502 @@
+rpx_fp1_package_1_select_claim = {
+	save_event_target_as = rpx_fp_claimant
+	if = {
+		limit = {
+			is_subject = no
+			NOT = {
+				has_country_flag = rpx_fp1_package_1_registered
+			}
+		}
+		random_neighbor_country = {
+			limit = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+				NOT = {
+					any_owned_state = {
+						is_claimed_by = ROOT
+					}
+				}
+				any_owned_state = {
+					any_neighbor_state = {
+						is_owned_by = ROOT
+					}
+					NOT = {
+						is_core_of = ROOT
+					}
+				}
+			}
+			event_target:rpx_fp_claimant = {
+				set_variable = {
+					rpx_fp1_package_1_target = PREV.id
+				}
+			}
+			random_owned_state = {
+				limit = {
+					any_neighbor_state = {
+						is_owned_by = event_target:rpx_fp_claimant
+					}
+					NOT = {
+						is_core_of = event_target:rpx_fp_claimant
+					}
+				}
+				rpx_fp1_package_1_record_state = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_1_registered
+		}
+		country_event = {
+			id = rpx_border_demands.21
+			days = 1
+		}
+	}
+	else = {
+		country_event = {
+			id = rpx_border_demands.14
+			days = 1
+		}
+	}
+}
+rpx_fp1_package_1_present_demand = {
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_1_registered
+			has_variable = rpx_fp1_package_1_target
+		}
+		var:rpx_fp1_package_1_target = {
+			if = {
+				limit = {
+					exists = yes
+					is_subject = no
+					NOT = {
+						has_war_with = ROOT
+					}
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+					NOT = {
+						has_government = ROOT
+					}
+					NOT = {
+						has_non_aggression_pact_with = ROOT
+					}
+				}
+				country_event = {
+					id = rpx_border_demands.1
+					days = 1
+				}
+			}
+		}
+	}
+}
+rpx_fp1_package_1_enforce_claim = {
+	if = {
+		limit = {
+			date > 1938.12.31
+			is_subject = no
+			has_country_flag = rpx_fp1_package_1_registered
+			has_country_flag = rpx_fp1_package_1_rejected
+			has_variable = rpx_fp1_package_1_target
+			var:rpx_fp1_package_1_target = {
+				exists = yes
+				is_subject = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+			all_of_scopes = {
+				array = rpx_fp1_package_1_states
+				is_owned_by = var:ROOT.rpx_fp1_package_1_target
+			}
+		}
+		create_wargoal = {
+			type = take_state_focus
+			target = var:rpx_fp1_package_1_target
+			generator = rpx_fp1_package_1_states
+		}
+	}
+}
+rpx_fp1_package_2_select_claim = {
+	save_event_target_as = rpx_fp_claimant
+	if = {
+		limit = {
+			is_subject = no
+			NOT = {
+				has_country_flag = rpx_fp1_package_2_registered
+			}
+		}
+		random_neighbor_country = {
+			limit = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+				NOT = {
+					any_owned_state = {
+						is_claimed_by = ROOT
+					}
+				}
+				any_owned_state = {
+					any_neighbor_state = {
+						is_owned_by = ROOT
+					}
+					NOT = {
+						is_core_of = ROOT
+					}
+				}
+			}
+			event_target:rpx_fp_claimant = {
+				set_variable = {
+					rpx_fp1_package_2_target = PREV.id
+				}
+			}
+			random_owned_state = {
+				limit = {
+					any_neighbor_state = {
+						is_owned_by = event_target:rpx_fp_claimant
+					}
+					NOT = {
+						is_core_of = event_target:rpx_fp_claimant
+					}
+				}
+				rpx_fp1_package_2_record_state = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_2_registered
+		}
+		country_event = {
+			id = rpx_border_demands.22
+			days = 1
+		}
+	}
+	else = {
+		country_event = {
+			id = rpx_border_demands.14
+			days = 1
+		}
+	}
+}
+rpx_fp1_package_2_present_demand = {
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_2_registered
+			has_variable = rpx_fp1_package_2_target
+		}
+		var:rpx_fp1_package_2_target = {
+			if = {
+				limit = {
+					exists = yes
+					is_subject = no
+					NOT = {
+						has_war_with = ROOT
+					}
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+					NOT = {
+						has_government = ROOT
+					}
+					NOT = {
+						has_non_aggression_pact_with = ROOT
+					}
+				}
+				country_event = {
+					id = rpx_border_demands.2
+					days = 1
+				}
+			}
+		}
+	}
+}
+rpx_fp1_package_2_enforce_claim = {
+	if = {
+		limit = {
+			date > 1938.12.31
+			is_subject = no
+			has_country_flag = rpx_fp1_package_2_registered
+			has_country_flag = rpx_fp1_package_2_rejected
+			has_variable = rpx_fp1_package_2_target
+			var:rpx_fp1_package_2_target = {
+				exists = yes
+				is_subject = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+			all_of_scopes = {
+				array = rpx_fp1_package_2_states
+				is_owned_by = var:ROOT.rpx_fp1_package_2_target
+			}
+		}
+		create_wargoal = {
+			type = take_state_focus
+			target = var:rpx_fp1_package_2_target
+			generator = rpx_fp1_package_2_states
+		}
+	}
+}
+rpx_fp1_package_3_select_claim = {
+	save_event_target_as = rpx_fp_claimant
+	if = {
+		limit = {
+			is_subject = no
+			NOT = {
+				has_country_flag = rpx_fp1_package_3_registered
+			}
+		}
+		random_neighbor_country = {
+			limit = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+				NOT = {
+					any_owned_state = {
+						is_claimed_by = ROOT
+					}
+				}
+				any_owned_state = {
+					any_neighbor_state = {
+						is_owned_by = ROOT
+					}
+					NOT = {
+						is_core_of = ROOT
+					}
+				}
+			}
+			event_target:rpx_fp_claimant = {
+				set_variable = {
+					rpx_fp1_package_3_target = PREV.id
+				}
+			}
+			random_owned_state = {
+				limit = {
+					any_neighbor_state = {
+						is_owned_by = event_target:rpx_fp_claimant
+					}
+					NOT = {
+						is_core_of = event_target:rpx_fp_claimant
+					}
+				}
+				rpx_fp1_package_3_record_state = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_3_registered
+		}
+		country_event = {
+			id = rpx_border_demands.23
+			days = 1
+		}
+	}
+	else = {
+		country_event = {
+			id = rpx_border_demands.14
+			days = 1
+		}
+	}
+}
+rpx_fp1_package_3_present_demand = {
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_3_registered
+			has_variable = rpx_fp1_package_3_target
+		}
+		var:rpx_fp1_package_3_target = {
+			if = {
+				limit = {
+					exists = yes
+					is_subject = no
+					NOT = {
+						has_war_with = ROOT
+					}
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+					NOT = {
+						has_government = ROOT
+					}
+					NOT = {
+						has_non_aggression_pact_with = ROOT
+					}
+				}
+				country_event = {
+					id = rpx_border_demands.3
+					days = 1
+				}
+			}
+		}
+	}
+}
+rpx_fp1_package_3_enforce_claim = {
+	if = {
+		limit = {
+			date > 1938.12.31
+			is_subject = no
+			has_country_flag = rpx_fp1_package_3_registered
+			has_country_flag = rpx_fp1_package_3_rejected
+			has_variable = rpx_fp1_package_3_target
+			var:rpx_fp1_package_3_target = {
+				exists = yes
+				is_subject = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+			all_of_scopes = {
+				array = rpx_fp1_package_3_states
+				is_owned_by = var:ROOT.rpx_fp1_package_3_target
+			}
+		}
+		create_wargoal = {
+			type = take_state_focus
+			target = var:rpx_fp1_package_3_target
+			generator = rpx_fp1_package_3_states
+		}
+	}
+}
+rpx_fp1_mutual_access_runtime = {
+	diplomatic_relation = {
+		country = FROM
+		relation = military_access
+		active = yes
+	}
+	FROM = {
+		diplomatic_relation = {
+			country = ROOT
+			relation = military_access
+			active = yes
+		}
+	}
+}
+rpx_fp1_improve_relations_runtime = {
+	random_other_country = {
+		limit = {
+			exists = yes
+			is_subject = no
+			has_government = ROOT
+			NOT = {
+				has_war_with = ROOT
+			}
+		}
+		add_opinion_modifier = {
+			target = ROOT
+			modifier = rpx_fp1_cooperation_opinion
+		}
+		ROOT = {
+			add_opinion_modifier = {
+				target = PREV
+				modifier = rpx_fp1_cooperation_opinion
+			}
+		}
+	}
+}
+rpx_fp1_decrease_relations_runtime = {
+	random_neighbor_country = {
+		limit = {
+			exists = yes
+			NOT = {
+				has_government = ROOT
+			}
+			NOT = {
+				is_in_faction_with = ROOT
+			}
+		}
+		add_opinion_modifier = {
+			target = ROOT
+			modifier = rpx_fp1_diplomatic_pressure
+		}
+		ROOT = {
+			add_opinion_modifier = {
+				target = PREV
+				modifier = rpx_fp1_diplomatic_pressure
+			}
+		}
+	}
+}
+rpx_fp1_alliance_relations_runtime = {
+	every_other_country = {
+		limit = {
+			is_in_faction_with = ROOT
+		}
+		add_opinion_modifier = {
+			target = ROOT
+			modifier = rpx_fp1_cooperation_opinion
+		}
+		ROOT = {
+			add_opinion_modifier = {
+				target = PREV
+				modifier = rpx_fp1_cooperation_opinion
+			}
+		}
+	}
+}

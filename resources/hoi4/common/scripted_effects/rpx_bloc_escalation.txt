@@ -1,0 +1,496 @@
+rpx_escalation_load_record = {
+	save_event_target_as = rpx_escalation_actor
+	var:rpx_escalation_target_id = {
+		save_event_target_as = rpx_escalation_target
+	}
+	if = {
+		limit = {
+			has_variable = rpx_escalation_enemy_id
+		}
+		var:rpx_escalation_enemy_id = {
+			save_event_target_as = rpx_escalation_enemy
+		}
+	}
+}
+rpx_escalation_notice_cancel = {
+	every_country = {
+		limit = {
+			is_ai = no
+		}
+		news_event = {
+			id = rpx_escalation.5
+		}
+	}
+}
+rpx_escalation_finish = {
+	if = {
+		limit = {
+			has_variable = rpx_escalation_reserved_id
+		}
+		var:rpx_escalation_reserved_id = {
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_escalation_reserved_by
+						value = event_target:rpx_escalation_actor.id
+						compare = equals
+					}
+				}
+				clr_country_flag = rpx_escalation_reserved
+				clear_variable = rpx_escalation_reserved_by
+			}
+		}
+	}
+	clr_country_flag = rpx_escalation_pending
+	clear_variable = rpx_escalation_reserved_id
+	clear_variable = rpx_escalation_target_id
+	clear_variable = rpx_escalation_enemy_id
+	clear_variable = rpx_escalation_age
+	clear_variable = rpx_escalation_motive
+	clear_variable = rpx_escalation_response
+}
+rpx_escalation_cancel = {
+	rpx_escalation_notice_cancel = yes
+	set_country_flag = {
+		flag = rpx_escalation_cooldown
+		days = 90
+	}
+	rpx_escalation_finish = yes
+}
+rpx_escalation_try_declaration = {
+	set_variable = {
+		rpx_escalation_war_started = 0
+	}
+	set_variable = {
+		rpx_escalation_created_goal = 0
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_annex_war_goal = var:rpx_escalation_war_target
+			}
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = var:rpx_escalation_war_target
+		}
+		set_variable = {
+			rpx_escalation_created_goal = 1
+		}
+	}
+	if = {
+		limit = {
+			can_declare_war_on = var:rpx_escalation_war_target
+		}
+		declare_war_on = {
+			type = annex_everything
+			target = var:rpx_escalation_war_target
+		}
+		if = {
+			limit = {
+				has_war_with = var:rpx_escalation_war_target
+			}
+			set_variable = {
+				rpx_escalation_war_started = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_escalation_war_started = 0
+			}
+			check_variable = {
+				rpx_escalation_created_goal = 1
+			}
+		}
+		remove_wargoal = {
+			type = annex_everything
+			target = var:rpx_escalation_war_target
+		}
+	}
+}
+rpx_escalation_begin = {
+	rpx_escalation_load_record = yes
+	add_to_variable = {
+		rpx_escalation_serial = 1
+	}
+	set_variable = {
+		rpx_escalation_age = 0
+	}
+	set_variable = {
+		rpx_escalation_response = 0
+	}
+	set_country_flag = rpx_escalation_pending
+	event_target:rpx_escalation_target = {
+		if = {
+			limit = {
+				is_in_faction = yes
+			}
+			faction_leader = {
+				save_event_target_as = rpx_escalation_reservation
+			}
+		}
+		else = {
+			save_event_target_as = rpx_escalation_reservation
+		}
+	}
+	event_target:rpx_escalation_reservation = {
+		set_country_flag = {
+			flag = rpx_escalation_reserved
+			days = 100
+		}
+		set_variable = {
+			rpx_escalation_reserved_by = event_target:rpx_escalation_actor.id
+		}
+	}
+	set_variable = {
+		rpx_escalation_reserved_id = event_target:rpx_escalation_reservation.id
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_escalation_motive = 1
+			}
+		}
+		every_country = {
+			limit = {
+				is_ai = no
+			}
+			news_event = {
+				id = rpx_escalation.1
+			}
+		}
+	}
+	else = {
+		every_country = {
+			limit = {
+				is_ai = no
+			}
+			news_event = {
+				id = rpx_escalation.2
+			}
+		}
+		event_target:rpx_escalation_target = {
+			country_event = {
+				id = rpx_escalation.3
+			}
+		}
+	}
+}
+rpx_escalation_select = {
+	save_event_target_as = rpx_escalation_actor
+	clear_variable = rpx_dip_partner_id
+	set_variable = {
+		rpx_escalation_ideology_best = 2
+	}
+	set_variable = {
+		rpx_escalation_corridor_best = 2
+	}
+	clear_variable = rpx_escalation_ideology_id
+	clear_variable = rpx_escalation_corridor_id
+	clear_variable = rpx_escalation_corridor_enemy_id
+	every_other_country = {
+		limit = {
+			rpx_escalation_target_allowed = yes
+			rpx_escalation_unreserved = yes
+		}
+		save_event_target_as = rpx_escalation_target
+		event_target:rpx_escalation_actor = {
+			set_variable = {
+				rpx_escalation_target_id = PREV.id
+			}
+			set_variable = {
+				rpx_dip_target_id = PREV.id
+			}
+			set_variable = {
+				rpx_escalation_candidate_ideology = 0
+			}
+			set_variable = {
+				rpx_escalation_candidate_corridor = 0
+			}
+			if = {
+				limit = {
+					rpx_escalation_ideology_valid = yes
+				}
+				set_variable = {
+					rpx_escalation_candidate_ideology = 1
+				}
+			}
+			event_target:rpx_escalation_target = {
+				if = {
+					limit = {
+						rpx_escalation_borders_actor = yes
+					}
+					random_neighbor_country = {
+						limit = {
+							rpx_escalation_corridor_enemy = yes
+						}
+						event_target:rpx_escalation_actor = {
+							set_variable = {
+								rpx_escalation_candidate_corridor = 1
+							}
+							set_variable = {
+								rpx_escalation_candidate_enemy = PREV.id
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = {
+							rpx_escalation_candidate_ideology = 1
+						}
+						check_variable = {
+							rpx_escalation_candidate_corridor = 1
+						}
+					}
+				}
+				rpx_dip_assess_prospective = yes
+				if = {
+					limit = {
+						rpx_dip_affordable = yes
+					}
+					set_temp_variable = {
+						rpx_escalation_distance = rpx_dip_confidence
+					}
+					if = {
+						limit = {
+							check_variable = {
+								rpx_escalation_distance < 0
+							}
+						}
+						multiply_temp_variable = {
+							rpx_escalation_distance = -1
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								rpx_escalation_candidate_ideology = 1
+							}
+							check_variable = {
+								rpx_escalation_distance < rpx_escalation_ideology_best
+							}
+						}
+						set_variable = {
+							rpx_escalation_ideology_best = rpx_escalation_distance
+						}
+						set_variable = {
+							rpx_escalation_ideology_id = rpx_escalation_target_id
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								rpx_escalation_candidate_corridor = 1
+							}
+							check_variable = {
+								rpx_escalation_distance < rpx_escalation_corridor_best
+							}
+						}
+						set_variable = {
+							rpx_escalation_corridor_best = rpx_escalation_distance
+						}
+						set_variable = {
+							rpx_escalation_corridor_id = rpx_escalation_target_id
+						}
+						set_variable = {
+							rpx_escalation_corridor_enemy_id = rpx_escalation_candidate_enemy
+						}
+					}
+				}
+			}
+		}
+	}
+	clear_variable = rpx_escalation_target_id
+	clear_variable = rpx_escalation_enemy_id
+	if = {
+		limit = {
+			has_variable = rpx_escalation_ideology_id
+			has_variable = rpx_escalation_corridor_id
+		}
+		random_list = {
+			50 = {
+				set_variable = {
+					rpx_escalation_motive = 1
+				}
+			}
+			50 = {
+				set_variable = {
+					rpx_escalation_motive = 2
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = rpx_escalation_ideology_id
+		}
+		set_variable = {
+			rpx_escalation_motive = 1
+		}
+	}
+	else = {
+		set_variable = {
+			rpx_escalation_motive = 2
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_escalation_motive = 1
+			}
+			has_variable = rpx_escalation_ideology_id
+		}
+		set_variable = {
+			rpx_escalation_target_id = rpx_escalation_ideology_id
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = rpx_escalation_corridor_id
+		}
+		set_variable = {
+			rpx_escalation_target_id = rpx_escalation_corridor_id
+		}
+		set_variable = {
+			rpx_escalation_enemy_id = rpx_escalation_corridor_enemy_id
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rpx_escalation_target_id
+		}
+		rpx_escalation_begin = yes
+	}
+}
+rpx_escalation_monthly = {
+	if = {
+		limit = {
+			date > 1939.12.31
+			rpx_escalation_available = yes
+		}
+		if = {
+			limit = {
+				date < 1941.1.1
+			}
+			random = {
+				chance = 10
+				rpx_escalation_select = yes
+			}
+		}
+		else_if = {
+			limit = {
+				date < 1942.1.1
+			}
+			random = {
+				chance = 20
+				rpx_escalation_select = yes
+			}
+		}
+		else = {
+			random = {
+				chance = 30
+				rpx_escalation_select = yes
+			}
+		}
+	}
+}
+rpx_escalation_tick = {
+	if = {
+		limit = {
+			has_country_flag = rpx_escalation_pending
+		}
+		rpx_escalation_load_record = yes
+		add_to_variable = {
+			rpx_escalation_age = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					rpx_escalation_record_valid = yes
+				}
+			}
+			rpx_escalation_cancel = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					var = rpx_escalation_age
+					value = 90
+					compare = greater_than_or_equals
+				}
+			}
+			clear_variable = rpx_dip_partner_id
+			set_variable = {
+				rpx_dip_target_id = rpx_escalation_target_id
+			}
+			rpx_dip_assess_prospective = yes
+			if = {
+				limit = {
+					rpx_dip_affordable = yes
+				}
+				set_variable = {
+					rpx_escalation_war_target = rpx_escalation_target_id
+				}
+				rpx_escalation_try_declaration = yes
+				if = {
+					limit = {
+						check_variable = {
+							rpx_escalation_war_started = 1
+						}
+					}
+					every_country = {
+						limit = {
+							is_ai = no
+						}
+						news_event = {
+							id = rpx_escalation.6
+						}
+					}
+					set_country_flag = {
+						flag = rpx_escalation_cooldown
+						days = 365
+					}
+					rpx_story_observe_major_war = yes
+					rpx_escalation_finish = yes
+				}
+				else = {
+					rpx_escalation_cancel = yes
+				}
+			}
+			else = {
+				rpx_escalation_cancel = yes
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					rpx_escalation_motive = 2
+				}
+				check_variable = {
+					rpx_escalation_response = 0
+				}
+				check_variable = {
+					var = rpx_escalation_age
+					value = 30
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_escalation_response = 1
+			}
+			every_country = {
+				limit = {
+					is_ai = no
+				}
+				news_event = {
+					id = rpx_escalation.4
+				}
+			}
+		}
+	}
+}

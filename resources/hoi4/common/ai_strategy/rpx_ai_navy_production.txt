@@ -1,0 +1,38 @@
+rpx_monthly_navy_production_equipment_production_min_factories_convoy_1 = {
+	enable = {
+		any_owned_state = {
+			is_coastal = yes
+		}
+		num_of_naval_factories > 0
+		check_variable = {
+			var = rpx_ai_target_navy_production_equipment_production_min_factories_convoy
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = convoy
+		value = 1
+	}
+}
+rpx_monthly_navy_production_equipment_production_surplus_management_convoy_negative_5 = {
+	enable = {
+		any_owned_state = {
+			is_coastal = yes
+		}
+		num_of_naval_factories > 0
+		check_variable = {
+			var = rpx_ai_target_navy_production_equipment_production_surplus_management_convoy
+			value = -5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = convoy
+		value = -5
+	}
+}

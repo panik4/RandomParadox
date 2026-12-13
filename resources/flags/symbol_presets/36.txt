@@ -1,0 +1,2 @@
+# Woven square;original procedural geometry, see sources/36.svg
+true;none,fascism,democratic,communism,neutrality;28;40;48;

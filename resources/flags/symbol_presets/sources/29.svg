@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Stepped lozenge</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polygon fill="white" points="20,4 32,4 32,12 40,12 40,20 48,20 48,32 40,32 40,40 32,40 32,48 20,48 20,40 12,40 12,32 4,32 4,20 12,20 12,12 20,12"/>
+<polygon fill="black" points="20,20 32,20 32,32 20,32"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

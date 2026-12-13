@@ -1,7 +1,13 @@
 #include "hoi4/Hoi4Generator.h"
 #include "areas/SuperRegion.h"
+#include "civilisation/Topography.h"
 #include "generic/StrategicRegion.h"
+#include "hoi4/Hoi4FacilityGen.h"
+#include "hoi4/Hoi4FactionGen.h"
+#include "hoi4/Hoi4NarrativeGen.h"
 #include "hoi4/Hoi4PrerequisiteChecker.h"
+#include "hoi4/Hoi4Terrain.h"
+#include "rendering/ArdaVisualisation.h"
 #include <cmath>
 #include <limits>
 #include <numeric>
@@ -139,18 +145,16 @@ void Generator::configureModGen(const std::string &configSubFolder,
         "Otherwise try running it through a json validator");
     system("pause");
   }
-  // default values taken from base game
-
-  ;
+  // Resource targets for generated worlds, scaled from base-game references.
   this->modConfig.resources = {
       {"aluminium",
-       {hoi4Conf.get<double>("hoi4.aluminiumFactor"), 1169.0, 0.3}},
-      {"coal", {hoi4Conf.get<double>("hoi4.chromiumFactor"), 1250.0, 0.2}},
-      {"chromium", {hoi4Conf.get<double>("hoi4.chromiumFactor"), 1250.0, 0.2}},
-      {"oil", {hoi4Conf.get<double>("hoi4.oilFactor"), 1220.0, 0.1}},
+       {hoi4Conf.get<double>("hoi4.aluminiumFactor"), 3507.0, 0.3}},
+      {"coal", {hoi4Conf.get<double>("hoi4.coalFactor"), 6000.0, 0.2}},
+      {"chromium", {hoi4Conf.get<double>("hoi4.chromiumFactor"), 3125.0, 0.2}},
+      {"oil", {hoi4Conf.get<double>("hoi4.oilFactor"), 3660.0, 0.1}},
       {"rubber", {hoi4Conf.get<double>("hoi4.rubberFactor"), 1029.0, 0.1}},
-      {"steel", {hoi4Conf.get<double>("hoi4.steelFactor"), 2562.0, 0.5}},
-      {"tungsten", {hoi4Conf.get<double>("hoi4.tungstenFactor"), 1188.0, 0.2}}};
+      {"steel", {hoi4Conf.get<double>("hoi4.steelFactor"), 7686.0, 0.5}},
+      {"tungsten", {hoi4Conf.get<double>("hoi4.tungstenFactor"), 2376.0, 0.2}}};
   this->modConfig.weatherChances = {
       {"baseLightRainChance", hoi4Conf.get<double>("hoi4.baseLightRainChance")},
       {"baseHeavyRainChance", hoi4Conf.get<double>("hoi4.baseHeavyRainChance")},
@@ -186,8 +190,8 @@ void Generator::configureModGen(const std::string &configSubFolder,
   ardaConfig.locationConfig.citiesPerRegion = 2;
   ardaConfig.locationConfig.portsPerRegion = 1;
   ardaConfig.locationConfig.agriculturePerRegion = 3;
-  ardaConfig.locationConfig.agricultureFactor = 0.9;
-  ardaConfig.locationConfig.urbanFactor = 1.0;
+  ardaConfig.locationConfig.agricultureFactor = 0.4;
+  ardaConfig.locationConfig.urbanFactor = 0.4;
   this->ardaConfig.generationAge = Arda::Utils::GenerationAge::WorldWar;
   ardaConfig.calculateTargetWorldPopulation();
   ardaConfig.calculateTargetWorldGdp();
@@ -267,6 +271,8 @@ void Generator::bindStateViews() {
 }
 
 void Generator::mapTerrain() {
+  const auto forestMask = Arda::Civilization::forestCoverageMask(
+      ardaData.civLayer, Fwg::Cfg::Values().processingArea);
   const auto &config = Fwg::Cfg::Values();
   const auto state = fwgStateSnapshot();
   if (!hasClimateClassificationData(config) || !hasForestsData(config) ||
@@ -290,10 +296,9 @@ void Generator::mapTerrain() {
         int cityPixels = this->ardaData.civLayer.countOfTypeInRange(
             baseProv->pixels, Arda::Civilization::TopographyType::CITY);
 
-        const auto dominantClimate = baseProv->climateType;
-        const auto dominantTerrain = baseProv->dominantLandformId;
-        // now first check the terrains, if e.g. mountains or peaks are too
-        // dominant, this is a mountainous province
+        const auto dominantTerrain =
+            Detail::selectRelief(baseProv->landformShares);
+        // Relief overrides vegetation and climate when hills or mountains win.
         if (cityPixels > baseProv->pixels.size() / 4) {
           gameProv->terrainType = "urban";
         } else if (dominantTerrain == Fwg::Terrain::LandformId::MOUNTAINS ||
@@ -303,20 +308,14 @@ void Generator::mapTerrain() {
           gameProv->terrainType = "hills";
         } else if (marshPixels > baseProv->pixels.size() / 2) {
           gameProv->terrainType = "marsh";
-        } else if (baseProv->dominantForestShare > 0.5) {
-          gameProv->terrainType = "forest";
         } else {
-          using CTI = Fwg::Climate::Detail::ClimateClassId;
-          // now, if this is a more flat land, check the climate type
-          if (dominantClimate == CTI::TROPICSMONSOON ||
-              dominantClimate == CTI::TROPICSRAINFOREST) {
-            gameProv->terrainType = "jungle";
-          } else if (dominantClimate == CTI::COLDDESERT ||
-                     dominantClimate == CTI::DESERT) {
-            gameProv->terrainType = "desert";
-          } else {
-            gameProv->terrainType = "plains";
-          }
+          const auto climate =
+              Detail::selectClimateTerrain(baseProv->climateShares);
+          const bool majorityForest =
+              Arda::Civilization::countForestPixels(
+                  forestMask, baseProv->pixels) > baseProv->pixels.size() * 0.5;
+          gameProv->terrainType =
+              Detail::selectVegetationTerrain(climate, majorityForest);
         }
       }
     }
@@ -422,6 +421,8 @@ void Generator::generateStateSpecifics() {
                                     terrainData, ardaData.areaData.regions,
                                     provinceMap);
   generationState.economy = Fwg::Availability::Available;
+  if (imageProgress && countryMap.size())
+    imageProgress(visualiseCountries(countryMap, worldMap), {});
 }
 
 void Generator::generateStateResources() {
@@ -432,6 +433,8 @@ void Generator::generateStateResources() {
                                     climateData, shared_from_this());
   gatherStatistics();
   generationState.resources = Fwg::Availability::Available;
+  if (imageProgress && countryMap.size())
+    imageProgress(visualiseCountries(countryMap, worldMap), {});
 }
 
 bool Generator::exportReady() const {
@@ -468,13 +471,6 @@ void Generator::rebuildFactions(bool rebalanceGovernments) {
   refreshCountryTerritoryData();
   if (rebalanceGovernments)
     balanceGreatPowers();
-  else {
-    modData.greatPowerIdeologyMap.clear();
-    for (const auto &country : modData.hoi4Countries)
-      if (country->rank == Arda::Rank::GreatPower &&
-          !country->ownedRegions.empty())
-        modData.greatPowerIdeologyMap[country->ideology].push_back(country);
-  }
   generateAndBalanceFactions();
 }
 
@@ -771,6 +767,8 @@ void Generator::generateHardCountrySpecifics() {
     country->generateNamePools();
   distributeVictoryPoints(modData, ardaData.areaData.provinces);
   generationState.countries = Fwg::Availability::Available;
+  if (imageProgress && countryMap.size())
+    imageProgress(visualiseCountries(countryMap, worldMap), {});
 }
 
 void Generator::deriveCountrySpecificsFromSimulation() {
@@ -782,19 +780,24 @@ void Generator::deriveCountrySpecificsFromSimulation() {
   rebuildFactions();
 }
 
+Fwg::PrerequisiteResult Generator::countryDerivationPrerequisites() const {
+  return PrerequisiteChecker::canDeriveCountriesFromSimulation(*this);
+}
 void Generator::deriveCountriesFromSimulation() {
   PrerequisiteChecker::require(
       PrerequisiteChecker::canDeriveCountriesFromSimulation(*this),
       "Derive HOI4 countries");
-  deriveCountries(ardaFactories.countryFactory);
+  Arda::ArdaGen::deriveCountriesFromSimulation();
   deriveCountrySpecificsFromSimulation();
 }
 
-void Generator::applySimulationPolitics() {
+void Generator::applySimulationPolitics(bool onlyMissing) {
   PrerequisiteChecker::require(
       PrerequisiteChecker::canApplySimulationPolitics(*this),
       "Apply simulation politics");
   for (auto &country : modData.hoi4Countries) {
+    if (onlyMissing && country->politicsInitialized)
+      continue;
     if (country->ownedRegions.empty())
       continue;
 
@@ -818,72 +821,93 @@ void Generator::applySimulationPolitics() {
 }
 
 void Generator::balanceGreatPowers() {
-  Fwg::Utils::Logging::logLine("HOI4: Balancing factions");
-
-  // let's start with faction leaders. Only great powers can have starting
-  // factions
-  auto greatPowers = ardaData.countriesByRank.at(Arda::Rank::GreatPower);
-
-  std::vector<std::shared_ptr<Rpx::Hoi4::Hoi4Country>> hoi4GreatPowers;
-  for (auto &greatPower : greatPowers) {
-    if (auto gpHoi4 =
-            std::dynamic_pointer_cast<Rpx::Hoi4::Hoi4Country>(greatPower)) {
-      hoi4GreatPowers.push_back(gpHoi4);
-    }
+  Fwg::Utils::Logging::logLine("HOI4: Balancing ideology strength");
+  using Arda::Utils::Ideology;
+  std::map<Ideology, double> strength = {{Ideology::FASCISM, 0.0},
+                                         {Ideology::DEMOCRATIC, 0.0},
+                                         {Ideology::COMMUNISM, 0.0},
+                                         {Ideology::NEUTRALITY, 0.0}};
+  std::map<Ideology, size_t> counts;
+  std::vector<std::shared_ptr<Hoi4Country>> countries;
+  double totalStrength = 0.0;
+  for (const auto &country : modData.hoi4Countries) {
+    if (country->ownedRegions.empty())
+      continue;
+    countries.push_back(country);
+    strength.at(country->ideology) += country->importanceScore;
+    totalStrength += country->importanceScore;
+    ++counts[country->ideology];
   }
+  std::sort(countries.begin(), countries.end(),
+            [](const auto &a, const auto &b) { return a->tag < b->tag; });
+  // Normalize scores so the improvement tolerance is independent of world size.
+  const double scale = totalStrength > 0.0 ? totalStrength : 1.0;
+  for (auto &[ideology, score] : strength)
+    score /= scale;
 
-  // ideology -> great power countries
-  modData.greatPowerIdeologyMap = {{Arda::Utils::Ideology::FASCISM, {}},
-                                   {Arda::Utils::Ideology::DEMOCRATIC, {}},
-                                   {Arda::Utils::Ideology::COMMUNISM, {}},
-                                   {Arda::Utils::Ideology::NEUTRALITY, {}}};
+  std::unordered_set<const Hoi4Country *> changed;
+  auto moveCountry = [&](const std::shared_ptr<Hoi4Country> &country,
+                         Ideology target) {
+    const auto source = country->ideology;
+    const double score = country->importanceScore / scale;
+    strength.at(source) -= score;
+    strength.at(target) += score;
+    --counts[source];
+    ++counts[target];
+    country->ideology = target;
+    applyPoliticalDetails(*country, source, ardaData.nData);
+    changed.insert(country.get());
+  };
+  // Reduction in the sum of squared ideology strengths. With fixed total
+  // strength, minimizing this also minimizes variance around an equal share.
+  auto improvement = [&](const Hoi4Country &country, Ideology target) {
+    const double score = country.importanceScore / scale;
+    return 2.0 * score *
+           (strength.at(country.ideology) - strength.at(target) - score);
+  };
 
-  for (auto &greatPower : hoi4GreatPowers) {
-    modData.greatPowerIdeologyMap.at(greatPower->ideology)
-        .push_back(greatPower);
-  }
-
-  // determine which ideologies are missing among great powers
-  std::vector<Arda::Utils::Ideology> missingIdeologies;
-  for (const auto &[ideology, countries] : modData.greatPowerIdeologyMap) {
-    if (countries.empty()) {
-      missingIdeologies.push_back(ideology);
-    }
-  }
-
-  // if one or more ideologies are missing, we need to flip countries
-  for (auto missingIdeology : missingIdeologies) {
-    // find the ideology with the most great powers
-    Arda::Utils::Ideology sourceIdeology = Arda::Utils::Ideology::NEUTRALITY;
-    size_t maxSize = 0;
-
-    for (const auto &[ideology, countries] : modData.greatPowerIdeologyMap) {
-      if (countries.size() > maxSize) {
-        maxSize = countries.size();
-        sourceIdeology = ideology;
+  // Cover missing ideologies first, without taking a sole representative.
+  for (const auto &[target, score] : strength) {
+    if (counts[target] != 0)
+      continue;
+    std::shared_ptr<Hoi4Country> best;
+    double bestImprovement = -std::numeric_limits<double>::infinity();
+    for (const auto &country : countries) {
+      if (counts[country->ideology] <= 1 || changed.contains(country.get()))
+        continue;
+      const double gain = improvement(*country, target);
+      if (gain > bestImprovement) {
+        best = country;
+        bestImprovement = gain;
       }
     }
+    if (best)
+      moveCountry(best, target);
+  }
 
-    auto &sourceCountries = modData.greatPowerIdeologyMap.at(sourceIdeology);
-    if (sourceCountries.empty()) {
-      // should not happen, but fail safely
-      continue;
+  // Keep political changes limited: at most four per rebuild, including
+  // coverage repairs, and never flip the same country twice.
+  while (changed.size() < 4) {
+    std::shared_ptr<Hoi4Country> best;
+    auto bestTarget = Ideology::NEUTRALITY;
+    double bestImprovement = 1e-9;
+    for (const auto &country : countries) {
+      if (counts[country->ideology] <= 1 || changed.contains(country.get()))
+        continue;
+      for (const auto &[target, score] : strength) {
+        if (target == country->ideology)
+          continue;
+        const double gain = improvement(*country, target);
+        if (gain > bestImprovement) {
+          best = country;
+          bestTarget = target;
+          bestImprovement = gain;
+        }
+      }
     }
-
-    // select a random country to flip
-    auto chosenCountry = Fwg::Utils::Random::selectRandom(sourceCountries);
-
-    // remove from source ideology vector
-    sourceCountries.erase(std::remove(sourceCountries.begin(),
-                                      sourceCountries.end(), chosenCountry),
-                          sourceCountries.end());
-
-    // flip ideology
-    chosenCountry->ideology = missingIdeology;
-    applyPoliticalDetails(*chosenCountry, sourceIdeology, ardaData.nData);
-
-    // add to missing ideology vector
-    modData.greatPowerIdeologyMap.at(missingIdeology).push_back(chosenCountry);
+    if (!best)
+      break;
+    moveCountry(best, bestTarget);
   }
 }
 
@@ -893,82 +917,56 @@ void Generator::generateAndBalanceFactions() {
     country->faction = nullptr;
   Fwg::Utils::Logging::logLine("HOI4: Balancing factions");
 
-  // now create one faction per ideology (leader selection only)
+  modData.greatPowerIdeologyMap = {{Arda::Utils::Ideology::FASCISM, {}},
+                                   {Arda::Utils::Ideology::DEMOCRATIC, {}},
+                                   {Arda::Utils::Ideology::COMMUNISM, {}},
+                                   {Arda::Utils::Ideology::NEUTRALITY, {}}};
+  std::map<Arda::Utils::Ideology, std::shared_ptr<Hoi4Country>> leaders;
+  for (const auto &country : modData.hoi4Countries) {
+    if (country->ownedRegions.empty())
+      continue;
+    if (country->rank == Arda::Rank::GreatPower)
+      modData.greatPowerIdeologyMap.at(country->ideology).push_back(country);
+    auto &leader = leaders[country->ideology];
+    const bool isGreatPower = country->rank == Arda::Rank::GreatPower;
+    const bool leaderIsGreatPower =
+        leader && leader->rank == Arda::Rank::GreatPower;
+    if (!leader || (isGreatPower && !leaderIsGreatPower) ||
+        (isGreatPower == leaderIsGreatPower &&
+         (country->importanceScore > leader->importanceScore ||
+          (country->importanceScore == leader->importanceScore &&
+           country->tag < leader->tag))))
+      leader = country;
+  }
+
+  // Every represented ideology gets a faction, even without a great power.
   for (const auto &[ideology, countries] : modData.greatPowerIdeologyMap) {
-    if (countries.empty()) {
+    if (!leaders.contains(ideology)) {
+      Fwg::Utils::Logging::logLine("HOI4: No faction leader for ",
+                                   Arda::Utils::ideologyToString.at(ideology),
+                                   " (no country of this ideology)");
       continue;
     }
 
-    auto factionLeader = Fwg::Utils::Random::selectRandom(countries);
+    auto factionLeader = leaders.at(ideology);
     Faction faction;
     faction.name = "Unassigned";
     faction.ideology = factionLeader->ideology;
     faction.factionLeader = factionLeader->tag;
     faction.memberTags.push_back(faction.factionLeader);
-    faction.faction_template = "faction_template_generic";
-    switch (faction.ideology) {
-    case Arda::Utils::Ideology::FASCISM: {
-      faction.faction_template =
-          Fwg::Utils::Random::selectRandom(std::vector<std::string>{
-              "faction_template_generic_dominance",
-              "faction_template_regional_anti_communist",
-              "faction_template_regional_anti_democratic"});
-      break;
-    }
-    case Arda::Utils::Ideology::DEMOCRATIC: {
-      faction.faction_template = Fwg::Utils::Random::selectRandom(
-          std::vector<std::string>{"faction_template_defensive_democratic",
-                                   "faction_template_industrial_focus"});
-      break;
-    }
-    case Arda::Utils::Ideology::NEUTRALITY: {
-      faction.faction_template =
-          Fwg::Utils::Random::selectRandom(std::vector<std::string>{
-              "faction_template_generic_dominance",
-              "faction_template_anti_communist",
-              "faction_template_anti_fascist",
-              "faction_template_regional_anti_communist",
-              "faction_template_regional_anti_democratic"});
-      break;
-    }
-    case Arda::Utils::Ideology::COMMUNISM: {
-      faction.faction_template = Fwg::Utils::Random::selectRandom(
-          std::vector<std::string>{"faction_template_generic_dominance",
-                                   "faction_template_anti_fascist",
-                                   "faction_template_world_revolution"});
-
-      break;
-    }
-    }
+    generateFactionIdentity(faction, *factionLeader, modData.factions);
     auto ptrFaction = std::make_shared<Faction>(faction);
     factionLeader->faction = ptrFaction;
     modData.factions.push_back(ptrFaction);
-  }
-
-  // also track overall amount of ideologies (all countries, not just great
-  // powers)
-  std::map<Arda::Utils::Ideology,
-           std::vector<std::shared_ptr<Rpx::Hoi4::Hoi4Country>>>
-      genericIdeologyMap = {{Arda::Utils::Ideology::FASCISM, {}},
-                            {Arda::Utils::Ideology::DEMOCRATIC, {}},
-                            {Arda::Utils::Ideology::COMMUNISM, {}},
-                            {Arda::Utils::Ideology::NEUTRALITY, {}}};
-
-  for (const auto &[rank, countries] : ardaData.countriesByRank) {
-    for (const auto &country : countries) {
-      if (auto hoi4Country =
-              std::dynamic_pointer_cast<Rpx::Hoi4::Hoi4Country>(country)) {
-        genericIdeologyMap.at(hoi4Country->ideology).push_back(hoi4Country);
-      }
-    }
   }
 }
 
 void Generator::generateWeather() {
   PrerequisiteChecker::require(PrerequisiteChecker::canGenerateWeather(*this),
                                "Generate weather");
-  if (!Arda::Areas::refreshStrategicRegions(ardaData.areaData.superRegions,
-                                            ardaData.areaData.regions))
+  if (!Arda::Areas::refreshStrategicRegions(
+          ardaData.areaData.superRegions, ardaData.areaData.regions,
+          ignoreStrategicRegionValidationFailures))
     throw std::runtime_error("Invalid strategic regions; correct "
                              "membership/connectivity before export");
   for (auto &region : ardaData.areaData.superRegions)
@@ -989,7 +987,11 @@ void Generator::finaliseData() {
              static_cast<double>(position.position.widthCenter),
              9.5 +
                  std::max(0.0f,
-                          position.position.altitude * 0.1f *
+                          position.position.altitude /
+                              static_cast<float>(
+                                  Cfg::Values()
+                                      .terrainConfig.referenceAltitudeHigh) *
+                              0.1f *
                               static_cast<float>(
                                   255 - Cfg::Values().terrainConfig.seaLevel)),
              static_cast<double>(position.position.heightCenter),
@@ -1113,8 +1115,9 @@ void Generator::initImageExporter() {
 void Generator::writeTextFiles(bool scenarioDetails) {
   PrerequisiteChecker::require(PrerequisiteChecker::canWriteTextFiles(*this),
                                "Export HOI4 text files");
-  if (!Arda::Areas::refreshStrategicRegions(ardaData.areaData.superRegions,
-                                            ardaData.areaData.regions))
+  if (!Arda::Areas::refreshStrategicRegions(
+          ardaData.areaData.superRegions, ardaData.areaData.regions,
+          ignoreStrategicRegionValidationFailures))
     throw std::runtime_error("Invalid strategic regions; correct "
                              "membership/connectivity before export");
   using namespace Parsing::Writing;
@@ -1139,7 +1142,8 @@ void Generator::writeTextFiles(bool scenarioDetails) {
                   ardaData.areaData.provinces);
   Map::strategicRegions(pathcfg.gameModPath + "map/strategicregions",
                         ardaData.areaData.superRegions,
-                        modConfig.weatherChances);
+                        modConfig.weatherChances,
+                        ignoreStrategicRegionValidationFailures);
   Map::unitStacks(pathcfg.gameModPath + "map/unitstacks.txt",
                   modData.unitStacks);
   Map::weatherPositions(pathcfg.gameModPath + "map/weatherpositions.txt",
@@ -1181,6 +1185,13 @@ void Generator::writeTextFiles(bool scenarioDetails) {
                     modData.hoi4States);
   Compatibility::compatibilityFactionMechanics(pathcfg.gameModPath +
                                                "common/factions/");
+  Fwg::Parsing::writeFile(pathcfg.gameModPath +
+                              "common/factions/goals/rpx_generated_goals.txt",
+                          factionGoalDefinitions(modData));
+  Fwg::Parsing::writeFile(
+      pathcfg.gameModPath +
+          "common/factions/templates/rpx_generated_factions.txt",
+      factionDefinitions(modData));
   Compatibility::compatibilityNationalFocus(
       pathcfg.gameModPath + "common/national_focus/", pathcfg.gamePath);
 
@@ -1199,11 +1210,74 @@ void Generator::writeTextFiles(bool scenarioDetails) {
   scriptedTriggers(Fwg::Cfg::Values().resourcePath +
                        "/hoi4/common/scripted_triggers/",
                    pathcfg.gameModPath + "common/scripted_triggers/");
-  // commonFiltering(pathcfg.gamePath, pathcfg.gameModPath);
+  // Authored diplomacy/facility assets are separate from resource decisions.
+  for (const auto *relative :
+       {"common/opinion_modifiers/rpx_foreign_policy.txt",
+        "common/decisions/rpx_foreign_policy.txt",
+        "common/decisions/categories/rpx_foreign_policy.txt",
+        "common/decisions/rpx_facilities.txt",
+        "common/decisions/categories/rpx_facilities.txt"}) {
+    const auto source = std::filesystem::path(Fwg::Cfg::Values().resourcePath) /
+                        "hoi4" / relative;
+    if (std::filesystem::is_regular_file(source)) {
+      const auto target = std::filesystem::path(pathcfg.gameModPath) / relative;
+      std::filesystem::create_directories(target.parent_path());
+      std::filesystem::copy_file(
+          source, target, std::filesystem::copy_options::overwrite_existing);
+    }
+  }
+  const auto facilities = generateFacilityScripts(modData);
+  Fwg::Parsing::writeFile(pathcfg.gameModPath +
+                              "common/scripted_effects/rpx_facility_sites.txt",
+                          facilities.effects);
+  const auto narrative = generateNarrativeScripts(
+      modData, loadCityReportCatalogue(Fwg::Cfg::Values().resourcePath +
+                                       "hoi4/narrative/city_reports.json"));
+  Fwg::Parsing::writeFile(
+      pathcfg.gameModPath +
+          "common/scripted_effects/rpx_generated_narrative.txt",
+      narrative.effects);
+  Fwg::Parsing::writeFile(pathcfg.gameModPath +
+                              "common/on_actions/rpx_generated_narrative.txt",
+                          narrative.hooks);
+  Fwg::Parsing::writeFile(pathcfg.gameModPath +
+                              "events/rpx_generated_places.txt",
+                          narrative.events);
+  const auto founding = generateFactionFoundingScripts(
+      modData, loadFactionNameCatalogue(Fwg::Cfg::Values().resourcePath +
+                                        "hoi4/factions/names.json"));
+  Fwg::Parsing::writeFile(
+      pathcfg.gameModPath +
+          "common/scripted_effects/rpx_generated_faction_founding.txt",
+      founding.effects);
+  Fwg::Parsing::writeFile(
+      pathcfg.gameModPath +
+          "common/factions/templates/rpx_generated_founding.txt",
+      founding.templates);
 }
 void Generator::writeLocalisation() {
 
   using namespace Parsing::Writing::Localisation;
+  Parsing::Writing::Detail::localisationWrite(
+      pathcfg.gameModPath +
+          "/localisation/language/rpx_generated_founding_l_language.yml",
+      generateFactionFoundingScripts(
+          modData, loadFactionNameCatalogue(Fwg::Cfg::Values().resourcePath +
+                                            "hoi4/factions/names.json"))
+          .localisation,
+      true);
+  Parsing::Writing::Detail::localisationWrite(
+      pathcfg.gameModPath +
+          "/localisation/language/rpx_generated_places_l_language.yml",
+      generateNarrativeScripts(
+          modData, loadCityReportCatalogue(Fwg::Cfg::Values().resourcePath +
+                                           "hoi4/narrative/city_reports.json"))
+          .localisation,
+      true);
+  Parsing::Writing::Detail::localisationWrite(
+      pathcfg.gameModPath +
+          "/localisation/language/rpx_generated_factions_l_language.yml",
+      factionLocalisation(modData), true);
   decisionNames(pathcfg.gameModPath + "/localisation/language/",
                 modData.decisionData.decisionNames);
   stateNames(pathcfg.gameModPath + "/localisation/language/",
@@ -1233,15 +1307,15 @@ void Generator::writeImages() {
   imageExporter.dump8BitRivers(terrainData, climateData,
                                pathcfg.gameModPath + "/map/rivers", "rivers",
                                false);
-  imageExporter.dump8BitTrees(terrainData, climateData,
+  imageExporter.dump8BitTrees(terrainData, climateData, ardaData.civLayer,
                               pathcfg.gameModPath + "/map/trees.bmp", "trees",
                               false);
   imageExporter.dump8BitHeightmap(terrainData.detailedHeightMap,
                                   pathcfg.gameModPath + "/map/heightmap",
                                   "heightmap");
   imageExporter.dumpTerrainColourmap(
-      worldMap, ardaData.civLayer, pathcfg.gameModPath,
-      "/map/terrain/colormap_rgb_cityemissivemask_a.dds",
+      Arda::Gfx::displayWorldMap(*this, Cfg::Values()), ardaData.civLayer,
+      pathcfg.gameModPath, "/map/terrain/colormap_rgb_cityemissivemask_a.dds",
       gli::format::FORMAT_BGR8_UNORM_PACK32, 2, false);
   imageExporter.dumpDDSFiles(
       terrainData.detailedHeightMap,
@@ -1273,12 +1347,9 @@ void Generator::generate() {
     throw std::runtime_error("Could not create the HOI4 mod paths");
   try {
     // start with the generic stuff in the Scenario hoi4Gen
-    mapProvinces();
-    mapRegions();
-    mapContinents();
     refreshTerrain();
     // generate generic world data
-    if (!genCivilisationData())
+    if (!genCivilisationData(civilisationGenerationMode))
       throw std::runtime_error("Civilisation generation failed");
 
     // non-country stuff
@@ -1290,7 +1361,12 @@ void Generator::generate() {
     }
     // generate state information
     regenerateStateData();
-    deriveCountriesFromSimulation();
+    if (civilisationGenerationMode == CivilisationGenerationMode::Simulation)
+      deriveCountriesFromSimulation();
+    else {
+      generateCountries(ardaFactories.countryFactory);
+      recalculateCountryDetails();
+    }
 
     finaliseData();
 
@@ -1465,33 +1541,39 @@ void Generator::load(const std::string &path, Fwg::Cfg &config) {
   Fwg::Areas::Regions::evaluateRegionNeighbours(
       areaData.regions, areaGenerationContext(Fwg::Cfg::Values()));
   bindStateViews();
-  for (auto &state : modData.hoi4States) {
-    state->airfieldSuitability = 0;
-    for (const auto &building : state->buildings) {
-      if (building.name != "air_base")
-        continue;
-      const double angle = -std::numbers::pi / 2 - building.position.rotation;
-      for (const auto [length, width] :
-           {std::pair{17, 5}, {9, 3}, {5, 1}, {1, 1}}) {
-        const double score = airfieldFootprintScore(
-            building.position.x, building.position.z, angle, length, width,
-            provinceMap, terrainData.detailedHeightMap, [&](int pixel) {
-              const auto province =
-                  areaData.provinceColourMap.at(provinceMap[pixel]);
-              return province && province->isLand() &&
-                     province->regionID == state->ID;
-            });
-        if (score >= 0)
-          state->airfieldSuitability =
-              std::max(state->airfieldSuitability, score);
-      }
-    }
-  }
   refreshCountryTerritoryData();
   modData.unitStacks = std::move(restoredUnitStacks);
   mapContinents();
-  loadArdaState(ar);
+  loadArdaState(ar, config);
   restoreHoi4State(restoredReadiness);
 }
 
+} // namespace Rpx::Hoi4
+
+namespace Rpx::Hoi4 {
+bool Generator::generateRemaining() {
+  if (!Arda::ArdaGen::generateRemaining())
+    return false;
+  try {
+    if (!hasStateEconomyData()) {
+      regenerateStateEconomy();
+    }
+    if (!hasStateResourcesData()) {
+      generateStateResources();
+    }
+    if (!hasCountryDetailsData()) {
+      if (civilisationGenerationMode == CivilisationGenerationMode::Simulation)
+        applySimulationPolitics(true);
+      recalculateCountryDetails();
+    }
+    const auto ready = PrerequisiteChecker::canExportMod(*this);
+    if (!ready.ready())
+      ready.logMissing("complete remaining HOI4 data");
+    return ready.ready();
+  } catch (const std::exception &error) {
+    Fwg::Utils::Logging::logLine("Remaining HOI4 generation failed: ",
+                                 error.what());
+    return false;
+  }
+}
 } // namespace Rpx::Hoi4

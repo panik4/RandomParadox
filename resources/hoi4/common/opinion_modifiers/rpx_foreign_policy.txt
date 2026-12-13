@@ -1,0 +1,1 @@
+opinion_modifiers = { rpx_fp1_cooperation_opinion = { value = 25 days = 365 } rpx_fp1_diplomatic_pressure = { value = -25 days = 365 } }

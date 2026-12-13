@@ -2,12 +2,7 @@
 # Source: rpxtool/mod_data/scripted_effects/behavioral/airforce.py
 
 rpx_airforce_focus_reward = {
-	set_variable = {
-		rpx_hidden_airforce_development_var = {
-			value = rpx_hidden_airforce_development_var
-			add = 3
-		}
-	}
+	set_variable = { rpx_hidden_airforce_development_var = { value = rpx_hidden_airforce_development_var add = 3 } }
 	clamp_variable = {
 		var = rpx_hidden_airforce_development_var
 		min = 0

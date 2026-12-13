@@ -1,7 +1,7 @@
 A tab to export certain parts to the mod, or export everything, overwriting the whole mod.
 **If you can't export, you are missing previous steps, such as strategic regions or country details (in the country tab)**
 DO NOT CLOSE THIS PROGRAM DIRECTLY AFTER EXPORTING!
-FAQ:
+## FAQ
 - If it crashes directly at the start, at the second "loading databases", this is likely a bug with strategic regions. KEEP GENERATING STRATEGIC REGIONS in the tab until it works. It should at some point, but no guarantees.
 - If it crashes later, ensure you have the debug mode on!
 - Also enable crash_data_log as a launch option. Check the modding wikis for more general info on modding.

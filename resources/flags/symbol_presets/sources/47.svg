@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Crescent triad</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="14" rx="10" ry="10" fill="white"/>
+<ellipse cx="26" cy="10" rx="8" ry="8" fill="black"/>
+<ellipse cx="36.392" cy="32" rx="10" ry="10" fill="white"/>
+<ellipse cx="39.856" cy="34" rx="8" ry="8" fill="black"/>
+<ellipse cx="15.608" cy="32" rx="10" ry="10" fill="white"/>
+<ellipse cx="12.144" cy="34" rx="8" ry="8" fill="black"/>
+<ellipse cx="26" cy="26" rx="4" ry="4" fill="white"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

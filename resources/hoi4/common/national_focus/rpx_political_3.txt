@@ -1,1808 +1,1024 @@
 focus_tree = {
 	id = rpx_political_3
-
-	country = {
-		factor = 0
-	}
-
+	country = { factor = 0 }
 	default = no
-
 	focus = {
-		id = rpx_pol3_foreign_policy
-		icon = GFX_focus_generic_treaty
+		id = rpx_pol3_authority_audit
 		x = 0
 		y = 0
-		cost = 8
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_pol3_foreign_policy_reward = yes
+			rpx_pol3_authority_audit_reward = yes
 		}
 	}
-
 	focus = {
-		id = rpx_pol3_ideology_pivot
-		icon = GFX_goal_generic_propaganda
-		prerequisite = { focus = rpx_pol3_foreign_policy }
+		id = rpx_pol3_responsibility_register
 		x = 0
 		y = 1
-		relative_position_id = rpx_pol3_foreign_policy
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_pol3_ideology_pivot_reward = yes
+			rpx_pol3_responsibility_register_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_authority_audit }
+		relative_position_id = rpx_pol3_authority_audit
 	}
-
 	focus = {
-		id = rpx_pol3_mod_roots
-		icon = GFX_goal_support_fascism
-		prerequisite = { focus = rpx_pol3_ideology_pivot }
+		id = rpx_pol3_security_records
+		x = -10
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_security_records_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_responsibility_register }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_professional_investigators
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_professional_investigators_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_security_records }
+		relative_position_id = rpx_pol3_security_records
+	}
+	focus = {
+		id = rpx_pol3_secure_communications
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_secure_communications_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_professional_investigators }
+		relative_position_id = rpx_pol3_professional_investigators
+	}
+	focus = {
+		id = rpx_pol3_judicial_warrants
+		x = -1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_judicial_warrants_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_secure_communications }
+		mutually_exclusive = { focus = rpx_pol3_security_discretion }
+		relative_position_id = rpx_pol3_secure_communications
+	}
+	focus = {
+		id = rpx_pol3_security_discretion
+		x = 1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_security_discretion_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_secure_communications }
+		mutually_exclusive = { focus = rpx_pol3_judicial_warrants }
+		relative_position_id = rpx_pol3_secure_communications
+	}
+	focus = {
+		id = rpx_pol3_security_casework
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_security_casework_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_judicial_warrants focus = rpx_pol3_security_discretion }
+		relative_position_id = rpx_pol3_secure_communications
+	}
+	focus = {
+		id = rpx_pol3_security_continuity
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_security_continuity_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_security_casework }
+		relative_position_id = rpx_pol3_security_casework
+	}
+	focus = {
+		id = rpx_pol3_inspectors
+		x = -6
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_inspectors_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_responsibility_register }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_official_records
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_official_records_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_inspectors }
+		relative_position_id = rpx_pol3_inspectors
+	}
+	focus = {
+		id = rpx_pol3_complaint_review
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_complaint_review_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_official_records }
+		relative_position_id = rpx_pol3_official_records
+	}
+	focus = {
+		id = rpx_pol3_appointment_standards
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_appointment_standards_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_complaint_review }
+		relative_position_id = rpx_pol3_complaint_review
+	}
+	focus = {
+		id = rpx_pol3_institutional_inspection
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_institutional_inspection_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_appointment_standards }
+		relative_position_id = rpx_pol3_appointment_standards
+	}
+	focus = {
+		id = rpx_pol3_public_accountability
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_public_accountability_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_institutional_inspection }
+		relative_position_id = rpx_pol3_institutional_inspection
+	}
+	focus = {
+		id = rpx_pol3_civil_military_review
+		x = -2
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_civil_military_review_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_responsibility_register }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_civilian_oversight
+		x = -1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_civilian_oversight_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_civil_military_review }
+		mutually_exclusive = { focus = rpx_pol3_military_council }
+		relative_position_id = rpx_pol3_civil_military_review
+	}
+	focus = {
+		id = rpx_pol3_military_council
+		x = 1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_military_council_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_civil_military_review }
+		mutually_exclusive = { focus = rpx_pol3_civilian_oversight }
+		relative_position_id = rpx_pol3_civil_military_review
+	}
+	focus = {
+		id = rpx_pol3_defense_secretariat
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_defense_secretariat_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_civilian_oversight focus = rpx_pol3_military_council }
+		relative_position_id = rpx_pol3_civil_military_review
+	}
+	focus = {
+		id = rpx_pol3_service_responsibilities
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_service_responsibilities_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_defense_secretariat }
+		relative_position_id = rpx_pol3_defense_secretariat
+	}
+	focus = {
+		id = rpx_pol3_civil_military_liaison
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_civil_military_liaison_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_service_responsibilities }
+		relative_position_id = rpx_pol3_service_responsibilities
+	}
+	focus = {
+		id = rpx_pol3_succession_protocols
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_succession_protocols_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_civil_military_liaison }
+		relative_position_id = rpx_pol3_civil_military_liaison
+	}
+	focus = {
+		id = rpx_pol3_emergency_review
+		x = 3
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_emergency_review_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_responsibility_register }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_reserve_offices
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_reserve_offices_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_emergency_review }
+		relative_position_id = rpx_pol3_emergency_review
+	}
+	focus = {
+		id = rpx_pol3_emergency_communications
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_emergency_communications_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_reserve_offices }
+		relative_position_id = rpx_pol3_reserve_offices
+	}
+	focus = {
+		id = rpx_pol3_statutory_emergency
+		x = -1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_statutory_emergency_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_emergency_communications }
+		mutually_exclusive = { focus = rpx_pol3_executive_emergency }
+		relative_position_id = rpx_pol3_emergency_communications
+	}
+	focus = {
+		id = rpx_pol3_executive_emergency
+		x = 1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_executive_emergency_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_emergency_communications }
+		mutually_exclusive = { focus = rpx_pol3_statutory_emergency }
+		relative_position_id = rpx_pol3_emergency_communications
+	}
+	focus = {
+		id = rpx_pol3_review_emergency_orders
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_review_emergency_orders_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_statutory_emergency focus = rpx_pol3_executive_emergency }
+		relative_position_id = rpx_pol3_emergency_communications
+	}
+	focus = {
+		id = rpx_pol3_normal_government
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_normal_government_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_review_emergency_orders }
+		relative_position_id = rpx_pol3_review_emergency_orders
+	}
+	focus = {
+		id = rpx_pol3_public_remit
+		x = 7
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_public_remit_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_responsibility_register }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_official_training
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_official_training_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_public_remit }
+		relative_position_id = rpx_pol3_public_remit
+	}
+	focus = {
+		id = rpx_pol3_public_contacts
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_public_contacts_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_official_training }
+		relative_position_id = rpx_pol3_official_training
+	}
+	focus = {
+		id = rpx_pol3_crisis_briefings
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_crisis_briefings_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_public_contacts }
+		relative_position_id = rpx_pol3_public_contacts
+	}
+	focus = {
+		id = rpx_pol3_institutional_loyalty
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_institutional_loyalty_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_crisis_briefings }
+		relative_position_id = rpx_pol3_crisis_briefings
+	}
+	focus = {
+		id = rpx_pol3_authority_continuity
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_authority_continuity_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_institutional_loyalty }
+		relative_position_id = rpx_pol3_institutional_loyalty
+	}
+	focus = {
+		id = rpx_pol3_security_oversight_coordination
+		x = -8
+		y = 8
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_security_oversight_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_security_continuity }
+		prerequisite = { focus = rpx_pol3_public_accountability }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_crisis_authority_coordination
+		x = 0
+		y = 8
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_crisis_authority_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_succession_protocols }
+		prerequisite = { focus = rpx_pol3_normal_government }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_durable_authority
+		x = -2
+		y = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_durable_authority_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_security_oversight_coordination }
+		prerequisite = { focus = rpx_pol3_crisis_authority_coordination }
+		prerequisite = { focus = rpx_pol3_authority_continuity }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_settlement_review
+		x = 14
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_settlement_review_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_responsibility_register }
+		relative_position_id = rpx_pol3_responsibility_register
+	}
+	focus = {
+		id = rpx_pol3_preserve_settlement
 		x = -4
 		y = 1
-		relative_position_id = rpx_pol3_ideology_pivot
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 2
+		}
+		completion_reward = {
+			rpx_pol3_preserve_settlement_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_settlement_review }
+		mutually_exclusive = { focus = rpx_pol3_organize_democratic }
+		mutually_exclusive = { focus = rpx_pol3_organize_neutrality }
+		mutually_exclusive = { focus = rpx_pol3_organize_fascism }
+		mutually_exclusive = { focus = rpx_pol3_organize_communism }
+		relative_position_id = rpx_pol3_settlement_review
+	}
+	focus = {
+		id = rpx_pol3_renew_mandate
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_renew_mandate_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_preserve_settlement }
+		relative_position_id = rpx_pol3_preserve_settlement
+	}
+	focus = {
+		id = rpx_pol3_confirm_settlement
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_confirm_settlement_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_renew_mandate }
+		relative_position_id = rpx_pol3_renew_mandate
+	}
+	focus = {
+		id = rpx_pol3_organize_democratic
+		x = -2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 0.1
+			modifier = {
+				factor = 10
+				democratic > 0.35
+			}
+		}
+		completion_reward = {
+			rpx_pol3_organize_democratic_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_settlement_review }
+		mutually_exclusive = { focus = rpx_pol3_preserve_settlement }
+		mutually_exclusive = { focus = rpx_pol3_organize_neutrality }
+		mutually_exclusive = { focus = rpx_pol3_organize_fascism }
+		mutually_exclusive = { focus = rpx_pol3_organize_communism }
 		available = {
-			OR = {
+			NOT = {
 				has_government = democratic
+			}
+		}
+		relative_position_id = rpx_pol3_settlement_review
+	}
+	focus = {
+		id = rpx_pol3_mandate_democratic
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_pol3_mandate_democratic_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_organize_democratic }
+		relative_position_id = rpx_pol3_organize_democratic
+	}
+	focus = {
+		id = rpx_pol3_ratify_democratic
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 0.2
+		}
+		completion_reward = {
+			rpx_pol3_ratify_democratic_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_mandate_democratic }
+		available = {
+			democratic > 0.5
+			has_war = no
+			is_subject = no
+		}
+		relative_position_id = rpx_pol3_mandate_democratic
+	}
+	focus = {
+		id = rpx_pol3_organize_neutrality
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 0.1
+			modifier = {
+				factor = 10
+				neutrality > 0.35
+			}
+		}
+		completion_reward = {
+			rpx_pol3_organize_neutrality_reward = yes
+		}
+		prerequisite = { focus = rpx_pol3_settlement_review }
+		mutually_exclusive = { focus = rpx_pol3_preserve_settlement }
+		mutually_exclusive = { focus = rpx_pol3_organize_democratic }
+		mutually_exclusive = { focus = rpx_pol3_organize_fascism }
+		mutually_exclusive = { focus = rpx_pol3_organize_communism }
+		available = {
+			NOT = {
 				has_government = neutrality
 			}
 		}
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_mod_roots_reward = yes
-		}
+		relative_position_id = rpx_pol3_settlement_review
 	}
-
 	focus = {
-		id = rpx_pol3_dem_roots
-		icon = GFX_goal_support_democracy
-		prerequisite = { focus = rpx_pol3_mod_roots }
-		x = -2
-		y = 1
-		relative_position_id = rpx_pol3_mod_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_dem_roots_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_dem_a1
-		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = rpx_pol3_dem_roots }
-		mutually_exclusive = { focus = rpx_pol3_dem_b1 }
-		x = -1
-		y = 1
-		relative_position_id = rpx_pol3_dem_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_dem_a1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_dem_a2
-		icon = GFX_focus_generic_league_of_nations
-		prerequisite = { focus = rpx_pol3_dem_a1 }
+		id = rpx_pol3_mandate_neutrality
 		x = 0
 		y = 1
-		relative_position_id = rpx_pol3_dem_a1
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_pol3_dem_a2_reward = yes
+			rpx_pol3_mandate_neutrality_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_organize_neutrality }
+		relative_position_id = rpx_pol3_organize_neutrality
 	}
-
 	focus = {
-		id = rpx_pol3_dem_a3
-		icon = GFX_focus_generic_treaty
-		prerequisite = { focus = rpx_pol3_dem_a2 }
+		id = rpx_pol3_ratify_neutrality
 		x = 0
 		y = 1
-		relative_position_id = rpx_pol3_dem_a2
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
+			factor = 0.2
 		}
 		completion_reward = {
-			rpx_pol3_dem_a3_reward = yes
+			rpx_pol3_ratify_neutrality_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_mandate_neutrality }
+		available = {
+			neutrality > 0.5
+			has_war = no
+			is_subject = no
+		}
+		relative_position_id = rpx_pol3_mandate_neutrality
 	}
-
 	focus = {
-		id = rpx_pol3_dem_b1
-		icon = GFX_goal_generic_major_alliance
-		prerequisite = { focus = rpx_pol3_dem_roots }
-		mutually_exclusive = { focus = rpx_pol3_dem_a1 }
-		x = 1
-		y = 1
-		relative_position_id = rpx_pol3_dem_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_dem_b1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_dem_b2
-		icon = GFX_focus_generic_treaty
-		prerequisite = { focus = rpx_pol3_dem_b1 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_dem_b1
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_dem_b2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_dem_b3
-		icon = GFX_goal_generic_major_alliance
-		prerequisite = { focus = rpx_pol3_dem_b2 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_dem_b2
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_dem_b3_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_dem_cap
-		icon = GFX_goal_generic_major_alliance
-		prerequisite = { focus = rpx_pol3_dem_a3 focus = rpx_pol3_dem_b3 }
-		x = -2
-		y = 5
-		relative_position_id = rpx_pol3_mod_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = democratic
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = democratic
-				}
-			}
-			modifier = {
-				factor = 1.5
-				democratic > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_dem_cap_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_neu_roots
-		icon = GFX_goal_generic_neutrality_focus
-		prerequisite = { focus = rpx_pol3_mod_roots }
+		id = rpx_pol3_organize_fascism
 		x = 2
 		y = 1
-		relative_position_id = rpx_pol3_mod_roots
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 0.1
 			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
+				factor = 10
+				fascism > 0.35
 			}
 		}
 		completion_reward = {
-			rpx_pol3_neu_roots_reward = yes
+			rpx_pol3_organize_fascism_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_settlement_review }
+		mutually_exclusive = { focus = rpx_pol3_preserve_settlement }
+		mutually_exclusive = { focus = rpx_pol3_organize_democratic }
+		mutually_exclusive = { focus = rpx_pol3_organize_neutrality }
+		mutually_exclusive = { focus = rpx_pol3_organize_communism }
+		available = {
+			NOT = {
+				has_government = fascism
+			}
+		}
+		relative_position_id = rpx_pol3_settlement_review
 	}
-
 	focus = {
-		id = rpx_pol3_neu_a1
-		icon = GFX_goal_generic_defence
-		prerequisite = { focus = rpx_pol3_neu_roots }
-		mutually_exclusive = { focus = rpx_pol3_neu_b1 }
-		x = -1
-		y = 1
-		relative_position_id = rpx_pol3_neu_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_neu_a1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_neu_a2
-		icon = GFX_goal_generic_national_unity
-		prerequisite = { focus = rpx_pol3_neu_a1 }
+		id = rpx_pol3_mandate_fascism
 		x = 0
 		y = 1
-		relative_position_id = rpx_pol3_neu_a1
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_pol3_neu_a2_reward = yes
+			rpx_pol3_mandate_fascism_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_organize_fascism }
+		relative_position_id = rpx_pol3_organize_fascism
 	}
-
 	focus = {
-		id = rpx_pol3_neu_a3
-		icon = GFX_goal_generic_national_unity
-		prerequisite = { focus = rpx_pol3_neu_a2 }
+		id = rpx_pol3_ratify_fascism
 		x = 0
 		y = 1
-		relative_position_id = rpx_pol3_neu_a2
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
+			factor = 0.2
 		}
 		completion_reward = {
-			rpx_pol3_neu_a3_reward = yes
+			rpx_pol3_ratify_fascism_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_mandate_fascism }
+		available = {
+			fascism > 0.5
+			has_war = no
+			is_subject = no
+		}
+		relative_position_id = rpx_pol3_mandate_fascism
 	}
-
 	focus = {
-		id = rpx_pol3_neu_b1
-		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = rpx_pol3_neu_roots }
-		mutually_exclusive = { focus = rpx_pol3_neu_a1 }
-		x = 1
-		y = 1
-		relative_position_id = rpx_pol3_neu_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_neu_b1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_neu_b2
-		icon = GFX_goal_generic_trade
-		prerequisite = { focus = rpx_pol3_neu_b1 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_neu_b1
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_neu_b2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_neu_b3
-		icon = GFX_goal_generic_national_unity
-		prerequisite = { focus = rpx_pol3_neu_b2 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_neu_b2
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_neu_b3_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_neu_cap
-		icon = GFX_goal_generic_national_unity
-		prerequisite = { focus = rpx_pol3_neu_a3 focus = rpx_pol3_neu_b3 }
-		x = 2
-		y = 5
-		relative_position_id = rpx_pol3_mod_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = neutrality
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 1.5
-				neutrality > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_neu_cap_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_auth_roots
-		icon = GFX_goal_support_fascism
-		prerequisite = { focus = rpx_pol3_ideology_pivot }
+		id = rpx_pol3_organize_communism
 		x = 4
 		y = 1
-		relative_position_id = rpx_pol3_ideology_pivot
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		available = {
-			OR = {
-				has_government = fascism
-				has_government = communism
-			}
-		}
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_auth_roots_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_roots
-		icon = GFX_goal_support_fascism
-		prerequisite = { focus = rpx_pol3_auth_roots }
-		x = -2
-		y = 1
-		relative_position_id = rpx_pol3_auth_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_roots_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_a1
-		icon = GFX_focus_generic_league_of_nations
-		prerequisite = { focus = rpx_pol3_fas_roots }
-		mutually_exclusive = { focus = rpx_pol3_fas_b1 }
-		x = -1
-		y = 1
-		relative_position_id = rpx_pol3_fas_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_a1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_a2
-		icon = GFX_goal_generic_demand_territory
-		prerequisite = { focus = rpx_pol3_fas_a1 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_fas_a1
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_a2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_a3
-		icon = GFX_goal_generic_major_war
-		prerequisite = { focus = rpx_pol3_fas_a2 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_fas_a2
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_a3_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_b1
-		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = rpx_pol3_fas_roots }
-		mutually_exclusive = { focus = rpx_pol3_fas_a1 }
-		x = 1
-		y = 1
-		relative_position_id = rpx_pol3_fas_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_b1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_b2
-		icon = GFX_focus_generic_treaty
-		prerequisite = { focus = rpx_pol3_fas_b1 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_fas_b1
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_b2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_b3
-		icon = GFX_goal_generic_major_alliance
-		prerequisite = { focus = rpx_pol3_fas_b2 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_fas_b2
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_b3_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_fas_cap
-		icon = GFX_goal_generic_major_war
-		prerequisite = { focus = rpx_pol3_fas_a3 focus = rpx_pol3_fas_b3 }
-		x = -2
-		y = 5
-		relative_position_id = rpx_pol3_auth_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = fascism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = fascism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				fascism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_fas_cap_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_roots
-		icon = GFX_goal_support_communism
-		prerequisite = { focus = rpx_pol3_auth_roots }
-		x = 2
-		y = 1
-		relative_position_id = rpx_pol3_auth_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_roots_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_a1
-		icon = GFX_goal_generic_demand_territory
-		prerequisite = { focus = rpx_pol3_com_roots }
-		mutually_exclusive = { focus = rpx_pol3_com_b1 }
-		x = -1
-		y = 1
-		relative_position_id = rpx_pol3_com_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_a1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_a2
-		icon = GFX_goal_generic_dangerous_deal
-		prerequisite = { focus = rpx_pol3_com_a1 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_com_a1
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_a2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_a3
-		icon = GFX_goal_generic_forceful_treaty
-		prerequisite = { focus = rpx_pol3_com_a2 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_com_a2
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_a3_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_b1
-		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = rpx_pol3_com_roots }
-		mutually_exclusive = { focus = rpx_pol3_com_a1 }
-		x = 1
-		y = 1
-		relative_position_id = rpx_pol3_com_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_b1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_b2
-		icon = GFX_goal_generic_major_alliance
-		prerequisite = { focus = rpx_pol3_com_b1 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_com_b1
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_b2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_b3
-		icon = GFX_goal_generic_major_alliance
-		prerequisite = { focus = rpx_pol3_com_b2 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_pol3_com_b2
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_b3_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_com_cap
-		icon = GFX_goal_generic_major_war
-		prerequisite = { focus = rpx_pol3_com_a3 focus = rpx_pol3_com_b3 }
-		x = 2
-		y = 5
-		relative_position_id = rpx_pol3_auth_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_government = communism
-			}
-			modifier = {
-				factor = 0.25
-				NOT = {
-					has_government = communism
-				}
-			}
-			modifier = {
-				factor = 1.5
-				communism > 0.35
-			}
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-			modifier = {
-				factor = 0.5
-				NOT = {
-					has_war = yes
-				}
-			}
-		}
-		completion_reward = {
-			rpx_pol3_com_cap_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_intel_roots
-		icon = GFX_goal_generic_intelligence_exchange
-		prerequisite = { focus = rpx_pol3_foreign_policy }
-		x = -9
-		y = 1
-		relative_position_id = rpx_pol3_foreign_policy
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_intel_roots_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_intel_a1
-		icon = GFX_goal_generic_radar
-		prerequisite = { focus = rpx_pol3_intel_roots }
-		mutually_exclusive = { focus = rpx_pol3_intel_b1 }
-		x = -1
-		y = 1
-		relative_position_id = rpx_pol3_intel_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_intel_a1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_intel_b1
-		icon = GFX_focus_generic_secret_service_agency
-		prerequisite = { focus = rpx_pol3_intel_roots }
-		mutually_exclusive = { focus = rpx_pol3_intel_a1 }
-		x = 1
-		y = 1
-		relative_position_id = rpx_pol3_intel_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_intel_b1_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_intel_cap
-		icon = GFX_focus_generic_conspiracy
-		prerequisite = { focus = rpx_pol3_intel_a1 focus = rpx_pol3_intel_b1 }
-		x = 0
-		y = 4
-		relative_position_id = rpx_pol3_intel_roots
-		cost = 10
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_pol3_intel_cap_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_pol3_subjects_roots
+		cost = 5
 		icon = GFX_goal_generic_political_pressure
-		prerequisite = { focus = rpx_pol3_foreign_policy }
-		x = 9
-		y = 1
-		relative_position_id = rpx_pol3_foreign_policy
-		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
+			factor = 0.1
 			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
+				factor = 10
+				communism > 0.35
 			}
 		}
 		completion_reward = {
-			rpx_pol3_subjects_roots_reward = yes
+			rpx_pol3_organize_communism_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_settlement_review }
+		mutually_exclusive = { focus = rpx_pol3_preserve_settlement }
+		mutually_exclusive = { focus = rpx_pol3_organize_democratic }
+		mutually_exclusive = { focus = rpx_pol3_organize_neutrality }
+		mutually_exclusive = { focus = rpx_pol3_organize_fascism }
+		available = {
+			NOT = {
+				has_government = communism
+			}
+		}
+		relative_position_id = rpx_pol3_settlement_review
 	}
-
 	focus = {
-		id = rpx_pol3_subjects_a1
-		icon = GFX_focus_generic_military_mission
-		prerequisite = { focus = rpx_pol3_subjects_roots }
-		mutually_exclusive = { focus = rpx_pol3_subjects_b1 }
-		x = -1
+		id = rpx_pol3_mandate_communism
+		x = 0
 		y = 1
-		relative_position_id = rpx_pol3_subjects_roots
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_pol3_subjects_a1_reward = yes
+			rpx_pol3_mandate_communism_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_organize_communism }
+		relative_position_id = rpx_pol3_organize_communism
 	}
-
 	focus = {
-		id = rpx_pol3_subjects_b1
-		icon = GFX_goal_generic_trade
-		prerequisite = { focus = rpx_pol3_subjects_roots }
-		mutually_exclusive = { focus = rpx_pol3_subjects_a1 }
-		x = 1
+		id = rpx_pol3_ratify_communism
+		x = 0
 		y = 1
-		relative_position_id = rpx_pol3_subjects_roots
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
+			factor = 0.2
 		}
 		completion_reward = {
-			rpx_pol3_subjects_b1_reward = yes
+			rpx_pol3_ratify_communism_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_mandate_communism }
+		available = {
+			communism > 0.5
+			has_war = no
+			is_subject = no
+		}
+		relative_position_id = rpx_pol3_mandate_communism
 	}
-
 	focus = {
-		id = rpx_pol3_subjects_cap
-		icon = GFX_goal_generic_major_alliance
-		prerequisite = { focus = rpx_pol3_subjects_a1 focus = rpx_pol3_subjects_b1 }
+		id = rpx_pol3_political_reconciliation
 		x = 0
 		y = 4
-		relative_position_id = rpx_pol3_subjects_roots
-		cost = 10
+		cost = 5
+		icon = GFX_goal_generic_political_pressure
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		available_if_capitulated = yes
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_stability < 0.5
-			}
-			modifier = {
-				factor = 2
-				has_war_support < 0.5
-			}
-			modifier = {
-				factor = 1.5
-				NOT = {
-					has_war = yes
-				}
-			}
-			modifier = {
-				factor = 0.5
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_pol3_subjects_cap_reward = yes
+			rpx_pol3_political_reconciliation_reward = yes
 		}
+		prerequisite = { focus = rpx_pol3_confirm_settlement focus = rpx_pol3_ratify_democratic focus = rpx_pol3_ratify_neutrality focus = rpx_pol3_ratify_fascism focus = rpx_pol3_ratify_communism }
+		relative_position_id = rpx_pol3_settlement_review
 	}
-
 }

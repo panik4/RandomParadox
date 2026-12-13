@@ -1,0 +1,13 @@
+rpx_dip_affordable = {
+	check_variable = {
+		rpx_dip_known = 1
+	}
+	check_variable = {
+		rpx_dip_safe = 1
+	}
+	check_variable = {
+		var = rpx_dip_confidence
+		value = -0.15
+		compare = greater_than_or_equals
+	}
+}

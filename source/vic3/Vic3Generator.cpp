@@ -1,4 +1,6 @@
 #include "vic3/Vic3Generator.h"
+#include "civilisation/Topography.h"
+#include "rendering/ArdaVisualisation.h"
 #include "resources/ResourceLayer.h"
 namespace Rpx::Vic3 {
 using namespace Fwg;
@@ -171,6 +173,8 @@ void Generator::configureModGen(const std::string &configSubFolder,
 /* a visualisation of the final terrain types. This is not vic3 specific yet, a
  * TODO*/
 void Generator::mapTerrain() {
+  const auto forestMask = Arda::Civilization::forestCoverageMask(
+      ardaData.civLayer, Fwg::Cfg::Values().processingArea);
   const auto &config = Cfg::Values();
   const auto state = fwgStateSnapshot();
   if (!hasClimateClassificationData(config) || !hasForestsData(config) ||
@@ -198,7 +202,9 @@ void Generator::mapTerrain() {
           gameProv->terrainType = "mountain";
         } else if (dominantTerrain == Fwg::Terrain::LandformId::HILLS) {
           gameProv->terrainType = "hills";
-        } else if (baseProv->dominantForestShare > 0.5) {
+        } else if (Arda::Civilization::countForestPixels(forestMask,
+                                                         baseProv->pixels) >
+                   baseProv->pixels.size() * 0.5) {
           gameProv->terrainType = "forest";
         } else {
           using CTI = Fwg::Climate::Detail::ClimateClassId;
@@ -322,10 +328,12 @@ void Generator::mapRegions() {
   applyRegionInput();
 }
 void Generator::mapCountries() {
+  modData.vic3Countries.clear();
   for (auto &country : ardaData.countries) {
     std::shared_ptr<Country> vic3Country =
         std::dynamic_pointer_cast<Vic3::Country, Arda::Country>(country.second);
     if (vic3Country != nullptr) {
+      vic3Country->ownedVic3Regions.clear();
       for (auto &region : vic3Country->ownedRegions) {
         vic3Country->ownedVic3Regions.push_back(
             std::dynamic_pointer_cast<Region>(region));
@@ -746,12 +754,8 @@ void Generator::generate() {
 
   try {
     // start with the generic stuff in the Scenario Generator
-    mapProvinces();
-    mapRegions();
-
     refreshTerrain();
-    mapContinents();
-    if (!genCivilisationData())
+    if (!genCivilisationData(civilisationGenerationMode))
       throw std::runtime_error("Civilisation generation failed");
     auto countryFactory = []() -> std::shared_ptr<Vic3::Country> {
       return std::make_shared<Vic3::Country>();
@@ -886,17 +890,17 @@ void Generator::writeImages() {
   auto heightMap = Fwg::Gfx::displayHeightMap(
       terrainData.detailedHeightMap, Fwg::Cfg::Values().visualizationContext());
 
-  imageExporter.Vic3ColourMaps(worldMap, heightMap, climateData,
-                               ardaData.civLayer,
+  imageExporter.Vic3ColourMaps(Arda::Gfx::displayWorldMap(*this, Cfg::Values()),
+                               heightMap, climateData, ardaData.civLayer,
                                pathcfg.gameModPath + "/gfx/map/");
   // imageExporter.dump8BitRivers(riverMap,
   //                                pathcfg.gameModPath +
   //                                "/map_data//rivers", "rivers", false);
 
-  imageExporter.detailMaps(terrainData, climateData,
+  imageExporter.detailMaps(terrainData, climateData, ardaData.civLayer,
                            pathcfg.gameModPath + "/gfx/map/");
   imageExporter.dynamicMasks(pathcfg.gameModPath + "/gfx/map/masks/",
-                             climateData);
+                             climateData, ardaData.civLayer);
   imageExporter.contentSource(pathcfg.gameModPath +
                                   "/content_source/map_objects/masks/",
                               climateData, ardaData.civLayer);

@@ -1,0 +1,20 @@
+# tech name;predecessor;age
+## basic industry techs
+basic_machine_tools;;interwar
+fuel_silos;;interwar
+
+## buildup industry techs
+construction1;basic_machine_tools;buildup
+fuel_refining;fuel_silos;buildup
+synth_oil_experiments;fuel_silos;buildup
+excavation1;construction1;buildup
+electronic_mechanical_engineering;;buildup
+mechanical_computing;electronic_mechanical_engineering;buildup
+### while this has a prerequisite in the tech tree, vanilla UK for example has this without the prerequisite
+basic_fire_control_system;;buildup
+radio;electronic_mechanical_engineering;buildup
+basic_fortification_tech;;buildup
+
+
+
+

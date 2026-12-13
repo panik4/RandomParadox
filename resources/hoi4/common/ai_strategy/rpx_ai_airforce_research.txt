@@ -1,0 +1,3420 @@
+rpx_monthly_air_research_research_weight_factor_CAS1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_CAS3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_CAS3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = CAS3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_cannon_3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_cannon_3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_cannon_3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_hmg_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_hmg
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_hmg
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_hmg_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_hmg
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_hmg
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_hmg_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_hmg
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_hmg
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_lmg_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_lmg
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_lmg
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_lmg_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_lmg
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_lmg
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aa_lmg_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aa_lmg
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_lmg
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_large_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_large_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_large_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_large_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_large_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_large_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_large_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_large_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_large_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_medium_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_medium_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_medium_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_medium_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_medium_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_medium_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_small_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_small_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_small_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_small_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_small_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_small_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_advanced_small_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_advanced_small_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_small_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_air_torpedoe_3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_air_torpedoe_3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = air_torpedoe_3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aircraft_construction_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aircraft_construction
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aircraft_construction
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aircraft_construction_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aircraft_construction
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aircraft_construction
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_aircraft_construction_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_aircraft_construction
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = aircraft_construction
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_antitank2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_antitank2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_antitank2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_antitank2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_antitank2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_antitank2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_large_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_large_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_large_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_large_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_large_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_large_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_large_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_large_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_large_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_medium_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_medium_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_medium_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_medium_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_medium_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_medium_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_small_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_small_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_small_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_small_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_small_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_small_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_basic_small_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_basic_small_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_small_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_bba_early_transport_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_bba_early_transport_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = bba_early_transport_plane
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_bba_early_transport_plane_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_bba_early_transport_plane
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = bba_early_transport_plane
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_bba_early_transport_plane_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_bba_early_transport_plane
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = bba_early_transport_plane
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_bba_improved_transport_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_bba_improved_transport_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = bba_improved_transport_plane
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_bba_improved_transport_plane_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_bba_improved_transport_plane
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = bba_improved_transport_plane
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_bba_improved_transport_plane_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_bba_improved_transport_plane
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = bba_improved_transport_plane
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_centimetric_radar_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_centimetric_radar
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = centimetric_radar
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_centimetric_radar_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_centimetric_radar
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = centimetric_radar
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_centimetric_radar_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_centimetric_radar
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = centimetric_radar
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_CAS3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_CAS3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_CAS3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_fighter3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_fighter3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_fighter3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_cv_naval_bomber3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_cv_naval_bomber3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cv_naval_bomber3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_early_bombs_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_early_bombs
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_bombs
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_early_bombs_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_early_bombs
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_bombs
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_early_bombs_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_early_bombs
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_bombs
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_early_transport_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_early_transport_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_transport_plane
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_early_transport_plane_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_early_transport_plane
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_transport_plane
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_early_transport_plane_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_early_transport_plane
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_transport_plane
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_4
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_4
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_engines_4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_engines_4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_4
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_fighter3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_fighter3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_bombs_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_bombs
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_bombs
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_bombs_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_bombs
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_bombs
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_bombs_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_bombs
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_bombs
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_heavy_fighter3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_heavy_fighter3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_fighter3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_computing_machine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_computing_machine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_computing_machine
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_computing_machine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_computing_machine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_computing_machine
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_computing_machine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_computing_machine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_computing_machine
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_large_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_large_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_large_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_large_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_large_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_large_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_large_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_large_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_large_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_medium_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_medium_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_medium_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_medium_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_medium_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_medium_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_small_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_small_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_small_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_small_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_small_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_small_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_small_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_small_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_small_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_transport_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_transport_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_transport_plane
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_transport_plane_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_transport_plane
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_transport_plane
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_improved_transport_plane_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_improved_transport_plane
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_transport_plane
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_interwar_antitank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_interwar_antitank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_interwar_antitank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_interwar_antitank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_interwar_antitank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_interwar_antitank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_engines_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_engines
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_engines
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_engines_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_engines
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_engines
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_engines_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_engines
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_engines
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_fighter1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_fighter1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_fighter1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_fighter1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_fighter1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_fighter1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_fighter1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_fighter1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_fighter1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_fighter2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_fighter2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_fighter2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_fighter2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_fighter2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_fighter2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_fighter2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_fighter2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_fighter2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_strategic_bomber1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_strategic_bomber1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_strategic_bomber1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_strategic_bomber1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_strategic_bomber1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_strategic_bomber1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_strategic_bomber1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_strategic_bomber1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_strategic_bomber1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_tactical_bomber1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_tactical_bomber1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_tactical_bomber1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_tactical_bomber1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_tactical_bomber1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_tactical_bomber1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_tactical_bomber1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_tactical_bomber1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_tactical_bomber1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_tactical_bomber2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_tactical_bomber2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_tactical_bomber2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_tactical_bomber2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_tactical_bomber2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_tactical_bomber2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_jet_tactical_bomber2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_jet_tactical_bomber2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = jet_tactical_bomber2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_mechanical_computing_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_mechanical_computing
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanical_computing
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_mechanical_computing_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_mechanical_computing
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanical_computing
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_mechanical_computing_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_mechanical_computing
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanical_computing
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_large_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_large_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_large_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_large_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_large_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_large_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_large_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_large_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_large_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_medium_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_medium_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_medium_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_medium_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_medium_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_medium_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_medium_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_medium_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_medium_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_small_airframe_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_small_airframe
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_small_airframe
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_small_airframe_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_small_airframe
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_small_airframe
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_modern_small_airframe_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_modern_small_airframe
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_small_airframe
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_monopulse_radar_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_monopulse_radar
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = monopulse_radar
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_monopulse_radar_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_monopulse_radar
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = monopulse_radar
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_monopulse_radar_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_monopulse_radar
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = monopulse_radar
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_naval_bomber3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_naval_bomber3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = naval_bomber3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_photo_reconnaisance_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_photo_reconnaisance
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = photo_reconnaisance
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_photo_reconnaisance_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_photo_reconnaisance
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = photo_reconnaisance
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_photo_reconnaisance_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_photo_reconnaisance
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = photo_reconnaisance
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_range_improvements_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_range_improvements
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = range_improvements
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_range_improvements_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_range_improvements
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = range_improvements
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_range_improvements_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_range_improvements
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = range_improvements
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_rocket_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_rocket_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_rocket_artillery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_rocket_artillery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_rocket_artillery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_rocket_artillery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_scout_plane1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_scout_plane1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = scout_plane1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_scout_plane1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_scout_plane1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = scout_plane1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_scout_plane1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_scout_plane1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = scout_plane1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_scout_plane2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_scout_plane2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = scout_plane2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_scout_plane2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_scout_plane2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = scout_plane2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_scout_plane2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_scout_plane2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = scout_plane2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_strategic_bomber3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_strategic_bomber3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = strategic_bomber3
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_survivability_studies_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_survivability_studies
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = survivability_studies
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_survivability_studies_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_survivability_studies
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = survivability_studies
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_survivability_studies_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_survivability_studies
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = survivability_studies
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber1
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber1
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber1
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber2
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber2
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber2
+		value = 60
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber3
+		value = 20
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber3
+		value = 40
+	}
+}
+rpx_monthly_air_research_research_weight_factor_tactical_bomber3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_research_research_weight_factor_tactical_bomber3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tactical_bomber3
+		value = 60
+	}
+}

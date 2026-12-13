@@ -1,0 +1,25 @@
+rpx_oil_research_synth_oil_experiments = {
+enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = synth_oil_experiments value = 100 }
+}
+rpx_oil_research_oil_processing = {
+enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = oil_processing value = 100 }
+}
+rpx_oil_research_improved_oil_processing = {
+enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = improved_oil_processing value = 100 }
+}
+rpx_oil_research_advanced_oil_processing = {
+enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = advanced_oil_processing value = 100 }
+}
+rpx_oil_research_modern_oil_processing = {
+enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = modern_oil_processing value = 100 }
+}

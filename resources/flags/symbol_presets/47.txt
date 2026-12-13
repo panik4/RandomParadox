@@ -1,0 +1,2 @@
+# Crescent triad;original procedural geometry, see sources/47.svg
+true;none,fascism,democratic,communism,neutrality;18;32;48;

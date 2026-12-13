@@ -1,0 +1,1038 @@
+focus_tree = {
+	id = rpx_foreign_policy_1
+	country = { factor = 0 }
+	default = no
+	focus = {
+		id = rpx_fp1_review_external_policy
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_review_external_policy_reward = yes
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_review_external_policy_effects_tt
+		}
+	}
+	focus = {
+		id = rpx_fp1_diplomatic_service
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_diplomatic_service_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_review_external_policy }
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_diplomatic_service_effects_tt
+		}
+		relative_position_id = rpx_fp1_review_external_policy
+	}
+	focus = {
+		id = rpx_fp1_border_package_1_claims
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = -16
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_1_claims_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_subject = no
+			any_neighbor_country = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+				NOT = {
+					any_owned_state = {
+						is_claimed_by = ROOT
+					}
+				}
+				any_owned_state = {
+					any_neighbor_state = {
+						is_owned_by = ROOT
+					}
+					NOT = {
+						is_core_of = ROOT
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_1_claims_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_border_package_1_demands
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_1_demands_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_1_claims }
+		available = {
+			has_country_flag = rpx_fp1_package_1_registered
+			var:rpx_fp1_package_1_target = {
+				exists = yes
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_1_demands_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_1_claims
+	}
+	focus = {
+		id = rpx_fp1_border_package_1_enforcement
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_1_enforcement_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_1_demands }
+		available = {
+			date > 1938.12.31
+			has_country_flag = rpx_fp1_package_1_registered
+			has_country_flag = rpx_fp1_package_1_rejected
+			var:rpx_fp1_package_1_target = {
+				exists = yes
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_1_enforcement_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_1_demands
+	}
+	focus = {
+		id = rpx_fp1_border_package_1_integration
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 2
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_1_integration_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_1_demands }
+		available = {
+			rpx_fp1_package_1_ready = yes
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_1_integration_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_1_demands
+	}
+	focus = {
+		id = rpx_fp1_border_package_2_claims
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = -11
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_2_claims_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_subject = no
+			any_neighbor_country = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+				NOT = {
+					any_owned_state = {
+						is_claimed_by = ROOT
+					}
+				}
+				any_owned_state = {
+					any_neighbor_state = {
+						is_owned_by = ROOT
+					}
+					NOT = {
+						is_core_of = ROOT
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_2_claims_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_border_package_2_demands
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_2_demands_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_2_claims }
+		available = {
+			has_country_flag = rpx_fp1_package_2_registered
+			var:rpx_fp1_package_2_target = {
+				exists = yes
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_2_demands_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_2_claims
+	}
+	focus = {
+		id = rpx_fp1_border_package_2_enforcement
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_2_enforcement_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_2_demands }
+		available = {
+			date > 1938.12.31
+			has_country_flag = rpx_fp1_package_2_registered
+			has_country_flag = rpx_fp1_package_2_rejected
+			var:rpx_fp1_package_2_target = {
+				exists = yes
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_2_enforcement_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_2_demands
+	}
+	focus = {
+		id = rpx_fp1_border_package_2_integration
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 2
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_2_integration_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_2_demands }
+		available = {
+			rpx_fp1_package_2_ready = yes
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_2_integration_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_2_demands
+	}
+	focus = {
+		id = rpx_fp1_border_package_3_claims
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = -6
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_3_claims_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_subject = no
+			any_neighbor_country = {
+				exists = yes
+				is_subject = no
+				has_capitulated = no
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+				NOT = {
+					any_owned_state = {
+						is_claimed_by = ROOT
+					}
+				}
+				any_owned_state = {
+					any_neighbor_state = {
+						is_owned_by = ROOT
+					}
+					NOT = {
+						is_core_of = ROOT
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_3_claims_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_border_package_3_demands
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_3_demands_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_3_claims }
+		available = {
+			has_country_flag = rpx_fp1_package_3_registered
+			var:rpx_fp1_package_3_target = {
+				exists = yes
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_3_demands_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_3_claims
+	}
+	focus = {
+		id = rpx_fp1_border_package_3_enforcement
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_3_enforcement_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_3_demands }
+		available = {
+			date > 1938.12.31
+			has_country_flag = rpx_fp1_package_3_registered
+			has_country_flag = rpx_fp1_package_3_rejected
+			var:rpx_fp1_package_3_target = {
+				exists = yes
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_3_enforcement_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_3_demands
+	}
+	focus = {
+		id = rpx_fp1_border_package_3_integration
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 2
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_border_package_3_integration_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_border_package_3_demands }
+		available = {
+			rpx_fp1_package_3_ready = yes
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_border_package_3_integration_effects_tt
+		}
+		relative_position_id = rpx_fp1_border_package_3_demands
+	}
+	focus = {
+		id = rpx_fp1_prepare_security_alignment
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 8
+				check_variable = { var = rpx_founding_viable_leader value = 1 compare = equals }
+			}
+			modifier = {
+				factor = 10
+				has_defensive_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_fp1_prepare_security_alignment_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_subject = no
+			is_in_faction = no
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_prepare_security_alignment_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_seek_membership
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 8
+				check_variable = { var = rpx_founding_viable_leader value = 1 compare = equals }
+			}
+			modifier = {
+				factor = 10
+				has_defensive_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_fp1_seek_membership_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_prepare_security_alignment }
+		available = {
+			is_subject = no
+			is_in_faction = no
+			any_other_country = {
+				exists = yes
+				is_faction_leader = yes
+				is_subject = no
+				has_government = ROOT
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_seek_membership_effects_tt
+		}
+		relative_position_id = rpx_fp1_prepare_security_alignment
+	}
+	focus = {
+		id = rpx_fp1_renew_membership_talks
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 8
+				check_variable = { var = rpx_founding_viable_leader value = 1 compare = equals }
+			}
+			modifier = {
+				factor = 10
+				has_defensive_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_fp1_renew_membership_talks_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_seek_membership }
+		available = {
+			is_subject = no
+			is_in_faction = no
+			any_other_country = {
+				exists = yes
+				is_faction_leader = yes
+				is_subject = no
+				has_government = ROOT
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_renew_membership_talks_effects_tt
+		}
+		relative_position_id = rpx_fp1_seek_membership
+	}
+	focus = {
+		id = rpx_fp1_military_cooperation
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_military_cooperation_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_prepare_security_alignment }
+		available = {
+			is_subject = no
+			any_other_country = {
+				exists = yes
+				is_subject = no
+				has_government = ROOT
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_military_cooperation_effects_tt
+		}
+		relative_position_id = rpx_fp1_prepare_security_alignment
+	}
+	focus = {
+		id = rpx_fp1_establish_independent_league
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { var = rpx_founding_credible value = 0 compare = equals }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { var = rpx_founding_partner_available value = 0 compare = equals }
+			}
+			modifier = {
+				factor = 0.05
+				check_variable = { var = rpx_founding_viable_leader value = 1 compare = equals }
+			}
+			modifier = {
+				factor = 10
+				check_variable = { var = rpx_founding_recent_rejection value = 1 compare = equals }
+			}
+		}
+		completion_reward = {
+			rpx_fp1_establish_independent_league_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_subject = no
+			is_in_faction = no
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_establish_independent_league_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_invite_security_partners
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 2
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_invite_security_partners_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_faction_leader = yes
+			is_subject = no
+			any_other_country = {
+				exists = yes
+				is_subject = no
+				is_in_faction = no
+				has_government = ROOT
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_invite_security_partners_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_alliance_consultations
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 2
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_alliance_consultations_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_in_faction = yes
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_alliance_consultations_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_offer_protection
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 5
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_offer_protection_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_subject = no
+			any_other_country = {
+				exists = yes
+				is_subject = no
+				is_in_faction = no
+				has_war = no
+				has_government = ROOT
+				NOT = {
+					has_war_with = ROOT
+				}
+				any_neighbor_country = {
+					has_wargoal_against = PREV
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_offer_protection_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_friendly_outreach
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 8
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_friendly_outreach_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			any_other_country = {
+				exists = yes
+				is_subject = no
+				has_government = ROOT
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_friendly_outreach_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_diplomatic_condemnation
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 8
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_diplomatic_condemnation_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			any_neighbor_country = {
+				exists = yes
+				NOT = {
+					has_government = ROOT
+				}
+				NOT = {
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_diplomatic_condemnation_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_propose_nonaggression
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 8
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_propose_nonaggression_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_subject = no
+			any_neighbor_country = {
+				exists = yes
+				is_subject = no
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_non_aggression_pact_with = ROOT
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_propose_nonaggression_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_reconsider_border_claims
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 10
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_reconsider_border_claims_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			OR = {
+				AND = {
+					has_country_flag = rpx_fp1_package_1_registered
+					var:rpx_fp1_package_1_target = {
+						exists = yes
+					}
+					NOT = {
+						has_war_with = var:rpx_fp1_package_1_target
+					}
+					NOT = {
+						has_wargoal_against = var:rpx_fp1_package_1_target
+					}
+				}
+				AND = {
+					has_country_flag = rpx_fp1_package_2_registered
+					var:rpx_fp1_package_2_target = {
+						exists = yes
+					}
+					NOT = {
+						has_war_with = var:rpx_fp1_package_2_target
+					}
+					NOT = {
+						has_wargoal_against = var:rpx_fp1_package_2_target
+					}
+				}
+				AND = {
+					has_country_flag = rpx_fp1_package_3_registered
+					var:rpx_fp1_package_3_target = {
+						exists = yes
+					}
+					NOT = {
+						has_war_with = var:rpx_fp1_package_3_target
+					}
+					NOT = {
+						has_wargoal_against = var:rpx_fp1_package_3_target
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_reconsider_border_claims_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_coalition_war_planning
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 13
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_fp1_coalition_war_planning_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		available = {
+			is_faction_leader = yes
+			is_subject = no
+			any_other_country = {
+				rpx_fp1_eligible_coalition_target = yes
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_coalition_war_planning_effects_tt
+		}
+		relative_position_id = rpx_fp1_diplomatic_service
+	}
+	focus = {
+		id = rpx_fp1_identify_rival_coalition
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 10000
+				check_variable = { var = rpx_fp1_coalition_ready value = 1 compare = equals }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { var = rpx_fp1_coalition_ready value = 0 compare = equals }
+			}
+		}
+		completion_reward = {
+			rpx_fp1_identify_rival_coalition_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_coalition_war_planning }
+		available = {
+			is_faction_leader = yes
+			is_subject = no
+			check_variable = {
+				rpx_fp1_coalition_ratio > 0
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_identify_rival_coalition_effects_tt
+		}
+		relative_position_id = rpx_fp1_coalition_war_planning
+	}
+	focus = {
+		id = rpx_fp1_authorize_coalition_confrontation
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 10000
+				check_variable = { var = rpx_fp1_coalition_ready value = 1 compare = equals }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { var = rpx_fp1_coalition_ready value = 0 compare = equals }
+			}
+		}
+		completion_reward = {
+			rpx_fp1_authorize_coalition_confrontation_reward = yes
+		}
+		prerequisite = { focus = rpx_fp1_identify_rival_coalition }
+		available = {
+			date > 1939.12.31
+			is_faction_leader = yes
+			is_subject = no
+			has_country_flag = rpx_fp1_rival_locked
+			var:rpx_fp1_rival_id = {
+				rpx_fp1_eligible_coalition_target = yes
+			}
+		}
+		complete_tooltip = {
+			custom_effect_tooltip = rpx_fp1_authorize_coalition_confrontation_effects_tt
+		}
+		relative_position_id = rpx_fp1_identify_rival_coalition
+	}
+}

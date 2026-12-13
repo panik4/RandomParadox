@@ -1,0 +1,133 @@
+rpx_story_observe_major_war = {
+	if = {
+		limit = {
+			rpx_story_power = yes
+			any_enemy_country = {
+				rpx_story_power = yes
+			}
+		}
+		set_country_flag = rpx_story_major_participant
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = rpx_story_major_war_seen
+				}
+			}
+			set_global_flag = rpx_story_major_war_seen
+			news_event = {
+				id = rpx_story.10
+				days = 1
+			}
+		}
+	}
+}
+rpx_story_war_entry = {
+	rpx_story_observe_major_war = yes
+	if = {
+		limit = {
+			is_ai = no
+		}
+		country_event = {
+			id = rpx_story.1
+			days = 1
+		}
+	}
+	country_event = {
+		id = rpx_story.2
+		days = 7
+	}
+}
+rpx_story_country_tick = {
+	if = {
+		limit = {
+			has_war = yes
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_story_in_campaign
+				}
+			}
+			set_country_flag = rpx_story_in_campaign
+			clr_country_flag = rpx_story_setback_20
+			clr_country_flag = rpx_story_setback_50
+			clr_country_flag = rpx_story_recovered
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_story_vp_loss
+					value = 0.2
+					compare = greater_than_or_equals
+				}
+				NOT = {
+					has_country_flag = rpx_story_setback_20
+				}
+			}
+			set_country_flag = rpx_story_setback_20
+			if = {
+				limit = {
+					is_ai = no
+				}
+				country_event = {
+					id = rpx_story.20
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_story_vp_loss
+					value = 0.5
+					compare = greater_than_or_equals
+				}
+				NOT = {
+					has_country_flag = rpx_story_setback_50
+				}
+			}
+			set_country_flag = rpx_story_setback_50
+			if = {
+				limit = {
+					is_ai = no
+				}
+				country_event = {
+					id = rpx_story.21
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = rpx_story_setback_20
+				check_variable = {
+					rpx_story_vp_loss < 0.1
+				}
+				NOT = {
+					has_country_flag = rpx_story_recovered
+				}
+			}
+			set_country_flag = rpx_story_recovered
+			if = {
+				limit = {
+					is_ai = no
+				}
+				country_event = {
+					id = rpx_story.22
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = rpx_story_in_campaign
+		}
+		clr_country_flag = rpx_story_in_campaign
+		if = {
+			limit = {
+				is_ai = no
+			}
+			country_event = {
+				id = rpx_story.23
+			}
+		}
+	}
+}

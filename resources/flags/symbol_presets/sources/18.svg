@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Three leaves</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="26,46 26,17"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="26,42 11,24"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="26,42 41,24"/>
+<polygon fill="white" points="26,3.5 19,15 26,26.5 33,15"/>
+<polygon fill="white" points="6.572,20.34 8.021,32.178 19.428,35.66 17.979,23.822"/>
+<polygon fill="white" points="45.428,20.34 34.021,23.822 32.572,35.66 43.979,32.178"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

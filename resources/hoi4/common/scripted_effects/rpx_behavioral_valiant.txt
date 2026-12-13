@@ -20,11 +20,7 @@ rpx_sync_valiant_defense = {
 	}
 	else_if = {
 		limit = {
-			check_variable = {
-				var = rpx_valiant_def_bonus
-				value = 0
-				compare = less_than_or_equals
-			}
+			check_variable = { var = rpx_valiant_def_bonus value = 0 compare = less_than_or_equals }
 			has_dynamic_modifier = { modifier = rpx_valiant_defense }
 		}
 		remove_dynamic_modifier = { modifier = rpx_valiant_defense }
@@ -42,11 +38,7 @@ rpx_update_valiant_defense = {
 		}
 		if = {
 			limit = {
-				check_variable = {
-					var = surrender_progress
-					value = rpx_valiant_def_prev_surrender
-					compare = greater_than_or_equals
-				}
+				check_variable = { var = surrender_progress value = rpx_valiant_def_prev_surrender compare = greater_than_or_equals }
 			}
 			add_to_variable = { rpx_valiant_def_bonus = 0.02 }
 		}
@@ -56,7 +48,7 @@ rpx_update_valiant_defense = {
 		clamp_variable = {
 			var = rpx_valiant_def_bonus
 			min = 0
-			max = 0.30
+			max = 0.3
 		}
 		set_variable = { rpx_valiant_def_prev_surrender = surrender_progress }
 		rpx_sync_valiant_defense = yes

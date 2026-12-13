@@ -1,6 +1,9 @@
-You can modify a factor on how many rivers you want. Rivers also affect climate generation, see the factors listed above in the climate overview. Rivers can be loaded, here is the list of colour inputs and their meaning:
-    -  River Colour: 0, 0, 255
-    -  River Start: 0, 255, 0
-    -  Tributary Start: 0, 128, 0
-    -  River End: 255, 100, 0
-For Hearts of Iron IV, you may also load a river map with the default colours from the vanilla rivers.bmp.
+River Amount controls generation; River Humidity and River Range control the moisture effect. Carve River Canyons enables terrain carving, with Canyon Range in pixels.
+Generate River Map uses the current seed; the new seed button gives another variation.
+Marker-based river input uses:
+- River: 0, 0, 255
+- Start: 0, 255, 0
+- Tributary start: 0, 128, 0
+- End: 255, 100, 0
+Marker-based input needs start pixels. Hoi4 river colours are also supported.
+Alternatively, enable Treat dropped image as exact-blue river mask and draw rivers in RGB 0,0,255 without start markers. Export River Template provides a terrain background to draw on.

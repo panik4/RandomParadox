@@ -1,0 +1,11 @@
+Cities Per Region and Agriculture Per Region control how many separate cities and farm areas are generated.
+Use Generate All Locations or Clear All Locations, or generate cities, farms, ports, mines or forests separately. Generating one type replaces that type. Forests here are forestry locations, not natural canopy.
+
+Dropping an image replaces all location types while preserving natural topography. Use a PNG or BMP matching the map dimensions after cutting/scaling, with these colours:
+- City: rgb 190,190,190
+- Farm: rgb 40,200,40
+- Port: rgb 255,240,240
+- Mine: rgb 160,160,160
+- Forestry: rgb 0,170,40
+
+Edit and reload Maps/world/locations.png to change generated locations.

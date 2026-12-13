@@ -1,0 +1,6 @@
+rpx_facilities = {
+	icon = GFX_decision_generic_special_project
+	visible = {
+		is_ai = yes
+	}
+}

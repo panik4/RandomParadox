@@ -3,6 +3,9 @@
 #include "FastWorldGenerator.h"
 #include "hoi4/Hoi4DataStructures.h"
 namespace Rpx::Hoi4 {
+void applyLandResourceCoverage(std::vector<float> &layer,
+                               const std::vector<int> &landPixels,
+                               double cutoff, double minimumCoverage);
 // give resources to states
 void generateStateResources(Hoi4Config modConfig, Arda::ArdaConfig &ardaConfig,
                             Fwg::Areas::AreaData &areaData,

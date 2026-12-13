@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Hollow sun</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="26" rx="13" ry="13" fill="none" stroke="white" stroke-width="6"/>
+<polygon fill="white" points="23.132,8.23 26,2 28.868,8.23"/>
+<polygon fill="white" points="36.538,11.407 42.971,9.029 40.593,15.462"/>
+<polygon fill="white" points="43.77,23.132 50,26 43.77,28.868"/>
+<polygon fill="white" points="40.593,36.538 42.971,42.971 36.538,40.593"/>
+<polygon fill="white" points="28.868,43.77 26,50 23.132,43.77"/>
+<polygon fill="white" points="15.462,40.593 9.029,42.971 11.407,36.538"/>
+<polygon fill="white" points="8.23,28.868 2,26 8.23,23.132"/>
+<polygon fill="white" points="11.407,15.462 9.029,9.029 15.462,11.407"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

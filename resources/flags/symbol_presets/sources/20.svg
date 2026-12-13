@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Pine sprig</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="26,8 26,47"/>
+<polygon fill="white" points="26,20 7,11 13,20 26,25"/>
+<polygon fill="white" points="26,20 45,11 39,20 26,25"/>
+<polygon fill="white" points="26,28 9,19 15,28 26,33"/>
+<polygon fill="white" points="26,28 43,19 37,28 26,33"/>
+<polygon fill="white" points="26,36 11,27 17,36 26,41"/>
+<polygon fill="white" points="26,36 41,27 35,36 26,41"/>
+<polygon fill="white" points="26,44 13,35 19,44 26,49"/>
+<polygon fill="white" points="26,44 39,35 33,44 26,49"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

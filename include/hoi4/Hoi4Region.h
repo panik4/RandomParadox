@@ -40,7 +40,8 @@ public:
   // Derived runtime data; snapshots retain their stored building positions.
   std::vector<ResolvedPort> resolvedPorts;
   bool portsResolved = false;
-  double airfieldSuitability = -1; // Unknown until generated or reconstructed.
+  double airfieldSuitability =
+      -1; // Unknown until building placement completes.
   std::map<int, std::shared_ptr<Arda::VictoryPoint>> victoryPointsMap;
   std::map<int, int> navalBases;
   std::shared_ptr<AirBase> airBase;

@@ -1,0 +1,155 @@
+rpx_policy_consumers = {
+	rpx_assess_opponent_responses = yes
+	rpx_recalculate_army_policy = yes
+	rpx_recalculate_air_policy = yes
+	rpx_recalculate_navy_policy = yes
+	rpx_recalculate_industry_construction = yes
+}
+rpx_policy_initialize = {
+	rpx_recalculate_army_readiness = yes
+	rpx_threat_war_history = yes
+	rpx_refresh_threat_full = yes
+	rpx_assess_offensive_confidence = yes
+	rpx_policy_consumers = yes
+	set_variable = {
+		rpx_policy_discovery_age = 0
+	}
+	set_variable = {
+		rpx_policy_assessment_age = 0
+	}
+	set_country_flag = rpx_policy_initialized
+}
+rpx_policy_tick = {
+	add_to_variable = {
+		rpx_policy_observation_age = 1
+	}
+	add_to_variable = {
+		rpx_policy_discovery_age = 1
+	}
+	add_to_variable = {
+		rpx_policy_assessment_age = 1
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_policy_phase
+			}
+		}
+		set_variable = {
+			rpx_policy_phase = global.rpx_policy_next_slot
+		}
+		add_to_variable = {
+			global.rpx_policy_next_slot = 1
+		}
+		modulo_variable = {
+			global.rpx_policy_next_slot = 28
+		}
+		rpx_observe_opponent_forces = yes
+		set_variable = {
+			rpx_policy_observation_age = 0
+		}
+	}
+	add_to_variable = {
+		rpx_policy_phase = 1
+	}
+	modulo_variable = {
+		rpx_policy_phase = 28
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_policy_phase
+				value = 0
+				compare = equals
+			}
+		}
+		rpx_observe_opponent_forces = yes
+		set_variable = {
+			rpx_policy_observation_age = 0
+		}
+	}
+	if = {
+		limit = {
+			is_ai = no
+		}
+		clr_country_flag = rpx_policy_initialized
+	}
+	if = {
+		limit = {
+			is_ai = yes
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_policy_initialized
+				}
+			}
+			rpx_policy_initialize = yes
+		}
+		else = {
+			set_temp_variable = {
+				rpx_policy_week = rpx_policy_phase
+			}
+			modulo_temp_variable = {
+				rpx_policy_week = 7
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = {
+							var = rpx_policy_week
+							value = 0
+							compare = equals
+						}
+						has_country_flag = rpx_policy_threat_due
+					}
+				}
+				rpx_recalculate_army_readiness = yes
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_policy_week
+							value = 0
+							compare = equals
+						}
+					}
+					rpx_threat_war_history = yes
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_policy_phase
+							value = 0
+							compare = equals
+						}
+					}
+					rpx_refresh_threat_full = yes
+					set_variable = {
+						rpx_policy_discovery_age = 0
+					}
+				}
+				else = {
+					rpx_assess_threat = yes
+				}
+				rpx_assess_offensive_confidence = yes
+				set_variable = {
+					rpx_policy_assessment_age = 0
+				}
+				clr_country_flag = rpx_policy_threat_due
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_policy_phase
+						value = 0
+						compare = equals
+					}
+				}
+				rpx_policy_consumers = yes
+			}
+		}
+	}
+}
+rpx_debug_policy_schedule = {
+	log = "RPX POLICY [THIS.GetTag] phase=[?rpx_policy_phase] observation_age=[?rpx_policy_observation_age] discovery_age=[?rpx_policy_discovery_age] assessment_age=[?rpx_policy_assessment_age] opponents=[?rpx_ai_threat_countries^num]"
+}

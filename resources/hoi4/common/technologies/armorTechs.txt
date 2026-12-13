@@ -1,0 +1,11 @@
+# tech name;predecessor;age
+## basic armor
+gwtank_chassis;;interwar
+basic_light_tank_chassis;gwtank_chassis;interwar
+basic_heavy_tank_chassis;gwtank_chassis;interwar
+engine_tech_1;;interwar
+armor_tech_1;;interwar
+
+
+## buildup armor
+improved_light_tank_chassis;basic_light_tank_chassis;buildup

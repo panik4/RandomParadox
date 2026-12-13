@@ -1,0 +1,1155 @@
+rpx_monthly_production_equipment_production_factor_infantry_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_infantry
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_production_factor_infantry_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_infantry
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 50
+	}
+}
+rpx_monthly_production_equipment_production_factor_infantry_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_infantry
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_production_factor_infantry_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_infantry
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 70
+	}
+}
+rpx_monthly_production_equipment_production_surplus_management_infantry_equipment_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_surplus_management_infantry_equipment
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = infantry_equipment
+		value = 10
+	}
+}
+rpx_monthly_production_equipment_production_min_factories_archetype_infantry_equipment_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_min_factories_archetype_infantry_equipment
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = infantry_equipment
+		value = 1
+	}
+}
+rpx_monthly_production_equipment_production_surplus_management_support_equipment_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_surplus_management_support_equipment
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = support_equipment
+		value = 5
+	}
+}
+rpx_monthly_production_equipment_production_min_factories_archetype_support_equipment_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_min_factories_archetype_support_equipment
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = support_equipment
+		value = 1
+	}
+}
+rpx_monthly_production_equipment_production_surplus_management_artillery_equipment_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_surplus_management_artillery_equipment
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = artillery_equipment
+		value = 5
+	}
+}
+rpx_monthly_production_equipment_production_surplus_management_motorized_equipment_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_surplus_management_motorized_equipment
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = motorized_equipment
+		value = 3
+	}
+}
+rpx_monthly_production_equipment_production_surplus_management_train_equipment_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_surplus_management_train_equipment
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_surplus_management
+		id = train_equipment
+		value = 2
+	}
+}
+rpx_monthly_production_equipment_production_factor_support_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_support
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = 10
+	}
+}
+rpx_monthly_production_equipment_production_factor_support_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_support
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_production_factor_support_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_support
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = 30
+	}
+}
+rpx_monthly_production_equipment_production_factor_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_production_factor_artillery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_artillery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_production_factor_artillery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_artillery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_production_factor_anti_tank_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_anti_tank
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_tank
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_production_factor_anti_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_anti_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_tank
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_production_factor_anti_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_anti_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_tank
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_production_factor_anti_air_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_anti_air
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_air
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_production_factor_anti_air_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_anti_air
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_air
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_production_factor_anti_air_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_anti_air
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = anti_air
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_production_factor_rocket_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_rocket
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = rocket
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_production_factor_rocket_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_rocket
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = rocket
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_production_factor_rocket_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_rocket
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = rocket
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_production_factor_motorized_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_motorized
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 15
+	}
+}
+rpx_monthly_production_equipment_production_factor_motorized_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_motorized
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 30
+	}
+}
+rpx_monthly_production_equipment_production_factor_motorized_45 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_motorized
+			value = 45
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 45
+	}
+}
+rpx_monthly_production_equipment_production_factor_mechanized_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_mechanized
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = mechanized
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_production_factor_mechanized_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_mechanized
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = mechanized
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_production_factor_mechanized_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_mechanized
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = mechanized
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_production_factor_armor_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_armor
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 10
+	}
+}
+rpx_monthly_production_equipment_production_factor_armor_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_armor
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_production_factor_armor_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_armor
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 30
+	}
+}
+rpx_monthly_production_equipment_production_factor_train_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_train
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = train
+		value = 10
+	}
+}
+rpx_monthly_production_equipment_production_factor_train_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_train
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = train
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_production_factor_train_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_production_factor_train
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = train
+		value = 30
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_artillery_chassis_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_artillery_chassis
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_artillery_chassis
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_artillery_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_artillery_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_artillery_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_artillery_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_artillery_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_artillery_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_destroyer_chassis_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_destroyer_chassis
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_destroyer_chassis
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_destroyer_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_destroyer_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_destroyer_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_destroyer_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_destroyer_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_destroyer_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_aa_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_aa_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_aa_chassis
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_aa_chassis_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_aa_chassis
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_aa_chassis
+		value = 35
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_aa_chassis_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_aa_chassis
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_aa_chassis
+		value = 50
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_artillery_chassis_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_artillery_chassis
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_artillery_chassis
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_artillery_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_artillery_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_artillery_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_artillery_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_artillery_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_artillery_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_destroyer_chassis_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_destroyer_chassis
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_destroyer_chassis
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_destroyer_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_destroyer_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_destroyer_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_destroyer_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_destroyer_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_destroyer_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_aa_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_aa_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_aa_chassis
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_aa_chassis_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_aa_chassis
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_aa_chassis
+		value = 35
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_medium_tank_aa_chassis_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_medium_tank_aa_chassis
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_aa_chassis
+		value = 50
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_artillery_chassis_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_artillery_chassis
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_artillery_chassis
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_artillery_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_artillery_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_artillery_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_artillery_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_artillery_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_artillery_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_destroyer_chassis_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_destroyer_chassis
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_destroyer_chassis
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_destroyer_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_destroyer_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_destroyer_chassis
+		value = 40
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_destroyer_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_destroyer_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_destroyer_chassis
+		value = 60
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_aa_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_aa_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_aa_chassis
+		value = 20
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_aa_chassis_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_aa_chassis
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_aa_chassis
+		value = 35
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_heavy_tank_aa_chassis_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_heavy_tank_aa_chassis
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_aa_chassis
+		value = 50
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_flame_chassis_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_flame_chassis
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_flame_chassis
+		value = 15
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_flame_chassis_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_flame_chassis
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_flame_chassis
+		value = 25
+	}
+}
+rpx_monthly_production_equipment_variant_production_factor_light_tank_flame_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_production_equipment_variant_production_factor_light_tank_flame_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_flame_chassis
+		value = 40
+	}
+}

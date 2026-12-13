@@ -1,0 +1,34 @@
+rpx_membership_request_valid = {
+	is_faction_leader = yes
+	NOT = {
+		is_subject = yes
+	}
+	NOT = {
+		has_capitulated = yes
+	}
+	NOT = {
+		has_war_with = FROM
+	}
+	FROM = {
+		exists = yes
+		NOT = {
+			is_subject = yes
+		}
+		NOT = {
+			is_in_faction = yes
+		}
+		NOT = {
+			has_capitulated = yes
+		}
+		has_government = ROOT
+	}
+	FROM = {
+		exists = yes
+		NOT = {
+			any_other_country = {
+				is_in_faction_with = ROOT
+				has_war_with = PREV
+			}
+		}
+	}
+}

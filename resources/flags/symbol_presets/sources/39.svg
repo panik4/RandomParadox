@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Braided chevrons</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" points="7,9 25,22 7,35 25,45 45,32 27,19 45,7"/>
+<polyline fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" points="20,14 25,18"/>
+<polyline fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" points="27,34 32,38"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

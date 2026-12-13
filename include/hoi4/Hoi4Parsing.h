@@ -38,7 +38,8 @@ void definition(
 void strategicRegions(
     const std::string &path,
     const std::vector<std::shared_ptr<Arda::SuperRegion>> &strategicRegions,
-    const std::map<std::string, double> &chances);
+    const std::map<std::string, double> &chances,
+    bool ignoreValidationFailures = false);
 void supply(const std::string &path,
             const std::vector<std::vector<int>> &supplyNodeConnections,
             const std::vector<SupplyHub> &supplyHubs);

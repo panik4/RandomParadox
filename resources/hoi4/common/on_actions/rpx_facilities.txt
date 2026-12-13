@@ -1,0 +1,17 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				if = {
+					limit = {
+						NOT = {
+							has_global_flag = rpx_facilities_initialized
+						}
+					}
+					rpx_facility_initialize_scenario = yes
+					set_global_flag = rpx_facilities_initialized
+				}
+			}
+		}
+	}
+}

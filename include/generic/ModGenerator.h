@@ -31,6 +31,7 @@ public:
   // Returns normally only after generation and export succeed; throws on
   // failure.
   virtual void generate() = 0;
+  bool generateRemaining() override;
   virtual void initImageExporter() = 0;
   virtual void writeTextFiles(bool scenarioDetails) = 0;
   virtual void writeImages() = 0;

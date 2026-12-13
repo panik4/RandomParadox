@@ -1,0 +1,1085 @@
+rpx_calculate_equipped_strength = {
+	hidden_effect = {
+		set_variable = {
+			rpx_ai_strength_land = 0
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_infantry_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 100
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_support_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 30
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.1
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_motorized_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 35
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.1
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_mechanized_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.75
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_artillery_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 24
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1.25
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_rocket_artillery_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 24
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1.5
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_motorized_rocket_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 16
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1.75
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_anti_tank_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 36
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_anti_air_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 36
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.25
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_light_tank_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 60
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 2
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_light_tank_artillery_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 2
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_light_tank_destroyer_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1.5
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_light_tank_aa_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_medium_tank_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 50
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 3
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_medium_tank_artillery_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 2.5
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_medium_tank_destroyer_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 2
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_medium_tank_aa_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.75
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_heavy_tank_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 4
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_heavy_tank_artillery_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 3
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_heavy_tank_destroyer_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 2.5
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_equipment_heavy_tank_aa_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1
+		}
+		add_to_variable = {
+			rpx_ai_strength_land = rpx_response_strength_term
+		}
+		set_variable = {
+			rpx_ai_strength_fighter = 0
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_aircraft_fighter
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 100
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1
+		}
+		add_to_variable = {
+			rpx_ai_strength_fighter = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_aircraft_heavy_fighter
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 100
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1.25
+		}
+		add_to_variable = {
+			rpx_ai_strength_fighter = rpx_response_strength_term
+		}
+		set_variable = {
+			rpx_ai_strength_support = 0
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_aircraft_cas
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 100
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 1
+		}
+		add_to_variable = {
+			rpx_ai_strength_support = rpx_response_strength_term
+		}
+		set_temp_variable = {
+			rpx_response_strength_term = rpx_ai_observed_aircraft_tactical_bomber
+		}
+		divide_temp_variable = {
+			rpx_response_strength_term = 100
+		}
+		multiply_temp_variable = {
+			rpx_response_strength_term = 0.6
+		}
+		add_to_variable = {
+			rpx_ai_strength_support = rpx_response_strength_term
+		}
+		set_variable = {
+			rpx_ai_strength_version = 1
+		}
+	}
+}
+rpx_assess_offensive_confidence = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_war = yes
+			}
+			save_event_target_as = rpx_strength_observer
+			clear_array = rpx_ai_threat_balance
+			for_each_loop = {
+				array = rpx_ai_confidence_opponents
+				clear_variable = rpx_ai_confidence_ratio^v
+				clear_variable = rpx_ai_confidence_land^v
+				clear_variable = rpx_ai_confidence_air^v
+				clear_variable = rpx_ai_confidence_global^v
+				clear_variable = rpx_ai_confidence_penalty^v
+				clear_variable = rpx_ai_confidence_value^v
+				clear_variable = rpx_ai_confidence_known^v
+			}
+			clear_array = rpx_ai_strength_friendly
+			clear_array = rpx_ai_strength_enemy
+			add_to_array = {
+				rpx_ai_strength_friendly = id
+			}
+			every_other_country = {
+				limit = {
+					exists = yes
+					has_capitulated = no
+					NOT = {
+						has_war_with = event_target:rpx_strength_observer
+					}
+					has_war_together_with = event_target:rpx_strength_observer
+					any_enemy_country = {
+						event_target:rpx_strength_observer = {
+							has_war_with = PREV
+						}
+					}
+				}
+				event_target:rpx_strength_observer = {
+					add_to_array = {
+						rpx_ai_strength_friendly = PREV.id
+					}
+				}
+			}
+			for_each_loop = {
+				array = rpx_ai_strength_friendly
+				var:v = {
+					every_enemy_country = {
+						limit = {
+							exists = yes
+							has_capitulated = no
+						}
+						event_target:rpx_strength_observer = {
+							set_temp_variable = {
+								rpx_response_strength_id = PREV.id
+							}
+							if = {
+								limit = {
+									NOT = {
+										is_in_array = {
+											array = rpx_ai_strength_enemy
+											value = var:rpx_response_strength_id
+										}
+									}
+								}
+								add_to_array = {
+									rpx_ai_strength_enemy = rpx_response_strength_id
+								}
+							}
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_strength_sides_known = 1
+			}
+			for_each_loop = {
+				array = rpx_ai_strength_enemy
+				if = {
+					limit = {
+						is_in_array = {
+							array = rpx_ai_strength_friendly
+							value = var:v
+						}
+					}
+					remove_from_array = {
+						array = rpx_ai_strength_friendly
+						value = v
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_strength_friendly_land = 0
+			}
+			set_variable = {
+				rpx_ai_strength_friendly_fighter = 0
+			}
+			set_variable = {
+				rpx_ai_strength_friendly_support = 0
+			}
+			for_each_loop = {
+				array = rpx_ai_strength_friendly
+				if = {
+					limit = {
+						NOT = {
+							is_in_array = {
+								array = rpx_ai_strength_enemy
+								value = var:v
+							}
+						}
+					}
+					var:v = {
+						if = {
+							limit = {
+								NOT = {
+									has_variable = rpx_ai_strength_version
+								}
+								has_variable = rpx_ai_observed_equipment_infantry_equipment
+							}
+							rpx_calculate_equipped_strength = yes
+						}
+					}
+					if = {
+						limit = {
+							var:v = {
+								has_variable = rpx_ai_strength_version
+							}
+						}
+						var:v = {
+							set_temp_variable = {
+								rpx_response_strength_term = rpx_ai_strength_land
+							}
+						}
+						add_to_variable = {
+							rpx_ai_strength_friendly_land = rpx_response_strength_term
+						}
+						var:v = {
+							set_temp_variable = {
+								rpx_response_strength_term = rpx_ai_strength_fighter
+							}
+						}
+						add_to_variable = {
+							rpx_ai_strength_friendly_fighter = rpx_response_strength_term
+						}
+						var:v = {
+							set_temp_variable = {
+								rpx_response_strength_term = rpx_ai_strength_support
+							}
+						}
+						add_to_variable = {
+							rpx_ai_strength_friendly_support = rpx_response_strength_term
+						}
+					}
+					else = {
+						set_variable = {
+							rpx_ai_strength_sides_known = 0
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_strength_enemy_land = 0
+			}
+			set_variable = {
+				rpx_ai_strength_enemy_fighter = 0
+			}
+			set_variable = {
+				rpx_ai_strength_enemy_support = 0
+			}
+			for_each_loop = {
+				array = rpx_ai_strength_enemy
+				if = {
+					limit = {
+						always = yes
+					}
+					var:v = {
+						if = {
+							limit = {
+								NOT = {
+									has_variable = rpx_ai_strength_version
+								}
+								has_variable = rpx_ai_observed_equipment_infantry_equipment
+							}
+							rpx_calculate_equipped_strength = yes
+						}
+					}
+					if = {
+						limit = {
+							var:v = {
+								has_variable = rpx_ai_strength_version
+							}
+						}
+						var:v = {
+							set_temp_variable = {
+								rpx_response_strength_term = rpx_ai_strength_land
+							}
+						}
+						add_to_variable = {
+							rpx_ai_strength_enemy_land = rpx_response_strength_term
+						}
+						var:v = {
+							set_temp_variable = {
+								rpx_response_strength_term = rpx_ai_strength_fighter
+							}
+						}
+						add_to_variable = {
+							rpx_ai_strength_enemy_fighter = rpx_response_strength_term
+						}
+						var:v = {
+							set_temp_variable = {
+								rpx_response_strength_term = rpx_ai_strength_support
+							}
+						}
+						add_to_variable = {
+							rpx_ai_strength_enemy_support = rpx_response_strength_term
+						}
+					}
+					else = {
+						set_variable = {
+							rpx_ai_strength_sides_known = 0
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_strength_global_advantage = 0
+			}
+			set_temp_variable = {
+				rpx_response_strength_denominator = rpx_ai_strength_friendly_land
+			}
+			add_to_temp_variable = {
+				rpx_response_strength_denominator = rpx_ai_strength_enemy_land
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_response_strength_denominator
+						value = 0
+						compare = greater_than
+					}
+				}
+				set_variable = {
+					rpx_ai_strength_global_advantage = rpx_ai_strength_friendly_land
+				}
+				subtract_from_variable = {
+					rpx_ai_strength_global_advantage = rpx_ai_strength_enemy_land
+				}
+				divide_variable = {
+					rpx_ai_strength_global_advantage = rpx_response_strength_denominator
+				}
+			}
+			set_temp_variable = {
+				rpx_response_strength_air = 0
+			}
+			set_temp_variable = {
+				rpx_response_strength_denominator = rpx_ai_strength_friendly_fighter
+			}
+			add_to_temp_variable = {
+				rpx_response_strength_denominator = rpx_ai_strength_enemy_fighter
+			}
+			add_to_temp_variable = {
+				rpx_response_strength_denominator = 1
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_response_strength_denominator
+						value = 0
+						compare = greater_than
+					}
+				}
+				set_temp_variable = {
+					rpx_response_strength_air = rpx_ai_strength_friendly_fighter
+				}
+				subtract_from_temp_variable = {
+					rpx_response_strength_air = rpx_ai_strength_enemy_fighter
+				}
+				divide_temp_variable = {
+					rpx_response_strength_air = rpx_response_strength_denominator
+				}
+			}
+			multiply_temp_variable = {
+				rpx_response_strength_air = 0.05
+			}
+			add_to_variable = {
+				rpx_ai_strength_global_advantage = rpx_response_strength_air
+			}
+			set_temp_variable = {
+				rpx_response_strength_air = 0
+			}
+			set_temp_variable = {
+				rpx_response_strength_denominator = rpx_ai_strength_friendly_support
+			}
+			add_to_temp_variable = {
+				rpx_response_strength_denominator = rpx_ai_strength_enemy_support
+			}
+			add_to_temp_variable = {
+				rpx_response_strength_denominator = 1
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_response_strength_denominator
+						value = 0
+						compare = greater_than
+					}
+				}
+				set_temp_variable = {
+					rpx_response_strength_air = rpx_ai_strength_friendly_support
+				}
+				subtract_from_temp_variable = {
+					rpx_response_strength_air = rpx_ai_strength_enemy_support
+				}
+				divide_temp_variable = {
+					rpx_response_strength_air = rpx_response_strength_denominator
+				}
+			}
+			multiply_temp_variable = {
+				rpx_response_strength_air = 0.05
+			}
+			add_to_variable = {
+				rpx_ai_strength_global_advantage = rpx_response_strength_air
+			}
+			clamp_variable = {
+				var = rpx_ai_strength_global_advantage
+				min = -1
+				max = 1
+			}
+			set_variable = {
+				rpx_ai_strength_sustainment = rpx_ai_readiness_equipment_posture
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_manpower_posture
+						value = var:rpx_ai_strength_sustainment
+						compare = greater_than
+					}
+				}
+				set_variable = {
+					rpx_ai_strength_sustainment = rpx_ai_readiness_manpower_posture
+				}
+			}
+			clamp_variable = {
+				var = rpx_ai_strength_sustainment
+				min = 0
+				max = 3
+			}
+			divide_variable = {
+				rpx_ai_strength_sustainment = 20
+			}
+			clear_array = rpx_ai_confidence_careful
+			clear_array = rpx_ai_confidence_balanced
+			clear_array = rpx_ai_confidence_aggressive
+			for_each_loop = {
+				array = rpx_ai_confidence_opponents
+				if = {
+					limit = {
+						NOT = {
+							var:v = {
+								exists = yes
+								has_capitulated = no
+								has_war_with = event_target:rpx_strength_observer
+							}
+						}
+					}
+					clear_variable = rpx_ai_confidence_posture^v
+				}
+			}
+			clear_array = rpx_ai_confidence_opponents
+			every_enemy_country = {
+				limit = {
+					exists = yes
+					has_capitulated = no
+				}
+				event_target:rpx_strength_observer = {
+					add_to_array = {
+						rpx_ai_confidence_opponents = PREV.id
+					}
+				}
+			}
+			for_each_loop = {
+				array = rpx_ai_confidence_opponents
+				set_temp_variable = {
+					rpx_response_strength_previous = 0
+				}
+				if = {
+					limit = {
+						has_variable = rpx_ai_confidence_posture^v
+					}
+					set_temp_variable = {
+						rpx_response_strength_previous = rpx_ai_confidence_posture^v
+					}
+				}
+				set_variable = {
+					rpx_ai_confidence_posture^v = 0
+				}
+				set_variable = {
+					rpx_ai_confidence_known^v = 0
+				}
+				if = {
+					limit = {
+						has_variable = rpx_ai_strength_version
+						check_variable = {
+							var = rpx_ai_strength_sides_known
+							value = 1
+							compare = equals
+						}
+						var:v = {
+							has_variable = rpx_ai_strength_version
+						}
+					}
+					set_variable = {
+						rpx_ai_confidence_known^v = 1
+					}
+					var:v = {
+						set_temp_variable = {
+							rpx_response_strength_enemy_land = rpx_ai_strength_land
+						}
+					}
+					var:v = {
+						set_temp_variable = {
+							rpx_response_strength_enemy_fighter = rpx_ai_strength_fighter
+						}
+					}
+					var:v = {
+						set_temp_variable = {
+							rpx_response_strength_enemy_support = rpx_ai_strength_support
+						}
+					}
+					set_variable = {
+						rpx_ai_confidence_land^v = 0
+					}
+					set_temp_variable = {
+						rpx_response_strength_denominator = rpx_ai_strength_land
+					}
+					add_to_temp_variable = {
+						rpx_response_strength_denominator = rpx_response_strength_enemy_land
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_response_strength_denominator
+								value = 0
+								compare = greater_than
+							}
+						}
+						set_variable = {
+							rpx_ai_confidence_land^v = rpx_ai_strength_land
+						}
+						subtract_from_variable = {
+							rpx_ai_confidence_land^v = rpx_response_strength_enemy_land
+						}
+						divide_variable = {
+							rpx_ai_confidence_land^v = rpx_response_strength_denominator
+						}
+					}
+					set_variable = {
+						rpx_ai_confidence_air^v = 0
+					}
+					set_temp_variable = {
+						rpx_response_strength_air = 0
+					}
+					set_temp_variable = {
+						rpx_response_strength_denominator = rpx_ai_strength_fighter
+					}
+					add_to_temp_variable = {
+						rpx_response_strength_denominator = rpx_response_strength_enemy_fighter
+					}
+					add_to_temp_variable = {
+						rpx_response_strength_denominator = 1
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_response_strength_denominator
+								value = 0
+								compare = greater_than
+							}
+						}
+						set_temp_variable = {
+							rpx_response_strength_air = rpx_ai_strength_fighter
+						}
+						subtract_from_temp_variable = {
+							rpx_response_strength_air = rpx_response_strength_enemy_fighter
+						}
+						divide_temp_variable = {
+							rpx_response_strength_air = rpx_response_strength_denominator
+						}
+					}
+					multiply_temp_variable = {
+						rpx_response_strength_air = 0.05
+					}
+					add_to_variable = {
+						rpx_ai_confidence_air^v = rpx_response_strength_air
+					}
+					set_temp_variable = {
+						rpx_response_strength_air = 0
+					}
+					set_temp_variable = {
+						rpx_response_strength_denominator = rpx_ai_strength_support
+					}
+					add_to_temp_variable = {
+						rpx_response_strength_denominator = rpx_response_strength_enemy_support
+					}
+					add_to_temp_variable = {
+						rpx_response_strength_denominator = 1
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_response_strength_denominator
+								value = 0
+								compare = greater_than
+							}
+						}
+						set_temp_variable = {
+							rpx_response_strength_air = rpx_ai_strength_support
+						}
+						subtract_from_temp_variable = {
+							rpx_response_strength_air = rpx_response_strength_enemy_support
+						}
+						divide_temp_variable = {
+							rpx_response_strength_air = rpx_response_strength_denominator
+						}
+					}
+					multiply_temp_variable = {
+						rpx_response_strength_air = 0.05
+					}
+					add_to_variable = {
+						rpx_ai_confidence_air^v = rpx_response_strength_air
+					}
+					set_temp_variable = {
+						rpx_response_strength_denominator = rpx_response_strength_enemy_land
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_response_strength_denominator
+								value = 1
+								compare = less_than
+							}
+						}
+						set_temp_variable = {
+							rpx_response_strength_denominator = 1
+						}
+					}
+					set_variable = {
+						rpx_ai_confidence_ratio^v = rpx_ai_strength_land
+					}
+					divide_variable = {
+						rpx_ai_confidence_ratio^v = rpx_response_strength_denominator
+					}
+					set_variable = {
+						rpx_ai_confidence_global^v = rpx_ai_strength_global_advantage
+					}
+					multiply_variable = {
+						rpx_ai_confidence_global^v = 0.15
+					}
+					set_variable = {
+						rpx_ai_confidence_penalty^v = rpx_ai_strength_sustainment
+					}
+					set_variable = {
+						rpx_ai_confidence_value^v = rpx_ai_confidence_land^v
+					}
+					add_to_variable = {
+						rpx_ai_confidence_value^v = rpx_ai_confidence_air^v
+					}
+					add_to_variable = {
+						rpx_ai_confidence_value^v = rpx_ai_confidence_global^v
+					}
+					subtract_from_variable = {
+						rpx_ai_confidence_value^v = rpx_ai_confidence_penalty^v
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_ai_confidence_value^v
+								value = -0.15
+								compare = less_than
+							}
+						}
+						set_variable = {
+							rpx_ai_confidence_posture^v = -1
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_response_strength_previous
+								value = -1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_confidence_value^v
+								value = -0.1
+								compare = less_than
+							}
+						}
+						set_variable = {
+							rpx_ai_confidence_posture^v = -1
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_ai_confidence_value^v
+								value = 0.25
+								compare = greater_than
+							}
+						}
+						set_variable = {
+							rpx_ai_confidence_posture^v = 1
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_response_strength_previous
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_confidence_value^v
+								value = 0.2
+								compare = greater_than
+							}
+						}
+						set_variable = {
+							rpx_ai_confidence_posture^v = 1
+						}
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_ai_confidence_posture^v
+							value = -1
+							compare = equals
+						}
+					}
+					add_to_array = {
+						rpx_ai_confidence_careful = v
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_ai_confidence_posture^v
+							value = 0
+							compare = equals
+						}
+					}
+					add_to_array = {
+						rpx_ai_confidence_balanced = v
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_ai_confidence_posture^v
+							value = 1
+							compare = equals
+						}
+					}
+					add_to_array = {
+						rpx_ai_confidence_aggressive = v
+					}
+				}
+			}
+		}
+		else = {
+			clear_array = rpx_ai_threat_balance
+			for_each_loop = {
+				array = rpx_ai_confidence_opponents
+				clear_variable = rpx_ai_confidence_ratio^v
+				clear_variable = rpx_ai_confidence_land^v
+				clear_variable = rpx_ai_confidence_air^v
+				clear_variable = rpx_ai_confidence_global^v
+				clear_variable = rpx_ai_confidence_penalty^v
+				clear_variable = rpx_ai_confidence_value^v
+				clear_variable = rpx_ai_confidence_posture^v
+				clear_variable = rpx_ai_confidence_known^v
+			}
+			clear_array = rpx_ai_confidence_opponents
+			clear_array = rpx_ai_confidence_careful
+			clear_array = rpx_ai_confidence_balanced
+			clear_array = rpx_ai_confidence_aggressive
+			clear_array = rpx_ai_strength_friendly
+			set_variable = {
+				rpx_ai_strength_friendly_land = 0
+			}
+			set_variable = {
+				rpx_ai_strength_friendly_fighter = 0
+			}
+			set_variable = {
+				rpx_ai_strength_friendly_support = 0
+			}
+			clear_array = rpx_ai_strength_enemy
+			set_variable = {
+				rpx_ai_strength_enemy_land = 0
+			}
+			set_variable = {
+				rpx_ai_strength_enemy_fighter = 0
+			}
+			set_variable = {
+				rpx_ai_strength_enemy_support = 0
+			}
+			set_variable = {
+				rpx_ai_strength_sides_known = 0
+			}
+			set_variable = {
+				rpx_ai_strength_global_advantage = 0
+			}
+			set_variable = {
+				rpx_ai_strength_sustainment = 0
+			}
+		}
+	}
+}
+rpx_debug_opponent_caution = {
+	rpx_debug_offensive_confidence = yes
+}
+rpx_debug_offensive_confidence = {
+	log = "RPX STRENGTH [THIS.GetTag] land=[?rpx_ai_strength_land] fighter=[?rpx_ai_strength_fighter] support=[?rpx_ai_strength_support] age=[?rpx_policy_observation_age] global=[?rpx_ai_strength_global_advantage]"
+	log = "friendly land=[?rpx_ai_strength_friendly_land] fighter=[?rpx_ai_strength_friendly_fighter] support=[?rpx_ai_strength_friendly_support]"
+	for_each_loop = {
+		array = rpx_ai_strength_friendly
+		var:v = {
+			log = "friendly [THIS.GetTag] age=[?rpx_policy_observation_age]"
+		}
+	}
+	log = "enemy land=[?rpx_ai_strength_enemy_land] fighter=[?rpx_ai_strength_enemy_fighter] support=[?rpx_ai_strength_enemy_support]"
+	for_each_loop = {
+		array = rpx_ai_strength_enemy
+		var:v = {
+			log = "enemy [THIS.GetTag] age=[?rpx_policy_observation_age]"
+		}
+	}
+	for_each_loop = {
+		array = rpx_ai_confidence_opponents
+		set_temp_variable = {
+			rpx_response_debug_ratio = rpx_ai_confidence_ratio^v
+		}
+		set_temp_variable = {
+			rpx_response_debug_land = rpx_ai_confidence_land^v
+		}
+		set_temp_variable = {
+			rpx_response_debug_air = rpx_ai_confidence_air^v
+		}
+		set_temp_variable = {
+			rpx_response_debug_global = rpx_ai_confidence_global^v
+		}
+		set_temp_variable = {
+			rpx_response_debug_penalty = rpx_ai_confidence_penalty^v
+		}
+		set_temp_variable = {
+			rpx_response_debug_value = rpx_ai_confidence_value^v
+		}
+		set_temp_variable = {
+			rpx_response_debug_posture = rpx_ai_confidence_posture^v
+		}
+		set_temp_variable = {
+			rpx_response_debug_known = rpx_ai_confidence_known^v
+		}
+		var:v = {
+			log = "opponent=[THIS.GetTag] ratio=[?rpx_response_debug_ratio] land=[?rpx_response_debug_land] air=[?rpx_response_debug_air] global=[?rpx_response_debug_global] penalty=[?rpx_response_debug_penalty] value=[?rpx_response_debug_value] posture=[?rpx_response_debug_posture] known=[?rpx_response_debug_known]"
+		}
+	}
+}

@@ -1,0 +1,3 @@
+Set World Population Factor, then click Generate Population. The tab shows target and current population.
+You may also drop in a PNG or BMP matching the map dimensions after cutting/scaling. The red channel is sampled at each province's centre: bright red means high density, black means none.
+Values are relative densities distributed against the world population target, not population counts. The preview is not automatically exported.

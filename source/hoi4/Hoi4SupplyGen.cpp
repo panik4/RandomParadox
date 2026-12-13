@@ -127,7 +127,7 @@ void generateLogistics(
   }
   std::vector<std::shared_ptr<Fwg::Areas::Area>> navigationAreas(
       areas.provinces.begin(), areas.provinces.end());
-  generator->genNavmesh(groups, navigationAreas);
+  generator->genNavmesh(groups, navigationAreas, {true});
   std::set<std::pair<int, int>> visited;
   for (const auto &group : groups) {
     for (const auto &location : group.locations) {

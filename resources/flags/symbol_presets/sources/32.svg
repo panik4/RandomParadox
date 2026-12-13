@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Twelve-ray medallion</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="26" rx="11" ry="11" fill="none" stroke="white" stroke-width="6"/>
+<polygon fill="white" points="23.734,14.216 26,2 28.266,14.216"/>
+<polygon fill="white" points="29.929,14.662 36,8.679 33.855,16.928"/>
+<polygon fill="white" points="35.072,18.145 46.785,14 37.338,22.071"/>
+<polygon fill="white" points="37.784,23.734 46,26 37.784,28.266"/>
+<polygon fill="white" points="37.338,29.929 46.785,38 35.072,33.855"/>
+<polygon fill="white" points="33.855,35.072 36,43.321 29.929,37.338"/>
+<polygon fill="white" points="28.266,37.784 26,50 23.734,37.784"/>
+<polygon fill="white" points="22.071,37.338 16,43.321 18.145,35.072"/>
+<polygon fill="white" points="16.928,33.855 5.215,38 14.662,29.929"/>
+<polygon fill="white" points="14.216,28.266 6,26 14.216,23.734"/>
+<polygon fill="white" points="14.662,22.071 5.215,14 16.928,18.145"/>
+<polygon fill="white" points="18.145,16.928 16,8.679 22.071,14.662"/>
+<ellipse cx="26" cy="26" rx="7" ry="7" fill="black"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

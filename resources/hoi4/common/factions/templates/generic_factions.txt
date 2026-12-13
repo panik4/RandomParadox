@@ -1,11 +1,11 @@
 faction_template_generic = {
 	# name = defensive_democratic_faction
 	manifest = faction_manifest_strength_in_unity
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	# color = { 179 183 235 } # this should default to faction leader's color
 	icon = GFX_faction_logo_generic
 	visible = {
-		always = no # Fallback template, should not be selectable 
+		always = no # Fallback template, should not be selectable
 	}
 	available = {
 		has_government = democratic
@@ -29,19 +29,19 @@ faction_template_generic = {
 		dismissal_rule_offensive_war
 		change_leader_rule_manpower
 	}
-	
+
 }
 
-# Generic Conquest Faction - for overrides only 
+# Generic Conquest Faction - for overrides only
 faction_template_generic_dominance = {
 	name = generic_dominance_faction
 	manifest = faction_manifest_regional_expansionism
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	icon = GFX_faction_logo_generic_15
 	visible = {
-		always = no 
+		always = no
 	}
-	
+
 	goals = {
 		# Short term
 		# faction_goal_growing_the_faction
@@ -66,9 +66,9 @@ faction_template_defensive_democratic = {
 	manifest = faction_manifest_defense_of_democracy
 	#color = { 179 183 235 }
 	icon = GFX_faction_logo_generic_democratic
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	visible = {
-		always = yes 
+		always = yes
 	}
 	available = {
 		has_government = democratic
@@ -94,7 +94,7 @@ faction_template_defensive_democratic = {
 		dismissal_rule_offensive_war
 		government_in_exile_allowed
 	}
-	
+
 }
 
 # Suppression of Communism
@@ -102,9 +102,9 @@ faction_template_anti_communist = {
 	name = coalition_of_liberty_faction
 	manifest = faction_manifest_containment_of_communism
 	icon = GFX_faction_logo_generic_10
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	visible = {
-		always = yes 
+		always = yes
 	}
 	available = {
 		NOT = { has_government = communism }
@@ -120,7 +120,7 @@ faction_template_anti_communist = {
 
 		# Long terms
 		faction_goal_defeat_of_communism
-		
+
 	}
 
 	default_rules = {
@@ -131,7 +131,7 @@ faction_template_anti_communist = {
 		change_leader_rule_industry
 	}
 
-	
+
 }
 
 # Suppression of Fascism
@@ -139,9 +139,9 @@ faction_template_anti_fascist = {
 	name = bulwark_pact_faction
 	manifest = faction_manifest_suppress_regional_fascism
 	icon = GFX_faction_logo_generic_11
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	visible = {
-		always = yes 
+		always = yes
 		any_other_country = {
 			has_government = fascism
 			is_on_same_continent_as = ROOT
@@ -174,17 +174,17 @@ faction_template_anti_fascist = {
 		change_leader_rule_industry
 	}
 
-	
+
 }
 
-# Suppression of communism at our doorstep 
+# Suppression of communism at our doorstep
 faction_template_regional_anti_communist = {
 	name = regional_anti_communist_faction
 	manifest = faction_manifest_suppress_regional_communism
 	icon = GFX_faction_logo_generic_11
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	visible = {
-		always = yes 
+		always = yes
 		any_other_country = {
 			has_government = communism
 			is_on_same_continent_as = ROOT
@@ -217,7 +217,7 @@ faction_template_regional_anti_communist = {
 		change_leader_rule_industry
 	}
 
-	
+
 }
 
 # Suppression of Democracy locally
@@ -225,9 +225,9 @@ faction_template_regional_anti_democratic = {
 	name = regional_anti_democratic_faction
 	manifest = faction_manifest_suppress_regional_democracy
 	icon = GFX_faction_logo_generic_11
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	visible = {
-		always = yes 
+		always = yes
 		any_other_country = {
 			has_government = democratic
 			is_on_same_continent_as = ROOT
@@ -258,16 +258,16 @@ faction_template_regional_anti_democratic = {
 		change_leader_rule_industry
 	}
 
-	
+
 }
 
-# Regional Defense Pact 
+# Regional Defense Pact
 faction_template_regional = {
 	name = regional_faction
 	manifest = faction_manifest_strength_in_unity
 	icon = GFX_faction_logo_generic
 	# color = { 255 0 255 }
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	visible = {
 		NOT = { has_government = communism }
 		NOT = { has_government = fascism }
@@ -283,7 +283,7 @@ faction_template_regional = {
 
 		# Long terms
 		faction_goal_defeating_our_enemies
-		
+
 	}
 
 	default_rules = {
@@ -294,21 +294,21 @@ faction_template_regional = {
 		change_leader_rule_manpower
 		war_declaration_threat_25
 	}
-	
-	
+
+
 }
 
 # World Revolution
 faction_template_world_revolution = {
 	name = world_revolution_faction
 	manifest = faction_manifest_spread_of_communism
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	icon = GFX_faction_logo_generic_14
 	visible = {
-		always = yes 
+		always = yes
 	}
 	available = {
-		has_government = communism 
+		has_government = communism
 	}
 
 	goals = {
@@ -332,7 +332,7 @@ faction_template_world_revolution = {
 		change_leader_rule_manpower
 		war_declaration_threat_25
 	}
-	
+
 }
 
 
@@ -340,13 +340,13 @@ faction_template_world_revolution = {
 faction_template_industrial_focus = {
 	name = industrial_powerhouse_faction
 	manifest = faction_manifest_strategic_resource_control
-	can_leader_join_other_factions = yes
+	can_leader_join_other_factions = no
 	icon = GFX_faction_logo_generic_16
 	visible = {
-		always = yes 
+		always = yes
 	}
 	available = {
-		
+
 	}
 
 	goals = {
@@ -369,5 +369,5 @@ faction_template_industrial_focus = {
 		change_leader_rule_industry
 		war_declaration_threat_50
 	}
-	
+
 }

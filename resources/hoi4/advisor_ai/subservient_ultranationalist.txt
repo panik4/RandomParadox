@@ -1,0 +1,3 @@
+has_government = democratic
+has_government = communism
+has_government = neutrality

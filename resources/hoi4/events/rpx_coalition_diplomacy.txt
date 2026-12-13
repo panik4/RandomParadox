@@ -1,0 +1,41 @@
+add_namespace = rpx_coalition_diplomacy
+country_event = {
+	id = rpx_coalition_diplomacy.1
+	title = rpx_coalition_diplomacy.1.t
+	desc = rpx_coalition_diplomacy.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_coalition_diplomacy.1.ok
+	}
+}
+country_event = {
+	id = rpx_coalition_diplomacy.2
+	title = rpx_coalition_diplomacy.2.t
+	desc = rpx_coalition_diplomacy.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_coalition_diplomacy.2.ok
+	}
+}
+country_event = {
+	id = rpx_coalition_diplomacy.3
+	title = rpx_coalition_diplomacy.3.t
+	desc = rpx_coalition_diplomacy.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_coalition_diplomacy.3.ok
+	}
+}
+country_event = {
+	id = rpx_coalition_diplomacy.4
+	title = rpx_coalition_diplomacy.4.t
+	desc = rpx_coalition_diplomacy.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_coalition_diplomacy.4.ok
+	}
+}

@@ -37,6 +37,7 @@ public:
                      int exportHeight);
 
   void mapObjectMasks(const Fwg::Climate::ClimateData &climateData,
+                      const Arda::Civilization::CivilizationLayer &civLayer,
                       const std::string &path, int exportWidth,
                       int exportHeight);
 

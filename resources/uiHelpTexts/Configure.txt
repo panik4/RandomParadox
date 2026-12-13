@@ -8,10 +8,10 @@ The tool automatically searches for these folder on startup at standard location
 	
 You can find help regarding this tool in the discord channel:  https://discord.gg/m85TndzufD
 	
-Fwg config:
+## Fwg config
 In this subtab, you can set the resolution of a randomly generated map. It is not required to be changed if you load something in landinput or load in a heightmap.
 
-General overview of tabs:
+## General overview of tabs
 - Land: 
 	- load simple shapes for input land, let the generator handle land creation automatically
 	- load prepainted input land, label the areas, and generate a heightmap based off that
@@ -30,7 +30,7 @@ General overview of tabs:
 	- Generate or load segments, which define areas in which provinces are generated
 	- Generate or load provinces
 	- Generate or load continents
-Civilisation:
+## Civilisation
 	- Generate or load development
 	- Generate or load population density
 	- Generate locations (no loading possible)

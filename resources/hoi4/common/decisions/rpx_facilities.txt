@@ -1,0 +1,397 @@
+rpx_facilities = {
+	rpx_build_land_facility = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			always = yes
+		}
+		visible = {
+			is_ai = yes
+			date > 1935.12.31
+			rpx_facility_missing_land = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rpx_facility_project_available_tt
+				hidden_trigger = {
+					is_ai = yes
+					has_capitulated = no
+					date > 1935.12.31
+					rpx_facility_missing_land = yes
+					num_of_civilian_factories_available_for_projects > 9
+					NOT = {
+						has_country_flag = rpx_flag_facility_project_active
+					}
+					any_owned_state = {
+						rpx_facility_site_valid = yes
+						has_variable = rpx_facility_ordinary_province
+						can_construct_building = land_facility
+					}
+				}
+			}
+		}
+		cost = 0
+		days_remove = 250
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			custom_effect_tooltip = rpx_facility_project_start_tt
+			hidden_effect = {
+				rpx_facility_start_land = yes
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				rpx_facility_end_payment = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_army_pref_professionalism
+						value = 2
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_army_pref_armor
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_army_pref_professionalism
+						value = 5
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_army_pref_armor
+						value = 5
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_army_pref_professionalism
+						value = 8
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_army_pref_armor
+						value = 8
+						compare = greater_than_or_equals
+					}
+				}
+			}
+		}
+	}
+	rpx_build_air_facility = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			always = yes
+		}
+		visible = {
+			is_ai = yes
+			date > 1935.12.31
+			rpx_facility_missing_air = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rpx_facility_project_available_tt
+				hidden_trigger = {
+					is_ai = yes
+					has_capitulated = no
+					date > 1935.12.31
+					rpx_facility_missing_air = yes
+					num_of_civilian_factories_available_for_projects > 9
+					NOT = {
+						has_country_flag = rpx_flag_facility_project_active
+					}
+					any_owned_state = {
+						rpx_facility_site_valid = yes
+						has_variable = rpx_facility_ordinary_province
+						can_construct_building = air_facility
+					}
+				}
+			}
+		}
+		cost = 0
+		days_remove = 250
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			custom_effect_tooltip = rpx_facility_project_start_tt
+			hidden_effect = {
+				rpx_facility_start_air = yes
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				rpx_facility_end_payment = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_air_pref_air_training
+						value = 2
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_air_pref_air_superiority
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_air_pref_air_training
+						value = 5
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_air_pref_air_superiority
+						value = 5
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_air_pref_air_training
+						value = 8
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_air_pref_air_superiority
+						value = 8
+						compare = greater_than_or_equals
+					}
+				}
+			}
+		}
+	}
+	rpx_build_naval_facility = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			always = yes
+		}
+		visible = {
+			is_ai = yes
+			date > 1935.12.31
+			rpx_facility_missing_naval = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rpx_facility_project_available_tt
+				hidden_trigger = {
+					is_ai = yes
+					has_capitulated = no
+					date > 1935.12.31
+					rpx_facility_missing_naval = yes
+					num_of_civilian_factories_available_for_projects > 9
+					NOT = {
+						has_country_flag = rpx_flag_facility_project_active
+					}
+					any_owned_state = {
+						rpx_facility_site_valid = yes
+						has_variable = rpx_facility_naval_province
+						can_construct_building = naval_facility
+					}
+				}
+			}
+		}
+		cost = 0
+		days_remove = 250
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			custom_effect_tooltip = rpx_facility_project_start_tt
+			hidden_effect = {
+				rpx_facility_start_naval = yes
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				rpx_facility_end_payment = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_shipbuilding
+						value = 2
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_capital_ships
+						value = 2
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_carriers
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_shipbuilding
+						value = 5
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_capital_ships
+						value = 5
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_carriers
+						value = 5
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_shipbuilding
+						value = 8
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_capital_ships
+						value = 8
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_target_navy_pref_navy_carriers
+						value = 8
+						compare = greater_than_or_equals
+					}
+				}
+			}
+		}
+	}
+	rpx_build_nuclear_facility = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			always = yes
+		}
+		visible = {
+			is_ai = yes
+			date > 1939.12.31
+			rpx_facility_missing_nuclear = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = rpx_facility_project_available_tt
+				hidden_trigger = {
+					is_ai = yes
+					has_capitulated = no
+					date > 1939.12.31
+					rpx_facility_missing_nuclear = yes
+					num_of_civilian_factories_available_for_projects > 9
+					NOT = {
+						has_country_flag = rpx_flag_facility_project_active
+					}
+					any_owned_state = {
+						rpx_facility_site_valid = yes
+						has_variable = rpx_facility_ordinary_province
+						can_construct_building = nuclear_facility
+					}
+				}
+			}
+		}
+		cost = 0
+		days_remove = 375
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			custom_effect_tooltip = rpx_facility_project_start_tt
+			hidden_effect = {
+				rpx_facility_start_nuclear = yes
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				rpx_facility_end_payment = yes
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_pref_econ_scientific_research
+						value = 2
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_pref_econ_industrial_research
+						value = 2
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_pref_econ_scientific_research
+						value = 5
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_pref_econ_industrial_research
+						value = 5
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				OR = {
+					check_variable = {
+						var = rpx_ai_pref_econ_scientific_research
+						value = 8
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_pref_econ_industrial_research
+						value = 8
+						compare = greater_than_or_equals
+					}
+				}
+			}
+		}
+	}
+}

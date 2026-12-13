@@ -1,820 +1,2268 @@
 focus_tree = {
 	id = rpx_airforce_2
-
-	country = {
-		factor = 0
-	}
-
+	country = { factor = 0 }
 	default = no
-
 	focus = {
-		id = rpx_air2_air_force_command
-		icon = GFX_goal_generic_air_doctrine
-		x = 0
+		id = rpx_air2_service_review
+		x = 28
 		y = 0
-		cost = 8
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_air_force_command_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_cas_program
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = rpx_air2_air_force_command }
-		x = -6
-		y = 1
-		relative_position_id = rpx_air2_air_force_command
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_army_air_corps
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_cas_program_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_close_air_support
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = rpx_air2_cas_program }
-		x = -1
-		y = 1
-		relative_position_id = rpx_air2_cas_program
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_army_air_corps
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_close_air_support_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_ground_support
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = rpx_air2_cas_program }
-		x = 1
-		y = 1
-		relative_position_id = rpx_air2_cas_program
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_army_air_corps
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_ground_support_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_armored_strikes
-		icon = GFX_focus_generic_armored_air_support
-		prerequisite = { focus = rpx_air2_close_air_support }
-		x = 0
-		y = 1
-		relative_position_id = rpx_air2_close_air_support
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_mil_mechanized
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_armored_strikes_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_ground_attack
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = rpx_air2_ground_support }
-		x = 0
-		y = 1
-		relative_position_id = rpx_air2_ground_support
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_ground_attack_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_dive_bombing
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = rpx_air2_close_air_support }
-		x = -1
-		y = 2
-		relative_position_id = rpx_air2_close_air_support
-		cost = 14
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_dive_bombing_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_cas_squadrons
-		icon = GFX_goal_generic_build_airforce
-		prerequisite = { focus = rpx_air2_ground_support }
-		x = 1
-		y = 2
-		relative_position_id = rpx_air2_ground_support
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_cas_squadrons_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_cas_capstone
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = rpx_air2_dive_bombing }
-		prerequisite = { focus = rpx_air2_cas_squadrons }
-		x = 2
-		y = 1
-		relative_position_id = rpx_air2_dive_bombing
-		cost = 16
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_cas_capstone_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_tactical_bombers
-		icon = GFX_goal_generic_air_bomber
-		prerequisite = { focus = rpx_air2_air_force_command }
-		x = -2
-		y = 1
-		relative_position_id = rpx_air2_air_force_command
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 40
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_tactical_air_force
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_tactical_bombers_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_tac_range
-		icon = GFX_focus_generic_long_range_aircraft
-		prerequisite = { focus = rpx_air2_tactical_bombers }
-		x = 0
-		y = 1
-		relative_position_id = rpx_air2_tactical_bombers
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 40
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_tactical_air_force
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_tac_range_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_tac_precision
-		icon = GFX_focus_generic_daytime_bombing
-		prerequisite = { focus = rpx_air2_tac_range }
-		x = 0
-		y = 1
-		relative_position_id = rpx_air2_tac_range
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 40
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_tactical_air_force
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_tac_precision_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_tac_squadrons
-		icon = GFX_goal_generic_build_airforce
-		prerequisite = { focus = rpx_air2_tac_precision }
-		x = 0
-		y = 1
-		relative_position_id = rpx_air2_tac_precision
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 40
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_tactical_air_force
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_tac_squadrons_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_deep_strike
-		icon = GFX_goal_generic_air_bomber
-		prerequisite = { focus = rpx_air2_tac_squadrons }
-		prerequisite = { focus = rpx_air2_cas_capstone }
-		prerequisite = { focus = rpx_air2_training }
-		prerequisite = { focus = rpx_air2_fuel }
-		x = 0
-		y = 2
-		relative_position_id = rpx_air2_tac_squadrons
-		cost = 14
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 40
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_tactical_air_force
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_deep_strike_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_doctrine_research
+		cost = 5
 		icon = GFX_goal_generic_air_doctrine
-		prerequisite = { focus = rpx_air2_air_force_command }
-		x = 2
-		y = 1
-		relative_position_id = rpx_air2_air_force_command
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_doctrine_research_reward = yes
+			rpx_air2_service_review_reward = yes
 		}
 	}
-
 	focus = {
-		id = rpx_air2_ground_coordination
-		icon = GFX_goal_generic_air_fighter
-		prerequisite = { focus = rpx_air2_doctrine_research }
-		x = -1
+		id = rpx_air2_service_framework
+		x = 0
 		y = 1
-		relative_position_id = rpx_air2_doctrine_research
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_army_air_corps
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_ground_coordination_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_fire_control
-		icon = GFX_goal_generic_air_production
-		prerequisite = { focus = rpx_air2_doctrine_research }
-		x = 1
-		y = 1
-		relative_position_id = rpx_air2_doctrine_research
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 40
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_tactical_air_force
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_fire_control_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_ground_coord2
+		cost = 5
 		icon = GFX_goal_generic_air_doctrine
-		prerequisite = { focus = rpx_air2_ground_coordination }
-		x = 0
-		y = 1
-		relative_position_id = rpx_air2_ground_coordination
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_army_air_corps
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_ground_coord2_reward = yes
+			rpx_air2_service_framework_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_service_review }
+		relative_position_id = rpx_air2_service_review
 	}
-
 	focus = {
-		id = rpx_air2_training
-		icon = GFX_focus_generic_pilot_training
-		prerequisite = { focus = rpx_air2_ground_coord2 }
-		x = 0
-		y = 1
-		relative_position_id = rpx_air2_ground_coord2
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_aviation
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_air2_training_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_air2_base_expansion
+		id = rpx_air2_maintenance_service
+		x = -28
+		y = 2
+		cost = 5
 		icon = GFX_focus_generic_air_bases
-		prerequisite = { focus = rpx_air2_air_force_command }
-		x = 5
-		y = 1
-		relative_position_id = rpx_air2_air_force_command
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				has_war = yes
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
 			}
 		}
-		completion_reward = {
-			rpx_air2_base_expansion_reward = yes
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
 		}
+		completion_reward = {
+			rpx_air2_maintenance_service_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
 	}
-
 	focus = {
-		id = rpx_air2_field_airfields
-		icon = GFX_goal_generic_build_airforce
-		prerequisite = { focus = rpx_air2_base_expansion }
+		id = rpx_air2_accident_prevention
 		x = 0
 		y = 1
-		relative_position_id = rpx_air2_base_expansion
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_field_airfields_reward = yes
+			rpx_air2_accident_prevention_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_maintenance_service }
+		relative_position_id = rpx_air2_maintenance_service
 	}
-
 	focus = {
-		id = rpx_air2_maintenance
-		icon = GFX_focus_generic_aircraft_production
-		prerequisite = { focus = rpx_air2_field_airfields }
+		id = rpx_air2_ground_crews
 		x = 0
 		y = 1
-		relative_position_id = rpx_air2_field_airfields
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_maintenance_reward = yes
+			rpx_air2_ground_crews_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_accident_prevention }
+		relative_position_id = rpx_air2_accident_prevention
 	}
-
 	focus = {
-		id = rpx_air2_fuel
-		icon = GFX_focus_generic_stockpile_fuel
-		prerequisite = { focus = rpx_air2_maintenance }
+		id = rpx_air2_deployment_workshops
 		x = 0
 		y = 1
-		relative_position_id = rpx_air2_maintenance
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_deployment_workshops_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_ground_crews }
+		relative_position_id = rpx_air2_ground_crews
+	}
+	focus = {
+		id = rpx_air2_fuel_service
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_fuel_service_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_deployment_workshops }
+		relative_position_id = rpx_air2_deployment_workshops
+	}
+	focus = {
+		id = rpx_air2_weather_service
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_weather_service_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_fuel_service }
+		relative_position_id = rpx_air2_fuel_service
+	}
+	focus = {
+		id = rpx_air2_night_navigation
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_night_navigation_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_weather_service }
+		relative_position_id = rpx_air2_weather_service
+	}
+	focus = {
+		id = rpx_air2_service_network
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_service_network_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_night_navigation }
+		relative_position_id = rpx_air2_night_navigation
+	}
+	focus = {
+		id = rpx_air2_training_establishment
+		x = -21
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_training_establishment_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_instructor_schools
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_instructor_schools_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_training_establishment }
+		relative_position_id = rpx_air2_training_establishment
+	}
+	focus = {
+		id = rpx_air2_replacement_crews
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_replacement_crews_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_instructor_schools }
+		relative_position_id = rpx_air2_instructor_schools
+	}
+	focus = {
+		id = rpx_air2_operational_conversion
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_operational_conversion_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_instructor_schools }
+		relative_position_id = rpx_air2_instructor_schools
+	}
+	focus = {
+		id = rpx_air2_experience_retention
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_experience_retention_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_replacement_crews }
+		prerequisite = { focus = rpx_air2_operational_conversion }
+		relative_position_id = rpx_air2_instructor_schools
+	}
+	focus = {
+		id = rpx_air2_service_training
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_service_training_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_experience_retention }
+		relative_position_id = rpx_air2_experience_retention
+	}
+	focus = {
+		id = rpx_air2_warning_posts
+		x = -16
+		y = 3
+		cost = 5
+		icon = GFX_focus_generic_air_defense
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
 			modifier = {
-				factor = 2
-				num_of_military_factories > 20
+				factor = 1.5
+				has_war = yes
 			}
 			modifier = {
-				factor = 2
-				has_war = yes
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
 			}
 		}
 		completion_reward = {
-			rpx_air2_fuel_reward = yes
+			rpx_air2_warning_posts_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
 	}
-
 	focus = {
-		id = rpx_air2_veteran_wings
+		id = rpx_air2_interceptor_control
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_air_defense
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_interceptor_control_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_warning_posts }
+		relative_position_id = rpx_air2_warning_posts
+	}
+	focus = {
+		id = rpx_air2_interceptor_response
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_air_defense
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_interceptor_response_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_interceptor_control }
+		relative_position_id = rpx_air2_interceptor_control
+	}
+	focus = {
+		id = rpx_air2_defense_network
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_air_defense
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_defense_network_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_interceptor_response }
+		relative_position_id = rpx_air2_interceptor_response
+	}
+	focus = {
+		id = rpx_air2_transport_office
+		x = -11
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = air_transport
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_transport_office_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_loading_procedures
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = air_transport
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_loading_procedures_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_transport_office }
+		relative_position_id = rpx_air2_transport_office
+	}
+	focus = {
+		id = rpx_air2_air_supply
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = air_transport
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_air_supply_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_loading_procedures }
+		relative_position_id = rpx_air2_loading_procedures
+	}
+	focus = {
+		id = rpx_air2_airborne_liaison
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = air_transport
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_airborne_liaison_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_air_supply }
+		relative_position_id = rpx_air2_air_supply
+	}
+	focus = {
+		id = rpx_air2_reconnaissance_office
+		x = -8
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = scout_plane
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_reconnaissance_office_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_photo_interpretation
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = scout_plane
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_photo_interpretation_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_reconnaissance_office }
+		relative_position_id = rpx_air2_reconnaissance_office
+	}
+	focus = {
+		id = rpx_air2_target_reports
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = scout_plane
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_target_reports_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_photo_interpretation }
+		relative_position_id = rpx_air2_photo_interpretation
+	}
+	focus = {
+		id = rpx_air2_reconnaissance_groups
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = scout_plane
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_reconnaissance_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_target_reports }
+		relative_position_id = rpx_air2_target_reports
+	}
+	focus = {
+		id = rpx_air2_fighter_trials
+		x = -5
+		y = 3
+		cost = 5
 		icon = GFX_goal_generic_air_fighter
-		prerequisite = { focus = rpx_air2_air_force_command }
-		x = 9
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_fighter_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_fighter_weapons
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_fighter
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_fighter_weapons_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_fighter_trials }
+		relative_position_id = rpx_air2_fighter_trials
+	}
+	focus = {
+		id = rpx_air2_fighter_maneuvers
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_fighter
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_fighter_maneuvers_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_fighter_weapons }
+		relative_position_id = rpx_air2_fighter_weapons
+	}
+	focus = {
+		id = rpx_air2_superiority_groups
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_fighter
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_superiority_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_fighter_maneuvers }
+		relative_position_id = rpx_air2_fighter_maneuvers
+	}
+	focus = {
+		id = rpx_air2_support_trials
+		x = -2
+		y = 3
+		cost = 5
+		icon = GFX_focus_generic_armored_air_support
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = cas
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_support_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_support_weapons
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_armored_air_support
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = cas
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_support_weapons_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_support_trials }
+		relative_position_id = rpx_air2_support_trials
+	}
+	focus = {
+		id = rpx_air2_ground_liaison
+		x = 0
 		y = 1
-		relative_position_id = rpx_air2_air_force_command
+		cost = 5
+		icon = GFX_focus_generic_armored_air_support
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = cas
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_ground_liaison_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_support_weapons }
+		relative_position_id = rpx_air2_support_weapons
+	}
+	focus = {
+		id = rpx_air2_support_targeting
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_armored_air_support
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = cas
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_support_targeting_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_ground_liaison }
+		relative_position_id = rpx_air2_ground_liaison
+	}
+	focus = {
+		id = rpx_air2_support_groups
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_armored_air_support
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = cas
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_support_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_support_targeting }
+		relative_position_id = rpx_air2_support_targeting
+	}
+	focus = {
+		id = rpx_air2_escort_planning
+		x = 3
+		y = 3
+		cost = 5
+		icon = GFX_focus_generic_long_range_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = heavy_fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_escort_planning_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_escort_navigation
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_long_range_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = heavy_fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_escort_navigation_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_escort_planning }
+		relative_position_id = rpx_air2_escort_planning
+	}
+	focus = {
+		id = rpx_air2_escort_rendezvous
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_long_range_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = heavy_fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_escort_rendezvous_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_escort_navigation }
+		relative_position_id = rpx_air2_escort_navigation
+	}
+	focus = {
+		id = rpx_air2_escort_groups
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_long_range_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = heavy_fighter
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_escort_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_escort_rendezvous }
+		relative_position_id = rpx_air2_escort_rendezvous
+	}
+	focus = {
+		id = rpx_air2_multirole_trials
+		x = 8
+		y = 3
+		cost = 5
+		icon = GFX_focus_generic_multi_role_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = tactical_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_multirole_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_interdiction_navigation
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_multi_role_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = tactical_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_interdiction_navigation_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_multirole_trials }
+		relative_position_id = rpx_air2_multirole_trials
+	}
+	focus = {
+		id = rpx_air2_interdiction_targets
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_multi_role_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = tactical_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_interdiction_targets_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_interdiction_navigation }
+		relative_position_id = rpx_air2_interdiction_navigation
+	}
+	focus = {
+		id = rpx_air2_tactical_groups
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_multi_role_aircraft
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 14
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = tactical_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_tactical_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_interdiction_targets }
+		relative_position_id = rpx_air2_interdiction_targets
+	}
+	focus = {
+		id = rpx_air2_bomber_trials
+		x = 11
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = strategic_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_bomber_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_bomber_navigation
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = strategic_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_bomber_navigation_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_bomber_trials }
+		relative_position_id = rpx_air2_bomber_trials
+	}
+	focus = {
+		id = rpx_air2_bombing_equipment
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = strategic_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_bombing_equipment_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_bomber_navigation }
+		relative_position_id = rpx_air2_bomber_navigation
+	}
+	focus = {
+		id = rpx_air2_bombing_assessment
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = strategic_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_bombing_assessment_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_bombing_equipment }
+		relative_position_id = rpx_air2_bombing_equipment
+	}
+	focus = {
+		id = rpx_air2_bomber_groups
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 14
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = strategic_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_bomber_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_bombing_assessment }
+		relative_position_id = rpx_air2_bombing_assessment
+	}
+	focus = {
+		id = rpx_air2_maritime_patrol
+		x = 16
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_naval_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = naval_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_maritime_patrol_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_maritime_contacts
+		x = 0
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_naval_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = naval_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_maritime_contacts_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_maritime_patrol }
+		relative_position_id = rpx_air2_maritime_patrol
+	}
+	focus = {
+		id = rpx_air2_maritime_groups
+		x = 0
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_naval_bomber
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_deployed_air_force_size = {
+					size > 49
+					type = naval_bomber
+				}
+			}
+		}
+		completion_reward = {
+			rpx_air2_maritime_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_maritime_contacts }
+		relative_position_id = rpx_air2_maritime_contacts
+	}
+	focus = {
+		id = rpx_air2_embarked_trials
+		x = 19
+		y = 3
+		cost = 5
+		icon = GFX_focus_generic_air_carrier
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_embarked_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_deck_training
+		x = 0
+		y = 3
+		cost = 5
+		icon = GFX_focus_generic_air_carrier
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_deck_training_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_embarked_trials }
+		relative_position_id = rpx_air2_embarked_trials
+	}
+	focus = {
+		id = rpx_air2_carrier_cooperation
+		x = 0
+		y = 3
+		cost = 5
+		icon = GFX_focus_generic_air_carrier
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				is_coastal = yes
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_carrier_cooperation_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_deck_training }
+		relative_position_id = rpx_air2_deck_training
+	}
+	focus = {
+		id = rpx_air2_air_staff
+		x = 22
+		y = 3
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_air_staff_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_reporting_network
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_reporting_network_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_air_staff }
+		relative_position_id = rpx_air2_air_staff
+	}
+	focus = {
+		id = rpx_air2_mission_planning
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_mission_planning_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_reporting_network }
+		relative_position_id = rpx_air2_reporting_network
+	}
+	focus = {
+		id = rpx_air2_joint_air_planning
+		x = 2
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_joint_air_planning_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_reporting_network }
+		relative_position_id = rpx_air2_reporting_network
+	}
+	focus = {
+		id = rpx_air2_command_network
+		x = 0
+		y = 4
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_command_network_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_mission_planning }
+		prerequisite = { focus = rpx_air2_joint_air_planning }
+		relative_position_id = rpx_air2_reporting_network
+	}
+	focus = {
+		id = rpx_air2_battlefield_primacy_0
+		x = 2
+		y = 1
 		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 29
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_aviation
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_fighter
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_veteran_wings_reward = yes
+			rpx_air2_battlefield_primacy_0_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_ground_liaison }
+		mutually_exclusive = { focus = rpx_air2_strategic_primacy_0 }
+		relative_position_id = rpx_air2_ground_liaison
 	}
-
 	focus = {
-		id = rpx_air2_ace_training
-		icon = GFX_focus_generic_pilot_training
-		prerequisite = { focus = rpx_air2_veteran_wings }
+		id = rpx_air2_battlefield_primacy_1
 		x = 0
 		y = 1
-		relative_position_id = rpx_air2_veteran_wings
-		cost = 12
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		cost = 10
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 29
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_aviation
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_ace_training_reward = yes
+			rpx_air2_battlefield_primacy_1_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_battlefield_primacy_0 }
+		relative_position_id = rpx_air2_battlefield_primacy_0
 	}
-
 	focus = {
-		id = rpx_air2_master_pilots
-		icon = GFX_goal_generic_air_fighter2
-		prerequisite = { focus = rpx_air2_ace_training }
+		id = rpx_air2_battlefield_primacy_2
 		x = 0
 		y = 1
-		relative_position_id = rpx_air2_ace_training
-		cost = 14
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		cost = 10
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 29
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				num_of_military_factories > 20
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_aviation
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_master_pilots_reward = yes
+			rpx_air2_battlefield_primacy_2_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_battlefield_primacy_1 }
+		relative_position_id = rpx_air2_battlefield_primacy_1
 	}
-
 	focus = {
-		id = rpx_air2_supreme_air_power
-		icon = GFX_goal_generic_air_fighter2
-		prerequisite = { focus = rpx_air2_fuel }
-		prerequisite = { focus = rpx_air2_training }
-		prerequisite = { focus = rpx_air2_master_pilots }
-		x = 5
-		y = 5
-		relative_position_id = rpx_air2_doctrine_research
-		cost = 18
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
-		available_if_capitulated = yes
+		id = rpx_air2_strategic_primacy_0
+		x = 2
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 29
+		}
+		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_close_air_support
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_tactical_air_force
-			}
-			modifier = {
-				factor = 2
-				has_idea = rpx_char_air_aviation
-			}
-			modifier = {
-				factor = 2
-				has_war = yes
-			}
 		}
 		completion_reward = {
-			rpx_air2_supreme_air_power_reward = yes
+			rpx_air2_strategic_primacy_0_reward = yes
 		}
+		prerequisite = { focus = rpx_air2_bombing_equipment }
+		mutually_exclusive = { focus = rpx_air2_battlefield_primacy_0 }
+		relative_position_id = rpx_air2_bombing_equipment
 	}
-
+	focus = {
+		id = rpx_air2_strategic_primacy_1
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 29
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_strategic_primacy_1_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_strategic_primacy_0 }
+		relative_position_id = rpx_air2_strategic_primacy_0
+	}
+	focus = {
+		id = rpx_air2_strategic_primacy_2
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			num_of_military_factories > 29
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_strategic_primacy_2_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_strategic_primacy_1 }
+		relative_position_id = rpx_air2_strategic_primacy_1
+	}
+	focus = {
+		id = rpx_air2_response_investment
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_response_investment_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_interceptor_response }
+		mutually_exclusive = { focus = rpx_air2_escort_investment }
+		relative_position_id = rpx_air2_interceptor_response
+	}
+	focus = {
+		id = rpx_air2_escort_investment
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_escort_investment_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_escort_rendezvous }
+		mutually_exclusive = { focus = rpx_air2_response_investment }
+		relative_position_id = rpx_air2_escort_rendezvous
+	}
+	focus = {
+		id = rpx_air2_forward_support
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_forward_support_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_deployment_workshops }
+		mutually_exclusive = { focus = rpx_air2_established_support }
+		relative_position_id = rpx_air2_deployment_workshops
+	}
+	focus = {
+		id = rpx_air2_established_support
+		x = 4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_established_support_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_deployment_workshops }
+		mutually_exclusive = { focus = rpx_air2_forward_support }
+		relative_position_id = rpx_air2_deployment_workshops
+	}
+	focus = {
+		id = rpx_air2_establishment_0
+		x = 27
+		y = 2
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				OR = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					free_building_slots = {
+						building = air_base
+						size > 0
+					}
+				}
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_establishment_0_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_service_framework }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_establishment_1
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				OR = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					free_building_slots = {
+						building = air_base
+						size > 0
+					}
+				}
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_establishment_1_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_establishment_0 }
+		relative_position_id = rpx_air2_establishment_0
+	}
+	focus = {
+		id = rpx_air2_establishment_2
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				OR = {
+					free_building_slots = {
+						building = air_base
+						size > 0
+					}
+				}
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_establishment_2_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_establishment_1 }
+		relative_position_id = rpx_air2_establishment_1
+	}
+	focus = {
+		id = rpx_air2_establishment_3
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_air_bases
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				OR = {
+					free_building_slots = {
+						building = air_base
+						size > 0
+					}
+				}
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_establishment_3_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_establishment_2 }
+		relative_position_id = rpx_air2_establishment_2
+	}
+	focus = {
+		id = rpx_air2_radar_0
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_radar
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			OR = {
+				has_tech = radio_detection
+				has_tech = cavity_magnatron
+				has_tech = centimetric_radar
+				has_tech = phased_array
+				has_tech = monopulse_radar
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				OR = {
+					AND = {
+						ROOT = {
+							has_tech = radio_detection
+						}
+						radar_station < 1
+					}
+					AND = {
+						ROOT = {
+							has_tech = cavity_magnatron
+						}
+						radar_station < 2
+					}
+					AND = {
+						ROOT = {
+							has_tech = centimetric_radar
+						}
+						radar_station < 4
+					}
+					AND = {
+						ROOT = {
+							has_tech = phased_array
+						}
+						radar_station < 5
+					}
+					AND = {
+						ROOT = {
+							has_tech = monopulse_radar
+						}
+						radar_station < 6
+					}
+				}
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_radar_0_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_reporting_network }
+		relative_position_id = rpx_air2_reporting_network
+	}
+	focus = {
+		id = rpx_air2_radar_1
+		x = 0
+		y = 2
+		cost = 5
+		icon = GFX_goal_generic_radar
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+			OR = {
+				has_tech = radio_detection
+				has_tech = cavity_magnatron
+				has_tech = centimetric_radar
+				has_tech = phased_array
+				has_tech = monopulse_radar
+			}
+			any_owned_state = {
+				is_controlled_by = ROOT
+				OR = {
+					AND = {
+						ROOT = {
+							has_tech = radio_detection
+						}
+						radar_station < 1
+					}
+					AND = {
+						ROOT = {
+							has_tech = cavity_magnatron
+						}
+						radar_station < 2
+					}
+					AND = {
+						ROOT = {
+							has_tech = centimetric_radar
+						}
+						radar_station < 4
+					}
+					AND = {
+						ROOT = {
+							has_tech = phased_array
+						}
+						radar_station < 5
+					}
+					AND = {
+						ROOT = {
+							has_tech = monopulse_radar
+						}
+						radar_station < 6
+					}
+				}
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_radar_1_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_radar_0 }
+		relative_position_id = rpx_air2_radar_0
+	}
+	focus = {
+		id = rpx_air2_local_readiness
+		x = -12
+		y = 10
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_local_readiness_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_escort_groups }
+		prerequisite = { focus = rpx_air2_service_training }
+		prerequisite = { focus = rpx_air2_service_network }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_operational_coordination
+		x = 3
+		y = 11
+		cost = 5
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_operational_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_escort_groups focus = rpx_air2_support_groups focus = rpx_air2_tactical_groups focus = rpx_air2_bomber_groups focus = rpx_air2_maritime_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_command_network }
+		prerequisite = { focus = rpx_air2_reconnaissance_groups }
+		relative_position_id = rpx_air2_service_framework
+	}
+	focus = {
+		id = rpx_air2_professional_service
+		x = 0
+		y = 12
+		cost = 10
+		icon = GFX_goal_generic_air_doctrine
+		search_filters = { FOCUS_FILTER_AIRFORCE }
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_air2_professional_service_reward = yes
+		}
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_escort_groups focus = rpx_air2_support_groups focus = rpx_air2_tactical_groups focus = rpx_air2_bomber_groups focus = rpx_air2_maritime_groups }
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_escort_groups focus = rpx_air2_support_groups focus = rpx_air2_tactical_groups focus = rpx_air2_bomber_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_escort_groups focus = rpx_air2_support_groups focus = rpx_air2_tactical_groups focus = rpx_air2_maritime_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_escort_groups focus = rpx_air2_support_groups focus = rpx_air2_bomber_groups focus = rpx_air2_maritime_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_escort_groups focus = rpx_air2_tactical_groups focus = rpx_air2_bomber_groups focus = rpx_air2_maritime_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_defense_network focus = rpx_air2_support_groups focus = rpx_air2_tactical_groups focus = rpx_air2_bomber_groups focus = rpx_air2_maritime_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_superiority_groups focus = rpx_air2_escort_groups focus = rpx_air2_support_groups focus = rpx_air2_tactical_groups focus = rpx_air2_bomber_groups focus = rpx_air2_maritime_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_defense_network focus = rpx_air2_escort_groups focus = rpx_air2_support_groups focus = rpx_air2_tactical_groups focus = rpx_air2_bomber_groups focus = rpx_air2_maritime_groups focus = rpx_air2_airborne_liaison }
+		prerequisite = { focus = rpx_air2_local_readiness }
+		prerequisite = { focus = rpx_air2_operational_coordination }
+		relative_position_id = rpx_air2_service_framework
+	}
 }

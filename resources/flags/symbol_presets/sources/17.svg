@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Grain stalk</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="26,14 26,46"/>
+<polygon fill="white" points="26,2 22,9 26,16 30,9"/>
+<polygon fill="white" points="14.638,15.5 17.75,22.681 25.362,24.5 22.25,17.319"/>
+<polygon fill="white" points="37.362,15.5 29.75,17.319 26.638,24.5 34.25,22.681"/>
+<polygon fill="white" points="14.638,25.5 17.75,32.681 25.362,34.5 22.25,27.319"/>
+<polygon fill="white" points="37.362,25.5 29.75,27.319 26.638,34.5 34.25,32.681"/>
+<polygon fill="white" points="14.638,35.5 17.75,42.681 25.362,44.5 22.25,37.319"/>
+<polygon fill="white" points="37.362,35.5 29.75,37.319 26.638,44.5 34.25,42.681"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

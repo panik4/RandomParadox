@@ -1,0 +1,9 @@
+rpx_story_power = {
+	exists = yes
+	is_subject = no
+	has_capitulated = no
+	OR = {
+		is_major = yes
+		is_faction_leader = yes
+	}
+}

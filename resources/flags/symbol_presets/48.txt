@@ -1,0 +1,2 @@
+# Nested medallion;original procedural geometry, see sources/48.svg
+true;none,fascism,democratic,communism,neutrality;18;32;48;

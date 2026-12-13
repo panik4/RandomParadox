@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Mountain seal</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="26,5 44,15 44,37 26,47 8,37 8,15 26,5"/>
+<polygon fill="white" points="13,36 26,18 39,36"/>
+<polygon fill="black" points="22,30 26,24 30,30 26,28"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="26,8 26,12"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="12,17 16,20"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="40,17 36,20"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

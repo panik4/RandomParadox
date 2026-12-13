@@ -4,72 +4,129 @@
 rpx_grant_random_airforce_spirit = {
 	random_list = {
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = early_fighter
-						has_tech = fighter1
-						has_tech = CAS1
-						has_tech = tactical_bomber1
+						OR = {
+							has_tech = early_fighter
+							has_tech = fighter1
+							has_tech = CAS1
+							has_tech = tactical_bomber1
+						}
+						has_tech = iw_small_airframe
+						has_tech = basic_small_airframe
+						has_tech = improved_small_airframe
+						has_tech = advanced_small_airframe
+						has_tech = iw_medium_airframe
+						has_tech = basic_medium_airframe
+						has_tech = improved_medium_airframe
+						has_tech = advanced_medium_airframe
+						has_tech = iw_large_airframe
+						has_tech = basic_large_airframe
+						has_tech = improved_large_airframe
+						has_tech = advanced_large_airframe
 					}
 					NOT = {
 						has_idea = rpx_char_air_aviation
 					}
 				}
-				add_ideas = rpx_char_air_aviation
 			}
+			add_ideas = rpx_char_air_aviation
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = early_fighter
-						has_tech = fighter1
-						has_tech = heavy_fighter1
+						OR = {
+							has_tech = early_fighter
+							has_tech = fighter1
+							has_tech = heavy_fighter1
+						}
+						has_tech = iw_small_airframe
+						has_tech = basic_small_airframe
+						has_tech = improved_small_airframe
+						has_tech = advanced_small_airframe
 					}
 					NOT = {
 						has_idea = rpx_char_air_fighter
 					}
 				}
-				add_ideas = rpx_char_air_fighter
 			}
+			add_ideas = rpx_char_air_fighter
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = CAS1
-						has_tech = CAS2
-						has_tech = cv_CAS1
+						OR = {
+							has_tech = CAS1
+							has_tech = CAS2
+							has_tech = cv_CAS1
+						}
+						has_tech = iw_small_airframe
+						has_tech = basic_small_airframe
+						has_tech = improved_small_airframe
+						has_tech = advanced_small_airframe
 					}
 					NOT = {
 						has_idea = rpx_char_air_close_air_support
 					}
 				}
-				add_ideas = rpx_char_air_close_air_support
 			}
+			add_ideas = rpx_char_air_close_air_support
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = tactical_bomber1
-						has_tech = tactical_bomber2
-						has_tech = strategic_bomber1
+						OR = {
+							has_tech = tactical_bomber1
+							has_tech = tactical_bomber2
+							has_tech = strategic_bomber1
+						}
+						has_tech = iw_medium_airframe
+						has_tech = basic_medium_airframe
+						has_tech = improved_medium_airframe
+						has_tech = advanced_medium_airframe
 					}
 					NOT = {
 						has_idea = rpx_char_air_tactical_air_force
 					}
 				}
-				add_ideas = rpx_char_air_tactical_air_force
 			}
+			add_ideas = rpx_char_air_tactical_air_force
 		}
 		100 = {
-			if = {
-				limit = {
-					has_navy_size = {
-						unit = carrier
-						size > 0
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+						OR = {
+							has_navy_size = {
+								unit = carrier
+								size > 0
+							}
+							OR = {
+								has_tech = iw_small_airframe
+								has_tech = basic_small_airframe
+								has_tech = iw_medium_airframe
+								has_tech = basic_medium_airframe
+								has_tech = iw_large_airframe
+								has_tech = basic_large_airframe
+							}
+						}
+						has_tech = iw_small_airframe
+						has_tech = basic_small_airframe
+						has_tech = improved_small_airframe
+						has_tech = advanced_small_airframe
+						has_tech = iw_medium_airframe
+						has_tech = basic_medium_airframe
+						has_tech = improved_medium_airframe
+						has_tech = advanced_medium_airframe
 					}
 					OR = {
 						has_tech = naval_bomber1
@@ -80,51 +137,113 @@ rpx_grant_random_airforce_spirit = {
 						has_idea = rpx_char_air_naval_aviation
 					}
 				}
-				add_ideas = rpx_char_air_naval_aviation
 			}
+			add_ideas = rpx_char_air_naval_aviation
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = antiair1
-						has_tech = antiair2
-						has_tech = heavy_fighter1
+						OR = {
+							has_tech = antiair1
+							has_tech = antiair2
+							has_tech = heavy_fighter1
+						}
+						has_tech = iw_small_airframe
+						has_tech = basic_small_airframe
+						has_tech = improved_small_airframe
+						has_tech = advanced_small_airframe
 					}
 					NOT = {
 						has_idea = rpx_char_air_defense
 					}
 				}
-				add_ideas = rpx_char_air_defense
 			}
+			add_ideas = rpx_char_air_defense
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = early_fighter
-						has_tech = fighter1
+						OR = {
+							has_tech = early_fighter
+							has_tech = fighter1
+						}
+						has_tech = iw_small_airframe
+						has_tech = basic_small_airframe
+						has_tech = improved_small_airframe
+						has_tech = advanced_small_airframe
+						has_tech = iw_medium_airframe
+						has_tech = basic_medium_airframe
+						has_tech = improved_medium_airframe
+						has_tech = advanced_medium_airframe
+						has_tech = iw_large_airframe
+						has_tech = basic_large_airframe
+						has_tech = improved_large_airframe
+						has_tech = advanced_large_airframe
 					}
 					NOT = {
 						has_idea = rpx_char_air_independent_air_force
 					}
 				}
-				add_ideas = rpx_char_air_independent_air_force
 			}
+			add_ideas = rpx_char_air_independent_air_force
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = CAS1
-						has_tech = tactical_bomber1
+						OR = {
+							has_tech = CAS1
+							has_tech = tactical_bomber1
+						}
+						has_tech = iw_small_airframe
+						has_tech = basic_small_airframe
+						has_tech = improved_small_airframe
+						has_tech = advanced_small_airframe
+						has_tech = iw_medium_airframe
+						has_tech = basic_medium_airframe
+						has_tech = improved_medium_airframe
+						has_tech = advanced_medium_airframe
 					}
 					NOT = {
 						has_idea = rpx_char_air_army_air_corps
 					}
 				}
-				add_ideas = rpx_char_air_army_air_corps
 			}
+			add_ideas = rpx_char_air_army_air_corps
+		}
+		100 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+						OR = {
+							has_tech = tactical_bomber1
+							has_tech = tactical_bomber2
+							has_tech = tactical_bomber3
+							has_tech = strategic_bomber1
+							has_tech = strategic_bomber2
+							has_tech = strategic_bomber3
+						}
+						has_tech = iw_medium_airframe
+						has_tech = basic_medium_airframe
+						has_tech = improved_medium_airframe
+						has_tech = advanced_medium_airframe
+						has_tech = iw_large_airframe
+						has_tech = basic_large_airframe
+						has_tech = improved_large_airframe
+						has_tech = advanced_large_airframe
+					}
+					NOT = {
+						has_idea = rpx_char_air_strategic_bombing
+					}
+				}
+			}
+			add_ideas = rpx_char_air_strategic_bombing
 		}
 	}
 }

@@ -1,0 +1,24 @@
+rpx_fp1_package_1_ready = {
+	check_variable = {
+		rpx_fp1_package_1_pending > 0
+	}
+	check_variable = {
+		rpx_fp1_package_1_blocked = 0
+	}
+}
+rpx_fp1_package_2_ready = {
+	check_variable = {
+		rpx_fp1_package_2_pending > 0
+	}
+	check_variable = {
+		rpx_fp1_package_2_blocked = 0
+	}
+}
+rpx_fp1_package_3_ready = {
+	check_variable = {
+		rpx_fp1_package_3_pending > 0
+	}
+	check_variable = {
+		rpx_fp1_package_3_blocked = 0
+	}
+}

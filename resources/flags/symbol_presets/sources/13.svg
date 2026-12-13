@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Crescent and spark</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="23" cy="27" rx="19" ry="19" fill="white"/>
+<ellipse cx="30" cy="20" rx="17" ry="17" fill="black"/>
+<polygon fill="white" points="38,7 41,14 48,17 41,20 38,27 35,20 28,17 35,14"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

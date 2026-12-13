@@ -35,7 +35,7 @@ getNeighbourRelations(const std::shared_ptr<Fwg::Areas::Province> &prov,
 void generatePositions(
     Fwg::Terrain::TerrainData &terrainData,
     const std::vector<std::shared_ptr<Arda::ArdaProvince>> &ardaProvinces) {
-  const auto &altitudes = terrainData.altitudes;
+  const auto &altitudes = terrainData.elevationMeters;
   const auto &cfg = Fwg::Cfg::Values();
   for (auto &gameProv : ardaProvinces) {
     Fwg::Position position;

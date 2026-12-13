@@ -205,44 +205,60 @@
 					"tanFactor": 8.0
 				}
 			},
-			"seaLayers":{
-				"0" :
-				{
-					"noiseType" : 4,
-					"fractalType" : 1,
-					"landLayer" : false,
-					"seaLayer" : true,
-					"fractalFrequency" : 2.5,
-					"fractalOctaves" : 11,
-					"fractalGain" : 0.65,
-					"seed" : 0,
-					"edgeFadeWidth" : 10,
-					"edgeFadeHeight" : 0,
-					"weight" : 0.1,
-					"altitudeWeightStart" : 0.0,
-					"altitudeWeightEnd" : 0.0,
-					"maxHeight" : 50,
-					"minHeight" : 0,
-					"tanFactor": 4.0
+			"seaLayers": {
+				"0": {
+					"noiseType": 3,
+					"fractalType": 1,
+					"landLayer": false,
+					"seaLayer": true,
+					"fractalFrequency": 0.8,
+					"fractalOctaves": 6,
+					"fractalGain": 0.8,
+					"seed": 0,
+					"edgeFadeWidth": 0,
+					"edgeFadeHeight": 0,
+					"weight": 0.8,
+					"altitudeWeightStart": 0.0,
+					"altitudeWeightEnd": 0.0,
+					"maxHeight": 255,
+					"minHeight": 0,
+					"tanFactor": 0
 				},
-				"1" :
-				{
-					"noiseType" : 1,
-					"fractalType" : 2,
-					"landLayer" : false,
-					"seaLayer" : true,
-					"fractalFrequency" : 1,
-					"fractalOctaves" : 11,
-					"fractalGain" : 0.5,
-					"seed" : 0,
-					"edgeFadeWidth" : 0,
-					"edgeFadeHeight" : 0,
-					"weight" : 0.4,
-					"altitudeWeightStart" : 0.0,
-					"altitudeWeightEnd" : 0.0,
-					"maxHeight" : 10,
-					"minHeight" : 0,
-					"tanFactor": 4.0
+				"1": {
+					"noiseType": 0,
+					"fractalType": 2,
+					"landLayer": false,
+					"seaLayer": true,
+					"fractalFrequency": 0.9,
+					"fractalOctaves": 3,
+					"fractalGain": 0.5,
+					"seed": 0,
+					"edgeFadeWidth": 0,
+					"edgeFadeHeight": 0,
+					"weight": 0.85,
+					"altitudeWeightStart": 0.0,
+					"altitudeWeightEnd": 0.0,
+					"maxHeight": 255,
+					"minHeight": 0,
+					"tanFactor": 3
+				},
+				"2": {
+					"noiseType": 0,
+					"fractalType": 1,
+					"landLayer": false,
+					"seaLayer": true,
+					"fractalFrequency": 1,
+					"fractalOctaves": 1,
+					"fractalGain": 0.5,
+					"seed": 0,
+					"edgeFadeWidth": 0,
+					"edgeFadeHeight": 0,
+					"weight": 1.0,
+					"altitudeWeightStart": 0.0,
+					"altitudeWeightEnd": 0.0,
+					"maxHeight": 255,
+					"minHeight": 0,
+					"tanFactor": 0
 				}
 			}
 		}

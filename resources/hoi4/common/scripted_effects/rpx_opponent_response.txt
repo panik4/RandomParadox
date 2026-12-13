@@ -1,0 +1,2834 @@
+rpx_observe_opponent_forces = {
+	hidden_effect = {
+		set_variable = {
+			rpx_ai_observed_land_capacity = deployed_army_manpower_k
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_infantry_equipment = num_equipment_in_armies@infantry_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_support_equipment = num_equipment_in_armies@support_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_motorized_equipment = num_equipment_in_armies@motorized_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_mechanized_equipment = num_equipment_in_armies@mechanized_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_artillery_equipment = num_equipment_in_armies@artillery_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_rocket_artillery_equipment = num_equipment_in_armies@rocket_artillery_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_motorized_rocket_equipment = num_equipment_in_armies@motorized_rocket_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_anti_tank_equipment = num_equipment_in_armies@anti_tank_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_anti_air_equipment = num_equipment_in_armies@anti_air_equipment
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_light_tank_chassis = num_equipment_in_armies@light_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_light_tank_artillery_chassis = num_equipment_in_armies@light_tank_artillery_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_light_tank_destroyer_chassis = num_equipment_in_armies@light_tank_destroyer_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_light_tank_aa_chassis = num_equipment_in_armies@light_tank_aa_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_medium_tank_chassis = num_equipment_in_armies@medium_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_medium_tank_artillery_chassis = num_equipment_in_armies@medium_tank_artillery_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_medium_tank_destroyer_chassis = num_equipment_in_armies@medium_tank_destroyer_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_medium_tank_aa_chassis = num_equipment_in_armies@medium_tank_aa_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_heavy_tank_chassis = num_equipment_in_armies@heavy_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_heavy_tank_artillery_chassis = num_equipment_in_armies@heavy_tank_artillery_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_heavy_tank_destroyer_chassis = num_equipment_in_armies@heavy_tank_destroyer_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_equipment_heavy_tank_aa_chassis = num_equipment_in_armies@heavy_tank_aa_chassis
+		}
+		set_variable = {
+			rpx_ai_observed_aircraft_fighter = num_deployed_planes_with_type@fighter
+		}
+		set_variable = {
+			rpx_ai_observed_aircraft_heavy_fighter = num_deployed_planes_with_type@heavy_fighter
+		}
+		set_variable = {
+			rpx_ai_observed_aircraft_cas = num_deployed_planes_with_type@cas
+		}
+		set_variable = {
+			rpx_ai_observed_aircraft_tactical_bomber = num_deployed_planes_with_type@tactical_bomber
+		}
+		set_variable = {
+			rpx_ai_observed_aircraft_strategic_bomber = num_deployed_planes_with_type@strategic_bomber
+		}
+		set_variable = {
+			rpx_ai_observed_infantry_equipment_equivalents = 0
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_infantry_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 100
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_infantry_equipment_equivalents = rpx_response_unit
+		}
+		set_variable = {
+			rpx_ai_observed_infantry_density = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_land_capacity
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_infantry_density = rpx_ai_observed_infantry_equipment_equivalents
+			}
+			divide_variable = {
+				rpx_ai_observed_infantry_density = rpx_ai_observed_land_capacity
+			}
+		}
+		set_variable = {
+			rpx_ai_observed_infantry = rpx_ai_observed_infantry_density
+		}
+		subtract_from_variable = {
+			rpx_ai_observed_infantry = 0.5
+		}
+		divide_variable = {
+			rpx_ai_observed_infantry = 0.25
+		}
+		multiply_variable = {
+			rpx_ai_observed_infantry = 0.5
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_infantry_density
+					value = 0.75
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_infantry = rpx_ai_observed_infantry_density
+			}
+			subtract_from_variable = {
+				rpx_ai_observed_infantry = 0.75
+			}
+			divide_variable = {
+				rpx_ai_observed_infantry = 0.25
+			}
+			multiply_variable = {
+				rpx_ai_observed_infantry = 0.5
+			}
+			add_to_variable = {
+				rpx_ai_observed_infantry = 0.5
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_observed_infantry
+			min = 0
+			max = 1
+		}
+		clear_variable = rpx_ai_observed_infantry_equipped_battalions
+		clear_variable = rpx_ai_observed_infantry_share
+		set_variable = {
+			rpx_ai_observed_armor_equipment_equivalents = 0
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_light_tank_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 60
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_armor_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_medium_tank_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 50
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_armor_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_heavy_tank_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_armor_equipment_equivalents = rpx_response_unit
+		}
+		set_variable = {
+			rpx_ai_observed_armor_density = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_land_capacity
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_armor_density = rpx_ai_observed_armor_equipment_equivalents
+			}
+			divide_variable = {
+				rpx_ai_observed_armor_density = rpx_ai_observed_land_capacity
+			}
+		}
+		set_variable = {
+			rpx_ai_observed_armor = rpx_ai_observed_armor_density
+		}
+		subtract_from_variable = {
+			rpx_ai_observed_armor = 0.05
+		}
+		divide_variable = {
+			rpx_ai_observed_armor = 0.10
+		}
+		multiply_variable = {
+			rpx_ai_observed_armor = 0.5
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_armor_density
+					value = 0.15
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_armor = rpx_ai_observed_armor_density
+			}
+			subtract_from_variable = {
+				rpx_ai_observed_armor = 0.15
+			}
+			divide_variable = {
+				rpx_ai_observed_armor = 0.15
+			}
+			multiply_variable = {
+				rpx_ai_observed_armor = 0.5
+			}
+			add_to_variable = {
+				rpx_ai_observed_armor = 0.5
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_observed_armor
+			min = 0
+			max = 1
+		}
+		clear_variable = rpx_ai_observed_armor_equipped_battalions
+		clear_variable = rpx_ai_observed_armor_share
+		set_variable = {
+			rpx_ai_observed_artillery_equipment_equivalents = 0
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_artillery_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 24
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_artillery_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_rocket_artillery_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 24
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_artillery_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_motorized_rocket_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 16
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_artillery_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_light_tank_artillery_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_artillery_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_medium_tank_artillery_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_artillery_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_heavy_tank_artillery_chassis
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_artillery_equipment_equivalents = rpx_response_unit
+		}
+		set_variable = {
+			rpx_ai_observed_artillery_density = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_land_capacity
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_artillery_density = rpx_ai_observed_artillery_equipment_equivalents
+			}
+			divide_variable = {
+				rpx_ai_observed_artillery_density = rpx_ai_observed_land_capacity
+			}
+		}
+		set_variable = {
+			rpx_ai_observed_artillery = rpx_ai_observed_artillery_density
+		}
+		subtract_from_variable = {
+			rpx_ai_observed_artillery = 0.05
+		}
+		divide_variable = {
+			rpx_ai_observed_artillery = 0.10
+		}
+		multiply_variable = {
+			rpx_ai_observed_artillery = 0.5
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_artillery_density
+					value = 0.15
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_artillery = rpx_ai_observed_artillery_density
+			}
+			subtract_from_variable = {
+				rpx_ai_observed_artillery = 0.15
+			}
+			divide_variable = {
+				rpx_ai_observed_artillery = 0.15
+			}
+			multiply_variable = {
+				rpx_ai_observed_artillery = 0.5
+			}
+			add_to_variable = {
+				rpx_ai_observed_artillery = 0.5
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_observed_artillery
+			min = 0
+			max = 1
+		}
+		clear_variable = rpx_ai_observed_artillery_equipped_battalions
+		clear_variable = rpx_ai_observed_artillery_share
+		set_variable = {
+			rpx_ai_observed_mobile_equipment_equivalents = 0
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_mechanized_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 40
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 1
+		}
+		add_to_variable = {
+			rpx_ai_observed_mobile_equipment_equivalents = rpx_response_unit
+		}
+		set_temp_variable = {
+			rpx_response_unit = rpx_ai_observed_equipment_motorized_equipment
+		}
+		divide_temp_variable = {
+			rpx_response_unit = 35
+		}
+		multiply_temp_variable = {
+			rpx_response_unit = 0.25
+		}
+		add_to_variable = {
+			rpx_ai_observed_mobile_equipment_equivalents = rpx_response_unit
+		}
+		set_variable = {
+			rpx_ai_observed_mobile_density = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_land_capacity
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_mobile_density = rpx_ai_observed_mobile_equipment_equivalents
+			}
+			divide_variable = {
+				rpx_ai_observed_mobile_density = rpx_ai_observed_land_capacity
+			}
+		}
+		set_variable = {
+			rpx_ai_observed_mobile = rpx_ai_observed_mobile_density
+		}
+		subtract_from_variable = {
+			rpx_ai_observed_mobile = 0.05
+		}
+		divide_variable = {
+			rpx_ai_observed_mobile = 0.15
+		}
+		multiply_variable = {
+			rpx_ai_observed_mobile = 0.5
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_mobile_density
+					value = 0.2
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_mobile = rpx_ai_observed_mobile_density
+			}
+			subtract_from_variable = {
+				rpx_ai_observed_mobile = 0.2
+			}
+			divide_variable = {
+				rpx_ai_observed_mobile = 0.2
+			}
+			multiply_variable = {
+				rpx_ai_observed_mobile = 0.5
+			}
+			add_to_variable = {
+				rpx_ai_observed_mobile = 0.5
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_observed_mobile
+			min = 0
+			max = 1
+		}
+		clear_variable = rpx_ai_observed_mobile_equipped_battalions
+		clear_variable = rpx_ai_observed_mobile_share
+		clear_variable = rpx_ai_observed_line_battalions
+		set_variable = {
+			rpx_ai_observed_fighters_planes = 0
+		}
+		add_to_variable = {
+			rpx_ai_observed_fighters_planes = rpx_ai_observed_aircraft_fighter
+		}
+		add_to_variable = {
+			rpx_ai_observed_fighters_planes = rpx_ai_observed_aircraft_heavy_fighter
+		}
+		set_variable = {
+			rpx_ai_observed_strike_planes = 0
+		}
+		add_to_variable = {
+			rpx_ai_observed_strike_planes = rpx_ai_observed_aircraft_cas
+		}
+		add_to_variable = {
+			rpx_ai_observed_strike_planes = rpx_ai_observed_aircraft_tactical_bomber
+		}
+		add_to_variable = {
+			rpx_ai_observed_strike_planes = rpx_ai_observed_aircraft_strategic_bomber
+		}
+		set_variable = {
+			rpx_ai_observed_air_capacity = rpx_ai_observed_fighters_planes
+		}
+		add_to_variable = {
+			rpx_ai_observed_air_capacity = rpx_ai_observed_strike_planes
+		}
+		set_variable = {
+			rpx_ai_observed_fighters = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_air_capacity
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_fighters = rpx_ai_observed_fighters_planes
+			}
+			divide_variable = {
+				rpx_ai_observed_fighters = rpx_ai_observed_air_capacity
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_observed_fighters
+			min = 0
+			max = 1
+		}
+		set_variable = {
+			rpx_ai_observed_strike = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_observed_air_capacity
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_observed_strike = rpx_ai_observed_strike_planes
+			}
+			divide_variable = {
+				rpx_ai_observed_strike = rpx_ai_observed_air_capacity
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_observed_strike
+			min = 0
+			max = 1
+		}
+	}
+	rpx_calculate_equipped_strength = yes
+}
+rpx_assess_opponent_responses = {
+	hidden_effect = {
+		save_event_target_as = rpx_response_observer
+		set_temp_variable = {
+			rpx_response_preparation_land_weight = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_armor_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_infantry_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_artillery_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_mobile_sum = 0
+		}
+		set_temp_variable = {
+			rpx_response_preparation_air_weight = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_fighters_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_strike_sum = 0
+		}
+		set_temp_variable = {
+			rpx_response_war_land_weight = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_war_armor_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_war_infantry_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_war_artillery_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_war_mobile_sum = 0
+		}
+		set_temp_variable = {
+			rpx_response_war_air_weight = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_war_fighters_sum = 0
+		}
+		set_variable = {
+			rpx_ai_assessed_war_strike_sum = 0
+		}
+		for_each_loop = {
+			array = rpx_ai_threat_countries
+			set_temp_variable = {
+				rpx_response_hostility = rpx_ai_threat_hostility^v
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = {
+							var = rpx_response_hostility
+							value = 30
+							compare = greater_than_or_equals
+						}
+						has_war_with = var:v
+					}
+				}
+				set_temp_variable = {
+					rpx_response_relevance = 0.25
+				}
+				if = {
+					limit = {
+						has_variable = rpx_ai_threat_relevance^v
+					}
+					set_temp_variable = {
+						rpx_response_relevance = rpx_ai_threat_relevance^v
+					}
+				}
+				set_temp_variable = {
+					rpx_response_war = 0
+				}
+				if = {
+					limit = {
+						has_war_with = var:v
+					}
+					set_temp_variable = {
+						rpx_response_war = 1
+					}
+				}
+				var:v = {
+					set_temp_variable = {
+						rpx_response_land_capacity = rpx_ai_observed_land_capacity
+					}
+					set_temp_variable = {
+						rpx_response_profile_armor = rpx_ai_observed_armor
+					}
+					set_temp_variable = {
+						rpx_response_profile_infantry = rpx_ai_observed_infantry
+					}
+					set_temp_variable = {
+						rpx_response_profile_artillery = rpx_ai_observed_artillery
+					}
+					set_temp_variable = {
+						rpx_response_profile_mobile = rpx_ai_observed_mobile
+					}
+					set_temp_variable = {
+						rpx_response_air_capacity = rpx_ai_observed_air_capacity
+					}
+					set_temp_variable = {
+						rpx_response_profile_fighters = rpx_ai_observed_fighters
+					}
+					set_temp_variable = {
+						rpx_response_profile_strike = rpx_ai_observed_strike
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_response_war
+							value = 0
+							compare = equals
+						}
+						check_variable = {
+							var = rpx_response_hostility
+							value = 0
+							compare = greater_than
+						}
+					}
+					set_temp_variable = {
+						rpx_response_weight = rpx_response_land_capacity
+					}
+					multiply_temp_variable = {
+						rpx_response_weight = rpx_response_relevance
+					}
+					add_to_temp_variable = {
+						rpx_response_preparation_land_weight = rpx_response_weight
+					}
+					multiply_temp_variable = {
+						rpx_response_weight = rpx_response_hostility
+					}
+					divide_temp_variable = {
+						rpx_response_weight = 100
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_armor
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_preparation_armor_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_infantry
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_preparation_infantry_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_artillery
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_preparation_artillery_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_mobile
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_preparation_mobile_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_weight = rpx_response_air_capacity
+					}
+					multiply_temp_variable = {
+						rpx_response_weight = rpx_response_relevance
+					}
+					add_to_temp_variable = {
+						rpx_response_preparation_air_weight = rpx_response_weight
+					}
+					multiply_temp_variable = {
+						rpx_response_weight = rpx_response_hostility
+					}
+					divide_temp_variable = {
+						rpx_response_weight = 100
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_fighters
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_preparation_fighters_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_strike
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_preparation_strike_sum = rpx_response_term
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_response_war
+							value = 1
+							compare = equals
+						}
+					}
+					set_temp_variable = {
+						rpx_response_weight = rpx_response_land_capacity
+					}
+					multiply_temp_variable = {
+						rpx_response_weight = rpx_response_relevance
+					}
+					add_to_temp_variable = {
+						rpx_response_war_land_weight = rpx_response_weight
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_armor
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_war_armor_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_infantry
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_war_infantry_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_artillery
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_war_artillery_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_mobile
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_war_mobile_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_weight = rpx_response_air_capacity
+					}
+					multiply_temp_variable = {
+						rpx_response_weight = rpx_response_relevance
+					}
+					add_to_temp_variable = {
+						rpx_response_war_air_weight = rpx_response_weight
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_fighters
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_war_fighters_sum = rpx_response_term
+					}
+					set_temp_variable = {
+						rpx_response_term = rpx_response_profile_strike
+					}
+					multiply_temp_variable = {
+						rpx_response_term = rpx_response_weight
+					}
+					add_to_variable = {
+						rpx_ai_assessed_war_strike_sum = rpx_response_term
+					}
+				}
+			}
+		}
+		set_temp_variable = {
+			rpx_response_own_capacity = rpx_ai_observed_land_capacity
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_own_capacity
+					value = 10
+					compare = less_than
+				}
+			}
+			set_temp_variable = {
+				rpx_response_own_capacity = 10
+			}
+		}
+		set_temp_variable = {
+			rpx_response_significance = rpx_response_preparation_land_weight
+		}
+		divide_temp_variable = {
+			rpx_response_significance = rpx_response_own_capacity
+		}
+		clamp_temp_variable = {
+			var = rpx_response_significance
+			min = 0
+			max = 1
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_armor_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_armor_raw = rpx_ai_assessed_preparation_armor_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_preparation_armor_raw = rpx_response_preparation_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_preparation_armor_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_preparation_armor_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_preparation_armor_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_armor = rpx_ai_assessed_preparation_armor_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_armor_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_preparation_armor = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_preparation_armor = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_armor = 0
+			}
+			clear_variable = rpx_ai_assessed_preparation_armor_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_infantry_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_infantry_raw = rpx_ai_assessed_preparation_infantry_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_preparation_infantry_raw = rpx_response_preparation_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_preparation_infantry_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_preparation_infantry_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_preparation_infantry_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_infantry = rpx_ai_assessed_preparation_infantry_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_infantry_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_preparation_infantry = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_infantry_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_preparation_infantry = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_infantry = 0
+			}
+			clear_variable = rpx_ai_assessed_preparation_infantry_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_artillery_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_artillery_raw = rpx_ai_assessed_preparation_artillery_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_preparation_artillery_raw = rpx_response_preparation_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_preparation_artillery_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_preparation_artillery_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_preparation_artillery_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_artillery = rpx_ai_assessed_preparation_artillery_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_artillery_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_preparation_artillery = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_artillery_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_preparation_artillery = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_artillery = 0
+			}
+			clear_variable = rpx_ai_assessed_preparation_artillery_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_mobile_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_mobile_raw = rpx_ai_assessed_preparation_mobile_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_preparation_mobile_raw = rpx_response_preparation_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_preparation_mobile_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_preparation_mobile_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_preparation_mobile_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_mobile = rpx_ai_assessed_preparation_mobile_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_mobile_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_preparation_mobile = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_mobile_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_preparation_mobile = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_mobile = 0
+			}
+			clear_variable = rpx_ai_assessed_preparation_mobile_initialized
+		}
+		set_temp_variable = {
+			rpx_response_own_capacity = rpx_ai_observed_air_capacity
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_own_capacity
+					value = 100
+					compare = less_than
+				}
+			}
+			set_temp_variable = {
+				rpx_response_own_capacity = 100
+			}
+		}
+		set_temp_variable = {
+			rpx_response_significance = rpx_response_preparation_air_weight
+		}
+		divide_temp_variable = {
+			rpx_response_significance = rpx_response_own_capacity
+		}
+		clamp_temp_variable = {
+			var = rpx_response_significance
+			min = 0
+			max = 1
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_fighters_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_air_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_fighters_raw = rpx_ai_assessed_preparation_fighters_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_preparation_fighters_raw = rpx_response_preparation_air_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_preparation_fighters_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_preparation_fighters_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_preparation_fighters_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_fighters = rpx_ai_assessed_preparation_fighters_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_fighters_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_preparation_fighters = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_fighters_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_preparation_fighters = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_air_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_fighters = 0
+			}
+			clear_variable = rpx_ai_assessed_preparation_fighters_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_preparation_strike_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_air_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_strike_raw = rpx_ai_assessed_preparation_strike_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_preparation_strike_raw = rpx_response_preparation_air_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_preparation_strike_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_preparation_strike_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_preparation_strike_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_strike = rpx_ai_assessed_preparation_strike_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_strike_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_preparation_strike = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_strike_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_preparation_strike = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_preparation_air_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_preparation_strike = 0
+			}
+			clear_variable = rpx_ai_assessed_preparation_strike_initialized
+		}
+		set_variable = {
+			rpx_ai_response_preparation_air_ground_support = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_air_ground_support
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_air_ground_support = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_infantry
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_air_ground_support
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_air_ground_support = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_air_ground_support
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_air_ground_support = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_air_interception = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_strike
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_air_interception
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_air_interception = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_air_interdiction = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_air_interdiction
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_air_interdiction = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_air_interdiction
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_air_interdiction = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_air_superiority = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_fighters
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_air_superiority
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_air_superiority = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_anti_air = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_strike
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_anti_air
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_anti_air = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_anti_tank = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_anti_tank
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_anti_tank = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_mobile
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_anti_tank
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_anti_tank = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_artillery = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_infantry
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_artillery
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_artillery = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_heavy_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_heavy_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_heavy_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_heavy_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_heavy_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_light_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_light_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_light_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_light_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_light_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_maneuver = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_mobile
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_maneuver
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_maneuver = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_medium_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_medium_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_medium_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_medium_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_medium_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_self_propelled_artillery = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_infantry
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_self_propelled_artillery
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_self_propelled_artillery = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_preparation_tank_destroyers = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_preparation_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_preparation_tank_destroyers
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_preparation_tank_destroyers = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_own_capacity = rpx_ai_observed_land_capacity
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_own_capacity
+					value = 10
+					compare = less_than
+				}
+			}
+			set_temp_variable = {
+				rpx_response_own_capacity = 10
+			}
+		}
+		set_temp_variable = {
+			rpx_response_significance = rpx_response_war_land_weight
+		}
+		divide_temp_variable = {
+			rpx_response_significance = rpx_response_own_capacity
+		}
+		clamp_temp_variable = {
+			var = rpx_response_significance
+			min = 0
+			max = 1
+		}
+		set_variable = {
+			rpx_ai_assessed_war_armor_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_armor_raw = rpx_ai_assessed_war_armor_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_war_armor_raw = rpx_response_war_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_war_armor_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_war_armor_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_war_armor_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_armor = rpx_ai_assessed_war_armor_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_war_armor_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_war_armor = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_war_armor = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_armor = 0
+			}
+			clear_variable = rpx_ai_assessed_war_armor_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_war_infantry_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_infantry_raw = rpx_ai_assessed_war_infantry_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_war_infantry_raw = rpx_response_war_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_war_infantry_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_war_infantry_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_war_infantry_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_infantry = rpx_ai_assessed_war_infantry_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_war_infantry_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_war_infantry = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_infantry_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_war_infantry = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_infantry = 0
+			}
+			clear_variable = rpx_ai_assessed_war_infantry_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_war_artillery_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_artillery_raw = rpx_ai_assessed_war_artillery_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_war_artillery_raw = rpx_response_war_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_war_artillery_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_war_artillery_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_war_artillery_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_artillery = rpx_ai_assessed_war_artillery_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_war_artillery_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_war_artillery = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_artillery_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_war_artillery = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_artillery = 0
+			}
+			clear_variable = rpx_ai_assessed_war_artillery_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_war_mobile_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_mobile_raw = rpx_ai_assessed_war_mobile_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_war_mobile_raw = rpx_response_war_land_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_war_mobile_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_war_mobile_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_war_mobile_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_mobile = rpx_ai_assessed_war_mobile_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_war_mobile_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_war_mobile = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_mobile_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_war_mobile = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_land_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_mobile = 0
+			}
+			clear_variable = rpx_ai_assessed_war_mobile_initialized
+		}
+		set_temp_variable = {
+			rpx_response_own_capacity = rpx_ai_observed_air_capacity
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_own_capacity
+					value = 100
+					compare = less_than
+				}
+			}
+			set_temp_variable = {
+				rpx_response_own_capacity = 100
+			}
+		}
+		set_temp_variable = {
+			rpx_response_significance = rpx_response_war_air_weight
+		}
+		divide_temp_variable = {
+			rpx_response_significance = rpx_response_own_capacity
+		}
+		clamp_temp_variable = {
+			var = rpx_response_significance
+			min = 0
+			max = 1
+		}
+		set_variable = {
+			rpx_ai_assessed_war_fighters_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_air_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_fighters_raw = rpx_ai_assessed_war_fighters_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_war_fighters_raw = rpx_response_war_air_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_war_fighters_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_war_fighters_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_war_fighters_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_fighters = rpx_ai_assessed_war_fighters_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_war_fighters_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_war_fighters = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_fighters_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_war_fighters = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_air_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_fighters = 0
+			}
+			clear_variable = rpx_ai_assessed_war_fighters_initialized
+		}
+		set_variable = {
+			rpx_ai_assessed_war_strike_raw = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_air_weight
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_strike_raw = rpx_ai_assessed_war_strike_sum
+			}
+			divide_variable = {
+				rpx_ai_assessed_war_strike_raw = rpx_response_war_air_weight
+			}
+			multiply_variable = {
+				rpx_ai_assessed_war_strike_raw = rpx_response_significance
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_assessed_war_strike_raw
+			min = 0
+			max = 1
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_assessed_war_strike_initialized
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_strike = rpx_ai_assessed_war_strike_raw
+			}
+			set_variable = {
+				rpx_ai_assessed_war_strike_initialized = 1
+			}
+		}
+		multiply_variable = {
+			rpx_ai_assessed_war_strike = 0.5
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_strike_raw
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 0.5
+		}
+		add_to_variable = {
+			rpx_ai_assessed_war_strike = rpx_response_term
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_war_air_weight
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_assessed_war_strike = 0
+			}
+			clear_variable = rpx_ai_assessed_war_strike_initialized
+		}
+		set_variable = {
+			rpx_ai_response_war_air_ground_support = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 4
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_air_ground_support
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_air_ground_support = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_infantry
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_air_ground_support
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_air_ground_support = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_air_ground_support
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_air_ground_support = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_air_interception = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_strike
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 4
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_air_interception
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_air_interception = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_air_interdiction = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_air_interdiction
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_air_interdiction = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_air_interdiction
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_air_interdiction = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_air_superiority = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_fighters
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 4
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_air_superiority
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_air_superiority = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_anti_air = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_strike
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 4
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_anti_air
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_anti_air = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_anti_tank = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 4
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_anti_tank
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_anti_tank = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_mobile
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_anti_tank
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_anti_tank = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_artillery = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_infantry
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_artillery
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_artillery = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_heavy_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_heavy_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_heavy_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_heavy_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_heavy_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_light_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_light_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_light_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_light_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_light_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_maneuver = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_mobile
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_maneuver
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_maneuver = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_medium_armor = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_medium_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_medium_armor = rpx_response_term
+			}
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_artillery
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_medium_armor
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_medium_armor = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_self_propelled_artillery = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_infantry
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 1.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_self_propelled_artillery
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_self_propelled_artillery = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_war_tank_destroyers = 0
+		}
+		set_temp_variable = {
+			rpx_response_term = rpx_ai_assessed_war_armor
+		}
+		multiply_temp_variable = {
+			rpx_response_term = 2.0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_term
+					value = var:rpx_ai_response_war_tank_destroyers
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_response_war_tank_destroyers = rpx_response_term
+			}
+		}
+		set_variable = {
+			rpx_ai_response_combined_air_ground_support = rpx_ai_response_preparation_air_ground_support
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_air_ground_support = rpx_ai_response_war_air_ground_support
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_air_ground_support
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_air_interception = rpx_ai_response_preparation_air_interception
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_air_interception = rpx_ai_response_war_air_interception
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_air_interception
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_air_interdiction = rpx_ai_response_preparation_air_interdiction
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_air_interdiction = rpx_ai_response_war_air_interdiction
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_air_interdiction
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_air_superiority = rpx_ai_response_preparation_air_superiority
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_air_superiority = rpx_ai_response_war_air_superiority
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_air_superiority
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_anti_air = rpx_ai_response_preparation_anti_air
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_anti_air = rpx_ai_response_war_anti_air
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_anti_air
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_anti_tank = rpx_ai_response_preparation_anti_tank
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_anti_tank = rpx_ai_response_war_anti_tank
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_anti_tank
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_armor = rpx_ai_response_preparation_armor
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_armor = rpx_ai_response_war_armor
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_armor
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_artillery = rpx_ai_response_preparation_artillery
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_artillery = rpx_ai_response_war_artillery
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_artillery
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_heavy_armor = rpx_ai_response_preparation_heavy_armor
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_heavy_armor = rpx_ai_response_war_heavy_armor
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_heavy_armor
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_light_armor = rpx_ai_response_preparation_light_armor
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_light_armor = rpx_ai_response_war_light_armor
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_light_armor
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_maneuver = rpx_ai_response_preparation_maneuver
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_maneuver = rpx_ai_response_war_maneuver
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_maneuver
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_medium_armor = rpx_ai_response_preparation_medium_armor
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_medium_armor = rpx_ai_response_war_medium_armor
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_medium_armor
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_self_propelled_artillery = rpx_ai_response_preparation_self_propelled_artillery
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_self_propelled_artillery = rpx_ai_response_war_self_propelled_artillery
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_self_propelled_artillery
+			min = 0
+			max = 4
+		}
+		set_variable = {
+			rpx_ai_response_combined_tank_destroyers = rpx_ai_response_preparation_tank_destroyers
+		}
+		add_to_variable = {
+			rpx_ai_response_combined_tank_destroyers = rpx_ai_response_war_tank_destroyers
+		}
+		clamp_variable = {
+			var = rpx_ai_response_combined_tank_destroyers
+			min = 0
+			max = 4
+		}
+	}
+}
+rpx_refresh_opponent_all = {
+	hidden_effect = {
+		every_country = {
+			rpx_observe_opponent_forces = yes
+		}
+		every_country = {
+			rpx_refresh_threat_full = yes
+		}
+		every_country = {
+			rpx_assess_offensive_confidence = yes
+		}
+		every_country = {
+			rpx_assess_opponent_responses = yes
+		}
+		every_country = {
+			rpx_recalculate_army_policy = yes
+			rpx_recalculate_air_policy = yes
+		}
+	}
+}
+rpx_debug_opponent_response = {
+	log = "RPX RESPONSE [THIS.GetTag] land_capacity=[?rpx_ai_observed_land_capacity] air_capacity=[?rpx_ai_observed_air_capacity]"
+	log = "armor observed=[?rpx_ai_observed_armor] prep_raw=[?rpx_ai_assessed_preparation_armor_raw] prep_smooth=[?rpx_ai_assessed_preparation_armor] war_raw=[?rpx_ai_assessed_war_armor_raw] war_smooth=[?rpx_ai_assessed_war_armor]"
+	log = "infantry observed=[?rpx_ai_observed_infantry] prep_raw=[?rpx_ai_assessed_preparation_infantry_raw] prep_smooth=[?rpx_ai_assessed_preparation_infantry] war_raw=[?rpx_ai_assessed_war_infantry_raw] war_smooth=[?rpx_ai_assessed_war_infantry]"
+	log = "artillery observed=[?rpx_ai_observed_artillery] prep_raw=[?rpx_ai_assessed_preparation_artillery_raw] prep_smooth=[?rpx_ai_assessed_preparation_artillery] war_raw=[?rpx_ai_assessed_war_artillery_raw] war_smooth=[?rpx_ai_assessed_war_artillery]"
+	log = "mobile observed=[?rpx_ai_observed_mobile] prep_raw=[?rpx_ai_assessed_preparation_mobile_raw] prep_smooth=[?rpx_ai_assessed_preparation_mobile] war_raw=[?rpx_ai_assessed_war_mobile_raw] war_smooth=[?rpx_ai_assessed_war_mobile]"
+	log = "fighters observed=[?rpx_ai_observed_fighters] prep_raw=[?rpx_ai_assessed_preparation_fighters_raw] prep_smooth=[?rpx_ai_assessed_preparation_fighters] war_raw=[?rpx_ai_assessed_war_fighters_raw] war_smooth=[?rpx_ai_assessed_war_fighters]"
+	log = "strike observed=[?rpx_ai_observed_strike] prep_raw=[?rpx_ai_assessed_preparation_strike_raw] prep_smooth=[?rpx_ai_assessed_preparation_strike] war_raw=[?rpx_ai_assessed_war_strike_raw] war_smooth=[?rpx_ai_assessed_war_strike]"
+	log = "air_ground_support prep=[?rpx_ai_response_preparation_air_ground_support] war=[?rpx_ai_response_war_air_ground_support] combined=[?rpx_ai_response_combined_air_ground_support]"
+	log = "air_interception prep=[?rpx_ai_response_preparation_air_interception] war=[?rpx_ai_response_war_air_interception] combined=[?rpx_ai_response_combined_air_interception]"
+	log = "air_interdiction prep=[?rpx_ai_response_preparation_air_interdiction] war=[?rpx_ai_response_war_air_interdiction] combined=[?rpx_ai_response_combined_air_interdiction]"
+	log = "air_superiority prep=[?rpx_ai_response_preparation_air_superiority] war=[?rpx_ai_response_war_air_superiority] combined=[?rpx_ai_response_combined_air_superiority]"
+	log = "anti_air prep=[?rpx_ai_response_preparation_anti_air] war=[?rpx_ai_response_war_anti_air] combined=[?rpx_ai_response_combined_anti_air]"
+	log = "anti_tank prep=[?rpx_ai_response_preparation_anti_tank] war=[?rpx_ai_response_war_anti_tank] combined=[?rpx_ai_response_combined_anti_tank]"
+	log = "armor prep=[?rpx_ai_response_preparation_armor] war=[?rpx_ai_response_war_armor] combined=[?rpx_ai_response_combined_armor]"
+	log = "artillery prep=[?rpx_ai_response_preparation_artillery] war=[?rpx_ai_response_war_artillery] combined=[?rpx_ai_response_combined_artillery]"
+	log = "heavy_armor prep=[?rpx_ai_response_preparation_heavy_armor] war=[?rpx_ai_response_war_heavy_armor] combined=[?rpx_ai_response_combined_heavy_armor]"
+	log = "light_armor prep=[?rpx_ai_response_preparation_light_armor] war=[?rpx_ai_response_war_light_armor] combined=[?rpx_ai_response_combined_light_armor]"
+	log = "maneuver prep=[?rpx_ai_response_preparation_maneuver] war=[?rpx_ai_response_war_maneuver] combined=[?rpx_ai_response_combined_maneuver]"
+	log = "medium_armor prep=[?rpx_ai_response_preparation_medium_armor] war=[?rpx_ai_response_war_medium_armor] combined=[?rpx_ai_response_combined_medium_armor]"
+	log = "self_propelled_artillery prep=[?rpx_ai_response_preparation_self_propelled_artillery] war=[?rpx_ai_response_war_self_propelled_artillery] combined=[?rpx_ai_response_combined_self_propelled_artillery]"
+	log = "tank_destroyers prep=[?rpx_ai_response_preparation_tank_destroyers] war=[?rpx_ai_response_war_tank_destroyers] combined=[?rpx_ai_response_combined_tank_destroyers]"
+	log = "equipment infantry_equipment=[?rpx_ai_observed_equipment_infantry_equipment]"
+	log = "equipment support_equipment=[?rpx_ai_observed_equipment_support_equipment]"
+	log = "equipment motorized_equipment=[?rpx_ai_observed_equipment_motorized_equipment]"
+	log = "equipment mechanized_equipment=[?rpx_ai_observed_equipment_mechanized_equipment]"
+	log = "equipment artillery_equipment=[?rpx_ai_observed_equipment_artillery_equipment]"
+	log = "equipment rocket_artillery_equipment=[?rpx_ai_observed_equipment_rocket_artillery_equipment]"
+	log = "equipment motorized_rocket_equipment=[?rpx_ai_observed_equipment_motorized_rocket_equipment]"
+	log = "equipment anti_tank_equipment=[?rpx_ai_observed_equipment_anti_tank_equipment]"
+	log = "equipment anti_air_equipment=[?rpx_ai_observed_equipment_anti_air_equipment]"
+	log = "equipment light_tank_chassis=[?rpx_ai_observed_equipment_light_tank_chassis]"
+	log = "equipment light_tank_artillery_chassis=[?rpx_ai_observed_equipment_light_tank_artillery_chassis]"
+	log = "equipment light_tank_destroyer_chassis=[?rpx_ai_observed_equipment_light_tank_destroyer_chassis]"
+	log = "equipment light_tank_aa_chassis=[?rpx_ai_observed_equipment_light_tank_aa_chassis]"
+	log = "equipment medium_tank_chassis=[?rpx_ai_observed_equipment_medium_tank_chassis]"
+	log = "equipment medium_tank_artillery_chassis=[?rpx_ai_observed_equipment_medium_tank_artillery_chassis]"
+	log = "equipment medium_tank_destroyer_chassis=[?rpx_ai_observed_equipment_medium_tank_destroyer_chassis]"
+	log = "equipment medium_tank_aa_chassis=[?rpx_ai_observed_equipment_medium_tank_aa_chassis]"
+	log = "equipment heavy_tank_chassis=[?rpx_ai_observed_equipment_heavy_tank_chassis]"
+	log = "equipment heavy_tank_artillery_chassis=[?rpx_ai_observed_equipment_heavy_tank_artillery_chassis]"
+	log = "equipment heavy_tank_destroyer_chassis=[?rpx_ai_observed_equipment_heavy_tank_destroyer_chassis]"
+	log = "equipment heavy_tank_aa_chassis=[?rpx_ai_observed_equipment_heavy_tank_aa_chassis]"
+	log = "aircraft fighter=[?rpx_ai_observed_aircraft_fighter]"
+	log = "aircraft heavy_fighter=[?rpx_ai_observed_aircraft_heavy_fighter]"
+	log = "aircraft cas=[?rpx_ai_observed_aircraft_cas]"
+	log = "aircraft tactical_bomber=[?rpx_ai_observed_aircraft_tactical_bomber]"
+	log = "aircraft strategic_bomber=[?rpx_ai_observed_aircraft_strategic_bomber]"
+	log = "armor equivalents=[?rpx_ai_observed_armor_equipment_equivalents] density=[?rpx_ai_observed_armor_density]"
+	log = "infantry equivalents=[?rpx_ai_observed_infantry_equipment_equivalents] density=[?rpx_ai_observed_infantry_density]"
+	log = "artillery equivalents=[?rpx_ai_observed_artillery_equipment_equivalents] density=[?rpx_ai_observed_artillery_density]"
+	log = "mobile equivalents=[?rpx_ai_observed_mobile_equipment_equivalents] density=[?rpx_ai_observed_mobile_density]"
+	log = "observation_age=[?rpx_policy_observation_age]"
+}

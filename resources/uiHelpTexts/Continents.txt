@@ -1,1 +1,3 @@
-A visualisation of detected continents. Dragging in images to specify continents is possible, black (rgb 0,0,0) is counted as water, while every other colour is counted as its own continent. Find the generated map in the Maps folder, to use this as a base to edit continents. Continents are generated from landbodies, they are NOT random in this step.
+Continents are generated from landbodies, with smaller bodies assigned to nearby larger continents. Max Continents is an upper limit, not an exact count.
+To load continents, select Solid or Borders in Area Input Mode and drop in a PNG or BMP matching the map dimensions after cutting/scaling. In Solid mode, each colour defines a continent. In Borders mode, draw black (rgb 0,0,0) borders. Black borders are filled on import; water pixels are ignored. Loading continents does not change land or water.
+With Write Maps enabled, find the generated map at Maps/areas/continents.png, edit it and load it back in.

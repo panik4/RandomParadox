@@ -1,0 +1,22 @@
+# tech name;predecessor;age
+## basic infantry and support
+infantry_weapons;;interwar
+support_weapons;;interwar
+tech_trucks;;interwar
+tech_support;;interwar
+gw_artillery;;interwar
+
+## buildup infantry and support
+infantry_weapons1;infantry_weapons;buildup
+paratroopers;;buildup
+marines;;buildup
+tech_mountaineers;;buildup
+motorised_infantry;tech_trucks;buildup
+armored_car1;tech_trucks;buildup
+tech_engineers;tech_support;buildup
+tech_recon;tech_support;buildup
+tech_military_police;tech_support;buildup
+tech_maintenance_company;tech_support;buildup
+interwar_antiair;gw_artillery;buildup
+interwar_antitank;gw_artillery;buildup
+interwar_artillery;gw_artillery;buildup

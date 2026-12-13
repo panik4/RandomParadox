@@ -320,8 +320,9 @@ void ImageExporter::Vic3ColourMaps(
       gli::format::FORMAT_BGR8_UNORM_PACK32, true);
 }
 
-void ImageExporter::dynamicMasks(const std::string &path,
-                                 const Fwg::Climate::ClimateData &climateData) {
+void ImageExporter::dynamicMasks(
+    const std::string &path, const Fwg::Climate::ClimateData &climateData,
+    const Arda::Civilization::CivilizationLayer &civLayer) {
   // TODO: exclusion_mask.dds
   //
 
@@ -349,8 +350,9 @@ void ImageExporter::dynamicMasks(const std::string &path,
   for (int i = 0; i < climateData.forestTypes.size(); i++) {
     dynamicMask[i] = 0;
     auto val = climateData.forestTypes[i];
-    if (val != Fwg::Climate::Detail::ForestType::NONE)
-      dynamicMask[i] = climateData.forestDensity[i] * 255.0;
+    if (val != Fwg::Climate::Detail::ForestType::NONE &&
+        (civLayer.effectiveCanopy.at(i) > 0.0f))
+      dynamicMask[i] = civLayer.effectiveCanopy.at(i) * 255.0;
   }
 
   Fwg::Gfx::Png::save(
@@ -405,9 +407,11 @@ void ImageExporter::contentSource(
                         LCT_GREY, 8);
   }
 }
-void ImageExporter::detailMaps(const Fwg::Terrain::TerrainData &terrainData,
-                               const Fwg::Climate::ClimateData &climateData,
-                               const std::string &path) {
+void ImageExporter::detailMaps(
+    const Fwg::Terrain::TerrainData &terrainData,
+    const Fwg::Climate::ClimateData &climateData,
+    const Arda::Civilization::CivilizationLayer &civLayer,
+    const std::string &path) {
   using Et = Fwg::Terrain::LandformId;
   using Clt = Fwg::Climate::Detail::ClimateClassId;
   using ft = Fwg::Climate::Detail::ForestType;
@@ -493,13 +497,13 @@ void ImageExporter::detailMaps(const Fwg::Terrain::TerrainData &terrainData,
         elevType != Terrain::LandformId::HIGHLANDS) {
       colour[2] = static_cast<unsigned char>(elevationMap.at(elevType));
       intensities[2] =
-          std::clamp(terrainData.inclination[i] * 0.5f, 0.0f, 1.0f);
+          std::clamp(terrainData.slopePercent[i] / 100.0f, 0.0f, 1.0f);
     }
 
     auto treeType = climateData.forestTypes[i];
-    if (treeType != ft::NONE) {
+    if (treeType != ft::NONE && (civLayer.effectiveCanopy.at(i) > 0.0f)) {
       colour[1] = static_cast<unsigned char>(treeMap.at(treeType));
-      intensities[1] = 1.0;
+      intensities[1] = civLayer.effectiveCanopy.at(i);
     }
     double intensitySum = intensities[0] + intensities[1] + intensities[2];
     detailIndexBmp.setColourAtIndex(i, {colour[2], colour[1], colour[0]});

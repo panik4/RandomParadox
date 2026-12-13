@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Winged disc</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="26" rx="7" ry="7" fill="white"/>
+<polygon fill="white" points="16,22 4,10 4,18 15,27"/>
+<polygon fill="white" points="14,28 3,22 3,29 14,33"/>
+<polygon fill="white" points="15,35 6,32 8,41 17,41"/>
+<polygon fill="white" points="36,22 48,10 48,18 37,27"/>
+<polygon fill="white" points="38,28 49,22 49,29 38,33"/>
+<polygon fill="white" points="37,35 46,32 44,41 35,41"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

@@ -1,2 +1,2 @@
-#RGB=palette mappings;symbol palette;apply symbol;x offset;y offset;scale;
-6,19,133=p2|237,27,36=p1|255,255,255=p3;s1;false;0.73;0.25;0.5;
+# colourMappings;symbolRole;applySymbol;permittedSchemes;
+6,19,133=separator|237,27,36=field|255,255,255=secondary;symbol;false;maritime,forest,earth,jewel,warm,cool,monochrome,sunset,pastel_warm,pastel_cool,pastel_garden,high_contrast;

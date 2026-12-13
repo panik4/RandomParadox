@@ -1,0 +1,34 @@
+{
+  "democratic": [
+    "{capital} Accord", "{adjective} Defence Union", "{country} Treaty Organization",
+    "{capital} Democratic Compact", "{region} Convention", "{adjective} Free Nations Pact",
+    "{capital} Council of Nations", "{country} Mutual Defence Alliance",
+    "{region} Security Community", "{adjective} Liberty Accord", "{capital} Assembly of Free States",
+    "{region} Commonwealth", "{adjective} Concord", "{capital} Partnership", "{country} Peace Charter",
+    "{region} Union of Republics"
+  ],
+  "communism": [
+    "{capital} Workers' International", "{adjective} People's Front", "{region} Solidarity Union",
+    "{capital} Revolutionary Compact", "{country} Workers' Alliance", "{adjective} Red Accord",
+    "{region} People's Congress", "{capital} Socialist Covenant", "{adjective} Labour International",
+    "{region} Revolutionary Front", "{capital} Union of Workers' Republics", "{country} Solidarity Pact",
+    "{adjective} Liberation Front", "{capital} People's Charter", "{region} Socialist Alliance",
+    "{adjective} Collective Defence Union"
+  ],
+  "fascism": [
+    "{capital} Iron Pact", "{adjective} Ascendancy Bloc", "{region} Dominion Alliance",
+    "{capital} Steel Concord", "{country} National Front", "{adjective} Vanguard Pact",
+    "{region} Imperial Compact", "{capital} Covenant of Nations", "{adjective} Sovereignty Front",
+    "{country} Continental Alliance", "{region} Iron Coalition", "{capital} National Accord",
+    "{adjective} Unity Bloc", "{capital} Dominion Charter", "{region} Vanguard Alliance",
+    "{adjective} League of Nations"
+  ],
+  "neutrality": [
+    "{capital} Sovereign Compact", "{adjective} Security Union", "{region} Concord",
+    "{country} Treaty League", "{capital} Council of Sovereigns", "{adjective} Independence Pact",
+    "{region} Mutual Defence Compact", "{capital} Covenant", "{adjective} Balance Alliance",
+    "{country} Sovereignty Charter", "{region} Neutrality Accord", "{capital} Union of States",
+    "{adjective} Partnership of Nations", "{capital} Common Defence Treaty", "{region} Sovereign League",
+    "{adjective} Peace Compact"
+  ]
+}

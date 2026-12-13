@@ -1,0 +1,12 @@
+﻿l_english:
+ rpx_founding.ok: "Acknowledged"
+ rpx_founding.refuse: "Decline the charter"
+ rpx_founding.accept: "Found the alliance and pledge mutual defence"
+ rpx_founding.1.t: "A Joint Founding Charter"
+ rpx_founding.1.d: "[rpx_founding_actor.GetNameDefCap] proposes a new faction under its leadership. Acceptance makes us a founding member and commits both countries to supporting each other in their existing defensive wars. Offensive wars are not automatically joined. We have thirty days to answer; changed circumstances may prevent formation."
+ rpx_founding.2.t: "The Founding Charter Did Not Proceed"
+ rpx_founding.2.d: "No new faction has been established. A partner declined, the proposal expired, or the diplomatic and military requirements were no longer met. Joining an existing faction remains possible. Eligible founders may try again through Coalition Diplomacy after the cooldown."
+ rpx_founding.3.t: "A New Alliance Is Founded"
+ rpx_founding.3.d: "[rpx_founding_actor.GetNameDefCap] and [rpx_founding_partner.GetNameDef] have established [rpx_founding_actor.GetFactionName]. The founding charter pledges cooperation and mutual defence under the leadership of [rpx_founding_actor.GetNameDef]."
+ rpx_founding_retry: "Propose Another Founding Charter"
+ rpx_founding_retry_desc: "Try again to establish a faction. AI founders require major or top-quarter equipped strength and a consenting nearby partner. Players may found alone."

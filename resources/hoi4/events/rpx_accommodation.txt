@@ -1,0 +1,207 @@
+add_namespace = rpx_accommodation
+country_event = {
+	id = rpx_accommodation.1
+	title = rpx_accommodation.1.t
+	desc = rpx_accommodation.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_accommodation.accept
+		trigger = {
+			FROM = {
+				exists = yes
+				is_subject = no
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 60
+		}
+		diplomatic_relation = {
+			country = FROM
+			relation = non_aggression_pact
+			active = yes
+		}
+	}
+	option = {
+		name = rpx_accommodation.refuse
+		trigger = {
+			FROM = {
+				exists = yes
+				is_subject = no
+			}
+			is_subject = no
+			NOT = {
+				has_war_with = FROM
+			}
+			NOT = {
+				has_non_aggression_pact_with = FROM
+			}
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+	option = {
+		name = rpx_accommodation.invalid
+		trigger = {
+			NOT = {
+				AND = {
+					FROM = {
+						exists = yes
+						is_subject = no
+					}
+					is_subject = no
+					NOT = {
+						has_war_with = FROM
+					}
+					NOT = {
+						has_non_aggression_pact_with = FROM
+					}
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_accommodation.2
+	title = rpx_accommodation.2.t
+	desc = rpx_accommodation.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_accommodation.withdraw_1
+		trigger = {
+			has_country_flag = rpx_fp1_package_1_registered
+			var:rpx_fp1_package_1_target = {
+				exists = yes
+			}
+			NOT = {
+				has_war_with = var:rpx_fp1_package_1_target
+			}
+			NOT = {
+				has_wargoal_against = var:rpx_fp1_package_1_target
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_1_states
+			var:v = {
+				remove_claim_by = PREV
+			}
+		}
+		var:rpx_fp1_package_1_target = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = rpx_fp1_cooperation_opinion
+			}
+		}
+		clr_country_flag = rpx_fp1_package_1_registered
+		clr_country_flag = rpx_fp1_package_1_rejected
+		clr_country_flag = rpx_fp1_package_1_settled
+		clear_array = rpx_fp1_package_1_states
+		clear_array = rpx_fp1_package_1_days
+		set_variable = {
+			rpx_fp1_package_1_pending = 0
+		}
+		set_variable = {
+			rpx_fp1_package_1_blocked = 0
+		}
+	}
+	option = {
+		name = rpx_accommodation.withdraw_2
+		trigger = {
+			has_country_flag = rpx_fp1_package_2_registered
+			var:rpx_fp1_package_2_target = {
+				exists = yes
+			}
+			NOT = {
+				has_war_with = var:rpx_fp1_package_2_target
+			}
+			NOT = {
+				has_wargoal_against = var:rpx_fp1_package_2_target
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_2_states
+			var:v = {
+				remove_claim_by = PREV
+			}
+		}
+		var:rpx_fp1_package_2_target = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = rpx_fp1_cooperation_opinion
+			}
+		}
+		clr_country_flag = rpx_fp1_package_2_registered
+		clr_country_flag = rpx_fp1_package_2_rejected
+		clr_country_flag = rpx_fp1_package_2_settled
+		clear_array = rpx_fp1_package_2_states
+		clear_array = rpx_fp1_package_2_days
+		set_variable = {
+			rpx_fp1_package_2_pending = 0
+		}
+		set_variable = {
+			rpx_fp1_package_2_blocked = 0
+		}
+	}
+	option = {
+		name = rpx_accommodation.withdraw_3
+		trigger = {
+			has_country_flag = rpx_fp1_package_3_registered
+			var:rpx_fp1_package_3_target = {
+				exists = yes
+			}
+			NOT = {
+				has_war_with = var:rpx_fp1_package_3_target
+			}
+			NOT = {
+				has_wargoal_against = var:rpx_fp1_package_3_target
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_3_states
+			var:v = {
+				remove_claim_by = PREV
+			}
+		}
+		var:rpx_fp1_package_3_target = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = rpx_fp1_cooperation_opinion
+			}
+		}
+		clr_country_flag = rpx_fp1_package_3_registered
+		clr_country_flag = rpx_fp1_package_3_rejected
+		clr_country_flag = rpx_fp1_package_3_settled
+		clear_array = rpx_fp1_package_3_states
+		clear_array = rpx_fp1_package_3_days
+		set_variable = {
+			rpx_fp1_package_3_pending = 0
+		}
+		set_variable = {
+			rpx_fp1_package_3_blocked = 0
+		}
+	}
+	option = {
+		name = rpx_accommodation.keep
+		ai_chance = {
+			factor = 70
+		}
+	}
+}

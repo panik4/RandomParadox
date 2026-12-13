@@ -1,0 +1,100 @@
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				rpx_escalation_monthly = yes
+			}
+			if = {
+				limit = {
+					has_war = yes
+					is_in_faction = yes
+				}
+				country_event = {
+					id = rpx_story.2
+				}
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			rpx_escalation_tick = yes
+		}
+	}
+	on_startup = {
+		effect = {
+			every_country = {
+				rpx_story_observe_major_war = yes
+			}
+		}
+	}
+	on_war = {
+		effect = {
+			rpx_story_war_entry = yes
+		}
+	}
+	on_war_relation_added = {
+		effect = {
+			rpx_story_observe_major_war = yes
+			FROM = {
+				rpx_story_observe_major_war = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			rpx_story_country_tick = yes
+		}
+	}
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						is_major = yes
+						is_faction_leader = yes
+						has_country_flag = rpx_story_major_participant
+					}
+				}
+				news_event = {
+					id = rpx_story.13
+				}
+			}
+		}
+	}
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = rpx_story_major_participant
+					has_war = no
+				}
+				clr_country_flag = rpx_story_major_participant
+				news_event = {
+					id = rpx_story.14
+				}
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			rpx_founding_tick = yes
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					rpx_founding_independent = yes
+					check_variable = {
+						rpx_policy_phase = 0
+					}
+				}
+				rpx_founding_update_policy = yes
+			}
+		}
+	}
+}

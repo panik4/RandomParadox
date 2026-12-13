@@ -1,2281 +1,1473 @@
 focus_tree = {
 	id = rpx_econ3_economy_3_focus
-
-	country = {
-		factor = 0
-	}
-
+	country = { factor = 0 }
 	default = no
-
 	focus = {
-		id = rpx_econ3_foundation
+		id = rpx_econ3_national_development_survey
 		icon = GFX_focus_generic_industry_1
-		x = 2
+		x = 0
 		y = 0
-		cost = 8
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_foundation_reward = yes
-		}
-	}
-
-	# ===== PATH A: CIVILIAN & TRADE (left) =====
-
-	focus = {
-		id = rpx_econ3_civilian_path
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = rpx_econ3_foundation }
-		x = -8
-		y = 1
-		relative_position_id = rpx_econ3_foundation
-		cost = 10
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_civilian_path_reward = yes
+			rpx_econ3_national_development_survey_reward = yes
 		}
-	}
-
-	focus = {
-		id = rpx_econ3_consumer_reduction
-		icon = GFX_goal_generic_consumer_goods
-		prerequisite = { focus = rpx_econ3_civilian_path }
-		mutually_exclusive = { focus = rpx_econ3_trade_expansion }
-		x = -1
-		y = 1
-		relative_position_id = rpx_econ3_civilian_path
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_consumer_reduction_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_trade_expansion
-		icon = GFX_goal_generic_trade
-		prerequisite = { focus = rpx_econ3_civilian_path }
-		mutually_exclusive = { focus = rpx_econ3_consumer_reduction }
-		x = 1
-		y = 1
-		relative_position_id = rpx_econ3_civilian_path
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_trade_expansion_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_total_civilian_mobilization
-		icon = GFX_focus_generic_public_works
-		prerequisite = { focus = rpx_econ3_consumer_reduction }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_consumer_reduction
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
 		available = {
-			num_of_factories > 25
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
 				}
 			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_total_civilian_mobilization_reward = yes
 		}
 	}
-
 	focus = {
-		id = rpx_econ3_global_trade_hub
-		icon = GFX_goal_generic_trade
-		prerequisite = { focus = rpx_econ3_trade_expansion }
+		id = rpx_econ3_prepare_industrial_estates
+		icon = GFX_focus_generic_industry_1
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_trade_expansion
-		cost = 15
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_global_trade_hub_reward = yes
+			rpx_econ3_prepare_industrial_estates_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_national_development_survey }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_national_development_survey
 	}
-
-	# ===== PATH B: RESOURCE & SYNTHETIC (center-left) =====
-
 	focus = {
-		id = rpx_econ3_resource_path
+		id = rpx_econ3_public_works_authority
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_public_works_authority_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_prepare_industrial_estates }
+		relative_position_id = rpx_econ3_prepare_industrial_estates
+	}
+	focus = {
+		id = rpx_econ3_industrial_district_charters
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_industrial_district_charters_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_public_works_authority }
+		relative_position_id = rpx_econ3_public_works_authority
+	}
+	focus = {
+		id = rpx_econ3_strategic_materials_office
 		icon = GFX_focus_generic_resource_extraction
-		prerequisite = { focus = rpx_econ3_foundation }
-		x = -3
+		x = -19
 		y = 1
-		relative_position_id = rpx_econ3_foundation
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_resource_path_reward = yes
+			rpx_econ3_strategic_materials_office_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		relative_position_id = rpx_econ3_industrial_district_charters
 	}
-
 	focus = {
-		id = rpx_econ3_deep_mining
-		icon = GFX_focus_generic_mining_industry
-		prerequisite = { focus = rpx_econ3_resource_path }
-		mutually_exclusive = { focus = rpx_econ3_synthetic_industry }
+		id = rpx_econ3_extraction_equipment_orders
+		icon = GFX_focus_generic_resource_extraction
 		x = -1
 		y = 1
-		relative_position_id = rpx_econ3_resource_path
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_deep_mining_reward = yes
+			rpx_econ3_extraction_equipment_orders_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_strategic_materials_office }
+		relative_position_id = rpx_econ3_strategic_materials_office
 	}
-
 	focus = {
-		id = rpx_econ3_synthetic_industry
-		icon = GFX_goal_generic_oil_refinery
-		prerequisite = { focus = rpx_econ3_resource_path }
-		mutually_exclusive = { focus = rpx_econ3_deep_mining }
+		id = rpx_econ3_mineral_development_contracts
+		icon = GFX_focus_generic_resource_extraction
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_mineral_development_contracts_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_extraction_equipment_orders }
+		relative_position_id = rpx_econ3_extraction_equipment_orders
+	}
+	focus = {
+		id = rpx_econ3_strategic_import_facilities
+		icon = GFX_focus_generic_resource_extraction
 		x = 1
 		y = 1
-		relative_position_id = rpx_econ3_resource_path
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_synthetic_industry_reward = yes
+			rpx_econ3_strategic_import_facilities_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_strategic_materials_office }
+		relative_position_id = rpx_econ3_strategic_materials_office
 	}
-
 	focus = {
-		id = rpx_econ3_geological_breakthrough
-		icon = GFX_focus_generic_mineral_prospecting
-		prerequisite = { focus = rpx_econ3_deep_mining }
+		id = rpx_econ3_long_supply_contracts
+		icon = GFX_focus_generic_resource_extraction
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_deep_mining
-		cost = 15
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 20
-		}
-		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_geological_breakthrough_reward = yes
+			rpx_econ3_long_supply_contracts_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_strategic_import_facilities }
+		relative_position_id = rpx_econ3_strategic_import_facilities
 	}
-
 	focus = {
-		id = rpx_econ3_synthetic_mastery
+		id = rpx_econ3_domestic_resource_concentration
+		icon = GFX_focus_generic_resource_extraction
+		x = -1
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_domestic_resource_concentration_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_mineral_development_contracts focus = rpx_econ3_long_supply_contracts }
+		mutually_exclusive = { focus = rpx_econ3_procurement_diversification }
+		relative_position_id = rpx_econ3_strategic_materials_office
+	}
+	focus = {
+		id = rpx_econ3_procurement_diversification
+		icon = GFX_focus_generic_resource_extraction
+		x = 1
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_procurement_diversification_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_mineral_development_contracts focus = rpx_econ3_long_supply_contracts }
+		mutually_exclusive = { focus = rpx_econ3_domestic_resource_concentration }
+		relative_position_id = rpx_econ3_strategic_materials_office
+	}
+	focus = {
+		id = rpx_econ3_resource_processing_integration
+		icon = GFX_focus_generic_resource_extraction
+		x = 0
+		y = 5
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_resource_processing_integration_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_domestic_resource_concentration focus = rpx_econ3_procurement_diversification }
+		relative_position_id = rpx_econ3_strategic_materials_office
+	}
+	focus = {
+		id = rpx_econ3_chemical_production_studies
 		icon = GFX_goal_generic_oil_refinery
-		prerequisite = { focus = rpx_econ3_synthetic_industry }
-		x = 0
+		x = -14
 		y = 1
-		relative_position_id = rpx_econ3_synthetic_industry
-		cost = 15
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 20
-		}
-		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_synthetic_mastery_reward = yes
+			rpx_econ3_chemical_production_studies_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		relative_position_id = rpx_econ3_industrial_district_charters
 	}
-
-	# ===== PATH C: MILITARY PRODUCTION (center-right) =====
-
 	focus = {
-		id = rpx_econ3_military_path
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = rpx_econ3_foundation }
+		id = rpx_econ3_refinery_construction_office
+		icon = GFX_goal_generic_oil_refinery
+		x = -1
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_refinery_construction_office_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_chemical_production_studies }
+		relative_position_id = rpx_econ3_chemical_production_studies
+	}
+	focus = {
+		id = rpx_econ3_integrated_refinery_estate
+		icon = GFX_goal_generic_oil_refinery
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_integrated_refinery_estate_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_refinery_construction_office }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = synthetic_refinery
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_refinery_construction_office
+	}
+	focus = {
+		id = rpx_econ3_refining_process_control
+		icon = GFX_goal_generic_oil_refinery
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_refining_process_control_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_integrated_refinery_estate }
+		relative_position_id = rpx_econ3_integrated_refinery_estate
+	}
+	focus = {
+		id = rpx_econ3_strategic_fuel_depots
+		icon = GFX_goal_generic_oil_refinery
+		x = 1
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_strategic_fuel_depots_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_chemical_production_studies }
+		relative_position_id = rpx_econ3_chemical_production_studies
+	}
+	focus = {
+		id = rpx_econ3_synthetic_output_standards
+		icon = GFX_goal_generic_oil_refinery
 		x = 2
 		y = 1
-		relative_position_id = rpx_econ3_foundation
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_military_path_reward = yes
+			rpx_econ3_synthetic_output_standards_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_integrated_refinery_estate }
+		relative_position_id = rpx_econ3_integrated_refinery_estate
 	}
-
 	focus = {
-		id = rpx_econ3_light_arms_focus
-		icon = GFX_goal_generic_small_arms
-		prerequisite = { focus = rpx_econ3_military_path }
-		mutually_exclusive = { focus = rpx_econ3_heavy_equipment_focus }
+		id = rpx_econ3_industrial_safeguards
+		icon = GFX_focus_generic_worker_administration
+		x = -10
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_industrial_safeguards_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_reserve_factory_sites
+		icon = GFX_focus_generic_worker_administration
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_reserve_factory_sites_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_safeguards }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_industrial_safeguards
+	}
+	focus = {
+		id = rpx_econ3_recovery_work_brigades
+		icon = GFX_focus_generic_worker_administration
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_recovery_work_brigades_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_reserve_factory_sites }
+		relative_position_id = rpx_econ3_reserve_factory_sites
+	}
+	focus = {
+		id = rpx_econ3_utility_reserve_systems
+		icon = GFX_focus_generic_worker_administration
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_utility_reserve_systems_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_recovery_work_brigades }
+		relative_position_id = rpx_econ3_recovery_work_brigades
+	}
+	focus = {
+		id = rpx_econ3_national_repair_organization
+		icon = GFX_focus_generic_worker_administration
+		x = 0
+		y = 3
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_national_repair_organization_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_utility_reserve_systems }
+		relative_position_id = rpx_econ3_utility_reserve_systems
+	}
+	focus = {
+		id = rpx_econ3_national_freight_plan
+		icon = GFX_focus_generic_railroad
+		x = -7
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_national_freight_plan_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_bulk_transport_works
+		icon = GFX_focus_generic_railroad
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_bulk_transport_works_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_national_freight_plan }
+		relative_position_id = rpx_econ3_national_freight_plan
+	}
+	focus = {
+		id = rpx_econ3_new_industrial_corridors
+		icon = GFX_focus_generic_railroad
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_new_industrial_corridors_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_bulk_transport_works }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_bulk_transport_works
+	}
+	focus = {
+		id = rpx_econ3_civil_engineering_pools
+		icon = GFX_focus_generic_railroad
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_civil_engineering_pools_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_new_industrial_corridors }
+		relative_position_id = rpx_econ3_new_industrial_corridors
+	}
+	focus = {
+		id = rpx_econ3_standardized_project_management
+		icon = GFX_focus_generic_railroad
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_standardized_project_management_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_civil_engineering_pools }
+		relative_position_id = rpx_econ3_civil_engineering_pools
+	}
+	focus = {
+		id = rpx_econ3_heavy_freight_capacity
+		icon = GFX_focus_generic_railroad
+		x = 0
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_heavy_freight_capacity_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_standardized_project_management }
+		relative_position_id = rpx_econ3_standardized_project_management
+	}
+	focus = {
+		id = rpx_econ3_consumer_workshop_grants
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_consumer_workshop_grants_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_civilian_expansion_contracts
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_civilian_expansion_contracts_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_consumer_workshop_grants }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_consumer_workshop_grants
+	}
+	focus = {
+		id = rpx_econ3_integrated_supplier_estates
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_integrated_supplier_estates_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_civilian_expansion_contracts }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_civilian_expansion_contracts
+	}
+	focus = {
+		id = rpx_econ3_consumer_goods_complexes
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_consumer_goods_complexes_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_integrated_supplier_estates }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_integrated_supplier_estates
+	}
+	focus = {
+		id = rpx_econ3_civilian_project_standards
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 2
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_civilian_project_standards_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_consumer_goods_complexes }
+		relative_position_id = rpx_econ3_consumer_goods_complexes
+	}
+	focus = {
+		id = rpx_econ3_civilian_construction_syndicates
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_civilian_construction_syndicates_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_civilian_project_standards }
+		relative_position_id = rpx_econ3_civilian_project_standards
+	}
+	focus = {
+		id = rpx_econ3_coastal_works_allocation
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = -1
 		y = 1
-		relative_position_id = rpx_econ3_military_path
-		cost = 10
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_light_arms_focus_reward = yes
+			rpx_econ3_coastal_works_allocation_reward = yes
 		}
-	}
-
-	focus = {
-		id = rpx_econ3_heavy_equipment_focus
-		icon = GFX_focus_generic_military_industry
-		prerequisite = { focus = rpx_econ3_military_path }
-		mutually_exclusive = { focus = rpx_econ3_light_arms_focus }
-		x = 1
-		y = 1
-		relative_position_id = rpx_econ3_military_path
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = dockyard
+					size > 0
+					include_locked = yes
 				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
+				is_coastal = yes
 			}
 		}
-		completion_reward = {
-			rpx_econ3_heavy_equipment_focus_reward = yes
-		}
+		relative_position_id = rpx_econ3_industrial_district_charters
 	}
-
 	focus = {
-		id = rpx_econ3_infantry_doctrine
-		icon = GFX_goal_generic_army_doctrines
-		prerequisite = { focus = rpx_econ3_light_arms_focus }
+		id = rpx_econ3_naval_engineering_facilities
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_light_arms_focus
-		cost = 15
+		cost = 6
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 25
-		}
-		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_infantry_doctrine_reward = yes
+			rpx_econ3_naval_engineering_facilities_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_coastal_works_allocation }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = dockyard
+					size > 1
+					include_locked = yes
+				}
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ3_coastal_works_allocation
 	}
-
 	focus = {
-		id = rpx_econ3_armored_division
-		icon = GFX_goal_generic_army_tanks
-		prerequisite = { focus = rpx_econ3_heavy_equipment_focus }
+		id = rpx_econ3_shipbuilding_estates
+		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_heavy_equipment_focus
-		cost = 15
+		cost = 8
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 25
-		}
-		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_armored_division_reward = yes
+			rpx_econ3_shipbuilding_estates_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_naval_engineering_facilities }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = dockyard
+					size > 2
+					include_locked = yes
+				}
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ3_naval_engineering_facilities
 	}
-
-	# ===== PATH D: INFRASTRUCTURE & CONSTRUCTION (right) =====
-
 	focus = {
-		id = rpx_econ3_infrastructure_path
-		icon = GFX_goal_generic_construct_infrastructure
-		prerequisite = { focus = rpx_econ3_foundation }
+		id = rpx_econ3_standard_yard_construction
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_standard_yard_construction_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_shipbuilding_estates }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ3_shipbuilding_estates
+	}
+	focus = {
+		id = rpx_econ3_naval_supply_works
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_naval_supply_works_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_standard_yard_construction }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ3_standard_yard_construction
+	}
+	focus = {
+		id = rpx_econ3_maritime_industrial_districts
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_maritime_industrial_districts_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_naval_supply_works }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ3_naval_supply_works
+	}
+	focus = {
+		id = rpx_econ3_defense_manufacturing_sites
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_defense_manufacturing_sites_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_heavy_tooling_program
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_heavy_tooling_program_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_defense_manufacturing_sites }
+		relative_position_id = rpx_econ3_defense_manufacturing_sites
+	}
+	focus = {
+		id = rpx_econ3_military_machine_works
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_military_machine_works_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_heavy_tooling_program }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_heavy_tooling_program
+	}
+	focus = {
+		id = rpx_econ3_armament_industrial_parks
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_armament_industrial_parks_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_military_machine_works }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 2
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_military_machine_works
+	}
+	focus = {
+		id = rpx_econ3_plant_expansion_standards
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_plant_expansion_standards_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_armament_industrial_parks }
+		relative_position_id = rpx_econ3_armament_industrial_parks
+	}
+	focus = {
+		id = rpx_econ3_heavy_manufacturing_coordination
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_heavy_manufacturing_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_plant_expansion_standards }
+		relative_position_id = rpx_econ3_plant_expansion_standards
+	}
+	focus = {
+		id = rpx_econ3_industrial_labor_registry
+		icon = GFX_focus_generic_mass_production
 		x = 6
 		y = 1
-		relative_position_id = rpx_econ3_foundation
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_infrastructure_path_reward = yes
+			rpx_econ3_industrial_labor_registry_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		relative_position_id = rpx_econ3_industrial_district_charters
 	}
-
 	focus = {
-		id = rpx_econ3_transport_focus
-		icon = GFX_focus_generic_truck
-		prerequisite = { focus = rpx_econ3_infrastructure_path }
-		mutually_exclusive = { focus = rpx_econ3_civ_build_program }
+		id = rpx_econ3_technical_college_partnerships
+		icon = GFX_focus_generic_mass_production
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_technical_college_partnerships_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_labor_registry }
+		relative_position_id = rpx_econ3_industrial_labor_registry
+	}
+	focus = {
+		id = rpx_econ3_precision_process_trials
+		icon = GFX_focus_generic_mass_production
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_precision_process_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_technical_college_partnerships }
+		relative_position_id = rpx_econ3_technical_college_partnerships
+	}
+	focus = {
+		id = rpx_econ3_dedicated_industrial_lines
+		icon = GFX_focus_generic_mass_production
 		x = -1
 		y = 1
-		relative_position_id = rpx_econ3_infrastructure_path
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_transport_focus_reward = yes
+			rpx_econ3_dedicated_industrial_lines_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_precision_process_trials }
+		mutually_exclusive = { focus = rpx_econ3_convertible_industrial_lines }
+		relative_position_id = rpx_econ3_precision_process_trials
 	}
-
 	focus = {
-		id = rpx_econ3_construction_boom
-		icon = GFX_focus_generic_industry_2
-		prerequisite = { focus = rpx_econ3_construction_program }
-		mutually_exclusive = { focus = rpx_econ3_mil_build_program }
-		x = 3
+		id = rpx_econ3_convertible_industrial_lines
+		icon = GFX_focus_generic_mass_production
+		x = 1
 		y = 1
-		relative_position_id = rpx_econ3_infrastructure_path
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_construction_boom_reward = yes
+			rpx_econ3_convertible_industrial_lines_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_precision_process_trials }
+		mutually_exclusive = { focus = rpx_econ3_dedicated_industrial_lines }
+		relative_position_id = rpx_econ3_precision_process_trials
 	}
-
 	focus = {
-		id = rpx_econ3_logistics_mastery
-		icon = GFX_focus_generic_reinforcing_the_supply_network
-		prerequisite = { focus = rpx_econ3_transport_focus }
+		id = rpx_econ3_common_machine_standards
+		icon = GFX_focus_generic_mass_production
 		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_transport_focus
-		cost = 15
+		y = 2
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 20
-		}
-		continue_if_invalid = yes
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = infrastructure_effort_tt
-				any_owned_state = {
-					free_building_slots = {
-						building = infrastructure
-						size > 0
-					}
-				}
-			}
-		}
-		complete_tooltip = {
-			add_building_construction = {
-				type = infrastructure
-				level = 2
-				instant_build = yes
-			}
-		}
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_logistics_mastery_reward = yes
+			rpx_econ3_common_machine_standards_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_dedicated_industrial_lines focus = rpx_econ3_convertible_industrial_lines }
+		relative_position_id = rpx_econ3_precision_process_trials
 	}
-
 	focus = {
-		id = rpx_econ3_mega_construction
-		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = rpx_econ3_construction_boom }
+		id = rpx_econ3_industrial_training_pools
+		icon = GFX_focus_generic_mass_production
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_construction_boom
-		cost = 15
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 20
-		}
-		continue_if_invalid = yes
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = construction_effort_tt
-				any_owned_state = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-			}
-		}
-		complete_tooltip = {
-			random_state = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_mega_construction_reward = yes
+			rpx_econ3_industrial_training_pools_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_common_machine_standards }
+		relative_position_id = rpx_econ3_common_machine_standards
 	}
-
-	# ===== PATH E: RESEARCH & TECHNOLOGY (far left) =====
-
 	focus = {
-		id = rpx_econ3_research_council
-		icon = GFX_focus_research
-		prerequisite = { focus = rpx_econ3_foundation }
-		x = -13
-		y = 1
-		relative_position_id = rpx_econ3_foundation
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_research_council_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_industry_research
-		icon = GFX_focus_generic_aircraft_production
-		prerequisite = { focus = rpx_econ3_research_council }
-		mutually_exclusive = { focus = rpx_econ3_armament_research }
-		mutually_exclusive = { focus = rpx_econ3_breakthrough_science }
-		x = -2
-		y = 1
-		relative_position_id = rpx_econ3_research_council
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 15
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_industry_research_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_armament_research
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = rpx_econ3_research_council }
-		mutually_exclusive = { focus = rpx_econ3_industry_research }
-		mutually_exclusive = { focus = rpx_econ3_breakthrough_science }
+		id = rpx_econ3_coordinated_production_plans
+		icon = GFX_focus_generic_mass_production
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_research_council
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 15
-		}
-		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_armament_research_reward = yes
+			rpx_econ3_coordinated_production_plans_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_industrial_training_pools }
+		relative_position_id = rpx_econ3_industrial_training_pools
 	}
-
 	focus = {
-		id = rpx_econ3_breakthrough_science
-		icon = GFX_focus_research
-		prerequisite = { focus = rpx_econ3_research_council }
-		mutually_exclusive = { focus = rpx_econ3_industry_research }
-		mutually_exclusive = { focus = rpx_econ3_armament_research }
-		x = 2
-		y = 1
-		relative_position_id = rpx_econ3_research_council
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 25
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_breakthrough_science_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_industry_research_2
-		icon = GFX_focus_generic_aircraft_production
-		prerequisite = { focus = rpx_econ3_industry_research }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_industry_research
-		cost = 15
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 30
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_industry_research_2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_armament_research_2
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = rpx_econ3_armament_research }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_armament_research
-		cost = 15
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 30
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_armament_research_2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_breakthrough_science_2
-		icon = GFX_focus_research
-		prerequisite = { focus = rpx_econ3_breakthrough_science }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_breakthrough_science
-		cost = 15
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_breakthrough_science_2_reward = yes
-		}
-	}
-
-	# ===== PATH F: CONSTRUCTION PROGRAM (right) =====
-
-	focus = {
-		id = rpx_econ3_construction_program
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = rpx_econ3_foundation }
+		id = rpx_econ3_national_engineering_curriculum
+		icon = GFX_focus_generic_education
 		x = 10
 		y = 1
-		relative_position_id = rpx_econ3_foundation
-		cost = 10
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_construction_program_reward = yes
+			rpx_econ3_national_engineering_curriculum_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		relative_position_id = rpx_econ3_industrial_district_charters
 	}
-
 	focus = {
-		id = rpx_econ3_civ_build_program
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = rpx_econ3_infrastructure_path }
-		mutually_exclusive = { focus = rpx_econ3_transport_focus }
-		x = -3
-		y = 1
-		relative_position_id = rpx_econ3_construction_program
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_civ_build_program_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_mil_build_program
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = rpx_econ3_construction_program }
-		mutually_exclusive = { focus = rpx_econ3_construction_boom }
-		x = 1
-		y = 1
-		relative_position_id = rpx_econ3_construction_program
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_mil_build_program_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_civ_build_program_2
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = rpx_econ3_civ_build_program }
-		x = 0
-		y = 2
-		relative_position_id = rpx_econ3_civ_build_program
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 25
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_civ_build_program_2_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_mil_build_program_2
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = rpx_econ3_mil_build_program }
-		x = 0
-		y = 2
-		relative_position_id = rpx_econ3_mil_build_program
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 25
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_mil_build_program_2_reward = yes
-		}
-	}
-
-	# ===== PATH G: NAVAL ECONOMY (far right) =====
-
-	focus = {
-		id = rpx_econ3_naval_economy
-		icon = GFX_goal_generic_construct_naval_dockyard
-		prerequisite = { focus = rpx_econ3_foundation }
-		x = 14
-		y = 1
-		relative_position_id = rpx_econ3_foundation
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_naval_economy_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_convoy_focus
-		icon = GFX_goal_generic_construct_naval_dockyard
-		prerequisite = { focus = rpx_econ3_naval_economy }
-		mutually_exclusive = { focus = rpx_econ3_capital_shipbuilding }
-		x = -1
-		y = 1
-		relative_position_id = rpx_econ3_naval_economy
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_convoy_focus_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_capital_shipbuilding
-		icon = GFX_focus_generic_navy_research_bonus
-		prerequisite = { focus = rpx_econ3_naval_economy }
-		mutually_exclusive = { focus = rpx_econ3_convoy_focus }
-		x = 1
-		y = 1
-		relative_position_id = rpx_econ3_naval_economy
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_capital_shipbuilding_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_convoy_focus_2
-		icon = GFX_goal_generic_construct_naval_dockyard
-		prerequisite = { focus = rpx_econ3_convoy_focus }
+		id = rpx_econ3_industrial_testing_centers
+		icon = GFX_focus_generic_education
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_convoy_focus
-		cost = 15
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_naval_factories > 2
-		}
-		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_convoy_focus_2_reward = yes
+			rpx_econ3_industrial_testing_centers_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_national_engineering_curriculum }
+		relative_position_id = rpx_econ3_national_engineering_curriculum
 	}
-
 	focus = {
-		id = rpx_econ3_capital_shipbuilding_2
-		icon = GFX_focus_generic_navy_research_bonus
-		prerequisite = { focus = rpx_econ3_capital_shipbuilding }
+		id = rpx_econ3_applied_research_institutions
+		icon = GFX_focus_generic_education
 		x = 0
 		y = 1
-		relative_position_id = rpx_econ3_capital_shipbuilding
-		cost = 15
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_naval_factories > 2
-		}
-		continue_if_invalid = yes
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
+		}
+		completion_reward = {
+			rpx_econ3_applied_research_institutions_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_testing_centers }
+		relative_position_id = rpx_econ3_industrial_testing_centers
+	}
+	focus = {
+		id = rpx_econ3_polytechnic_university_network
+		icon = GFX_focus_generic_education
+		x = 10
+		y = 5
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_polytechnic_university_network_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_applied_research_institutions }
+		prerequisite = { focus = rpx_econ3_technical_college_partnerships }
+		available = {
+			amount_research_slots < 5
+			custom_trigger_tooltip = {
+				tooltip = rpx_econ3_research_base_40_tt
+				hidden_trigger = {
+					set_temp_variable = {
+						rpx_econ3_research_civ_count = 0
+					}
+					set_temp_variable = {
+						rpx_econ3_research_mil_count = 0
+					}
+					all_owned_state = {
+						OR = {
+							NOT = {
+								is_controlled_by = ROOT
+							}
+							AND = {
+								add_to_temp_variable = {
+									ROOT.rpx_econ3_research_civ_count = building_level@industrial_complex
+								}
+								add_to_temp_variable = {
+									ROOT.rpx_econ3_research_mil_count = building_level@arms_factory
+								}
+							}
+						}
+					}
+					set_temp_variable = {
+						rpx_econ3_research_total = {
+							value = rpx_econ3_research_civ_count
+							add = rpx_econ3_research_mil_count
+						}
+					}
+					check_variable = {
+						rpx_econ3_research_total > 39
+					}
 				}
 			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
-		completion_reward = {
-			rpx_econ3_capital_shipbuilding_2_reward = yes
-		}
+		relative_position_id = rpx_econ3_industrial_district_charters
 	}
-
-	# ===== PATH EXTENSIONS (beyond the four original caps) =====
-
 	focus = {
-		id = rpx_econ3_full_consumer_economy
-		icon = GFX_focus_generic_public_works
-		prerequisite = { focus = rpx_econ3_total_civilian_mobilization }
-		x = 0
-		y = 2
-		relative_position_id = rpx_econ3_total_civilian_mobilization
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_full_consumer_economy_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_world_trade_dominance
-		icon = GFX_goal_generic_trade
-		prerequisite = { focus = rpx_econ3_global_trade_hub }
-		x = 1
-		y = 1
-		relative_position_id = rpx_econ3_global_trade_hub
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_world_trade_dominance_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_resource_monopoly
-		icon = GFX_focus_generic_mineral_prospecting
-		prerequisite = { focus = rpx_econ3_geological_breakthrough }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_geological_breakthrough
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_resource_monopoly_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_fuel_supremacy
-		icon = GFX_goal_generic_oil_refinery
-		prerequisite = { focus = rpx_econ3_synthetic_mastery }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_synthetic_mastery
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_fuel_supremacy_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_total_infantry_production
-		icon = GFX_goal_generic_small_arms
-		prerequisite = { focus = rpx_econ3_infantry_doctrine }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_infantry_doctrine
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_total_infantry_production_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_total_armor_production
-		icon = GFX_goal_generic_army_tanks
-		prerequisite = { focus = rpx_econ3_armored_division }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_armored_division
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = fascism
-					has_government = communism
-				}
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.25
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.5
-			}
-			modifier = {
-				add = 1.25
-				threat > 0.75
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_total_armor_production_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_continental_logistics
-		icon = GFX_focus_generic_truck
-		prerequisite = { focus = rpx_econ3_logistics_mastery }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_logistics_mastery
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_continental_logistics_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_mega_industry
-		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = rpx_econ3_mega_construction }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_mega_construction
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_mega_industry_reward = yes
-		}
-	}
-
-	# ===== FINAL CAPSTONE =====
-
-	focus = {
-		id = rpx_econ3_economic_hegemony
-		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = rpx_econ3_resource_monopoly focus = rpx_econ3_fuel_supremacy }
-		prerequisite = { focus = rpx_econ3_world_trade_dominance }
-		x = 0
-		y = 1
-		relative_position_id = rpx_econ3_resource_monopoly
-		cost = 15
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 150
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_economic_hegemony_reward = yes
-		}
-	}
-
-	# ===== CROSS-PATH CAPSTONES =====
-
-	focus = {
-		id = rpx_econ3_industrial_heartland
-		icon = GFX_focus_generic_industry_2
-		prerequisite = { focus = rpx_econ3_total_civilian_mobilization }
-		prerequisite = { focus = rpx_econ3_global_trade_hub }
-		prerequisite = { focus = rpx_econ3_world_trade_dominance }
-		x = 2
-		y = 2
-		relative_position_id = rpx_econ3_total_civilian_mobilization
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_industrial_heartland_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_war_economy_council
+		id = rpx_econ3_civilian_development_mandate
 		icon = GFX_focus_generic_central_planning
-		prerequisite = { focus = rpx_econ3_total_infantry_production focus = rpx_econ3_total_armor_production }
-		prerequisite = { focus = rpx_econ3_continental_logistics focus = rpx_econ3_civ_build_program_2 }
-		prerequisite = { focus = rpx_econ3_mega_industry focus = rpx_econ3_mil_build_program_2 }
 		x = 13
-		y = 3
-		relative_position_id = rpx_econ3_global_trade_hub
-		cost = 10
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 40
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_war_economy_council_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_technological_leap
-		icon = GFX_focus_research
-		prerequisite = { focus = rpx_econ3_industrial_heartland focus = rpx_econ3_full_consumer_economy }
-		x = -1
 		y = 1
-		relative_position_id = rpx_econ3_industrial_heartland
-		cost = 10
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		available_if_capitulated = yes
-		available = {
-			num_of_factories > 60
-		}
-		continue_if_invalid = yes
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
-		}
-		completion_reward = {
-			rpx_econ3_technological_leap_reward = yes
-		}
-	}
-
-	focus = {
-		id = rpx_econ3_total_economic_supremacy
-		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = rpx_econ3_war_economy_council }
-		prerequisite = { focus = rpx_econ3_technological_leap }
-		prerequisite = { focus = rpx_econ3_economic_hegemony }
-		x = 4
-		y = 2
-		relative_position_id = rpx_econ3_technological_leap
-		cost = 15
+		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
-		available = {
-			num_of_factories > 120
-		}
-		continue_if_invalid = yes
-		complete_tooltip = {
-			random_state = {
-				add_extra_state_shared_building_slots = 8
-			}
-			add_stability = 0.20
-			add_war_support = 0.15
-		}
 		ai_will_do = {
 			factor = 1
-			modifier = {
-				factor = 1.5
-				OR = {
-					has_government = democratic
-					has_government = neutrality
-				}
-			}
-			modifier = {
-				factor = 2
-				check_variable = { rpx_economy_health < 30 }
-			}
-			modifier = {
-				factor = 1.5
-				check_variable = { rpx_economy_health < 50 }
-			}
-			modifier = {
-				factor = 0.75
-				check_variable = { rpx_economy_health > 60 }
-			}
-			modifier = {
-				factor = 0.5
-				check_variable = { rpx_economy_health > 75 }
-			}
 		}
 		completion_reward = {
-			rpx_econ3_total_economic_supremacy_reward = yes
+			rpx_econ3_civilian_development_mandate_reward = yes
 		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		mutually_exclusive = { focus = rpx_econ3_defense_development_mandate }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_public_capital_guarantees
+		icon = GFX_focus_generic_central_planning
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_public_capital_guarantees_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_civilian_development_mandate }
+		relative_position_id = rpx_econ3_civilian_development_mandate
+	}
+	focus = {
+		id = rpx_econ3_consumer_provision_contracts
+		icon = GFX_focus_generic_central_planning
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_consumer_provision_contracts_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_public_capital_guarantees }
+		relative_position_id = rpx_econ3_public_capital_guarantees
+	}
+	focus = {
+		id = rpx_econ3_defense_development_mandate
+		icon = GFX_focus_generic_central_planning
+		x = 15
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_defense_development_mandate_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_district_charters }
+		mutually_exclusive = { focus = rpx_econ3_civilian_development_mandate }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_conversion_investment_guarantees
+		icon = GFX_focus_generic_central_planning
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_conversion_investment_guarantees_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_defense_development_mandate }
+		relative_position_id = rpx_econ3_defense_development_mandate
+	}
+	focus = {
+		id = rpx_econ3_sustained_defense_contracts
+		icon = GFX_focus_generic_central_planning
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_sustained_defense_contracts_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_conversion_investment_guarantees }
+		relative_position_id = rpx_econ3_conversion_investment_guarantees
+	}
+	focus = {
+		id = rpx_econ3_industrial_district_coordination
+		icon = GFX_focus_generic_modernize_industry
+		x = -3
+		y = 5
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_industrial_district_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_new_industrial_corridors }
+		prerequisite = { focus = rpx_econ3_integrated_supplier_estates focus = rpx_econ3_military_machine_works focus = rpx_econ3_naval_engineering_facilities }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_industrial_expansion_framework
+		icon = GFX_focus_generic_modernize_industry
+		x = 0
+		y = 8
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_industrial_expansion_framework_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_district_coordination }
+		prerequisite = { focus = rpx_econ3_common_machine_standards }
+		prerequisite = { focus = rpx_econ3_civilian_construction_syndicates focus = rpx_econ3_heavy_manufacturing_coordination focus = rpx_econ3_maritime_industrial_districts }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_national_production_system
+		icon = GFX_focus_generic_modernize_industry
+		x = -2
+		y = 9
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_national_production_system_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_industrial_expansion_framework }
+		prerequisite = { focus = rpx_econ3_coordinated_production_plans }
+		prerequisite = { focus = rpx_econ3_resource_processing_integration }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_resilient_industrial_economy
+		icon = GFX_focus_generic_modernize_industry
+		x = -5
+		y = 10
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_resilient_industrial_economy_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_national_production_system }
+		prerequisite = { focus = rpx_econ3_national_repair_organization }
+		prerequisite = { focus = rpx_econ3_heavy_freight_capacity }
+		relative_position_id = rpx_econ3_industrial_district_charters
+	}
+	focus = {
+		id = rpx_econ3_national_science_campus
+		icon = GFX_focus_generic_modernize_industry
+		x = 0
+		y = 11
+		cost = 12
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ3_national_science_campus_reward = yes
+		}
+		prerequisite = { focus = rpx_econ3_resilient_industrial_economy }
+		prerequisite = { focus = rpx_econ3_polytechnic_university_network }
+		available = {
+			amount_research_slots < 6
+			custom_trigger_tooltip = {
+				tooltip = rpx_econ3_research_base_200_tt
+				hidden_trigger = {
+					set_temp_variable = {
+						rpx_econ3_research_civ_count = 0
+					}
+					set_temp_variable = {
+						rpx_econ3_research_mil_count = 0
+					}
+					all_owned_state = {
+						OR = {
+							NOT = {
+								is_controlled_by = ROOT
+							}
+							AND = {
+								add_to_temp_variable = {
+									ROOT.rpx_econ3_research_civ_count = building_level@industrial_complex
+								}
+								add_to_temp_variable = {
+									ROOT.rpx_econ3_research_mil_count = building_level@arms_factory
+								}
+							}
+						}
+					}
+					set_temp_variable = {
+						rpx_econ3_research_total = {
+							value = rpx_econ3_research_civ_count
+							add = rpx_econ3_research_mil_count
+						}
+					}
+					check_variable = {
+						rpx_econ3_research_total > 199
+					}
+					check_variable = {
+						rpx_econ3_research_civ_count > 79
+					}
+					check_variable = {
+						rpx_econ3_research_mil_count > 79
+					}
+				}
+			}
+		}
+		relative_position_id = rpx_econ3_industrial_district_charters
 	}
 }

@@ -1,2 +1,10 @@
-Here you can create a forest map. This will be overlaid over the climate zone map. You can increase density of trees in different zones with the density factors listed here.
-The bottom image shows the tree density, while the upper image visualises forest coverage on the worldmap.
+Forests are generated as tree-canopy coverage from climate potential and coherent opening patches.
+The six canopy multipliers affect actual generated coverage: 0 removes it, 1 preserves the baseline, and values up to 2 increase it.
+Opening Strength controls how strongly disturbance opens the landscape. Patch Scale controls patch size as a fraction of the shorter map dimension.
+Natural openings combine broad and smaller-scale variation with gently distorted outlines. Opening Strength changes canopy reduction, not an on/off clearing threshold. Judge gradual transitions in the canopy preview; structure classes still have discrete color boundaries.
+The lower preview shows canopy coverage, or vegetation structure when enabled: open below 10%, open woodland from 10%, woodland from 40%, and closed forest from 70%.
+The upper preview uses a deterministic forest-label conversion. Open woodland sometimes receives a forest label; closed forest always does. These labels are not additional canopy coverage.
+Imported grayscale images supply final canopy coverage through their green channel. Generation multipliers and disturbance are not reapplied to imports.
+The starting climate parameters are artistic defaults, not historical vegetation quotas.
+Civilisation vegetation is derived from this natural canopy. Cities, ports, farmland, mines and forestry clear effective canopy; marsh reduces it by 20%. Removing those features restores the underlying natural coverage.
+The civilisation Vegetation Structure layer shows four mutually exclusive classes. Density exports retain scattered trees without requiring a binary forest label; simple terrain consumers derive a repeatable binary mask from effective canopy.

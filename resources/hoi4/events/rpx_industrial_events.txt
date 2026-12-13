@@ -23,7 +23,7 @@ country_event = {
 		clamp_variable = {
 			var = rpx_ind_base_factory_output_var
 			min = 0
-			max = 0.30
+			max = 0.3
 		}
 		force_update_dynamic_modifier = yes
 	}

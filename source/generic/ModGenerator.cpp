@@ -23,6 +23,15 @@ ModGenerator::~ModGenerator() {}
 
 void ModGenerator::mapCountries() {}
 
+bool ModGenerator::generateRemaining() {
+  const bool complete = Arda::ArdaGen::generateRemaining();
+  if (complete)
+    Fwg::Utils::Logging::logLine(
+        "Shared world and scenario data is complete. Game-specific remaining "
+        "generation is currently supported for HOI4 only.");
+  return complete;
+}
+
 void ModGenerator::save(const std::string &path, const Fwg::Cfg &config) {
   std::ofstream file(path, std::ios::binary);
   boost::archive::binary_oarchive ar(file);
@@ -51,7 +60,7 @@ void ModGenerator::load(const std::string &path, Fwg::Cfg &config) {
   mapProvinces();
   mapRegions();
   mapContinents();
-  loadArdaState(ar);
+  loadArdaState(ar, config);
 }
 
 } // namespace Rpx

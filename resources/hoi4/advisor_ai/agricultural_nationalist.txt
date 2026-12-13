@@ -1,0 +1,2 @@
+has_government = fascism
+has_government = neutrality

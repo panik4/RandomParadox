@@ -1,0 +1,1185 @@
+rpx_monthly_air_roles_unit_ratio_fighter_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 80
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_82 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 82
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 82
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_85 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 85
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 85
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_87 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 87
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 87
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_90 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 90
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 90
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_95 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 95
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 95
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 100
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_105 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 105
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 105
+	}
+}
+rpx_monthly_air_roles_unit_ratio_fighter_110 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_fighter
+			value = 110
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = fighter
+		value = 110
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 22
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 25
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 27
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 30
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 35
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 40
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_45 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 45
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 45
+	}
+}
+rpx_monthly_air_roles_unit_ratio_heavy_fighter_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_heavy_fighter
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = heavy_fighter
+		value = 50
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 12
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 15
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 17
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 25
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 30
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 35
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cas_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cas
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 40
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 12
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 15
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 17
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 25
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 30
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 35
+	}
+}
+rpx_monthly_air_roles_unit_ratio_tactical_bomber_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_tactical_bomber
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 40
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 7
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 12
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 15
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 25
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 30
+	}
+}
+rpx_monthly_air_roles_unit_ratio_strategic_bomber_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_strategic_bomber
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 35
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 12
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 15
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 17
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 25
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 30
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 35
+	}
+}
+rpx_monthly_air_roles_unit_ratio_naval_bomber_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_naval_bomber
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 40
+	}
+}
+rpx_monthly_air_roles_unit_ratio_scout_plane_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_scout_plane
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = scout_plane
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_scout_plane_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_scout_plane
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = scout_plane
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_scout_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_scout_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = scout_plane
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_air_transport_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_air_transport
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = air_transport
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_air_transport_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_air_transport
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = air_transport
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_air_transport_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_air_transport
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = air_transport
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_maritime_patrol_plane_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_maritime_patrol_plane
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = maritime_patrol_plane
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_maritime_patrol_plane_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_maritime_patrol_plane
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = maritime_patrol_plane
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_maritime_patrol_plane_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_maritime_patrol_plane
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = maritime_patrol_plane
+		value = 20
+	}
+}
+rpx_monthly_air_roles_role_ratio_cas_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_role_ratio_cas
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = cas
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_fighter_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_fighter
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_fighter
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_fighter_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_fighter
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_fighter
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_fighter_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_fighter
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_fighter
+		value = 15
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_fighter_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_fighter
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_fighter
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_fighter_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_fighter
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_fighter
+		value = 25
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_naval_bomber_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_naval_bomber
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_naval_bomber
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_naval_bomber_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_naval_bomber
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_naval_bomber
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_naval_bomber_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_naval_bomber
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_naval_bomber
+		value = 15
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_naval_bomber_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_naval_bomber
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_naval_bomber
+		value = 20
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_naval_bomber_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_naval_bomber
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_naval_bomber
+		value = 25
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_cas_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_cas
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_cas
+		value = 3
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_cas_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_cas
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_cas
+		value = 5
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_cas_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_cas
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_cas
+		value = 8
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_cas_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_cas
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_cas
+		value = 10
+	}
+}
+rpx_monthly_air_roles_unit_ratio_cv_cas_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_roles_unit_ratio_cv_cas
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = unit_ratio
+		id = cv_cas
+		value = 15
+	}
+}

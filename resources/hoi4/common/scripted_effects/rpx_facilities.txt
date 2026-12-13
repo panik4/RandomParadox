@@ -1,0 +1,302 @@
+rpx_facility_end_payment = {
+	clr_country_flag = rpx_flag_facility_project_active
+}
+rpx_facility_start_land = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_capitulated = no
+			rpx_facility_missing_land = yes
+			NOT = {
+				has_country_flag = rpx_flag_facility_project_active
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = land_facility
+					is_capital = yes
+				}
+				construct_building_in_random_province = {
+					land_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = land_facility
+					infrastructure > 2
+				}
+				construct_building_in_random_province = {
+					land_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = land_facility
+				}
+				construct_building_in_random_province = {
+					land_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+	}
+}
+rpx_facility_start_air = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_capitulated = no
+			rpx_facility_missing_air = yes
+			NOT = {
+				has_country_flag = rpx_flag_facility_project_active
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = air_facility
+					is_capital = yes
+				}
+				construct_building_in_random_province = {
+					air_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = air_facility
+					infrastructure > 2
+				}
+				construct_building_in_random_province = {
+					air_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = air_facility
+				}
+				construct_building_in_random_province = {
+					air_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+	}
+}
+rpx_facility_start_naval = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_capitulated = no
+			rpx_facility_missing_naval = yes
+			NOT = {
+				has_country_flag = rpx_flag_facility_project_active
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_naval_province
+					can_construct_building = naval_facility
+					is_capital = yes
+				}
+				construct_building_in_random_province = {
+					naval_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_naval_province
+					can_construct_building = naval_facility
+					infrastructure > 2
+				}
+				construct_building_in_random_province = {
+					naval_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_naval_province
+					can_construct_building = naval_facility
+				}
+				construct_building_in_random_province = {
+					naval_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+	}
+}
+rpx_facility_start_nuclear = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_capitulated = no
+			rpx_facility_missing_nuclear = yes
+			NOT = {
+				has_country_flag = rpx_flag_facility_project_active
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = nuclear_facility
+					is_capital = yes
+				}
+				construct_building_in_random_province = {
+					nuclear_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = nuclear_facility
+					infrastructure > 2
+				}
+				construct_building_in_random_province = {
+					nuclear_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = rpx_flag_facility_project_active
+				}
+			}
+			random_owned_state = {
+				limit = {
+					rpx_facility_site_valid = yes
+					has_variable = rpx_facility_ordinary_province
+					can_construct_building = nuclear_facility
+				}
+				construct_building_in_random_province = {
+					nuclear_facility = 1
+				}
+				PREV = {
+					set_country_flag = rpx_flag_facility_project_active
+				}
+			}
+		}
+	}
+}
+rpx_debug_facilities = {
+	log = "RPX FACILITIES [THIS.GetTag] starting_grants=[?rpx_facility_starting_count]"
+}

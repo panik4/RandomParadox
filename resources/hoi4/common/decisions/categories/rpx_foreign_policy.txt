@@ -1,0 +1,9 @@
+rpx_fp1_diplomatic_actions = {
+	icon = generic_political_actions
+	visible = {
+		OR = {
+			has_country_flag = rpx_fp1_coalition_planning
+			has_completed_focus = rpx_fp1_establish_independent_league
+		}
+	}
+}

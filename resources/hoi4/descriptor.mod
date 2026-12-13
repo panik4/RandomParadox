@@ -12,6 +12,7 @@ replace_path="common/factions/goals"
 replace_path="common/factions/rules"
 replace_path="common/factions/rules/groups"
 replace_path="common/factions/templates"
+replace_path="common/ai_templates"
 
 tags={
 	"Gameplay"

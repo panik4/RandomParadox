@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Sun over hills</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="19" rx="11" ry="11" fill="white"/>
+<polygon fill="black" points="0,24 52,24 52,52 0,52"/>
+<polygon fill="white" points="4,38 16,27 27,36 38,28 48,38 48,46 4,46"/>
+<polyline fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" points="4,39 16,35 28,42 40,36 48,39"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

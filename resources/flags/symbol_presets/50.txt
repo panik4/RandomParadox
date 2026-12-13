@@ -1,0 +1,2 @@
+# Split medallion;original procedural geometry, see sources/50.svg
+true;none,fascism,democratic,communism,neutrality;28;40;48;

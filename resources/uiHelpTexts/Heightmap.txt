@@ -1,32 +1,77 @@
-Here, you can generate a heightmap or load one by dragging in an image.
-You can also skip this step if you have a terrain map that you want to input, you can do this in the Land Input tab.
+Heightmap
+Here, you can generate a heightmap or load one by dragging in an image. For land masks and landforms, first use Land Input, then generate details here. Use PNG or BMP images. Heights use the blue channel, so use grayscale for finished heightmaps.
 When generating an image, you have a large amount of settings available and can also manipulate settings for individual layers of the heightmap.
-	- SeaLevel: The target sealevel. The heightmap will be adjusted to match this, please note that for the different games these values are hardcoded, only change if you know what you are doing.
-	- LandPercentage: The target share of land
-	- Height Adjustments: Negative numbers lower the heightmap, positive numbers increase it
-	- Landlayer coastal distance factor: When land layers are applied to the generated heightmap, they keep a distance to the coast, from which on they decrease, to avoid mountains directly at the coasts. The higher, the larger the distance
-	- Maximum lake size factor: Determines which seabodies will be classified as lakes, e.g. the larger this is, the larger bodies of water can be before detected as lakes.
-	- Maximum land height: Determines the maximum height of the heightmap on land. Must be larger than sealevel. If equal to sealevel + 1, the map will be completely flat.
 
-You can load presets that have different effects.
+    - SeaLevel: Displayed here, set by the game/module.
+    - LandPercentage: The target share of land, editable only in Heightmap mode
+    - Height Adjustments: Raises the heightmap; the GUI offers 0 to 100
+    - Coastal Transition (km): Geographic width over which detail layers and base altitude fade toward the coast. Zero disables the fade. Layer Application Strength controls detail strength separately.
+    - Maximum lake size factor: Maximum lake size as a share of total water pixels.
+    - Maximum land height: Determines the maximum height of the heightmap on land. Must be larger than sealevel. If equal to sealevel + 1, the map will be completely flat.
 
-Layer Editor:
-Heightmaps are generated from multiple combined layers. To edit these layers, open the layer editor. Please note that this is pretty advanced and not necessary to edit in most cases! Each layer has different properties:
-	- type: the fractal type that is used
-	- landLayer: if this layer will be applied only to land after the basic continent shape has already been determined
-	- fractalFrequency: the higher, the smaller the fractals
-	- fractalOctaves: affects ruggedness
-	- fractalGain: how rugged the generation is
-	- seed: individual seed for a layer, if 0, it is automatically determined based on the base seed
-	- edge fade width: from when on terrain height falls towards the east/west edges of the map
-	- edge fade height: from when on terrain height falls towards the north/- south edges of the map
-	- weight: how much this single layer is weighted relative to the other layers
-	- maxHeight: what the total maximum height present in this layer can be. Should be between 1 and 255
-	- minHeight: what the total maximum height present in this layer can be. Should be between 1 and 255, and smaller maxHeight
-	- tanFactor: how quickly land height increases. Can produce really rugged layers, specifically good for e.g. mountain ranges. Range between 0.00 and 0.26
-	
-Heightmap generation from landform input:
-Here is the explanation of how input works. Your input defines the overall distinction between land and water, and then the different types affeect how much elevation will be randomly generated. This is done via land layers and sea layers. You can edit these layers if you extend the layer editing. Furthermore, each type has a modifier for average altitude, overlaid over a noisemap that is built from the land layers in the heightmap layer config. This means, that the higher the input factor, the more likely you will actually see this terrain at this location. These modifiers are relative to each other and can be modified. Any elevation generation will be normalised to the range 0-maximumLandHeight.
+## Land elevation distribution
+The height-processing pipeline includes "Match Land Elevation Distribution" as its last default operation, for random generation and simple land-mask input. You can disable, remove, reorder, or add this operation in the pipeline editor. Finished heightmap imports with modification disabled bypass it.
+Reference Matching Strength blends generated land heights toward the Earth reference: 0 keeps the original heights, 1 applies the reference fully. Elevation Bias shapes the reference before matching: negative values favor lowlands, 0 retains Earth's distribution, and positive values favor elevated land. The reference includes ice-sheet surfaces and scales to the configured maximum land height. Water is unchanged, and existing plateaus remain flat. Later pipeline steps and body repairs can change the resulting distribution; grayscale height precision limits the lowest land elevations. This controls elevation shares rather than directly adding local ruggedness.
 
-Heightmap Processing Pipeline:
-This determines the step that need to be run to produce a final heightmap. You might e.g. add crater generation to it, and change the final map. You can also change parameters.
+## Physical terrain analysis
+Relief and regional slope have independent physical radii, both defaulting to 60 km. Regional slope fits a ground-area-weighted plane to land samples at its requested radius; it is unsupported with fewer than three non-collinear samples and never silently expands. Native pixel slope remains available for local terrain features. Gentle-land fractions use supported regional slopes, excluding ocean and lakes. Equal seeds do not guarantee identical class proportions at different sampling resolutions.
+Hidden relief retains its residual-RMS assumption, strength and measured-relief cap. Its activation factor is max(0, 1 - reference pixel spacing / max(pixel width, pixel height)), with a default reference of 5 km. Changing relief radius can change measured roughness but no longer switches this factor off. Flat terrain still receives zero correction.
+Classification blends smoothness and profile evidence gradually. D is four times residual RMS, capped at measured relief. Smoothness confidence falls smoothly from one to zero between 25 and 100 m of D; the configurable bounds are heuristics. Profile confidence increases smoothly as gentle land concentrates in the upper or lower elevation range. Gentle classification support equals measured gentle fraction times [smoothness confidence + (1 - smoothness confidence) times profile confidence]. This preserves measured fractions and does not feed hidden relief into the smoothness proxy.
+Coastal transition distance is specified in kilometers, default 73.4 km. It applies to coastal detail weighting and base altitude, independently of layer application strength. Zero disables coastal attenuation. Physical coastal weights are not renormalized to the map's observed extrema.
+Regional classification uses a Hammond-inspired combination of relief, the area fraction of land with slope at most 8%, and the fraction of that gentle land above the midpoint of the measured elevation range. Defaults are a gentle-land majority of 50% and upland/lowland dominance of 75%. Ocean and lakes are excluded and samples are weighted by ground area. Flat neighborhoods use an upland fraction of 0.5; no gentle samples means profile decisions are skipped. The regional result is retained separately from the final pixel landform, so a valley can retain its mountainous context. This affects completed terrain analysis, not height synthesis. Neighborhood expansion on coarse maps changes the scale being described; hidden relief changes classification relief but does not invent slope samples.
+The pixel inspector shows the regional type, final landform ID, and both fractions. With Write Maps and debug level above 5, terrain/terrain_regional.png uses fixed RGB colors: water (40,40,40), plains (128,128,128), low hills (150,180,150), hills (140,160,150), mountains (220,220,220), tablelands (200,100,100), lowlands with relief (100,180,220), and gently sloping terrain (220,200,140).
+Height synthesis and exported images retain their encoded height range. After synthesis, final terrain and altitude consumers use meters above sea level. Physical terrain analysis lets you set the grayscale elevation endpoints, geographic bounds, relief radius, and classification thresholds.
+Without a longitude span, latitude determines square pixel spacing. Relief neighborhoods expand to at least two pixel spacings on coarse maps. Hidden relief estimates surrounding roughness after removing the overall slope; the strength control affects classification only and cannot reconstruct missing terrain. Inspect a pixel in this panel to compare measured relief, assumed hidden relief, slope, and effective neighborhood size. Regenerate terrain after editing these settings.
+
+With Write Maps enabled and debug level above 5, physical terrain analysis exports terrain/relief_measured.png, relief_hidden.png, and relief_classification.png. All three use the same fixed color key in meters: 0 = purple (68,1,84); 50 = blue-purple (68,57,131); 150 = blue (49,104,142); 500 = teal (33,145,140); 1000 = green (53,183,121); 2000 = yellow-green (144,215,67); 3000 and above = yellow (253,231,37). Colors interpolate between these stops and never adapt to image extrema. Ocean and lake pixels are gray (40,40,40). The 3000 m ceiling clips only the display; underlying relief values remain unchanged. A zero hidden-relief value uses the zero color; the pixel inspector indicates whether estimation was supported. Changing classification thresholds does not change this color key.
+
+## Random heightmap generation
+Generating a random heightmap is a two step process. First of all, you generate the basic shape of the land using Generate Random Continent Shape. When you're happy with that shape, you can next click on Generate Heightmap Details. This will generate more detail on top of the shape.
+You may also do this in a one step click using Generate Complete Heightmap from new seed.
+If you tick Randomize seed on each generation, it will automatically change every time you either generate a land shape or the land detail.
+
+
+
+## Individual layer settings
+Heightmaps are generated from multiple combined layers. To edit these layers, open the "Layer Editor". Please note that this is pretty advanced and not necessary to edit in most cases!
+There are three different types of layers, Shape (for basic continent shape), Land (to give continents details), and sea (to give oceans more details).
+Each layer has different properties:
+
+    - Noise Type / Fractal Type: the noise algorithm and fractal pattern
+    - fractalFrequency: the higher, the smaller the fractals
+    - fractalOctaves: affects ruggedness
+    - fractalGain: how rugged the generation is
+    - seed: individual seed for a layer; zero in a preset is replaced with a random seed when loaded
+    - Edge Fade Width: from when on terrain height falls towards the east/west edges of the map
+    - Edge Fade Height: from when on terrain height falls towards the north/south edges of the map
+    - weight: how much this single layer is weighted relative to the other layers
+    - maxHeight: what the total maximum height present in this layer can be. Should be between 0 and 255
+    - minHeight: the minimum layer height, between 0 and 255, no larger than maxHeight
+    - tanFactor: how quickly land height increases. Can produce really rugged layers, specifically good for e.g. mountain ranges. The GUI offers 0 to 100
+
+
+## Heightmap generation from land shape input
+Land Elevation Factors control how strongly detail layers affect each input type. Base altitude is applied separately by the pipeline. Use several types between plains and peaks for smoother transitions.
+
+
+
+
+
+## Presets and advanced settings
+Selecting Heightmap or Land Mask reloads default and its pipeline; Landform loads mappedInput and its pipeline. Try random-continent or random-archipelago for random maps, or the mappedInput low/high-randomness variants for landforms. Selecting a preset replaces layer settings, global frequency/fades and the small-body removal threshold, but keeps the pipeline. Generate again to apply changes.
+
+Heightmap Frequency controls feature size: higher values give smaller features. Edge Fade Width/Height Factor modifies layer fades globally. In the Layer Editor, you can add/remove layers and select one to preview. Weight Start/End controls altitude weighting for land/sea layers; an end value of 0 disables it.
+
+## Heightmap Processing Pipeline
+Enable or disable steps, drag to reorder, add/remove steps, and select one to edit its parameters. Generate again to apply changes. Finished heightmaps with modification disabled bypass synthesis.
+
+- Generate Ocean Base: Builds shelves, continental slopes and deep basins. Place before Apply Sea Layers. Shelf width and depth set the shallow coastal area; slope width controls the transition to basin depth. Width variability and variation scale make shelves irregular. Surrounding land widens shelves and shallows basins, controlled by land influence radius, maximum width multiplier and basin shallowing. Distances use km, depths use meters; seed 0 is derived automatically.
+- Apply Land Layers / Apply Sea Layers: Add detail separately on land and water. Sea layers can raise or lower the seabed. Sea Layer Strength controls their effect, with weaker variation in shallow water. Use Distance Weights applies the coastal/detail weights. Sea layers also work without Generate Ocean Base.
+- Match Land Elevation Distribution: Matches land heights to Earth's elevation shares. See Land elevation distribution above. Place last for the closest match.
+
+The default order is Randomize Weights, Generate Ocean Base, Apply Land Layers, Apply Sea Layers, then Match Land Elevation Distribution. Default sea strength is 4. The landform pipeline blurs weights, applies base altitude and land layers, then generates the ocean base and sea detail; terrain smoothing starts disabled and elevation matching is not included.
+
+Ocean base defaults: shelf width 150 km, width variability 0.9, variation scale 500 km, shelf depth 300 m, basin depth 5500 m, slope width 600 km, influence radius 500 km, maximum width multiplier 50, and basin shallowing 5000 m.
+Sea detail is limited locally to strength times the smaller of current depth and one quarter of maximum ocean depth, then clamped between the ocean minimum and sea level. Sea layers retain their 0-255 noise controls and previews.
+
+With Write Maps enabled and debug level above 5, terrain/ocean_land_influence.png shows influence from black (0) to white (1). Ocean base/final depth maps use 0 to maximum ocean depth. terrain/ocean_signed_detail.png shows negative to positive detail over a range of sea strength times one quarter of maximum ocean depth, with gray at zero. Land is green (40,100,40).

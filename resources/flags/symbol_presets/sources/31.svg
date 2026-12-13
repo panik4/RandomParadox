@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Open compass rose</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polygon fill="white" points="26,2 28.679,19.533 42.971,9.029 32.467,23.321 50,26 32.467,28.679 42.971,42.971 28.679,32.467 26,50 23.321,32.467 9.029,42.971 19.533,28.679 2,26 19.533,23.321 9.029,9.029 23.321,19.533"/>
+<polygon fill="black" points="26,19 33,26 26,33 19,26"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

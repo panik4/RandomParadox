@@ -203,8 +203,8 @@ void Region::calculateBuildingPositions(
     const Fwg::Terrain::TerrainData &terrain,
     const Fwg::Gfx::Image &provinceMap, const Fwg::Areas::AreaData &areaData) {
   const auto &heightmap = terrain.detailedHeightMap;
-  if (!terrain.inclination.empty() &&
-      terrain.inclination.size() != heightmap.size())
+  if (!terrain.slopePercent.empty() &&
+      terrain.slopePercent.size() != heightmap.size())
     throw std::invalid_argument("Building inclination dimensions do not match");
   if (!this->isLand())
     return;
@@ -290,8 +290,8 @@ void Region::calculateBuildingPositions(
           slope = std::max(slope,
                            double(std::abs(heightmap[pixel] - heightmap[n])));
       }
-      if (!terrain.inclination.empty())
-        slope = terrain.inclination[pixel];
+      if (!terrain.slopePercent.empty())
+        slope = terrain.slopePercent[pixel];
       if (!std::isfinite(slope) || slope < 0)
         throw std::invalid_argument("Invalid building inclination");
       slopes.push_back(slope);
@@ -621,7 +621,7 @@ void Region::serialize(Archive &ar, const unsigned int /*version*/) {
   ar & airport & rocketsite & supplyNode;
   ar & totalVictoryPoints;
   ar & weatherPosition;
-  ar & buildings;
+  ar & buildings & airfieldSuitability;
   ar & victoryPointsMap;
   ar & navalBases;
   ar & airBase;

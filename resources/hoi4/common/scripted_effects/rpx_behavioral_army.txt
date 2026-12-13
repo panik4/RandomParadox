@@ -2,12 +2,7 @@
 # Source: rpxtool/mod_data/scripted_effects/behavioral/army.py
 
 rpx_army_focus_reward = {
-	set_variable = {
-		rpx_hidden_army_development_var = {
-			value = rpx_hidden_army_development_var
-			add = 3
-		}
-	}
+	set_variable = { rpx_hidden_army_development_var = { value = rpx_hidden_army_development_var add = 3 } }
 	clamp_variable = {
 		var = rpx_hidden_army_development_var
 		min = 0
@@ -28,119 +23,169 @@ rpx_assign_military_character = {
 rpx_grant_random_military_spirit = {
 	random_list = {
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = infantry_weapons
 					NOT = {
 						has_idea = rpx_char_mil_professional_army
 					}
 				}
-				add_ideas = rpx_char_mil_professional_army
 			}
+			add_ideas = rpx_char_mil_professional_army
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = tech_recon
 					NOT = {
 						has_idea = rpx_char_mil_officer_corps
 					}
 				}
-				add_ideas = rpx_char_mil_officer_corps
 			}
+			add_ideas = rpx_char_mil_officer_corps
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = infantry_weapons
 					NOT = {
 						has_idea = rpx_char_mil_militia
 					}
 				}
-				add_ideas = rpx_char_mil_militia
 			}
+			add_ideas = rpx_char_mil_militia
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = infantry_weapons
 					NOT = {
 						has_idea = rpx_char_mil_cavalry
 					}
 				}
-				add_ideas = rpx_char_mil_cavalry
 			}
+			add_ideas = rpx_char_mil_cavalry
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = artillery1
 					NOT = {
 						has_idea = rpx_char_mil_artillery
 					}
 				}
-				add_ideas = rpx_char_mil_artillery
 			}
+			add_ideas = rpx_char_mil_artillery
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = tech_mountaineers
 					NOT = {
 						has_idea = rpx_char_mil_mountain
 					}
 				}
-				add_ideas = rpx_char_mil_mountain
 			}
+			add_ideas = rpx_char_mil_mountain
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					OR = {
-						has_tech = basic_light_tank
-						has_tech = basic_medium_tank
-						has_tech = basic_heavy_tank
+						has_tech = motorised_infantry
 						has_tech = mechanised_infantry
 					}
 					NOT = {
 						has_idea = rpx_char_mil_mechanized
 					}
 				}
-				add_ideas = rpx_char_mil_mechanized
 			}
+			add_ideas = rpx_char_mil_mechanized
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = infantry_weapons
 					NOT = {
 						has_idea = rpx_char_mil_politicized
 					}
 				}
-				add_ideas = rpx_char_mil_politicized
 			}
+			add_ideas = rpx_char_mil_politicized
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = infantry_weapons
 					NOT = {
 						has_idea = rpx_char_mil_civilian_tradition
 					}
 				}
-				add_ideas = rpx_char_mil_civilian_tradition
 			}
+			add_ideas = rpx_char_mil_civilian_tradition
 		}
 		100 = {
-			if = {
-				limit = {
+			modifier = {
+				factor = 0
+				NOT = {
 					has_tech = improved_machine_tools
 					NOT = {
 						has_idea = rpx_char_mil_industrial_complex
 					}
 				}
-				add_ideas = rpx_char_mil_industrial_complex
 			}
+			add_ideas = rpx_char_mil_industrial_complex
+		}
+		100 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+						has_tech = basic_light_tank
+						has_tech = basic_medium_tank
+						has_tech = basic_heavy_tank
+						has_tech = gwtank_chassis
+						has_tech = basic_light_tank_chassis
+						has_tech = basic_medium_tank_chassis
+						has_tech = basic_heavy_tank_chassis
+					}
+					NOT = {
+						has_idea = rpx_char_mil_armored
+					}
+				}
+			}
+			add_ideas = rpx_char_mil_armored
+		}
+		100 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					NOT = {
+						has_idea = rpx_char_mil_logistics
+					}
+				}
+			}
+			add_ideas = rpx_char_mil_logistics
+		}
+		100 = {
+			modifier = {
+				factor = 0
+				NOT = {
+					NOT = {
+						has_idea = rpx_char_mil_defensive
+					}
+				}
+			}
+			add_ideas = rpx_char_mil_defensive
 		}
 	}
 }

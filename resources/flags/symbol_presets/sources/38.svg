@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Diamond chain</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" points="14,17 23,26 14,35 5,26 14,17"/>
+<polyline fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" points="26,17 35,26 26,35 17,26 26,17"/>
+<polyline fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" points="38,17 47,26 38,35 29,26 38,17"/>
+<polyline fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" points="17,19 22,24"/>
+<polyline fill="none" stroke="black" stroke-width="3" stroke-linejoin="round" points="30,28 35,33"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

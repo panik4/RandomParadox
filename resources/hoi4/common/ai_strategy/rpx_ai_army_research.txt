@@ -1,0 +1,5265 @@
+rpx_monthly_research_research_weight_factor_infantry_weapons_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons
+		value = 10
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons
+		value = 30
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons
+		value = 50
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons
+		value = 70
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons1_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons1
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons1
+		value = 10
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons1_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons1
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons1
+		value = 30
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons1_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons1
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons1
+		value = 50
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons1_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons1
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons1
+		value = 70
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons2_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons2
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons2
+		value = 10
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons2_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons2
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons2
+		value = 30
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons2_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons2
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons2
+		value = 50
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_weapons2_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_weapons2
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons2
+		value = 70
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_support_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_support
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_support
+		value = 10
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_support_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_support
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_support
+		value = 30
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_support_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_support
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_support
+		value = 50
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_support_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_support
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_support
+		value = 70
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers
+		value = 10
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers
+		value = 30
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers
+		value = 50
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers
+		value = 70
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_train_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_train
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_train
+		value = 10
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_train_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_train
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_train
+		value = 30
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_train_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_train
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_train
+		value = 50
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_train_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_train
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_train
+		value = 70
+	}
+}
+rpx_monthly_research_research_weight_factor_gwtank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gwtank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gwtank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_gwtank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gwtank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gwtank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_gwtank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gwtank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gwtank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_gwtank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gwtank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gwtank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_gwtank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gwtank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gwtank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_gwtank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gwtank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gwtank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_infantry_weapons_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_infantry_weapons
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_infantry_weapons
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_infantry_weapons_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_infantry_weapons
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_infantry_weapons
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_infantry_weapons_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_infantry_weapons
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_infantry_weapons
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_infantry_weapons_2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_infantry_weapons_2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_infantry_weapons_2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_infantry_weapons_2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_infantry_weapons_2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_infantry_weapons_2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_infantry_weapons_2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_infantry_weapons_2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_infantry_weapons_2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_infantry_weapons_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_infantry_weapons
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_infantry_weapons
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_infantry_weapons_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_infantry_weapons
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_infantry_weapons
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_infantry_weapons_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_infantry_weapons
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_infantry_weapons
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_infantry_weapons2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_infantry_weapons2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_infantry_weapons2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_infantry_weapons2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_infantry_weapons2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_infantry_weapons2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_infantry_weapons2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_infantry_weapons2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_infantry_weapons2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_support_weapons4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_support_weapons4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = support_weapons4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_at_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_at
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_at
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_at_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_at
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_at
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_at_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_at
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_at
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_at2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_at2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_at2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_at2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_at2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_at2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_infantry_at2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_infantry_at2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_at2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_engineers4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_engineers4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_recon4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_recon4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_signal_company4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_signal_company4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_signal_company4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_field_hospital4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_field_hospital4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_logistics_company4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_logistics_company4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_tech_maintenance_company4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_tech_maintenance_company4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_motorised_infantry_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_motorised_infantry
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = motorised_infantry
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_motorised_infantry_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_motorised_infantry
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = motorised_infantry
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_motorised_infantry_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_motorised_infantry
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = motorised_infantry
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_mechanised_infantry3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_mechanised_infantry3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_gw_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gw_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gw_artillery
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_gw_artillery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gw_artillery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gw_artillery
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_gw_artillery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_gw_artillery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gw_artillery
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_artillery
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_artillery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_artillery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_artillery
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_artillery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_artillery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_artillery
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery1
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery1
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery1
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery5_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery5
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery5
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery5_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery5
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery5
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_artillery5_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_artillery5
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = artillery5
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_antitank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_antitank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_antitank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_antitank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_antitank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_antitank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank1
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank1
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank1
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank5_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank5
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank5
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank5_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank5
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank5
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antitank5_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antitank5
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank5
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_antiair_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_antiair
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antiair
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_antiair_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_antiair
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antiair
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_interwar_antiair_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_interwar_antiair
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antiair
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair1
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair1
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair1
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair5_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair5
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair5
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair5_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair5
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair5
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_antiair5_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_antiair5
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair5
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery2
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery2
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery2
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery3
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery3
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery3
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery4_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery4
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery4
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery4_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery4
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery4
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_rocket_artillery4_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_rocket_artillery4
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = rocket_artillery4
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_wartime_train_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_wartime_train
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = wartime_train
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_wartime_train_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_wartime_train
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = wartime_train
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_wartime_train_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_wartime_train
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = wartime_train
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_armored_train_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_armored_train
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = armored_train
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_armored_train_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_armored_train
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = armored_train
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_armored_train_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_armored_train
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = armored_train
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_td_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_td
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_td
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_td_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_td
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_td
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_td_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_td
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_td
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_light_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_light_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_light_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_light_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_light_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_light_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_spaa_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_spaa
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_spaa
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_spaa_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_spaa
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_spaa
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_spaa_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_spaa
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_spaa
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_medium_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_medium_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_medium_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_medium_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_medium_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_medium_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_medium_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_tank_chassis_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_tank_chassis
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_tank_chassis
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_tank_chassis_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_tank_chassis
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_tank_chassis
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_tank_chassis_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_tank_chassis
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_tank_chassis
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_tank
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_tank_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_tank
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_tank
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_tank_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_tank
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_tank
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_basic_heavy_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_basic_heavy_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_improved_heavy_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_improved_heavy_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_art
+		value = 60
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_art_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_art
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_art
+		value = 20
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_art_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_art
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_art
+		value = 40
+	}
+}
+rpx_monthly_research_research_weight_factor_advanced_heavy_art_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_research_research_weight_factor_advanced_heavy_art
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_art
+		value = 60
+	}
+}

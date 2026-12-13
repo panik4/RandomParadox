@@ -1,0 +1,23 @@
+# tech name;predecessor;age
+## basic airframes and weaponry
+bba_early_transport_plane;;interwar
+iw_small_airframe;;interwar
+iw_medium_airframe;;interwar
+iw_large_airframe;;interwar
+early_bombs;;interwar
+photo_reconnaisance;;interwar
+air_torpedoe_1;;interwar
+aa_lmg;;interwar
+engines_1;;interwar
+aircraft_construction;engines_1;interwar
+bba_early_transport_plane;;interwar
+armor_piercing_bombs;early_bombs;interwar
+
+
+## buildup airframes and weaponry
+engines_2;engines_1;buildup
+range_improvements;engines_1;buildup
+basic_small_airframe;iw_small_airframe;buildup
+basic_medium_airframe;iw_medium_airframe;buildup
+basic_large_airframe;iw_large_airframe;buildup
+

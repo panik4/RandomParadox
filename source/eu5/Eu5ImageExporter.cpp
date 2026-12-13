@@ -740,9 +740,10 @@ void ImageExporter::Eu5ColourMaps(const Fwg::Terrain::TerrainData &terrainData,
   //                                     path + "//water//flowmap.dds");
 }
 
-void ImageExporter::mapObjectMasks(const Fwg::Climate::ClimateData &climateData,
-                                   const std::string &path, int exportWidth,
-                                   int exportHeight) {
+void ImageExporter::mapObjectMasks(
+    const Fwg::Climate::ClimateData &climateData,
+    const Arda::Civilization::CivilizationLayer &civLayer,
+    const std::string &path, int exportWidth, int exportHeight) {
   auto width = Cfg::Values().width;
   auto height = Cfg::Values().height;
 
@@ -769,8 +770,10 @@ void ImageExporter::mapObjectMasks(const Fwg::Climate::ClimateData &climateData,
       std::make_shared<Fwg::Gfx::Image>(width, height, 24);
 
   for (int i = 0; i < climateData.forestTypes.size(); i++) {
+    if (!(civLayer.effectiveCanopy.at(i) > 0.0f))
+      continue;
     auto treeCoverType = climateData.forestTypes[i];
-    auto forestDensity = static_cast<float>(climateData.forestDensity[i]);
+    auto forestDensity = static_cast<float>(civLayer.effectiveCanopy.at(i));
     if (!std::isfinite(forestDensity))
       throw std::invalid_argument("Non-finite forest mask density");
     const auto intensity = static_cast<unsigned char>(

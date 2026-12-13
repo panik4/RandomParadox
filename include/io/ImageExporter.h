@@ -45,6 +45,7 @@ public:
                       const bool cut = false) const;
   void dump8BitTrees(const Fwg::Terrain::TerrainData &terrainData,
                      const Fwg::Climate::ClimateData &climateIn,
+                     const Arda::Civilization::CivilizationLayer &civLayer,
                      const std::string &path, const std::string &colourMapKey,
                      const bool cut = false) const;
   void dumpDDSFiles(const std::vector<float> &heightMap,

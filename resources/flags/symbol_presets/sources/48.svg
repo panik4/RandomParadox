@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Nested medallion</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="26" rx="23" ry="23" fill="white"/>
+<polygon fill="black" points="11,11 41,11 41,41 11,41"/>
+<polygon fill="white" points="26,11 41,26 26,41 11,26"/>
+<polygon fill="black" points="26,19 33,26 26,33 19,26"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

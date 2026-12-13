@@ -1,0 +1,1510 @@
+rpx_recalculate_army_readiness = {
+	hidden_effect = {
+		set_variable = {
+			rpx_ai_readiness_deficit_families = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_thin_families = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_critical_core = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_pressure = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_infantry_equipment_required = num_target_equipment_in_armies@infantry_equipment
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_infantry_equipment = num_equipment_in_armies@infantry_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_infantry_equipment_missing = rpx_ai_readiness_infantry_equipment_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_infantry_equipment_missing = rpx_readiness_actual_infantry_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_infantry_equipment_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_infantry_equipment_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_infantry_equipment_previous_deficit = rpx_ai_readiness_infantry_equipment_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_infantry_equipment_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_infantry_equipment_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_infantry_equipment_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_infantry_equipment_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_infantry_equipment_fulfillment = rpx_readiness_actual_infantry_equipment
+			}
+			divide_variable = {
+				rpx_ai_readiness_infantry_equipment_fulfillment = rpx_ai_readiness_infantry_equipment_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_infantry_equipment_required
+						value = 1000
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_infantry_equipment_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_infantry_equipment_missing
+								value = 300
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_infantry_equipment_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_infantry_equipment_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_infantry_equipment_missing
+								value = 150.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_infantry_equipment_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 3
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_infantry_equipment_required
+						value = 1000
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = infantry_equipment
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_infantry_equipment_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_support_equipment_required = num_target_equipment_in_armies@support_equipment
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_support_equipment = num_equipment_in_armies@support_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_support_equipment_missing = rpx_ai_readiness_support_equipment_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_support_equipment_missing = rpx_readiness_actual_support_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_support_equipment_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_support_equipment_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_support_equipment_previous_deficit = rpx_ai_readiness_support_equipment_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_support_equipment_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_support_equipment_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_support_equipment_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_support_equipment_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_support_equipment_fulfillment = rpx_readiness_actual_support_equipment
+			}
+			divide_variable = {
+				rpx_ai_readiness_support_equipment_fulfillment = rpx_ai_readiness_support_equipment_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_support_equipment_required
+						value = 200
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_support_equipment_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_support_equipment_missing
+								value = 50
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_support_equipment_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_support_equipment_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_support_equipment_missing
+								value = 25.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_support_equipment_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 2
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_support_equipment_required
+						value = 200
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = support_equipment
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_support_equipment_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_artillery_equipment_required = num_target_equipment_in_armies@artillery_equipment
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_artillery_equipment = num_equipment_in_armies@artillery_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_artillery_equipment_missing = rpx_ai_readiness_artillery_equipment_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_artillery_equipment_missing = rpx_readiness_actual_artillery_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_artillery_equipment_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_artillery_equipment_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_artillery_equipment_previous_deficit = rpx_ai_readiness_artillery_equipment_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_artillery_equipment_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_artillery_equipment_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_artillery_equipment_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_artillery_equipment_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_artillery_equipment_fulfillment = rpx_readiness_actual_artillery_equipment
+			}
+			divide_variable = {
+				rpx_ai_readiness_artillery_equipment_fulfillment = rpx_ai_readiness_artillery_equipment_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_artillery_equipment_required
+						value = 200
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_artillery_equipment_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_artillery_equipment_missing
+								value = 50
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_artillery_equipment_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_artillery_equipment_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_artillery_equipment_missing
+								value = 25.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_artillery_equipment_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 2
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_artillery_equipment_required
+						value = 200
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = artillery_equipment
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_artillery_equipment_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_motorized_equipment_required = num_target_equipment_in_armies@motorized_equipment
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_motorized_equipment = num_equipment_in_armies@motorized_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_motorized_equipment_missing = rpx_ai_readiness_motorized_equipment_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_motorized_equipment_missing = rpx_readiness_actual_motorized_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_motorized_equipment_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_motorized_equipment_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_motorized_equipment_previous_deficit = rpx_ai_readiness_motorized_equipment_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_motorized_equipment_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_motorized_equipment_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_motorized_equipment_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_motorized_equipment_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_motorized_equipment_fulfillment = rpx_readiness_actual_motorized_equipment
+			}
+			divide_variable = {
+				rpx_ai_readiness_motorized_equipment_fulfillment = rpx_ai_readiness_motorized_equipment_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_motorized_equipment_required
+						value = 300
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_motorized_equipment_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_motorized_equipment_missing
+								value = 75
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_motorized_equipment_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_motorized_equipment_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_motorized_equipment_missing
+								value = 37.5
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_motorized_equipment_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_motorized_equipment_required
+						value = 300
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = motorized_equipment
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_motorized_equipment_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_mechanized_equipment_required = num_target_equipment_in_armies@mechanized_equipment
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_mechanized_equipment = num_equipment_in_armies@mechanized_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_mechanized_equipment_missing = rpx_ai_readiness_mechanized_equipment_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_mechanized_equipment_missing = rpx_readiness_actual_mechanized_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_mechanized_equipment_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_mechanized_equipment_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_mechanized_equipment_previous_deficit = rpx_ai_readiness_mechanized_equipment_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_mechanized_equipment_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_mechanized_equipment_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_mechanized_equipment_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_mechanized_equipment_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_mechanized_equipment_fulfillment = rpx_readiness_actual_mechanized_equipment
+			}
+			divide_variable = {
+				rpx_ai_readiness_mechanized_equipment_fulfillment = rpx_ai_readiness_mechanized_equipment_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_mechanized_equipment_required
+						value = 150
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_mechanized_equipment_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_mechanized_equipment_missing
+								value = 40
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_mechanized_equipment_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_mechanized_equipment_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_mechanized_equipment_missing
+								value = 20.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_mechanized_equipment_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_mechanized_equipment_required
+						value = 150
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = mechanized_equipment
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_mechanized_equipment_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_tank_equipment_required = num_target_equipment_in_armies@anti_tank_equipment
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_anti_tank_equipment = num_equipment_in_armies@anti_tank_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_tank_equipment_missing = rpx_ai_readiness_anti_tank_equipment_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_anti_tank_equipment_missing = rpx_readiness_actual_anti_tank_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_tank_equipment_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_anti_tank_equipment_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_anti_tank_equipment_previous_deficit = rpx_ai_readiness_anti_tank_equipment_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_tank_equipment_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_tank_equipment_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_tank_equipment_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_anti_tank_equipment_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_anti_tank_equipment_fulfillment = rpx_readiness_actual_anti_tank_equipment
+			}
+			divide_variable = {
+				rpx_ai_readiness_anti_tank_equipment_fulfillment = rpx_ai_readiness_anti_tank_equipment_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_anti_tank_equipment_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_anti_tank_equipment_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_anti_tank_equipment_missing
+								value = 30
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_anti_tank_equipment_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_anti_tank_equipment_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_anti_tank_equipment_missing
+								value = 15.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_anti_tank_equipment_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_anti_tank_equipment_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = anti_tank_equipment
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_anti_tank_equipment_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_air_equipment_required = num_target_equipment_in_armies@anti_air_equipment
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_anti_air_equipment = num_equipment_in_armies@anti_air_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_air_equipment_missing = rpx_ai_readiness_anti_air_equipment_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_anti_air_equipment_missing = rpx_readiness_actual_anti_air_equipment
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_air_equipment_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_anti_air_equipment_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_anti_air_equipment_previous_deficit = rpx_ai_readiness_anti_air_equipment_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_air_equipment_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_air_equipment_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_anti_air_equipment_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_anti_air_equipment_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_anti_air_equipment_fulfillment = rpx_readiness_actual_anti_air_equipment
+			}
+			divide_variable = {
+				rpx_ai_readiness_anti_air_equipment_fulfillment = rpx_ai_readiness_anti_air_equipment_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_anti_air_equipment_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_anti_air_equipment_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_anti_air_equipment_missing
+								value = 30
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_anti_air_equipment_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_anti_air_equipment_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_anti_air_equipment_missing
+								value = 15.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_anti_air_equipment_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_anti_air_equipment_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = anti_air_equipment
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_anti_air_equipment_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_light_tank_chassis_required = num_target_equipment_in_armies@light_tank_chassis
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_light_tank_chassis = num_equipment_in_armies@light_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_readiness_light_tank_chassis_missing = rpx_ai_readiness_light_tank_chassis_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_light_tank_chassis_missing = rpx_readiness_actual_light_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_readiness_light_tank_chassis_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_light_tank_chassis_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_light_tank_chassis_previous_deficit = rpx_ai_readiness_light_tank_chassis_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_light_tank_chassis_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_light_tank_chassis_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_light_tank_chassis_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_light_tank_chassis_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_light_tank_chassis_fulfillment = rpx_readiness_actual_light_tank_chassis
+			}
+			divide_variable = {
+				rpx_ai_readiness_light_tank_chassis_fulfillment = rpx_ai_readiness_light_tank_chassis_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_light_tank_chassis_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_light_tank_chassis_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_light_tank_chassis_missing
+								value = 30
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_light_tank_chassis_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_light_tank_chassis_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_light_tank_chassis_missing
+								value = 15.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_light_tank_chassis_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_light_tank_chassis_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = light_tank_chassis
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_light_tank_chassis_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_medium_tank_chassis_required = num_target_equipment_in_armies@medium_tank_chassis
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_medium_tank_chassis = num_equipment_in_armies@medium_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_readiness_medium_tank_chassis_missing = rpx_ai_readiness_medium_tank_chassis_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_medium_tank_chassis_missing = rpx_readiness_actual_medium_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_readiness_medium_tank_chassis_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_medium_tank_chassis_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_medium_tank_chassis_previous_deficit = rpx_ai_readiness_medium_tank_chassis_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_medium_tank_chassis_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_medium_tank_chassis_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_medium_tank_chassis_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_medium_tank_chassis_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_medium_tank_chassis_fulfillment = rpx_readiness_actual_medium_tank_chassis
+			}
+			divide_variable = {
+				rpx_ai_readiness_medium_tank_chassis_fulfillment = rpx_ai_readiness_medium_tank_chassis_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_medium_tank_chassis_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_medium_tank_chassis_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_medium_tank_chassis_missing
+								value = 30
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_medium_tank_chassis_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_medium_tank_chassis_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_medium_tank_chassis_missing
+								value = 15.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_medium_tank_chassis_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_medium_tank_chassis_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = medium_tank_chassis
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_medium_tank_chassis_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_heavy_tank_chassis_required = num_target_equipment_in_armies@heavy_tank_chassis
+		}
+		set_temp_variable = {
+			rpx_readiness_actual_heavy_tank_chassis = num_equipment_in_armies@heavy_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_readiness_heavy_tank_chassis_missing = rpx_ai_readiness_heavy_tank_chassis_required
+		}
+		subtract_from_variable = {
+			rpx_ai_readiness_heavy_tank_chassis_missing = rpx_readiness_actual_heavy_tank_chassis
+		}
+		set_variable = {
+			rpx_ai_readiness_heavy_tank_chassis_previous_deficit = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_readiness_heavy_tank_chassis_deficit
+			}
+			set_variable = {
+				rpx_ai_readiness_heavy_tank_chassis_previous_deficit = rpx_ai_readiness_heavy_tank_chassis_deficit
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_heavy_tank_chassis_fulfillment = 1
+		}
+		set_variable = {
+			rpx_ai_readiness_heavy_tank_chassis_deficit = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_heavy_tank_chassis_thin = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_heavy_tank_chassis_required
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_heavy_tank_chassis_fulfillment = rpx_readiness_actual_heavy_tank_chassis
+			}
+			divide_variable = {
+				rpx_ai_readiness_heavy_tank_chassis_fulfillment = rpx_ai_readiness_heavy_tank_chassis_required
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_heavy_tank_chassis_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					OR = {
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_heavy_tank_chassis_fulfillment
+								value = 0.85
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_heavy_tank_chassis_missing
+								value = 30
+								compare = greater_than_or_equals
+							}
+						}
+						AND = {
+							check_variable = {
+								var = rpx_ai_readiness_heavy_tank_chassis_previous_deficit
+								value = 1
+								compare = equals
+							}
+							check_variable = {
+								var = rpx_ai_readiness_heavy_tank_chassis_fulfillment
+								value = 0.95
+								compare = less_than
+							}
+							check_variable = {
+								var = rpx_ai_readiness_heavy_tank_chassis_missing
+								value = 15.0
+								compare = greater_than_or_equals
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_heavy_tank_chassis_deficit = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_deficit_families = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_pressure = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_readiness_heavy_tank_chassis_required
+						value = 100
+						compare = greater_than_or_equals
+					}
+					stockpile_ratio = {
+						archetype = heavy_tank_chassis
+						ratio < 0.05
+					}
+				}
+				set_variable = {
+					rpx_ai_readiness_heavy_tank_chassis_thin = 1
+				}
+				add_to_variable = {
+					rpx_ai_readiness_thin_families = 1
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_infantry_equipment_deficit
+					value = 1
+					compare = equals
+				}
+				check_variable = {
+					var = rpx_ai_readiness_infantry_equipment_fulfillment
+					value = 0.65
+					compare = less_than
+				}
+			}
+			add_to_variable = {
+				rpx_ai_readiness_critical_core = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_support_equipment_deficit
+					value = 1
+					compare = equals
+				}
+				check_variable = {
+					var = rpx_ai_readiness_support_equipment_fulfillment
+					value = 0.65
+					compare = less_than
+				}
+			}
+			add_to_variable = {
+				rpx_ai_readiness_critical_core = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_artillery_equipment_deficit
+					value = 1
+					compare = equals
+				}
+				check_variable = {
+					var = rpx_ai_readiness_artillery_equipment_fulfillment
+					value = 0.65
+					compare = less_than
+				}
+			}
+			add_to_variable = {
+				rpx_ai_readiness_critical_core = 1
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_target_army_readiness
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_readiness = 0
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_previous = rpx_ai_target_army_readiness
+		}
+		set_variable = {
+			rpx_ai_target_army_readiness = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = {
+						var = rpx_ai_readiness_thin_families
+						value = 2
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_ai_readiness_infantry_equipment_thin
+						value = 1
+						compare = equals
+					}
+					check_variable = {
+						var = rpx_ai_readiness_pressure
+						value = 1
+						compare = greater_than_or_equals
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_readiness = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_pressure
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_readiness = 2
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = {
+						var = rpx_ai_readiness_critical_core
+						value = 2
+						compare = greater_than_or_equals
+					}
+					AND = {
+						check_variable = {
+							var = rpx_ai_readiness_infantry_equipment_deficit
+							value = 1
+							compare = equals
+						}
+						check_variable = {
+							var = rpx_ai_readiness_infantry_equipment_fulfillment
+							value = 0.65
+							compare = less_than
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_readiness = 3
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_manpower_free_k = manpower_k
+		}
+		set_variable = {
+			rpx_ai_readiness_manpower_army_k = deployed_army_manpower_k
+		}
+		set_variable = {
+			rpx_ai_readiness_manpower_ratio = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_manpower_army_k
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_manpower_ratio = rpx_ai_readiness_manpower_free_k
+			}
+			divide_variable = {
+				rpx_ai_readiness_manpower_ratio = rpx_ai_readiness_manpower_army_k
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_ai_target_army_manpower_readiness
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_manpower_readiness = 0
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_manpower_previous = rpx_ai_target_army_manpower_readiness
+		}
+		set_variable = {
+			rpx_ai_target_army_manpower_readiness = 0
+		}
+		set_variable = {
+			rpx_ai_readiness_manpower_mobilizing = 0
+		}
+		if = {
+			limit = {
+				conscription_ratio < 1
+			}
+			set_variable = {
+				rpx_ai_readiness_manpower_mobilizing = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_manpower_army_k
+					value = 0
+					compare = greater_than
+				}
+				OR = {
+					AND = {
+						check_variable = {
+							var = rpx_ai_readiness_manpower_ratio
+							value = 0.1
+							compare = less_than
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_free_k
+							value = 125
+							compare = less_than
+						}
+					}
+					AND = {
+						check_variable = {
+							var = rpx_ai_readiness_manpower_previous
+							value = 1
+							compare = greater_than_or_equals
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_ratio
+							value = 0.15
+							compare = less_than
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_free_k
+							value = 187.5
+							compare = less_than
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_manpower_readiness = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_manpower_army_k
+					value = 0
+					compare = greater_than
+				}
+				OR = {
+					AND = {
+						check_variable = {
+							var = rpx_ai_readiness_manpower_ratio
+							value = 0.05
+							compare = less_than
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_free_k
+							value = 62.5
+							compare = less_than
+						}
+					}
+					AND = {
+						check_variable = {
+							var = rpx_ai_readiness_manpower_previous
+							value = 2
+							compare = greater_than_or_equals
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_ratio
+							value = 0.075
+							compare = less_than
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_free_k
+							value = 93.75
+							compare = less_than
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_manpower_readiness = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_manpower_army_k
+					value = 0
+					compare = greater_than
+				}
+				OR = {
+					AND = {
+						check_variable = {
+							var = rpx_ai_readiness_manpower_ratio
+							value = 0.01
+							compare = less_than
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_free_k
+							value = 12.5
+							compare = less_than
+						}
+					}
+					AND = {
+						check_variable = {
+							var = rpx_ai_readiness_manpower_previous
+							value = 3
+							compare = greater_than_or_equals
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_ratio
+							value = 0.02
+							compare = less_than
+						}
+						check_variable = {
+							var = rpx_ai_readiness_manpower_free_k
+							value = 25
+							compare = less_than
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_manpower_readiness = 3
+			}
+		}
+		set_variable = {
+			rpx_ai_readiness_equipment_posture = rpx_ai_target_army_readiness
+		}
+		set_variable = {
+			rpx_ai_readiness_manpower_posture = rpx_ai_target_army_manpower_readiness
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_manpower_posture
+					value = 3
+					compare = equals
+				}
+				check_variable = {
+					var = rpx_ai_readiness_manpower_mobilizing
+					value = 0
+					compare = equals
+				}
+			}
+			set_variable = {
+				rpx_ai_readiness_manpower_posture = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_manpower_posture
+					value = var:rpx_ai_target_army_readiness
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_readiness = rpx_ai_readiness_manpower_posture
+			}
+		}
+	}
+}

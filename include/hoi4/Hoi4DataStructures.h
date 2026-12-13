@@ -20,12 +20,12 @@ struct Hoi4Config {
   std::map<std::string, std::vector<double>> resources;
   using CTI = Fwg::Climate::Detail::ClimateClassId;
   std::vector<Arda::Utils::ResConfig> resConfigs{
-      {"chromium", true, 1250.0, true, Arda::Utils::semiRareNoise},
-      {"steel", true, 2562.0, true, Arda::Utils::defaultNoise},
-      {"tungsten", true, 1188.0, true, Arda::Utils::semiRareNoise},
-      {"aluminium", true, 1169, true, Arda::Utils::semiRareNoise},
-      {"oil", true, 1220.0, true, Arda::Utils::rareLargePatch},
-      {"coal", true, 3000.0, true, Arda::Utils::semiRareNoise},
+      {"chromium", true, 3125.0, true, Arda::Utils::rareNoise},
+      {"steel", true, 7686.0, true, Arda::Utils::defaultNoise},
+      {"tungsten", true, 2376.0, true, Arda::Utils::semiRareNoise},
+      {"aluminium", true, 3507.0, true, Arda::Utils::semiRareNoise},
+      {"oil", true, 3660.0, true, Arda::Utils::rareLargePatch},
+      {"coal", true, 6000.0, true, Arda::Utils::defaultNoise},
       {"rubber",
        true,
        1029.0,

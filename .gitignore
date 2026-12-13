@@ -9,6 +9,10 @@
 /.github/copilot-instructions.md
 /other_resources/
 /exports/
+external/RandomParadox_Documentation
+external/rpx_resources*
+external/Hoi4GameFiles
+external/Tasks
 
 # Generic directories
 .vs/

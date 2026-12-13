@@ -1,0 +1,26 @@
+# tech name;predecessor;age
+## basic navy techs
+basic_cruiser_armor_scheme;;interwar
+basic_battery;;interwar
+basic_torpedo;;interwar
+basic_naval_mines;;interwar
+submarine_mine_laying;;interwar
+mtg_transport;;interwar
+smoke_generator;;interwar
+basic_depth_charges;;interwar
+sonar;;interwar
+
+## buildup navy techs
+basic_heavy_armor_scheme;basic_cruiser_armor_scheme;buildup
+basic_light_battery;basic_battery;buildup
+basic_heavy_battery;basic_battery;buildup
+magnetic_detonator;basic_torpedo;buildup
+improved_ship_torpedo_launcher;basic_torpedo;buildup
+damage_control_1;;buildup
+fire_control_methods_1;;buildup
+improved_depth_charges;basic_depth_charges;buildup
+improved_sonar;sonar;buildup
+
+## early navy techs
+basic_light_shell;basic_light_battery;early
+basic_heavy_shell;basic_heavy_battery;early

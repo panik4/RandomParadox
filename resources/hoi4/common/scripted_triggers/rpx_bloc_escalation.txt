@@ -1,0 +1,247 @@
+rpx_escalation_same_government = {
+	OR = {
+		AND = {
+			has_government = democratic
+			event_target:rpx_escalation_actor = {
+				has_government = democratic
+			}
+		}
+		AND = {
+			has_government = communism
+			event_target:rpx_escalation_actor = {
+				has_government = communism
+			}
+		}
+		AND = {
+			has_government = fascism
+			event_target:rpx_escalation_actor = {
+				has_government = fascism
+			}
+		}
+		AND = {
+			has_government = neutrality
+			event_target:rpx_escalation_actor = {
+				has_government = neutrality
+			}
+		}
+	}
+}
+rpx_escalation_actor = {
+	exists = yes
+	is_ai = yes
+	is_subject = no
+	has_capitulated = no
+	OR = {
+		is_faction_leader = yes
+		AND = {
+			is_in_faction = no
+			is_major = yes
+		}
+	}
+}
+rpx_escalation_available = {
+	rpx_escalation_actor = yes
+	NOT = {
+		has_country_flag = rpx_escalation_pending
+	}
+	NOT = {
+		has_country_flag = rpx_escalation_cooldown
+	}
+	NOT = {
+		has_country_flag = rpx_escalation_reserved
+	}
+	NOT = {
+		any_other_country = {
+			is_in_faction_with = ROOT
+			OR = {
+				has_country_flag = rpx_escalation_pending
+				has_country_flag = rpx_escalation_cooldown
+				has_country_flag = rpx_escalation_reserved
+			}
+		}
+	}
+}
+rpx_escalation_target_allowed = {
+	exists = yes
+	has_capitulated = no
+	is_subject = no
+	NOT = {
+		tag = event_target:rpx_escalation_actor
+	}
+	NOT = {
+		is_in_faction_with = event_target:rpx_escalation_actor
+	}
+	NOT = {
+		has_war_with = event_target:rpx_escalation_actor
+	}
+	NOT = {
+		has_non_aggression_pact_with = event_target:rpx_escalation_actor
+	}
+	NOT = {
+		has_truce_with = event_target:rpx_escalation_actor
+	}
+	NOT = {
+		is_guaranteed_by = event_target:rpx_escalation_actor
+	}
+	NOT = {
+		has_guaranteed = event_target:rpx_escalation_actor
+	}
+}
+rpx_escalation_unreserved = {
+	NOT = {
+		has_country_flag = rpx_escalation_offer_pending
+	}
+	NOT = {
+		has_country_flag = rpx_escalation_reserved
+	}
+	NOT = {
+		has_country_flag = rpx_escalation_pending
+	}
+	NOT = {
+		any_other_country = {
+			is_in_faction_with = PREV
+			OR = {
+				has_country_flag = rpx_escalation_reserved
+				has_country_flag = rpx_escalation_pending
+			}
+		}
+	}
+}
+rpx_escalation_borders_actor = {
+	OR = {
+		is_neighbor_of = event_target:rpx_escalation_actor
+		any_neighbor_country = {
+			OR = {
+				is_in_faction_with = event_target:rpx_escalation_actor
+				is_subject_of = event_target:rpx_escalation_actor
+			}
+		}
+	}
+}
+rpx_escalation_actor_enemy = {
+	exists = yes
+	has_capitulated = no
+	OR = {
+		has_war_with = event_target:rpx_escalation_actor
+		any_enemy_country = {
+			OR = {
+				is_in_faction_with = event_target:rpx_escalation_actor
+				is_subject_of = event_target:rpx_escalation_actor
+			}
+		}
+	}
+}
+rpx_escalation_corridor_enemy = {
+	rpx_escalation_actor_enemy = yes
+	NOT = {
+		has_war_with = event_target:rpx_escalation_target
+	}
+	NOT = {
+		is_in_faction_with = event_target:rpx_escalation_target
+	}
+	NOT = {
+		has_non_aggression_pact_with = event_target:rpx_escalation_target
+	}
+	NOT = {
+		has_truce_with = event_target:rpx_escalation_target
+	}
+	NOT = {
+		is_guaranteed_by = event_target:rpx_escalation_target
+	}
+	NOT = {
+		has_guaranteed = event_target:rpx_escalation_target
+	}
+}
+rpx_escalation_ideology_valid = {
+	var:rpx_escalation_target_id = {
+		rpx_escalation_target_allowed = yes
+		NOT = {
+			rpx_escalation_same_government = yes
+		}
+		OR = {
+			is_faction_leader = yes
+			AND = {
+				is_in_faction = no
+				is_major = yes
+			}
+		}
+	}
+	any_country = {
+		exists = yes
+		has_capitulated = no
+		OR = {
+			tag = event_target:rpx_escalation_target
+			is_in_faction_with = event_target:rpx_escalation_target
+			is_subject_of = event_target:rpx_escalation_target
+		}
+		rpx_escalation_borders_actor = yes
+	}
+}
+rpx_escalation_corridor_valid = {
+	var:rpx_escalation_target_id = {
+		rpx_escalation_target_allowed = yes
+		rpx_escalation_borders_actor = yes
+		any_neighbor_country = {
+			tag = event_target:rpx_escalation_enemy
+			rpx_escalation_corridor_enemy = yes
+		}
+	}
+}
+rpx_escalation_record_valid = {
+	rpx_escalation_actor = yes
+	has_country_flag = rpx_escalation_pending
+	OR = {
+		AND = {
+			check_variable = {
+				rpx_escalation_motive = 1
+			}
+			rpx_escalation_ideology_valid = yes
+		}
+		AND = {
+			check_variable = {
+				rpx_escalation_motive = 2
+			}
+			rpx_escalation_corridor_valid = yes
+		}
+	}
+	var:rpx_escalation_reserved_id = {
+		exists = yes
+		has_country_flag = rpx_escalation_reserved
+		OR = {
+			tag = event_target:rpx_escalation_target
+			is_in_faction_with = event_target:rpx_escalation_target
+		}
+		check_variable = {
+			var = rpx_escalation_reserved_by
+			value = event_target:rpx_escalation_actor.id
+			compare = equals
+		}
+	}
+}
+rpx_escalation_offer_live = {
+	has_variable = rpx_escalation_offer_actor
+	var:rpx_escalation_offer_actor = {
+		exists = yes
+		rpx_escalation_actor = yes
+		has_country_flag = rpx_escalation_pending
+		check_variable = {
+			rpx_escalation_motive = 2
+		}
+		check_variable = {
+			rpx_escalation_response = 0
+		}
+		check_variable = {
+			rpx_escalation_age < 30
+		}
+		check_variable = {
+			var = rpx_escalation_serial
+			value = PREV.rpx_escalation_offer_serial
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_escalation_target_id
+			value = PREV.id
+			compare = equals
+		}
+	}
+}

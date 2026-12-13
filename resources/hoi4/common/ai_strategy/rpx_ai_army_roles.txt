@@ -1,0 +1,8490 @@
+rpx_monthly_role_rpx_test_infantry_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_infantry_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_infantry_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_infantry_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_infantry_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_infantry_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_infantry_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_infantry_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_infantry_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_infantry_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_infantry_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_infantry_32 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 32
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 32
+	}
+}
+rpx_monthly_role_rpx_test_infantry_33 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 33
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 33
+	}
+}
+rpx_monthly_role_rpx_test_infantry_34 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 34
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 34
+	}
+}
+rpx_monthly_role_rpx_test_infantry_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 35
+	}
+}
+rpx_monthly_role_rpx_test_infantry_36 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 36
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 36
+	}
+}
+rpx_monthly_role_rpx_test_infantry_37 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 37
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 37
+	}
+}
+rpx_monthly_role_rpx_test_infantry_38 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 38
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 38
+	}
+}
+rpx_monthly_role_rpx_test_infantry_39 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 39
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 39
+	}
+}
+rpx_monthly_role_rpx_test_infantry_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 40
+	}
+}
+rpx_monthly_role_rpx_test_infantry_41 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 41
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 41
+	}
+}
+rpx_monthly_role_rpx_test_infantry_42 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 42
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 42
+	}
+}
+rpx_monthly_role_rpx_test_infantry_43 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 43
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 43
+	}
+}
+rpx_monthly_role_rpx_test_infantry_44 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 44
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 44
+	}
+}
+rpx_monthly_role_rpx_test_infantry_45 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 45
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 45
+	}
+}
+rpx_monthly_role_rpx_test_infantry_46 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 46
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 46
+	}
+}
+rpx_monthly_role_rpx_test_infantry_47 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 47
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 47
+	}
+}
+rpx_monthly_role_rpx_test_infantry_48 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 48
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 48
+	}
+}
+rpx_monthly_role_rpx_test_infantry_49 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 49
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 49
+	}
+}
+rpx_monthly_role_rpx_test_infantry_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 50
+	}
+}
+rpx_monthly_role_rpx_test_infantry_51 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 51
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 51
+	}
+}
+rpx_monthly_role_rpx_test_infantry_52 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 52
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 52
+	}
+}
+rpx_monthly_role_rpx_test_infantry_53 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 53
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 53
+	}
+}
+rpx_monthly_role_rpx_test_infantry_54 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 54
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 54
+	}
+}
+rpx_monthly_role_rpx_test_infantry_55 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 55
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 55
+	}
+}
+rpx_monthly_role_rpx_test_infantry_56 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 56
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 56
+	}
+}
+rpx_monthly_role_rpx_test_infantry_57 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 57
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 57
+	}
+}
+rpx_monthly_role_rpx_test_infantry_58 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 58
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 58
+	}
+}
+rpx_monthly_role_rpx_test_infantry_59 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 59
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 59
+	}
+}
+rpx_monthly_role_rpx_test_infantry_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 60
+	}
+}
+rpx_monthly_role_rpx_test_infantry_61 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 61
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 61
+	}
+}
+rpx_monthly_role_rpx_test_infantry_62 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 62
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 62
+	}
+}
+rpx_monthly_role_rpx_test_infantry_63 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 63
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 63
+	}
+}
+rpx_monthly_role_rpx_test_infantry_64 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 64
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 64
+	}
+}
+rpx_monthly_role_rpx_test_infantry_65 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 65
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 65
+	}
+}
+rpx_monthly_role_rpx_test_infantry_66 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 66
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 66
+	}
+}
+rpx_monthly_role_rpx_test_infantry_67 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 67
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 67
+	}
+}
+rpx_monthly_role_rpx_test_infantry_68 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 68
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 68
+	}
+}
+rpx_monthly_role_rpx_test_infantry_69 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 69
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 69
+	}
+}
+rpx_monthly_role_rpx_test_infantry_70 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 70
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 70
+	}
+}
+rpx_monthly_role_rpx_test_infantry_71 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 71
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 71
+	}
+}
+rpx_monthly_role_rpx_test_infantry_72 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 72
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 72
+	}
+}
+rpx_monthly_role_rpx_test_infantry_73 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 73
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 73
+	}
+}
+rpx_monthly_role_rpx_test_infantry_74 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 74
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 74
+	}
+}
+rpx_monthly_role_rpx_test_infantry_75 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 75
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 75
+	}
+}
+rpx_monthly_role_rpx_test_infantry_76 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 76
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 76
+	}
+}
+rpx_monthly_role_rpx_test_infantry_77 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 77
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 77
+	}
+}
+rpx_monthly_role_rpx_test_infantry_78 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 78
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 78
+	}
+}
+rpx_monthly_role_rpx_test_infantry_79 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 79
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 79
+	}
+}
+rpx_monthly_role_rpx_test_infantry_80 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 80
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 80
+	}
+}
+rpx_monthly_role_rpx_test_infantry_81 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 81
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 81
+	}
+}
+rpx_monthly_role_rpx_test_infantry_82 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 82
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 82
+	}
+}
+rpx_monthly_role_rpx_test_infantry_83 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 83
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 83
+	}
+}
+rpx_monthly_role_rpx_test_infantry_84 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 84
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 84
+	}
+}
+rpx_monthly_role_rpx_test_infantry_85 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 85
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 85
+	}
+}
+rpx_monthly_role_rpx_test_infantry_86 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 86
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 86
+	}
+}
+rpx_monthly_role_rpx_test_infantry_87 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 87
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 87
+	}
+}
+rpx_monthly_role_rpx_test_infantry_88 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 88
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 88
+	}
+}
+rpx_monthly_role_rpx_test_infantry_89 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 89
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 89
+	}
+}
+rpx_monthly_role_rpx_test_infantry_90 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 90
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 90
+	}
+}
+rpx_monthly_role_rpx_test_infantry_91 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 91
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 91
+	}
+}
+rpx_monthly_role_rpx_test_infantry_92 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 92
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 92
+	}
+}
+rpx_monthly_role_rpx_test_infantry_93 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 93
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 93
+	}
+}
+rpx_monthly_role_rpx_test_infantry_94 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 94
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 94
+	}
+}
+rpx_monthly_role_rpx_test_infantry_95 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 95
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 95
+	}
+}
+rpx_monthly_role_rpx_test_infantry_96 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 96
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 96
+	}
+}
+rpx_monthly_role_rpx_test_infantry_97 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 97
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 97
+	}
+}
+rpx_monthly_role_rpx_test_infantry_98 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 98
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 98
+	}
+}
+rpx_monthly_role_rpx_test_infantry_99 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 99
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 99
+	}
+}
+rpx_monthly_role_rpx_test_infantry_100 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 100
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 100
+	}
+}
+rpx_monthly_role_rpx_test_infantry_101 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 101
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 101
+	}
+}
+rpx_monthly_role_rpx_test_infantry_102 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 102
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 102
+	}
+}
+rpx_monthly_role_rpx_test_infantry_103 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 103
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 103
+	}
+}
+rpx_monthly_role_rpx_test_infantry_104 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 104
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 104
+	}
+}
+rpx_monthly_role_rpx_test_infantry_105 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 105
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 105
+	}
+}
+rpx_monthly_role_rpx_test_infantry_106 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 106
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 106
+	}
+}
+rpx_monthly_role_rpx_test_infantry_107 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 107
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 107
+	}
+}
+rpx_monthly_role_rpx_test_infantry_108 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 108
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 108
+	}
+}
+rpx_monthly_role_rpx_test_infantry_109 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 109
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 109
+	}
+}
+rpx_monthly_role_rpx_test_infantry_110 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 110
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 110
+	}
+}
+rpx_monthly_role_rpx_test_infantry_111 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 111
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 111
+	}
+}
+rpx_monthly_role_rpx_test_infantry_112 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 112
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 112
+	}
+}
+rpx_monthly_role_rpx_test_infantry_113 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 113
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 113
+	}
+}
+rpx_monthly_role_rpx_test_infantry_114 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 114
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 114
+	}
+}
+rpx_monthly_role_rpx_test_infantry_115 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 115
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 115
+	}
+}
+rpx_monthly_role_rpx_test_infantry_116 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 116
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 116
+	}
+}
+rpx_monthly_role_rpx_test_infantry_117 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 117
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 117
+	}
+}
+rpx_monthly_role_rpx_test_infantry_118 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 118
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 118
+	}
+}
+rpx_monthly_role_rpx_test_infantry_119 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 119
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 119
+	}
+}
+rpx_monthly_role_rpx_test_infantry_120 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 120
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 120
+	}
+}
+rpx_monthly_role_rpx_test_infantry_121 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 121
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 121
+	}
+}
+rpx_monthly_role_rpx_test_infantry_122 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 122
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 122
+	}
+}
+rpx_monthly_role_rpx_test_infantry_123 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 123
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 123
+	}
+}
+rpx_monthly_role_rpx_test_infantry_124 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 124
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 124
+	}
+}
+rpx_monthly_role_rpx_test_infantry_125 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 125
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 125
+	}
+}
+rpx_monthly_role_rpx_test_infantry_126 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 126
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 126
+	}
+}
+rpx_monthly_role_rpx_test_infantry_127 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 127
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 127
+	}
+}
+rpx_monthly_role_rpx_test_infantry_128 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_infantry
+			value = 128
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_infantry
+		value = 128
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_negative_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = -1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = -1
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 13
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_32 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 32
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 32
+	}
+}
+rpx_monthly_role_rpx_test_artillery_infantry_33 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_artillery_infantry
+			value = 33
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_artillery_infantry
+		value = 33
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = -3
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = -2
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_negative_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = -1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = -1
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 22
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_anti_tank_infantry_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_tank_infantry
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_tank_infantry
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = -3
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = -2
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_negative_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = -1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = -1
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 22
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_anti_air_infantry_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_anti_air_infantry
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_anti_air_infantry
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = -4
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_rocket_infantry_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_rocket_infantry
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_rocket_infantry
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = -3
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_tank_supported_infantry_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_tank_supported_infantry
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_tank_supported_infantry
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_militia_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = -4
+	}
+}
+rpx_monthly_role_rpx_test_militia_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_militia_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_militia_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_militia_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_militia_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_militia_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_militia_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_militia_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_militia
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_militia
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_motorized_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_motorized_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_motorized_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_motorized_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_motorized_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_motorized_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_motorized_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_motorized_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_motorized_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_motorized_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 13
+	}
+}
+rpx_monthly_role_rpx_test_motorized_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_motorized_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 15
+	}
+}
+rpx_monthly_role_rpx_test_motorized_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_motorized_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_motorized_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_motorized_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_motorized_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_motorized_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_motorized_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 22
+	}
+}
+rpx_monthly_role_rpx_test_motorized_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_motorized_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_motorized_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_motorized_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_motorized_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_motorized_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_motorized_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_motorized_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_motorized_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_motorized_33 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 33
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 33
+	}
+}
+rpx_monthly_role_rpx_test_motorized_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 35
+	}
+}
+rpx_monthly_role_rpx_test_motorized_36 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 36
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 36
+	}
+}
+rpx_monthly_role_rpx_test_motorized_37 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 37
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 37
+	}
+}
+rpx_monthly_role_rpx_test_motorized_38 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 38
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 38
+	}
+}
+rpx_monthly_role_rpx_test_motorized_39 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 39
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 39
+	}
+}
+rpx_monthly_role_rpx_test_motorized_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 40
+	}
+}
+rpx_monthly_role_rpx_test_motorized_41 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 41
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 41
+	}
+}
+rpx_monthly_role_rpx_test_motorized_42 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 42
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 42
+	}
+}
+rpx_monthly_role_rpx_test_motorized_43 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 43
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 43
+	}
+}
+rpx_monthly_role_rpx_test_motorized_44 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 44
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 44
+	}
+}
+rpx_monthly_role_rpx_test_motorized_45 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 45
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 45
+	}
+}
+rpx_monthly_role_rpx_test_motorized_46 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 46
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 46
+	}
+}
+rpx_monthly_role_rpx_test_motorized_47 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 47
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 47
+	}
+}
+rpx_monthly_role_rpx_test_motorized_48 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 48
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 48
+	}
+}
+rpx_monthly_role_rpx_test_motorized_49 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 49
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 49
+	}
+}
+rpx_monthly_role_rpx_test_motorized_50 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 50
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 50
+	}
+}
+rpx_monthly_role_rpx_test_motorized_51 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized
+			value = 51
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized
+		value = 51
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 22
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_36 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 36
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 36
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 40
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_44 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 44
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 44
+	}
+}
+rpx_monthly_role_rpx_test_light_armor_48 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_armor
+			value = 48
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_armor
+		value = 48
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 13
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 15
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_34 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 34
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 34
+	}
+}
+rpx_monthly_role_rpx_test_heavy_armor_38 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_armor
+			value = 38
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_armor
+		value = 38
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = -3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = -2
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_negative_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = -1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = -1
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 13
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 15
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 22
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_32 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 32
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 32
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_33 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 33
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 33
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_36 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 36
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 36
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_37 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 37
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 37
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_38 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 38
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 38
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_39 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 39
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 39
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_43 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 43
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 43
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_44 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 44
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 44
+	}
+}
+rpx_monthly_role_rpx_test_motorized_artillery_45 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_artillery
+			value = 45
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_artillery
+		value = 45
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 13
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 15
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_34 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 34
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 34
+	}
+}
+rpx_monthly_role_rpx_test_medium_armor_38 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_armor
+			value = 38
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_armor
+		value = 38
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = -4
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = -3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = -2
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 13
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 15
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 22
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_32 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 32
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 32
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 35
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_36 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 36
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 36
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_37 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 37
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 37
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_38 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 38
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 38
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_42 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 42
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 42
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_43 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 43
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 43
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_tank_44 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_tank
+			value = 44
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_tank
+		value = 44
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = -4
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = -3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = -2
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 9
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 11
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 13
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 15
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 19
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 22
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 23
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 26
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 27
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_29 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 29
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 29
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_31 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 31
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 31
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_32 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 32
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 32
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 35
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_36 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 36
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 36
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_37 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 37
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 37
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_38 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 38
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 38
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_42 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 42
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 42
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_43 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 43
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 43
+	}
+}
+rpx_monthly_role_rpx_test_motorized_anti_air_44 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_anti_air
+			value = 44
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_anti_air
+		value = 44
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = -4
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 0
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 1
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 2
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 3
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 4
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 5
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 6
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 7
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 8
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 10
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 12
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 14
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 15
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 16
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 17
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 18
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 20
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 21
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 24
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 25
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 28
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_30 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 30
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 30
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_35 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 35
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 35
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_36 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 36
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 36
+	}
+}
+rpx_monthly_role_rpx_test_motorized_rocket_artillery_42 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_motorized_rocket_artillery
+			value = 42
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_motorized_rocket_artillery
+		value = 42
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = -4
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = -3
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = -2
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_negative_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = -1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = -1
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 0
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 1
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 2
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 3
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 4
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 5
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 6
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 7
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 8
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 9
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 10
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 11
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 12
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 13
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 14
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 15
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 16
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 17
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 18
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 19
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 20
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 21
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 22
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 23
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 24
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 25
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 26
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 27
+	}
+}
+rpx_monthly_spg_light_self_propelled_artillery_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_light_self_propelled_artillery
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_light_self_propelled_artillery
+		value = 28
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = -4
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = -3
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = -2
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_negative_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = -1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = -1
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 0
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 1
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 2
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 3
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 4
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 5
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 6
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 7
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 8
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 9
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 10
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 11
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 12
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 13
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 14
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 15
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 16
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 17
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 18
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 19
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 20
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 21
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 22
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 23
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 24
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 25
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 26
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 27
+	}
+}
+rpx_monthly_spg_medium_self_propelled_artillery_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_medium_self_propelled_artillery
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_medium_self_propelled_artillery
+		value = 28
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_negative_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = -4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = -4
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_negative_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = -3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = -3
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_negative_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = -2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = -2
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_negative_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = -1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = -1
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_0 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 0
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 0
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 1
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_2 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 2
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_3 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 3
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_4 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 4
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 4
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_5 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 5
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 5
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_6 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 6
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 6
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_7 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 7
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 7
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_8 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 8
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 8
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_9 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 9
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 9
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_10 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 10
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 10
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_11 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 11
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 11
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_12 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 12
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 12
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_13 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 13
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 13
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_14 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 14
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 14
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_15 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 15
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 15
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_16 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 16
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 16
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_17 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 17
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 17
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_18 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 18
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 18
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_19 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 19
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 19
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 20
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_21 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 21
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 21
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_22 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 22
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 22
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_23 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 23
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 23
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_24 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 24
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 24
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_25 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 25
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 25
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_26 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 26
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 26
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_27 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 27
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 27
+	}
+}
+rpx_monthly_spg_heavy_self_propelled_artillery_28 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_army_role_heavy_self_propelled_artillery
+			value = 28
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = rpx_test_heavy_self_propelled_artillery
+		value = 28
+	}
+}

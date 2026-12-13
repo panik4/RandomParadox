@@ -6,44 +6,28 @@ rpx_assign_development_spirit = {
 	rpx_calc_industrial_ratio = yes
 	if = {
 		limit = {
-			check_variable = {
-				var = rpx_ind_ratio
-				value = 2
-				compare = greater_than_or_equals
-			}
+			check_variable = { var = rpx_ind_ratio value = 2 compare = greater_than_or_equals }
 		}
 		add_ideas = rpx_dev_industrial_giant
 		log = "RPX [THIS.GetTag] tier=industrial_giant"
 	}
 	else_if = {
 		limit = {
-			check_variable = {
-				var = rpx_ind_ratio
-				value = 1
-				compare = greater_than_or_equals
-			}
+			check_variable = { var = rpx_ind_ratio value = 1 compare = greater_than_or_equals }
 		}
 		add_ideas = rpx_dev_industrialized
 		log = "RPX [THIS.GetTag] tier=industrialized"
 	}
 	else_if = {
 		limit = {
-			check_variable = {
-				var = rpx_ind_ratio
-				value = 0.50
-				compare = greater_than_or_equals
-			}
+			check_variable = { var = rpx_ind_ratio value = 0.5 compare = greater_than_or_equals }
 		}
 		add_ideas = rpx_dev_emerging
 		log = "RPX [THIS.GetTag] tier=emerging"
 	}
 	else_if = {
 		limit = {
-			check_variable = {
-				var = rpx_ind_ratio
-				value = 0.25
-				compare = greater_than_or_equals
-			}
+			check_variable = { var = rpx_ind_ratio value = 0.25 compare = greater_than_or_equals }
 		}
 		add_ideas = rpx_dev_developing
 		log = "RPX [THIS.GetTag] tier=developing"
@@ -56,22 +40,12 @@ rpx_assign_development_spirit = {
 
 rpx_calc_industrial_ratio = {
 	set_variable = { rpx_world_avg_tmp = global.rpx_world_avg_factory_score }
-	set_variable = {
-		rpx_ind_ratio = {
-			value = rpx_ind_score
-			divide = rpx_world_avg_tmp
-		}
-	}
+	set_variable = { rpx_ind_ratio = { value = rpx_ind_score divide = rpx_world_avg_tmp } }
 	log = "RPX [THIS.GetTag] world_avg_tmp=[?rpx_world_avg_tmp] ratio=[?rpx_ind_ratio]"
 }
 
 rpx_calc_industrial_score = {
-	set_variable = {
-		rpx_ind_score = {
-			value = num_of_factories
-			divide = num_owned_controlled_states
-		}
-	}
+	set_variable = { rpx_ind_score = { value = num_of_factories divide = num_owned_controlled_states } }
 	clamp_variable = {
 		var = rpx_ind_score
 		min = 0

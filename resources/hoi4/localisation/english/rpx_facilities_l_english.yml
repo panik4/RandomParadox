@@ -1,0 +1,13 @@
+﻿l_english:
+ rpx_facilities:0 "Research Facilities"
+ rpx_facilities_desc:0 "Establish facilities for experimental research."
+ rpx_facility_project_available_tt:0 "Requires AI control, the permitted start date, no capitulation, at least ten available civilian factories, no active facility project, no controlled facility of this type, and a suitable fully controlled homeland site."
+ rpx_facility_project_start_tt:0 "Immediately establish a research facility at a suitable homeland site. Five civilian factories remain reserved for the full payment period."
+ rpx_build_land_facility:0 "Establish Land Research Facility"
+ rpx_build_land_facility_desc:0 "Immediately establish a land research facility and reserve five civilian factories for 250 days. A valid homeland site and no existing facility of this type are required."
+ rpx_build_air_facility:0 "Establish Air Research Facility"
+ rpx_build_air_facility_desc:0 "Immediately establish a air research facility and reserve five civilian factories for 250 days. A valid homeland site and no existing facility of this type are required."
+ rpx_build_naval_facility:0 "Establish Naval Research Facility"
+ rpx_build_naval_facility_desc:0 "Immediately establish a naval research facility and reserve five civilian factories for 250 days. A valid homeland site and no existing facility of this type are required."
+ rpx_build_nuclear_facility:0 "Establish Nuclear Research Facility"
+ rpx_build_nuclear_facility_desc:0 "Immediately establish a nuclear research facility and reserve five civilian factories for 375 days. A valid homeland site and no existing facility of this type are required."

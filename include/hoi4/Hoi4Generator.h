@@ -85,6 +85,7 @@ public:
   void invalidateCountryDetails();
   void regenerateStateData();
   bool exportReady() const;
+  bool generateRemaining() override;
   void regenerateCharactersAndAppearance();
   void rebuildFactions(bool rebalanceGovernments = false);
   void regenerateStateEconomy() { generateStateSpecifics(); }
@@ -109,9 +110,13 @@ public:
   // focus, naval bases, airports, logistics
   void generateHardCountrySpecifics();
   void deriveCountrySpecificsFromSimulation();
-  void deriveCountriesFromSimulation();
-  void applySimulationPolitics();
+  Fwg::PrerequisiteResult countryDerivationPrerequisites() const override;
+  void deriveCountriesFromSimulation() override;
+  void applySimulationPolitics(bool onlyMissing = false);
+  // Balance aggregate ideology strength with at most four government changes.
   void balanceGreatPowers();
+  // Prefer great-power leaders; otherwise use the strongest same-ideology
+  // country.
   void generateAndBalanceFactions();
   // generate weather per strategic region, from baseprovinces
   void generateWeather();

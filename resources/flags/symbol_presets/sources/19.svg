@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Branch and seed</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" points="10,46 37,13"/>
+<polygon fill="white" points="9.03,32.303 16.608,37.483 24.97,33.697 17.392,28.517"/>
+<polygon fill="white" points="21,14 16.5,22 21,30 25.5,22"/>
+<polygon fill="white" points="22.03,27.303 29.608,32.483 37.97,28.697 30.392,23.517"/>
+<ellipse cx="38" cy="11" rx="7" ry="7" fill="white"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

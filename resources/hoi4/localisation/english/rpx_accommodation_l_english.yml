@@ -1,0 +1,12 @@
+﻿l_english:
+ rpx_accommodation.1.t: "A Non-Aggression Proposal"
+ rpx_accommodation.1.d: "[FROM.GetName] proposes a non-aggression pact. This does not resolve territorial claims or commit us to their faction."
+ rpx_accommodation.accept: "Accept the pact"
+ rpx_accommodation.refuse: "Decline the pact"
+ rpx_accommodation.invalid: "The proposal is no longer applicable"
+ rpx_accommodation.2.t: "Reconsider Our Border Claims"
+ rpx_accommodation.2.d: "We may withdraw one recorded border claim package to improve relations. This permanently ends its demands, enforcement, and integration path. Claims already supporting an active war goal or war cannot be withdrawn here."
+ rpx_accommodation.keep: "Retain our existing claims"
+ rpx_accommodation.withdraw_1: "Withdraw border claim package 1"
+ rpx_accommodation.withdraw_2: "Withdraw border claim package 2"
+ rpx_accommodation.withdraw_3: "Withdraw border claim package 3"

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Split medallion</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="26" rx="23" ry="23" fill="white"/>
+<polyline fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" points="27.986,26.239 29.893,26.921 31.673,27.953 33.332,29.2 34.927,30.507 36.552,31.715 38.311,32.667 40.283,33.211 42.497,33.2 44.911,32.51 47.409,31.066 49.828,28.865 52,26"/>
+<polyline fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" points="24.8,27.6 23.256,28.91 21.472,29.937 19.563,30.75 17.634,31.478 15.775,32.281 14.071,33.328 12.614,34.764 11.516,36.687 10.906,39.122 10.908,42.007 11.605,45.204 13,48.517"/>
+<polyline fill="none" stroke="black" stroke-width="4" stroke-linejoin="round" points="25.214,24.161 24.851,22.168 24.855,20.11 25.105,18.05 25.439,16.016 25.673,14.004 25.619,12.005 25.103,10.025 23.986,8.113 22.183,6.368 19.683,4.926 16.567,3.932 13,3.483"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

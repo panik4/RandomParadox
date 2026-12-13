@@ -1,0 +1,116 @@
+rpx_founding_same_government = {
+	OR = {
+		AND = {
+			has_government = democratic
+			event_target:rpx_founding_actor = {
+				has_government = democratic
+			}
+		}
+		AND = {
+			has_government = communism
+			event_target:rpx_founding_actor = {
+				has_government = communism
+			}
+		}
+		AND = {
+			has_government = fascism
+			event_target:rpx_founding_actor = {
+				has_government = fascism
+			}
+		}
+		AND = {
+			has_government = neutrality
+			event_target:rpx_founding_actor = {
+				has_government = neutrality
+			}
+		}
+	}
+}
+rpx_founding_independent = {
+	exists = yes
+	has_capitulated = no
+	is_subject = no
+	is_in_faction = no
+}
+rpx_founding_leader_candidate = {
+	exists = yes
+	has_capitulated = no
+	is_faction_leader = yes
+	is_subject = no
+	rpx_founding_same_government = yes
+	NOT = {
+		has_war_with = event_target:rpx_founding_actor
+	}
+	NOT = {
+		any_other_country = {
+			is_in_faction_with = PREV
+			has_war_with = event_target:rpx_founding_actor
+		}
+	}
+}
+rpx_founding_partner_compatible = {
+	rpx_founding_independent = yes
+	NOT = {
+		tag = event_target:rpx_founding_actor
+	}
+	is_neighbor_of = event_target:rpx_founding_actor
+	rpx_founding_same_government = yes
+	NOT = {
+		has_war_with = event_target:rpx_founding_actor
+	}
+}
+rpx_founding_partner_available = {
+	rpx_founding_partner_compatible = yes
+	NOT = {
+		has_country_flag = rpx_flag_founding_offer_open
+	}
+	NOT = {
+		has_country_flag = rpx_flag_founding_reserved
+	}
+	NOT = {
+		has_country_flag = rpx_flag_founding_pending
+	}
+}
+rpx_founding_record_valid = {
+	rpx_founding_independent = yes
+	has_country_flag = rpx_flag_founding_pending
+	check_variable = {
+		rpx_founding_age < 30
+	}
+	check_variable = {
+		rpx_founding_credible = 1
+	}
+	var:rpx_founding_partner_id = {
+		rpx_founding_partner_compatible = yes
+		has_country_flag = rpx_flag_founding_reserved
+		check_variable = {
+			var = rpx_founding_reserved_by
+			value = event_target:rpx_founding_actor.id
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_founding_reserved_serial
+			value = event_target:rpx_founding_actor.rpx_founding_serial
+			compare = equals
+		}
+	}
+}
+rpx_founding_offer_live = {
+	var:rpx_founding_offer_actor = {
+		rpx_founding_independent = yes
+		has_country_flag = rpx_flag_founding_pending
+		check_variable = {
+			rpx_founding_age < 30
+		}
+		check_variable = {
+			var = rpx_founding_serial
+			value = PREV.rpx_founding_offer_serial
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_founding_partner_id
+			value = PREV.id
+			compare = equals
+		}
+	}
+}

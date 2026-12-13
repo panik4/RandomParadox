@@ -1,4 +1,7 @@
+#include "civilisation/Topography.h"
 #include "climate/ClimateWeights.h"
+#include "hoi4/Hoi4Heightmap.h"
+#include "hoi4/Hoi4WaterColour.h"
 #include "io/ImageExporter.h"
 namespace Rpx::Gfx {
 using namespace Fwg;
@@ -376,9 +379,17 @@ void ImageExporter::dump8BitHeightmap(const std::vector<float> &altitudeData,
   } else {
     Image outputMap(Cfg::Values().width, Cfg::Values().height, 8);
     outputMap.colourtable = colourTables.at(colourMapKey + gameTag);
-    // now map from 24 bit climate map
-    for (int i = 0; i < Cfg::Values().processingArea; i++)
-      outputMap.setColourAtIndex(i, outputMap.lookUp(heightMap[i].getRed()));
+    const auto ceilings = gameTag == "Hoi4"
+                              ? Rpx::Hoi4::coastalHeightCeilings(
+                                    altitudeData, conf.width, conf.height,
+                                    conf.terrainConfig.seaLevel)
+                              : std::vector<unsigned char>{};
+    for (int i = 0; i < Cfg::Values().processingArea; i++) {
+      const auto value = ceilings.empty()
+                             ? heightMap[i].getRed()
+                             : std::min(heightMap[i].getRed(), ceilings[i]);
+      outputMap.setColourAtIndex(i, outputMap.lookUp(value));
+    }
 
     Bmp::save8bit(outputMap, path + ".bmp");
   }
@@ -390,20 +401,21 @@ void ImageExporter::dump8BitTerrain(
     const Arda::Civilization::CivilizationLayer &civLayer,
     const std::string &path, const std::string &colourMapKey,
     const bool cut) const {
+  const auto forestMask = Arda::Civilization::forestCoverageMask(
+      civLayer, Fwg::Cfg::Values().processingArea);
   Utils::Logging::logLine("ImageExporter::Writing terrain to ",
                           Fwg::Utils::userFilter(path, Cfg::Values().username));
   auto &conf = Cfg::Values();
   if (climateIn.climateChances.size() != conf.processingArea ||
       climateIn.forestTypes.size() != conf.processingArea ||
-      climateIn.dominantForest.size() != conf.processingArea ||
+      climateIn.forestDensity.size() != conf.processingArea ||
       terrainData.landFormIds.size() != conf.processingArea) {
     Utils::Logging::logLine("ImageExporter::Climate data size mismatch");
     // print all the sizes
     Utils::Logging::logLine("Climates size: ", climateIn.climateChances.size());
     Utils::Logging::logLine("TreeCoverage size: ",
                             climateIn.forestTypes.size());
-    Utils::Logging::logLine("Dominant Forest size: ",
-                            climateIn.dominantForest.size());
+    Utils::Logging::logLine("Canopy size: ", climateIn.forestDensity.size());
     Utils::Logging::logLine("Landforms size: ", terrainData.landFormIds.size());
 
     return;
@@ -432,7 +444,7 @@ void ImageExporter::dump8BitTerrain(
         });
     hoi4terrain.setColourAtIndex(i, hoi4terrain.lookUp(mappedTerrain));
     auto treeType = (int)climateIn.forestTypes[i];
-    if (treeType && climateIn.dominantForest[i]) {
+    if (treeType && forestMask.at(i)) {
       hoi4terrain.setColourAtIndex(
           i, hoi4terrain.lookUp(
                  indexMaps.at("tree" + colourMapKey + gameTag).at(treeType)));
@@ -467,7 +479,7 @@ void ImageExporter::dump8BitRivers(const Fwg::Terrain::TerrainData &terrainData,
   Image riverMap(Cfg::Values().width, Cfg::Values().height, 8);
   riverMap.colourtable = colourTables.at(colourMapKey + gameTag);
   for (auto i = 0; i < riverMap.size(); i++) {
-    if (terrainData.altitudes.at(i) > 0.0) {
+    if (terrainData.elevationMeters.at(i) > 0.0) {
       riverMap.setColourAtIndex(i, riverMap.lookUp(255));
     } else {
       riverMap.setColourAtIndex(i, riverMap.lookUp(254));
@@ -496,11 +508,14 @@ void ImageExporter::dump8BitRivers(const Fwg::Terrain::TerrainData &terrainData,
   }
 }
 
-void ImageExporter::dump8BitTrees(const Fwg::Terrain::TerrainData &terrainData,
-                                  const Fwg::Climate::ClimateData &climateIn,
-                                  const std::string &path,
-                                  const std::string &colourMapKey,
-                                  const bool cut) const {
+void ImageExporter::dump8BitTrees(
+    const Fwg::Terrain::TerrainData &terrainData,
+    const Fwg::Climate::ClimateData &climateIn,
+    const Arda::Civilization::CivilizationLayer &civLayer,
+    const std::string &path, const std::string &colourMapKey,
+    const bool cut) const {
+  const auto forestMask = Arda::Civilization::forestCoverageMask(
+      civLayer, Fwg::Cfg::Values().processingArea);
   auto &conf = Cfg::Values();
   Utils::Logging::logLine("ImageExporter::Writing trees to ",
                           Fwg::Utils::userFilter(path, conf.username));
@@ -508,7 +523,7 @@ void ImageExporter::dump8BitTrees(const Fwg::Terrain::TerrainData &terrainData,
   const auto area = static_cast<std::size_t>(conf.width) * conf.height;
   if (conf.width <= 0 || conf.height <= 0 ||
       climateIn.forestTypes.size() != area ||
-      climateIn.dominantForest.size() != area)
+      climateIn.forestDensity.size() != area)
     throw std::invalid_argument("Invalid forest map dimensions");
   Image trees(static_cast<int>(conf.width / factor),
               static_cast<int>(conf.height / factor), 8);
@@ -522,9 +537,9 @@ void ImageExporter::dump8BitTrees(const Fwg::Terrain::TerrainData &terrainData,
     Utils::Logging::logLine("ImageExporter::Tree coverage size mismatch");
     return;
   }
-  // check if dominantForest is valid
-  if (climateIn.dominantForest.size() != conf.processingArea) {
-    Utils::Logging::logLine("ImageExporter::Dominant forest size mismatch");
+  // Check canopy coverage dimensions.
+  if (climateIn.forestDensity.size() != conf.processingArea) {
+    Utils::Logging::logLine("ImageExporter::Canopy coverage size mismatch");
     return;
   }
 
@@ -533,7 +548,7 @@ void ImageExporter::dump8BitTrees(const Fwg::Terrain::TerrainData &terrainData,
   for (auto i = 0; i < forestTypes.size(); i++) {
     for (auto offset : offsets) {
       if (i + offset < forestTypes.size() && i + offset >= 0) {
-        if (terrainData.altitudes.at(i + offset) <= 0.0) {
+        if (terrainData.elevationMeters.at(i + offset) <= 0.0) {
           forestTypes[i] = Fwg::Climate::Detail::ForestType::NONE;
         }
       }
@@ -549,7 +564,7 @@ void ImageExporter::dump8BitTrees(const Fwg::Terrain::TerrainData &terrainData,
       const auto sourceIndex =
           static_cast<std::size_t>(refHeight) * conf.width + refWidth;
       auto treeType = (int)forestTypes[sourceIndex];
-      if (climateIn.dominantForest[sourceIndex]) {
+      if (forestMask.at(sourceIndex)) {
         // map the colour from
         trees.setColourAtIndex(
             i * trees.width() + w,
@@ -566,6 +581,23 @@ void ImageExporter::dumpDDSFiles(const std::vector<float> &heightMap,
                                  const int maxFactor) const {
   Utils::Logging::logLine("ImageExporter::Writing DDS files");
   const auto &width = Cfg::Values().width;
+  const auto &cfg = Cfg::Values();
+  if (gameTag == "Hoi4") {
+    if (width <= 0 || cfg.height <= 0 ||
+        std::uint64_t(width) * cfg.height != heightMap.size() ||
+        cfg.terrainConfig.seaLevel < 0 || cfg.terrainConfig.seaLevel > 254 ||
+        maxFactor < 2 || maxFactor > std::min(width, cfg.height) ||
+        !std::isfinite(cfg.terrainConfig.referenceAltitudeLow) ||
+        cfg.terrainConfig.referenceAltitudeLow >= 0)
+      throw std::invalid_argument(
+          "Invalid HOI4 water export geometry or elevation scale");
+    Rpx::Hoi4::waterColour(0, cfg.latitudeSouthDegrees,
+                           cfg.latitudeSouthDegrees, cfg.latitudeNorthDegrees,
+                           -cfg.terrainConfig.referenceAltitudeLow);
+    for (float h : heightMap)
+      if (!std::isfinite(h) || h < 0 || h > 255)
+        throw std::invalid_argument("Invalid HOI4 encoded height");
+  }
 
   for (auto factor = 2, counter = 0; factor <= maxFactor;
        factor *= 2, counter++) {
@@ -580,12 +612,37 @@ void ImageExporter::dumpDDSFiles(const std::vector<float> &heightMap,
     for (auto h = 0; h < imageHeight; h++) {
       for (auto w = 0; w < imageWidth; w++) {
         auto referenceIndex = factor * h * width + factor * w;
-        auto depth = heightMap[referenceIndex] /
-                     (float)Cfg::Values().terrainConfig.seaLevel;
+        auto depth = Cfg::Values().terrainConfig.seaLevel == 0
+                         ? 0.0f
+                         : heightMap[referenceIndex] /
+                               (float)Cfg::Values().terrainConfig.seaLevel;
         auto imageIndex =
             imageHeight * imageWidth - (h * imageWidth + (imageWidth - w));
         imageIndex *= 4;
         if (heightMap[referenceIndex] <= Cfg::Values().terrainConfig.seaLevel) {
+          if (gameTag == "Hoi4") {
+            const double latitude =
+                cfg.latitudeSouthDegrees +
+                (factor * h + 0.5) *
+                    (cfg.latitudeNorthDegrees - cfg.latitudeSouthDegrees) /
+                    cfg.height;
+            const double maximum = -cfg.terrainConfig.referenceAltitudeLow;
+            // Match the shallow endpoint to the exported offshore ceiling.
+            constexpr double shallowHeight = 89;
+            const double meters =
+                cfg.terrainConfig.seaLevel == 0
+                    ? 0
+                    : std::max(0.0, shallowHeight - heightMap[referenceIndex]) /
+                          shallowHeight * maximum;
+            const auto colour = Rpx::Hoi4::waterColour(
+                meters, latitude, cfg.latitudeSouthDegrees,
+                cfg.latitudeNorthDegrees, maximum);
+            pixels[imageIndex] = colour.getBlue();
+            pixels[imageIndex + 1] = colour.getGreen();
+            pixels[imageIndex + 2] = colour.getRed();
+            pixels[imageIndex + 3] = 255;
+            continue;
+          }
           pixels[imageIndex] = static_cast<unsigned char>(200.0 * depth);
           pixels[imageIndex + 1] = static_cast<unsigned char>(150.0 * depth);
           pixels[imageIndex + 2] = static_cast<unsigned char>(100.0 * depth);

@@ -183,7 +183,8 @@ void unitStacks(const std::string &path,
 void strategicRegions(
     const std::string &path,
     const std::vector<std::shared_ptr<Arda::SuperRegion>> &strategicRegions,
-    const std::map<std::string, double> &chances) {
+    const std::map<std::string, double> &chances,
+    bool ignoreValidationFailures) {
   constexpr std::array<int, 12> daysInMonth{30, 27, 30, 29, 30, 29,
                                             30, 30, 29, 30, 29, 30};
   Logging::logLine("HOI4 Parser: Map: Drawing Strategic Regions");
@@ -201,10 +202,15 @@ void strategicRegions(
         const auto pixels = region->gatherPixels();
         ownedPixels.insert(ownedPixels.end(), pixels.begin(), pixels.end());
       }
-      if (!Fwg::Areas::isAreaContiguous(ownedPixels, Fwg::Cfg::Values().width))
-        throw std::runtime_error(
-            "Sea strategic region " + std::to_string(group->ID + 1) +
-            " is not contiguous (including islands); export is forbidden");
+      if (!Fwg::Areas::isAreaContiguous(ownedPixels,
+                                        Fwg::Cfg::Values().width)) {
+        if (!ignoreValidationFailures)
+          throw std::runtime_error(
+              "Sea strategic region " + std::to_string(group->ID + 1) +
+              " is not contiguous (including islands); export is forbidden");
+        Logging::logLine(
+            "Warning: Ignoring sea strategic region connectivity failure");
+      }
     }
     for (const auto &month :
          convertWeather(*group, chances,
@@ -410,6 +416,32 @@ void commonCountryTags(const std::string &path, const CountryMap &countries) {
 
 void commonCharacters(const std::string &path, const CountryMap &countries) {
   Logging::logLine("HOI4 Parser: Common: Writing Characters");
+  // Hiring policy is authored by rpxtool. Keep trait classification and weights
+  // in those assets, rather than duplicating game rules in the character
+  // writer.
+  const auto aiPath = std::filesystem::path(Fwg::Cfg::Values().resourcePath) /
+                      "hoi4/advisor_ai";
+  auto readRequired = [](const std::filesystem::path &asset) {
+    if (!std::filesystem::is_regular_file(asset))
+      throw std::runtime_error("Missing political advisor AI resource: " +
+                               asset.string());
+    return pU::readFile(asset.string());
+  };
+  const auto defaultAI = readRequired(aiPath / "default.txt");
+  const auto conflictAI = readRequired(aiPath / "conflict.txt");
+  if (defaultAI.find("ai_will_do") == std::string::npos ||
+      conflictAI.find("templateConflictConditions") == std::string::npos)
+    throw std::runtime_error("Invalid political advisor AI templates in " +
+                             aiPath.string());
+  std::map<std::string, std::string> traitConditions;
+  for (const auto &entry : std::filesystem::directory_iterator(aiPath)) {
+    const auto &asset = entry.path();
+    if (!entry.is_regular_file() || asset.extension() != ".txt" ||
+        asset.stem() == "default" || asset.stem() == "conflict")
+      continue;
+    traitConditions.emplace(asset.stem().string(), readRequired(asset));
+  }
+  std::set<std::string> unknownTraits;
   Fwg::IO::Utils::clearFilesOfType(path, ".txt");
   const auto characterTemplate =
       pU::readFile(Fwg::Cfg::Values().resourcePath +
@@ -478,6 +510,29 @@ void commonCharacters(const std::string &path, const CountryMap &countries) {
         traits.append(trait + " ");
       }
       Rpx::Parsing::replaceOccurences(characterText, "templateTraits", traits);
+      std::string advisorAI;
+      if (character.type == Arda::Type::Politician) {
+        std::string conditions;
+        for (const auto &trait : character.traits) {
+          const auto rule = traitConditions.find(trait);
+          if (rule == traitConditions.end()) {
+            if (unknownTraits.insert(trait).second)
+              Logging::logLine(
+                  "Warning: No political advisor AI rule for trait " + trait +
+                  "; using neutral hiring weight");
+          } else {
+            conditions += rule->second + "\n";
+          }
+        }
+        advisorAI = defaultAI;
+        if (conditions.find_first_not_of(" \t\r\n") != std::string::npos) {
+          advisorAI = conflictAI;
+          Rpx::Parsing::replaceOccurences(
+              advisorAI, "templateConflictConditions", conditions);
+        }
+      }
+      Rpx::Parsing::replaceOccurences(characterText, "templateAdvisorAI",
+                                      advisorAI);
       if (character.portraitPath != "") {
         Rpx::Parsing::replaceOccurences(characterText, "templatePortraitBlock",
                                         civilianTemplate);
@@ -1326,12 +1381,16 @@ void aiStrategy(
 
   try {
     // Copy ai_areas folder
-    std::filesystem::copy(sourceAiAreas, path + "/ai_areas",
-                          std::filesystem::copy_options::recursive);
+    std::filesystem::copy(
+        sourceAiAreas, path + "/ai_areas",
+        std::filesystem::copy_options::recursive |
+            std::filesystem::copy_options::overwrite_existing);
 
     // Copy ai_strategy folder
-    std::filesystem::copy(sourceAiStrategy, path + "/ai_strategy",
-                          std::filesystem::copy_options::recursive);
+    std::filesystem::copy(
+        sourceAiStrategy, path + "/ai_strategy",
+        std::filesystem::copy_options::recursive |
+            std::filesystem::copy_options::overwrite_existing);
   } catch (const std::filesystem::filesystem_error &e) {
     Logging::logLine("HOI4 Parser: Error copying AI Strategies: " +
                      std::string(e.what()));
@@ -1378,10 +1437,10 @@ void aiStrategy(
                             "hoi4/common/ai_strategy/rpx_ai_strategy.txt",
                         path + "/ai_strategy/rpx_ai_strategy.txt",
                         std::filesystem::copy_options::overwrite_existing);
-  std::filesystem::copy(Fwg::Cfg::Values().resourcePath +
-                            "hoi4/common/ai_strategy/rpx_focus_strategy.txt",
-                        path + "/ai_strategy/rpx_focus_strategy.txt",
-                        std::filesystem::copy_options::overwrite_existing);
+  // Domain strategies replace the retired focus-strategy bucket.
+  const auto legacyTarget =
+      std::filesystem::path(path) / "ai_strategy" / "rpx_focus_strategy.txt";
+  std::filesystem::remove(legacyTarget);
   std::filesystem::copy(Fwg::Cfg::Values().resourcePath +
                             "hoi4/common/ai_strategy/rpx_default.txt",
                         path + "/ai_strategy/rpx_default.txt",
@@ -1389,7 +1448,50 @@ void aiStrategy(
   std::filesystem::copy(Fwg::Cfg::Values().resourcePath +
                             "hoi4/common/ai_templates/",
                         path + "/ai_templates/",
-                        std::filesystem::copy_options::overwrite_existing);
+                        std::filesystem::copy_options::recursive |
+                            std::filesystem::copy_options::overwrite_existing);
+  const auto equipmentPath =
+      Fwg::Cfg::Values().resourcePath + "hoi4/common/ai_equipment/";
+  if (std::filesystem::exists(equipmentPath)) {
+    std::filesystem::copy(
+        equipmentPath, path + "/ai_equipment/",
+        std::filesystem::copy_options::recursive |
+            std::filesystem::copy_options::overwrite_existing);
+  }
+  const auto tokenPath = Fwg::Cfg::Values().resourcePath +
+                         "hoi4/common/synchronized_dynamic_tokens/";
+  if (std::filesystem::exists(tokenPath)) {
+    std::filesystem::copy(
+        tokenPath, path + "/synchronized_dynamic_tokens/",
+        std::filesystem::copy_options::recursive |
+            std::filesystem::copy_options::overwrite_existing);
+  }
+  // Role icons accompany AI templates in both interface and texture folders.
+  const auto resourceRoot =
+      std::filesystem::path(Fwg::Cfg::Values().resourcePath + "hoi4");
+  const auto modRoot = (std::filesystem::path(path) / "..").lexically_normal();
+  // Ship a minimal override, never a modified copy of vanilla's defines.
+  const auto defineOverride = std::filesystem::path("common/defines") /
+                              "zzz_rpx_template_cost_diagnostic.lua";
+  if (std::filesystem::is_regular_file(resourceRoot / defineOverride)) {
+    std::filesystem::create_directories(
+        (modRoot / defineOverride).parent_path());
+    std::filesystem::copy_file(
+        resourceRoot / defineOverride, modRoot / defineOverride,
+        std::filesystem::copy_options::overwrite_existing);
+  }
+  for (const auto &relative :
+       {"interface/rpx_army_icons.gfx", "gfx/interface/rpx_army_icons"}) {
+    const auto source = resourceRoot / relative;
+    if (std::filesystem::exists(source)) {
+      const auto destination = modRoot / relative;
+      std::filesystem::create_directories(destination.parent_path());
+      std::filesystem::copy(
+          source, destination,
+          std::filesystem::copy_options::recursive |
+              std::filesystem::copy_options::overwrite_existing);
+    }
+  }
 }
 
 void events(const std::string &path) {
@@ -1402,8 +1504,10 @@ void events(const std::string &path) {
   try {
 
     // Copy events folder
-    std::filesystem::copy(sourceEvents, path + "/events",
-                          std::filesystem::copy_options::recursive);
+    std::filesystem::copy(
+        sourceEvents, path + "/events",
+        std::filesystem::copy_options::recursive |
+            std::filesystem::copy_options::overwrite_existing);
   } catch (const std::filesystem::filesystem_error &e) {
     Logging::logLine("HOI4 Parser: Error copying Events: " +
                      std::string(e.what()));
@@ -1786,10 +1890,24 @@ void focusTreeLocalisation(
   for (auto &country : countries) {
     std::string content = base;
     std::string tag = country->tag;
-    content = std::regex_replace(content, std::regex("rpx_(\\w+)(\\s*[:\\]])"),
-                                 "rpx_$1_" + tag + "$2");
-    pU::writeFile(path + "english/" + tag + "_focus_l_english.yml", content,
-                  true);
+    // Rewrite entry keys only; shared tooltip references in values stay intact.
+    content = std::regex_replace(
+        content, std::regex("(^|\\n)([ \\t]*)(rpx_\\w+)([ \\t]*:)"),
+        "$1$2$3_" + tag + "$4");
+    // Keep the description suffix after the tagged focus ID.
+    content = std::regex_replace(
+        content,
+        std::regex("(^|\\n)([ \\t]*)(rpx_\\w+)_desc_" + tag + "([ \\t]*:)"),
+        "$1$2$3_" + tag + "_desc$4");
+    for (const auto &language : std::vector<std::string>{
+             "braz_por", "english", "french", "german", "japanese", "korean",
+             "polish", "russian", "simp_chinese", "spanish"}) {
+      auto translated = std::regex_replace(content, std::regex("l_english:"),
+                                           "l_" + language + ":");
+      pU::writeFile(path + language + "/" + tag + "_focus_l_" + language +
+                        ".yml",
+                    translated, true);
+    }
   }
 }
 

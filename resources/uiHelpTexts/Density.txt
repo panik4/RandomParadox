@@ -1,1 +1,3 @@
-Either automatically calculate the density of provinces and population from the climate, or drag and drop in a custom density map. White means dense, small provinces, black means large provinces. You may also simply use the auto generated one, which is based upon the habitability of the climate region. You can also edit this image with the brush.
+Click Generate Density from Climate Data, or drag in a grayscale density map matching the map dimensions. White favours small, dense provinces; black gives low density, not an empty area. Input uses the blue channel.
+This is a habitability map, not a direct population count. Density Effects in Provinces controls its influence.
+Generate all areas automatically regenerates Density, SuperSegments, Segments, Provinces and Continents. To keep imported maps, use the individual steps instead. Changing an earlier step requires regenerating the dependent steps.

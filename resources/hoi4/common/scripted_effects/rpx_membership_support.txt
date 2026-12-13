@@ -1,0 +1,122 @@
+rpx_membership_application_presented = {
+	set_country_flag = {
+		flag = rpx_flag_membership_application_cooldown
+		days = 90
+	}
+}
+rpx_membership_assess_request = {
+	set_variable = {
+		rpx_membership_applicant = FROM.id
+	}
+	rpx_membership_assess_candidate = yes
+}
+rpx_membership_assess_candidate = {
+	set_variable = {
+		rpx_dip_target_id = rpx_membership_applicant
+	}
+	set_variable = {
+		rpx_dip_partner_id = rpx_membership_applicant
+	}
+	set_variable = {
+		rpx_dip_membership_mode = 1
+	}
+	rpx_dip_assess_prospective = yes
+	clear_variable = rpx_dip_membership_mode
+	clear_variable = rpx_dip_partner_id
+	set_variable = {
+		rpx_membership_ready^rpx_membership_applicant = 0
+	}
+	set_variable = {
+		rpx_membership_confidence^rpx_membership_applicant = rpx_dip_confidence
+	}
+	if = {
+		limit = {
+			rpx_dip_affordable = yes
+		}
+		set_variable = {
+			rpx_membership_ready^rpx_membership_applicant = 1
+		}
+	}
+}
+rpx_membership_record_rejection = {
+	FROM = {
+		set_temp_variable = {
+			rpx_founding_rejected_id = PREV.id
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_in_array = {
+						array = rpx_founding_rejected_leaders
+						value = var:rpx_founding_rejected_id
+					}
+				}
+			}
+			add_to_array = {
+				rpx_founding_rejected_leaders = rpx_founding_rejected_id
+			}
+		}
+		set_variable = {
+			rpx_founding_rejected_days^rpx_founding_rejected_id = 180
+		}
+	}
+}
+rpx_membership_accept_request = {
+	set_variable = {
+		rpx_membership_accepted = 0
+	}
+	rpx_membership_assess_request = yes
+	if = {
+		limit = {
+			rpx_membership_request_valid = yes
+			check_variable = {
+				rpx_dip_known = 1
+			}
+			OR = {
+				is_ai = no
+				rpx_dip_affordable = yes
+			}
+		}
+		add_to_faction = FROM
+		if = {
+			limit = {
+				is_in_faction_with = FROM
+			}
+			set_variable = {
+				rpx_membership_accepted = 1
+			}
+			FROM = {
+				every_enemy_country = {
+					limit = {
+						PREV = {
+							has_defensive_war_with = PREV
+						}
+						NOT = {
+							has_war_with = ROOT
+						}
+						NOT = {
+							is_in_faction_with = ROOT
+						}
+					}
+					ROOT = {
+						if = {
+							limit = {
+								NOT = {
+									has_non_aggression_pact_with = PREV
+								}
+								NOT = {
+									has_truce_with = PREV
+								}
+							}
+							add_to_war = {
+								targeted_alliance = FROM
+								enemy = PREV
+								hostility_reason = asked_to_join
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

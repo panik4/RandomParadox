@@ -1,0 +1,230 @@
+add_namespace = rpx_escalation
+country_event = {
+	id = rpx_escalation.3
+	title = rpx_escalation.3.t
+	desc = rpx_escalation.3.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	timeout_days = 30
+	immediate = {
+		set_country_flag = {
+			flag = rpx_escalation_offer_pending
+			days = 30
+		}
+		set_variable = {
+			rpx_escalation_offer_actor = event_target:rpx_escalation_actor.id
+		}
+		set_variable = {
+			rpx_escalation_offer_serial = event_target:rpx_escalation_actor.rpx_escalation_serial
+		}
+		set_variable = {
+			rpx_escalation_offer_enemy = event_target:rpx_escalation_enemy.id
+		}
+		set_variable = {
+			rpx_dip_target_id = rpx_escalation_offer_enemy
+		}
+		set_variable = {
+			rpx_dip_partner_id = rpx_escalation_offer_actor
+		}
+		rpx_dip_assess_prospective = yes
+		clear_variable = rpx_dip_partner_id
+		set_variable = {
+			rpx_escalation_offer_affordable = 0
+		}
+		if = {
+			limit = {
+				rpx_dip_affordable = yes
+			}
+			set_variable = {
+				rpx_escalation_offer_affordable = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_escalation.refuse
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				NOT = {
+					has_government = var:rpx_escalation_offer_actor
+				}
+			}
+		}
+		if = {
+			limit = {
+				rpx_escalation_offer_live = yes
+			}
+			var:rpx_escalation_offer_actor = {
+				rpx_escalation_load_record = yes
+				set_variable = {
+					rpx_escalation_response = 1
+				}
+				every_country = {
+					limit = {
+						is_ai = no
+					}
+					news_event = {
+						id = rpx_escalation.4
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = rpx_escalation.cooperate
+		trigger = {
+			rpx_escalation_offer_live = yes
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2
+				has_government = var:rpx_escalation_offer_actor
+			}
+			modifier = {
+				factor = 0
+				check_variable = {
+					rpx_escalation_offer_affordable = 0
+				}
+			}
+		}
+		var:rpx_escalation_offer_actor = {
+			rpx_escalation_load_record = yes
+		}
+		if = {
+			limit = {
+				event_target:rpx_escalation_actor = {
+					rpx_escalation_record_valid = yes
+				}
+			}
+			set_variable = {
+				rpx_dip_target_id = rpx_escalation_offer_enemy
+			}
+			set_variable = {
+				rpx_dip_partner_id = rpx_escalation_offer_actor
+			}
+			rpx_dip_assess_prospective = yes
+			clear_variable = rpx_dip_partner_id
+			if = {
+				limit = {
+					OR = {
+						is_ai = no
+						rpx_dip_affordable = yes
+					}
+				}
+				set_variable = {
+					rpx_escalation_war_target = rpx_escalation_offer_enemy
+				}
+				rpx_escalation_try_declaration = yes
+				if = {
+					limit = {
+						check_variable = {
+							rpx_escalation_war_started = 1
+						}
+					}
+					diplomatic_relation = {
+						country = event_target:rpx_escalation_actor
+						relation = military_access
+						active = yes
+					}
+					event_target:rpx_escalation_actor = {
+						diplomatic_relation = {
+							country = event_target:rpx_escalation_target
+							relation = military_access
+							active = yes
+						}
+						every_country = {
+							limit = {
+								is_ai = no
+							}
+							news_event = {
+								id = rpx_escalation.7
+							}
+						}
+						set_country_flag = {
+							flag = rpx_escalation_cooldown
+							days = 90
+						}
+						rpx_escalation_finish = yes
+					}
+				}
+				else = {
+					event_target:rpx_escalation_actor = {
+						rpx_escalation_cancel = yes
+					}
+				}
+			}
+			else = {
+				event_target:rpx_escalation_actor = {
+					rpx_escalation_cancel = yes
+				}
+			}
+		}
+		else = {
+			event_target:rpx_escalation_actor = {
+				rpx_escalation_cancel = yes
+			}
+		}
+	}
+}
+news_event = {
+	id = rpx_escalation.1
+	title = rpx_escalation.1.t
+	desc = rpx_escalation.1.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = rpx_escalation.ok
+	}
+}
+news_event = {
+	id = rpx_escalation.2
+	title = rpx_escalation.2.t
+	desc = rpx_escalation.2.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = rpx_escalation.ok
+	}
+}
+news_event = {
+	id = rpx_escalation.4
+	title = rpx_escalation.4.t
+	desc = rpx_escalation.4.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = rpx_escalation.ok
+	}
+}
+news_event = {
+	id = rpx_escalation.5
+	title = rpx_escalation.5.t
+	desc = rpx_escalation.5.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = rpx_escalation.ok
+	}
+}
+news_event = {
+	id = rpx_escalation.6
+	title = rpx_escalation.6.t
+	desc = rpx_escalation.6.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = rpx_escalation.ok
+	}
+}
+news_event = {
+	id = rpx_escalation.7
+	title = rpx_escalation.7.t
+	desc = rpx_escalation.7.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = rpx_escalation.ok
+	}
+}

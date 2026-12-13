@@ -1,0 +1,466 @@
+rpx_fp1_package_1_record_state = {
+	add_claim_by = event_target:rpx_fp_claimant
+	event_target:rpx_fp_claimant = {
+		set_country_flag = rpx_fp1_package_1_registered
+		set_temp_variable = {
+			rpx_fp1_state_id = PREV.id
+		}
+		set_variable = {
+			rpx_fp1_package_1_state = PREV.id
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_in_array = {
+						array = rpx_fp1_package_1_states
+						value = var:rpx_fp1_state_id
+					}
+				}
+			}
+			add_to_array = {
+				rpx_fp1_package_1_states = rpx_fp1_state_id
+			}
+		}
+		set_variable = {
+			rpx_fp1_package_1_days^rpx_fp1_state_id = -1
+		}
+	}
+}
+rpx_fp1_package_1_refresh = {
+	hidden_effect = {
+		set_variable = {
+			rpx_fp1_package_1_pending = 0
+		}
+		set_variable = {
+			rpx_fp1_package_1_blocked = 0
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_1_states
+			if = {
+				limit = {
+					var:v = {
+						NOT = {
+							is_core_of = PREV
+						}
+					}
+				}
+				add_to_variable = {
+					rpx_fp1_package_1_pending = 1
+				}
+				if = {
+					limit = {
+						OR = {
+							NOT = {
+								var:v = {
+									is_owned_by = PREV
+									is_controlled_by = PREV
+								}
+							}
+							check_variable = {
+								rpx_fp1_package_1_days^v < 365
+							}
+							var:v = {
+								compliance < 60
+							}
+						}
+					}
+					add_to_variable = {
+						rpx_fp1_package_1_blocked = 1
+					}
+				}
+			}
+		}
+	}
+}
+rpx_fp1_package_1_day_elapsed = {
+	hidden_effect = {
+		for_each_loop = {
+			array = rpx_fp1_package_1_states
+			if = {
+				limit = {
+					var:v = {
+						is_owned_by = PREV
+						is_controlled_by = PREV
+					}
+				}
+				add_to_variable = {
+					rpx_fp1_package_1_days^v = 1
+				}
+			}
+			else = {
+				set_variable = {
+					rpx_fp1_package_1_days^v = -1
+				}
+			}
+		}
+		rpx_fp1_package_1_refresh = yes
+	}
+}
+rpx_fp1_package_1_possession_changed = {
+	hidden_effect = {
+		for_each_loop = {
+			array = rpx_fp1_package_1_states
+			if = {
+				limit = {
+					NOT = {
+						var:v = {
+							is_owned_by = PREV
+							is_controlled_by = PREV
+						}
+					}
+				}
+				set_variable = {
+					rpx_fp1_package_1_days^v = -1
+				}
+			}
+		}
+		rpx_fp1_package_1_refresh = yes
+	}
+}
+rpx_fp1_package_1_integrate = {
+	rpx_fp1_package_1_refresh = yes
+	if = {
+		limit = {
+			rpx_fp1_package_1_ready = yes
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_1_states
+			var:v = {
+				if = {
+					limit = {
+						NOT = {
+							is_core_of = PREV
+						}
+					}
+					add_core_of = PREV
+				}
+			}
+		}
+		rpx_fp1_package_1_refresh = yes
+		clr_country_flag = rpx_fp1_package_1_registered
+	}
+}
+rpx_fp1_package_2_record_state = {
+	add_claim_by = event_target:rpx_fp_claimant
+	event_target:rpx_fp_claimant = {
+		set_country_flag = rpx_fp1_package_2_registered
+		set_temp_variable = {
+			rpx_fp1_state_id = PREV.id
+		}
+		set_variable = {
+			rpx_fp1_package_2_state = PREV.id
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_in_array = {
+						array = rpx_fp1_package_2_states
+						value = var:rpx_fp1_state_id
+					}
+				}
+			}
+			add_to_array = {
+				rpx_fp1_package_2_states = rpx_fp1_state_id
+			}
+		}
+		set_variable = {
+			rpx_fp1_package_2_days^rpx_fp1_state_id = -1
+		}
+	}
+}
+rpx_fp1_package_2_refresh = {
+	hidden_effect = {
+		set_variable = {
+			rpx_fp1_package_2_pending = 0
+		}
+		set_variable = {
+			rpx_fp1_package_2_blocked = 0
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_2_states
+			if = {
+				limit = {
+					var:v = {
+						NOT = {
+							is_core_of = PREV
+						}
+					}
+				}
+				add_to_variable = {
+					rpx_fp1_package_2_pending = 1
+				}
+				if = {
+					limit = {
+						OR = {
+							NOT = {
+								var:v = {
+									is_owned_by = PREV
+									is_controlled_by = PREV
+								}
+							}
+							check_variable = {
+								rpx_fp1_package_2_days^v < 365
+							}
+							var:v = {
+								compliance < 60
+							}
+						}
+					}
+					add_to_variable = {
+						rpx_fp1_package_2_blocked = 1
+					}
+				}
+			}
+		}
+	}
+}
+rpx_fp1_package_2_day_elapsed = {
+	hidden_effect = {
+		for_each_loop = {
+			array = rpx_fp1_package_2_states
+			if = {
+				limit = {
+					var:v = {
+						is_owned_by = PREV
+						is_controlled_by = PREV
+					}
+				}
+				add_to_variable = {
+					rpx_fp1_package_2_days^v = 1
+				}
+			}
+			else = {
+				set_variable = {
+					rpx_fp1_package_2_days^v = -1
+				}
+			}
+		}
+		rpx_fp1_package_2_refresh = yes
+	}
+}
+rpx_fp1_package_2_possession_changed = {
+	hidden_effect = {
+		for_each_loop = {
+			array = rpx_fp1_package_2_states
+			if = {
+				limit = {
+					NOT = {
+						var:v = {
+							is_owned_by = PREV
+							is_controlled_by = PREV
+						}
+					}
+				}
+				set_variable = {
+					rpx_fp1_package_2_days^v = -1
+				}
+			}
+		}
+		rpx_fp1_package_2_refresh = yes
+	}
+}
+rpx_fp1_package_2_integrate = {
+	rpx_fp1_package_2_refresh = yes
+	if = {
+		limit = {
+			rpx_fp1_package_2_ready = yes
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_2_states
+			var:v = {
+				if = {
+					limit = {
+						NOT = {
+							is_core_of = PREV
+						}
+					}
+					add_core_of = PREV
+				}
+			}
+		}
+		rpx_fp1_package_2_refresh = yes
+		clr_country_flag = rpx_fp1_package_2_registered
+	}
+}
+rpx_fp1_package_3_record_state = {
+	add_claim_by = event_target:rpx_fp_claimant
+	event_target:rpx_fp_claimant = {
+		set_country_flag = rpx_fp1_package_3_registered
+		set_temp_variable = {
+			rpx_fp1_state_id = PREV.id
+		}
+		set_variable = {
+			rpx_fp1_package_3_state = PREV.id
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_in_array = {
+						array = rpx_fp1_package_3_states
+						value = var:rpx_fp1_state_id
+					}
+				}
+			}
+			add_to_array = {
+				rpx_fp1_package_3_states = rpx_fp1_state_id
+			}
+		}
+		set_variable = {
+			rpx_fp1_package_3_days^rpx_fp1_state_id = -1
+		}
+	}
+}
+rpx_fp1_package_3_refresh = {
+	hidden_effect = {
+		set_variable = {
+			rpx_fp1_package_3_pending = 0
+		}
+		set_variable = {
+			rpx_fp1_package_3_blocked = 0
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_3_states
+			if = {
+				limit = {
+					var:v = {
+						NOT = {
+							is_core_of = PREV
+						}
+					}
+				}
+				add_to_variable = {
+					rpx_fp1_package_3_pending = 1
+				}
+				if = {
+					limit = {
+						OR = {
+							NOT = {
+								var:v = {
+									is_owned_by = PREV
+									is_controlled_by = PREV
+								}
+							}
+							check_variable = {
+								rpx_fp1_package_3_days^v < 365
+							}
+							var:v = {
+								compliance < 60
+							}
+						}
+					}
+					add_to_variable = {
+						rpx_fp1_package_3_blocked = 1
+					}
+				}
+			}
+		}
+	}
+}
+rpx_fp1_package_3_day_elapsed = {
+	hidden_effect = {
+		for_each_loop = {
+			array = rpx_fp1_package_3_states
+			if = {
+				limit = {
+					var:v = {
+						is_owned_by = PREV
+						is_controlled_by = PREV
+					}
+				}
+				add_to_variable = {
+					rpx_fp1_package_3_days^v = 1
+				}
+			}
+			else = {
+				set_variable = {
+					rpx_fp1_package_3_days^v = -1
+				}
+			}
+		}
+		rpx_fp1_package_3_refresh = yes
+	}
+}
+rpx_fp1_package_3_possession_changed = {
+	hidden_effect = {
+		for_each_loop = {
+			array = rpx_fp1_package_3_states
+			if = {
+				limit = {
+					NOT = {
+						var:v = {
+							is_owned_by = PREV
+							is_controlled_by = PREV
+						}
+					}
+				}
+				set_variable = {
+					rpx_fp1_package_3_days^v = -1
+				}
+			}
+		}
+		rpx_fp1_package_3_refresh = yes
+	}
+}
+rpx_fp1_package_3_integrate = {
+	rpx_fp1_package_3_refresh = yes
+	if = {
+		limit = {
+			rpx_fp1_package_3_ready = yes
+		}
+		for_each_loop = {
+			array = rpx_fp1_package_3_states
+			var:v = {
+				if = {
+					limit = {
+						NOT = {
+							is_core_of = PREV
+						}
+					}
+					add_core_of = PREV
+				}
+			}
+		}
+		rpx_fp1_package_3_refresh = yes
+		clr_country_flag = rpx_fp1_package_3_registered
+	}
+}
+rpx_fp1_territory_day_elapsed = {
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_1_registered
+		}
+		rpx_fp1_package_1_day_elapsed = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_2_registered
+		}
+		rpx_fp1_package_2_day_elapsed = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_3_registered
+		}
+		rpx_fp1_package_3_day_elapsed = yes
+	}
+}
+rpx_fp1_territory_possession_changed = {
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_1_registered
+		}
+		rpx_fp1_package_1_possession_changed = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_2_registered
+		}
+		rpx_fp1_package_2_possession_changed = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_fp1_package_3_registered
+		}
+		rpx_fp1_package_3_possession_changed = yes
+	}
+}

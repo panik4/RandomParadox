@@ -247,10 +247,6 @@ void Generator::generate() {
 
   try {
     // start with the generic stuff in the Scenario Generator
-    mapProvinces();
-    mapRegions();
-
-    mapContinents();
     refreshTerrain();
     // genCivilisationData();
     // auto countryFactory = []() -> std::shared_ptr<Arda::Country> {
@@ -336,7 +332,7 @@ void Generator::writeImages() {
       pathcfg.gameModPath + "/in_game/gfx/terrain2/terrain_textures/masks/",
       this->exportWidth, this->exportHeight);
 
-  imageExporter.mapObjectMasks(climateData,
+  imageExporter.mapObjectMasks(climateData, ardaData.civLayer,
                                pathcfg.gameModPath +
                                    "/in_game/content_source/map_objects/masks/",
                                this->exportWidth, this->exportHeight);

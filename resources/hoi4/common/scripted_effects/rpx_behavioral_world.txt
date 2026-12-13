@@ -5,12 +5,7 @@ rpx_calc_world_context = {
 	add_to_variable = { global.rpx_world_total_factories = num_of_factories }
 	add_to_variable = { global.rpx_world_total_states = num_owned_controlled_states }
 	log = "RPX STEP1 totals: factories=[?GLOBAL.rpx_world_total_factories] states=[?GLOBAL.rpx_world_total_states]"
-	set_variable = {
-		global.rpx_world_avg_factory_score = {
-			value = global.rpx_world_total_factories
-			divide = global.rpx_world_total_states
-		}
-	}
+	set_variable = { global.rpx_world_avg_factory_score = { value = global.rpx_world_total_factories divide = global.rpx_world_total_states } }
 	log = "RPX STEP2 avg after math block: [?GLOBAL.rpx_world_avg_factory_score]"
 	clamp_variable = {
 		var = global.rpx_world_avg_factory_score

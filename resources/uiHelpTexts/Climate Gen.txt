@@ -1,3 +1,3 @@
-In the default "Simulated Climate" mode, you generate climate according to the parameters at the top.
-You can switch to the Random Climate mode, to generate climate based only on noise.
-To input Climate, use the Climate Input Mode
+Generate Climate Zones from the current temperature, humidity and terrain data. Land climates blend the three closest temperature/humidity references; these are not strict boundaries.
+This also regenerates forests, so import custom canopy afterwards.
+In random mode, Generate completely random fantasy climate regenerates temperature and humidity with a new seed before classifying. Load coloured climate maps through Use Climate Input Map.

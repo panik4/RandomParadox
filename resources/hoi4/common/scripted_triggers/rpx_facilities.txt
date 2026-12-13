@@ -1,0 +1,139 @@
+rpx_facility_site_valid = {
+	is_demilitarized_zone = no
+	is_in_home_area = yes
+	owner = {
+		has_full_control_of_state = PREV
+	}
+	NOT = {
+		any_province_building_level = {
+			province = {
+				all_provinces = yes
+			}
+			building = land_facility
+			level > 0
+		}
+	}
+	NOT = {
+		any_province_building_level = {
+			province = {
+				all_provinces = yes
+			}
+			building = air_facility
+			level > 0
+		}
+	}
+	NOT = {
+		any_province_building_level = {
+			province = {
+				all_provinces = yes
+			}
+			building = naval_facility
+			level > 0
+		}
+	}
+	NOT = {
+		any_province_building_level = {
+			province = {
+				all_provinces = yes
+			}
+			building = nuclear_facility
+			level > 0
+		}
+	}
+}
+rpx_facility_missing_land = {
+	NOT = {
+		OR = {
+			any_owned_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = land_facility
+					level > 0
+				}
+			}
+			any_controlled_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = land_facility
+					level > 0
+				}
+			}
+		}
+	}
+}
+rpx_facility_missing_air = {
+	NOT = {
+		OR = {
+			any_owned_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = air_facility
+					level > 0
+				}
+			}
+			any_controlled_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = air_facility
+					level > 0
+				}
+			}
+		}
+	}
+}
+rpx_facility_missing_naval = {
+	NOT = {
+		OR = {
+			any_owned_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = naval_facility
+					level > 0
+				}
+			}
+			any_controlled_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = naval_facility
+					level > 0
+				}
+			}
+		}
+	}
+}
+rpx_facility_missing_nuclear = {
+	NOT = {
+		OR = {
+			any_owned_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = nuclear_facility
+					level > 0
+				}
+			}
+			any_controlled_state = {
+				any_province_building_level = {
+					province = {
+						all_provinces = yes
+					}
+					building = nuclear_facility
+					level > 0
+				}
+			}
+		}
+	}
+}

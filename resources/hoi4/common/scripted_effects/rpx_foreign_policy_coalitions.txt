@@ -1,0 +1,167 @@
+rpx_fp1_assess_coalitions = {
+	hidden_effect = {
+		save_event_target_as = rpx_fp1_observer
+		clear_variable = rpx_dip_partner_id
+		set_variable = {
+			rpx_fp1_coalition_ratio = 0
+		}
+		set_variable = {
+			rpx_fp1_coalition_confidence = -1
+		}
+		set_variable = {
+			rpx_fp1_coalition_ready = 0
+		}
+		set_variable = {
+			rpx_fp1_best_distance = 2
+		}
+		every_other_country = {
+			limit = {
+				rpx_fp1_eligible_coalition_target = yes
+				OR = {
+					event_target:rpx_fp1_observer = {
+						NOT = {
+							has_country_flag = rpx_fp1_rival_locked
+						}
+					}
+					check_variable = {
+						var = event_target:rpx_fp1_observer.rpx_fp1_rival_id
+						value = THIS.id
+						compare = equals
+					}
+				}
+			}
+			event_target:rpx_fp1_observer = {
+				set_variable = {
+					rpx_dip_target_id = PREV.id
+				}
+				rpx_dip_assess_prospective = yes
+				if = {
+					limit = {
+						check_variable = {
+							rpx_dip_known = 1
+						}
+						OR = {
+							is_ai = no
+							rpx_dip_affordable = yes
+						}
+					}
+					set_temp_variable = {
+						rpx_fp1_distance = rpx_dip_confidence
+					}
+					if = {
+						limit = {
+							check_variable = {
+								rpx_fp1_distance < 0
+							}
+						}
+						multiply_temp_variable = {
+							rpx_fp1_distance = -1
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								rpx_fp1_distance < rpx_fp1_best_distance
+							}
+						}
+						set_variable = {
+							rpx_fp1_best_distance = rpx_fp1_distance
+						}
+						set_variable = {
+							rpx_fp1_rival_id = rpx_dip_target_id
+						}
+						set_variable = {
+							rpx_fp1_coalition_confidence = rpx_dip_confidence
+						}
+						set_variable = {
+							rpx_fp1_coalition_ready = 0
+						}
+						if = {
+							limit = {
+								rpx_dip_affordable = yes
+							}
+							set_variable = {
+								rpx_fp1_coalition_ready = 1
+							}
+						}
+						set_temp_variable = {
+							rpx_fp1_denominator = rpx_dip_enemy_land
+						}
+						if = {
+							limit = {
+								check_variable = {
+									rpx_fp1_denominator < 1
+								}
+							}
+							set_temp_variable = {
+								rpx_fp1_denominator = 1
+							}
+						}
+						set_variable = {
+							rpx_fp1_coalition_ratio = rpx_dip_friendly_land
+						}
+						divide_variable = {
+							rpx_fp1_coalition_ratio = rpx_fp1_denominator
+						}
+					}
+				}
+			}
+		}
+	}
+}
+rpx_fp1_lock_rival = {
+	rpx_fp1_assess_coalitions = yes
+	if = {
+		limit = {
+			check_variable = {
+				rpx_fp1_coalition_ratio > 0
+			}
+		}
+		set_country_flag = rpx_fp1_rival_locked
+		country_event = {
+			id = rpx_coalition_diplomacy.1
+			days = 1
+		}
+	}
+	else = {
+		country_event = {
+			id = rpx_coalition_diplomacy.2
+			days = 1
+		}
+	}
+}
+rpx_fp1_authorize_coalition_war = {
+	set_country_flag = rpx_fp1_coalition_authorized
+	rpx_fp1_assess_coalitions = yes
+	if = {
+		limit = {
+			date > 1939.12.31
+			is_faction_leader = yes
+			is_subject = no
+			has_country_flag = rpx_fp1_rival_locked
+			var:rpx_fp1_rival_id = {
+				rpx_fp1_eligible_coalition_target = yes
+			}
+			OR = {
+				is_ai = no
+				check_variable = {
+					rpx_fp1_coalition_ready = 1
+				}
+			}
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = var:rpx_fp1_rival_id
+		}
+		country_event = {
+			id = rpx_coalition_diplomacy.3
+			days = 1
+		}
+	}
+	else = {
+		country_event = {
+			id = rpx_coalition_diplomacy.4
+			days = 1
+		}
+	}
+}

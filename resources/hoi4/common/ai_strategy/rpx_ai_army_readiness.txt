@@ -1,0 +1,63 @@
+rpx_confidence_aggressive = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		ratio = 0
+		priority = 201
+		execution_type = rush
+		country_trigger = {
+			has_war_with = FROM
+			is_in_array = {
+				array = FROM.rpx_ai_confidence_aggressive
+				value = THIS
+			}
+		}
+	}
+}
+rpx_confidence_balanced = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		ratio = 0
+		priority = 202
+		execution_type = balanced
+		country_trigger = {
+			has_war_with = FROM
+			is_in_array = {
+				array = FROM.rpx_ai_confidence_balanced
+				value = THIS
+			}
+		}
+	}
+}
+rpx_confidence_careful = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		ordertype = front
+		ratio = 0
+		priority = 203
+		execution_type = careful
+		country_trigger = {
+			has_war_with = FROM
+			is_in_array = {
+				array = FROM.rpx_ai_confidence_careful
+				value = THIS
+			}
+		}
+	}
+}

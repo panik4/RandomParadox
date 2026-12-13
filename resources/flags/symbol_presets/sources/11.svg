@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Eight-ray sun</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<ellipse cx="26" cy="26" rx="10" ry="10" fill="white"/>
+<polygon fill="white" points="23.61,11.192 26,3 28.39,11.192"/>
+<polygon fill="white" points="34.781,13.839 42.263,9.737 38.161,17.219"/>
+<polygon fill="white" points="40.808,23.61 49,26 40.808,28.39"/>
+<polygon fill="white" points="38.161,34.781 42.263,42.263 34.781,38.161"/>
+<polygon fill="white" points="28.39,40.808 26,49 23.61,40.808"/>
+<polygon fill="white" points="17.219,38.161 9.737,42.263 13.839,34.781"/>
+<polygon fill="white" points="11.192,28.39 3,26 11.192,23.61"/>
+<polygon fill="white" points="13.839,17.219 9.737,9.737 17.219,13.839"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

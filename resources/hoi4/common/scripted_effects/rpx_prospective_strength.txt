@@ -1,0 +1,642 @@
+rpx_dip_refresh_strength = {
+	if = {
+		limit = {
+			OR = {
+				NOT = {
+					has_variable = rpx_ai_strength_version
+				}
+				NOT = {
+					has_variable = rpx_policy_observation_age
+				}
+				check_variable = {
+					rpx_policy_observation_age > 35
+				}
+			}
+		}
+		rpx_observe_opponent_forces = yes
+		set_variable = {
+			rpx_policy_observation_age = 0
+		}
+	}
+}
+rpx_dip_assess_prospective = {
+	hidden_effect = {
+		save_event_target_as = rpx_dip_observer
+		var:rpx_dip_target_id = {
+			save_event_target_as = rpx_dip_target
+		}
+		clear_array = rpx_dip_friendly
+		clear_array = rpx_dip_enemy
+		set_variable = {
+			rpx_dip_known = 1
+		}
+		set_variable = {
+			rpx_dip_safe = 1
+		}
+		set_variable = {
+			rpx_dip_confidence = -1
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_dip_target_id = {
+						exists = yes
+						has_capitulated = no
+					}
+				}
+			}
+			set_variable = {
+				rpx_dip_known = 0
+			}
+		}
+		every_country = {
+			limit = {
+				exists = yes
+				has_capitulated = no
+				NOT = {
+					has_war_with = event_target:rpx_dip_observer
+				}
+				OR = {
+					tag = event_target:rpx_dip_observer
+					is_in_faction_with = event_target:rpx_dip_observer
+					is_subject_of = event_target:rpx_dip_observer
+				}
+			}
+			event_target:rpx_dip_observer = {
+				add_to_array = {
+					rpx_dip_friendly = PREV.id
+				}
+			}
+		}
+		for_each_loop = {
+			array = rpx_dip_friendly
+			var:v = {
+				every_enemy_country = {
+					limit = {
+						exists = yes
+						has_capitulated = no
+					}
+					event_target:rpx_dip_observer = {
+						set_temp_variable = {
+							rpx_dip_member = PREV.id
+						}
+						if = {
+							limit = {
+								NOT = {
+									is_in_array = {
+										array = rpx_dip_enemy
+										value = var:rpx_dip_member
+									}
+								}
+							}
+							add_to_array = {
+								rpx_dip_enemy = rpx_dip_member
+							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_variable = rpx_dip_partner_id
+				var:rpx_dip_partner_id = {
+					exists = yes
+					has_capitulated = no
+				}
+			}
+			var:rpx_dip_partner_id = {
+				save_event_target_as = rpx_dip_partner
+			}
+			every_country = {
+				limit = {
+					exists = yes
+					has_capitulated = no
+					NOT = {
+						has_war_with = event_target:rpx_dip_observer
+					}
+					OR = {
+						tag = event_target:rpx_dip_partner
+						is_in_faction_with = event_target:rpx_dip_partner
+						is_subject_of = event_target:rpx_dip_partner
+					}
+				}
+				event_target:rpx_dip_observer = {
+					set_temp_variable = {
+						rpx_dip_member = PREV.id
+					}
+					if = {
+						limit = {
+							NOT = {
+								is_in_array = {
+									array = rpx_dip_friendly
+									value = var:rpx_dip_member
+								}
+							}
+						}
+						add_to_array = {
+							rpx_dip_friendly = rpx_dip_member
+						}
+					}
+				}
+			}
+			for_each_loop = {
+				array = rpx_dip_friendly
+				var:v = {
+					every_enemy_country = {
+						limit = {
+							exists = yes
+							has_capitulated = no
+							OR = {
+								event_target:rpx_dip_observer = {
+									NOT = {
+										has_variable = rpx_dip_membership_mode
+									}
+								}
+								PREV = {
+									OR = {
+										tag = event_target:rpx_dip_observer
+										is_in_faction_with = event_target:rpx_dip_observer
+										is_subject_of = event_target:rpx_dip_observer
+									}
+								}
+								event_target:rpx_dip_partner = {
+									has_defensive_war_with = PREV
+								}
+							}
+						}
+						event_target:rpx_dip_observer = {
+							set_temp_variable = {
+								rpx_dip_member = PREV.id
+							}
+							if = {
+								limit = {
+									NOT = {
+										is_in_array = {
+											array = rpx_dip_enemy
+											value = var:rpx_dip_member
+										}
+									}
+								}
+								add_to_array = {
+									rpx_dip_enemy = rpx_dip_member
+								}
+							}
+						}
+						if = {
+							limit = {
+								event_target:rpx_dip_observer = {
+									has_variable = rpx_dip_membership_mode
+								}
+								event_target:rpx_dip_partner = {
+									has_defensive_war_with = PREV
+								}
+							}
+							save_event_target_as = rpx_dip_defensive_opponent
+							every_country = {
+								limit = {
+									exists = yes
+									has_capitulated = no
+									OR = {
+										tag = event_target:rpx_dip_defensive_opponent
+										is_in_faction_with = event_target:rpx_dip_defensive_opponent
+										is_subject_of = event_target:rpx_dip_defensive_opponent
+									}
+								}
+								event_target:rpx_dip_observer = {
+									set_temp_variable = {
+										rpx_dip_member = PREV.id
+									}
+									if = {
+										limit = {
+											NOT = {
+												is_in_array = {
+													array = rpx_dip_enemy
+													value = var:rpx_dip_member
+												}
+											}
+										}
+										add_to_array = {
+											rpx_dip_enemy = rpx_dip_member
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_dip_membership_mode
+				}
+			}
+			every_country = {
+				limit = {
+					exists = yes
+					has_capitulated = no
+					OR = {
+						tag = event_target:rpx_dip_target
+						is_in_faction_with = event_target:rpx_dip_target
+						is_subject_of = event_target:rpx_dip_target
+					}
+				}
+				event_target:rpx_dip_observer = {
+					set_temp_variable = {
+						rpx_dip_member = PREV.id
+					}
+					if = {
+						limit = {
+							NOT = {
+								is_in_array = {
+									array = rpx_dip_enemy
+									value = var:rpx_dip_member
+								}
+							}
+						}
+						add_to_array = {
+							rpx_dip_enemy = rpx_dip_member
+						}
+					}
+				}
+			}
+		}
+		for_each_loop = {
+			array = rpx_dip_enemy
+			if = {
+				limit = {
+					is_in_array = {
+						array = rpx_dip_friendly
+						value = var:v
+					}
+				}
+				remove_from_array = {
+					array = rpx_dip_friendly
+					value = v
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_in_array = {
+					array = rpx_dip_enemy
+					value = THIS.id
+				}
+			}
+			set_variable = {
+				rpx_dip_known = 0
+			}
+		}
+		clear_array = rpx_dip_unavailable
+		for_each_loop = {
+			array = rpx_dip_friendly
+			var:v = {
+				save_event_target_as = rpx_dip_ally
+			}
+			set_temp_variable = {
+				rpx_dip_ally_id = v
+			}
+			for_each_loop = {
+				array = rpx_dip_enemy
+				var:v = {
+					save_event_target_as = rpx_dip_enemy_member
+				}
+				if = {
+					limit = {
+						event_target:rpx_dip_ally = {
+							OR = {
+								is_in_faction_with = event_target:rpx_dip_enemy_member
+								has_non_aggression_pact_with = event_target:rpx_dip_enemy_member
+								has_truce_with = event_target:rpx_dip_enemy_member
+							}
+						}
+					}
+					add_to_array = {
+						rpx_dip_unavailable = rpx_dip_ally_id
+					}
+				}
+			}
+		}
+		for_each_loop = {
+			array = rpx_dip_unavailable
+			if = {
+				limit = {
+					is_in_array = {
+						array = rpx_dip_friendly
+						value = var:v
+					}
+				}
+				remove_from_array = {
+					array = rpx_dip_friendly
+					value = v
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_in_array = {
+						array = rpx_dip_friendly
+						value = THIS.id
+					}
+				}
+			}
+			set_variable = {
+				rpx_dip_known = 0
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					surrender_progress < 0.05
+				}
+			}
+			set_variable = {
+				rpx_dip_safe = 0
+			}
+		}
+		set_variable = {
+			rpx_dip_friendly_land = 0
+		}
+		set_variable = {
+			rpx_dip_friendly_fighter = 0
+		}
+		set_variable = {
+			rpx_dip_friendly_support = 0
+		}
+		for_each_loop = {
+			array = rpx_dip_friendly
+			var:v = {
+				rpx_dip_refresh_strength = yes
+			}
+			if = {
+				limit = {
+					var:v = {
+						has_variable = rpx_ai_strength_version
+						has_variable = rpx_policy_observation_age
+						check_variable = {
+							var = rpx_policy_observation_age
+							value = 35
+							compare = less_than_or_equals
+						}
+					}
+				}
+				var:v = {
+					set_temp_variable = {
+						rpx_dip_term = rpx_ai_strength_land
+					}
+				}
+				add_to_variable = {
+					rpx_dip_friendly_land = rpx_dip_term
+				}
+				var:v = {
+					set_temp_variable = {
+						rpx_dip_term = rpx_ai_strength_fighter
+					}
+				}
+				add_to_variable = {
+					rpx_dip_friendly_fighter = rpx_dip_term
+				}
+				var:v = {
+					set_temp_variable = {
+						rpx_dip_term = rpx_ai_strength_support
+					}
+				}
+				add_to_variable = {
+					rpx_dip_friendly_support = rpx_dip_term
+				}
+			}
+			else = {
+				set_variable = {
+					rpx_dip_known = 0
+				}
+			}
+			if = {
+				limit = {
+					var:v = {
+						is_major = yes
+						NOT = {
+							surrender_progress < 0.1
+						}
+					}
+					NOT = {
+						AND = {
+							has_variable = rpx_dip_membership_mode
+							var:v = {
+								OR = {
+									tag = event_target:rpx_dip_partner
+									is_subject_of = event_target:rpx_dip_partner
+								}
+							}
+						}
+					}
+				}
+				set_variable = {
+					rpx_dip_safe = 0
+				}
+			}
+		}
+		set_variable = {
+			rpx_dip_enemy_land = 0
+		}
+		set_variable = {
+			rpx_dip_enemy_fighter = 0
+		}
+		set_variable = {
+			rpx_dip_enemy_support = 0
+		}
+		for_each_loop = {
+			array = rpx_dip_enemy
+			var:v = {
+				rpx_dip_refresh_strength = yes
+			}
+			if = {
+				limit = {
+					var:v = {
+						has_variable = rpx_ai_strength_version
+						has_variable = rpx_policy_observation_age
+						check_variable = {
+							var = rpx_policy_observation_age
+							value = 35
+							compare = less_than_or_equals
+						}
+					}
+				}
+				var:v = {
+					set_temp_variable = {
+						rpx_dip_term = rpx_ai_strength_land
+					}
+				}
+				add_to_variable = {
+					rpx_dip_enemy_land = rpx_dip_term
+				}
+				var:v = {
+					set_temp_variable = {
+						rpx_dip_term = rpx_ai_strength_fighter
+					}
+				}
+				add_to_variable = {
+					rpx_dip_enemy_fighter = rpx_dip_term
+				}
+				var:v = {
+					set_temp_variable = {
+						rpx_dip_term = rpx_ai_strength_support
+					}
+				}
+				add_to_variable = {
+					rpx_dip_enemy_support = rpx_dip_term
+				}
+			}
+			else = {
+				set_variable = {
+					rpx_dip_known = 0
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_dip_friendly_land
+					value = 0
+					compare = less_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_dip_known = 0
+			}
+		}
+		set_variable = {
+			rpx_dip_confidence = 0
+		}
+		set_temp_variable = {
+			rpx_response_strength_denominator = rpx_dip_friendly_land
+		}
+		add_to_temp_variable = {
+			rpx_response_strength_denominator = rpx_dip_enemy_land
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_strength_denominator
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_dip_confidence = rpx_dip_friendly_land
+			}
+			subtract_from_variable = {
+				rpx_dip_confidence = rpx_dip_enemy_land
+			}
+			divide_variable = {
+				rpx_dip_confidence = rpx_response_strength_denominator
+			}
+		}
+		set_variable = {
+			rpx_dip_air = 0
+		}
+		set_temp_variable = {
+			rpx_response_strength_denominator = rpx_dip_friendly_fighter
+		}
+		add_to_temp_variable = {
+			rpx_response_strength_denominator = rpx_dip_enemy_fighter
+		}
+		add_to_temp_variable = {
+			rpx_response_strength_denominator = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_strength_denominator
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_dip_air = rpx_dip_friendly_fighter
+			}
+			subtract_from_variable = {
+				rpx_dip_air = rpx_dip_enemy_fighter
+			}
+			divide_variable = {
+				rpx_dip_air = rpx_response_strength_denominator
+			}
+		}
+		multiply_variable = {
+			rpx_dip_air = 0.05
+		}
+		add_to_variable = {
+			rpx_dip_confidence = rpx_dip_air
+		}
+		set_variable = {
+			rpx_dip_air = 0
+		}
+		set_temp_variable = {
+			rpx_response_strength_denominator = rpx_dip_friendly_support
+		}
+		add_to_temp_variable = {
+			rpx_response_strength_denominator = rpx_dip_enemy_support
+		}
+		add_to_temp_variable = {
+			rpx_response_strength_denominator = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_response_strength_denominator
+					value = 0
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_dip_air = rpx_dip_friendly_support
+			}
+			subtract_from_variable = {
+				rpx_dip_air = rpx_dip_enemy_support
+			}
+			divide_variable = {
+				rpx_dip_air = rpx_response_strength_denominator
+			}
+		}
+		multiply_variable = {
+			rpx_dip_air = 0.05
+		}
+		add_to_variable = {
+			rpx_dip_confidence = rpx_dip_air
+		}
+		rpx_recalculate_army_readiness = yes
+		set_variable = {
+			rpx_dip_sustainment = rpx_ai_readiness_equipment_posture
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_readiness_manpower_posture
+					value = var:rpx_dip_sustainment
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_dip_sustainment = rpx_ai_readiness_manpower_posture
+			}
+		}
+		clamp_variable = {
+			var = rpx_dip_sustainment
+			min = 0
+			max = 3
+		}
+		divide_variable = {
+			rpx_dip_sustainment = 20
+		}
+		subtract_from_variable = {
+			rpx_dip_confidence = rpx_dip_sustainment
+		}
+		clamp_variable = {
+			var = rpx_dip_confidence
+			min = -1
+			max = 1
+		}
+	}
+}

@@ -1,0 +1,98 @@
+add_namespace = rpx_founding
+country_event = {
+	id = rpx_founding.1
+	title = rpx_founding.1.t
+	desc = rpx_founding.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	timeout_days = 30
+	immediate = {
+		set_country_flag = {
+			flag = rpx_flag_founding_offer_open
+			days = 30
+		}
+		set_variable = {
+			rpx_founding_offer_actor = event_target:rpx_founding_actor.id
+		}
+		set_variable = {
+			rpx_founding_offer_serial = event_target:rpx_founding_actor.rpx_founding_serial
+		}
+		rpx_founding_update_policy = yes
+		var:rpx_founding_offer_actor = {
+			save_event_target_as = rpx_founding_actor
+		}
+		save_event_target_as = rpx_founding_partner
+		set_variable = {
+			rpx_membership_applicant = rpx_founding_offer_actor
+		}
+		rpx_membership_assess_candidate = yes
+		set_variable = {
+			rpx_founding_offer_ready = 0
+		}
+		if = {
+			limit = {
+				rpx_dip_affordable = yes
+			}
+			set_variable = {
+				rpx_founding_offer_ready = 1
+			}
+		}
+	}
+	option = {
+		name = rpx_founding.refuse
+		ai_chance = {
+			factor = 20
+		}
+		if = {
+			limit = {
+				rpx_founding_offer_live = yes
+			}
+			var:rpx_founding_offer_actor = {
+				save_event_target_as = rpx_founding_actor
+				rpx_founding_cancel = yes
+			}
+		}
+	}
+	option = {
+		name = rpx_founding.accept
+		trigger = {
+			rpx_founding_offer_live = yes
+		}
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 0
+				check_variable = {
+					rpx_founding_offer_ready = 0
+				}
+			}
+			modifier = {
+				factor = 0.25
+				check_variable = {
+					rpx_founding_viable_leader = 1
+				}
+			}
+		}
+		rpx_founding_accept_charter = yes
+	}
+}
+country_event = {
+	id = rpx_founding.2
+	title = rpx_founding.2.t
+	desc = rpx_founding.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_founding.ok
+	}
+}
+news_event = {
+	id = rpx_founding.3
+	title = rpx_founding.3.t
+	desc = rpx_founding.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_founding.ok
+	}
+}

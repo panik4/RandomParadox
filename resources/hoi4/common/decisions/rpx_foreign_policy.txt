@@ -1,0 +1,112 @@
+rpx_fp1_diplomatic_actions = {
+	rpx_fp1_reassess_coalition = {
+		icon = generic_political_actions
+		cost = 25
+		days_re_enable = 90
+		visible = {
+			has_country_flag = rpx_fp1_coalition_planning
+		}
+		available = {
+			is_faction_leader = yes
+			is_subject = no
+		}
+		complete_effect = {
+			clr_country_flag = rpx_fp1_rival_locked
+			clear_variable = rpx_fp1_rival_id
+			rpx_fp1_lock_rival = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 20
+				check_variable = {
+					rpx_fp1_coalition_ready = 0
+				}
+			}
+		}
+	}
+	rpx_fp1_renew_coalition_authorization = {
+		icon = generic_political_actions
+		cost = 50
+		days_re_enable = 180
+		visible = {
+			has_country_flag = rpx_fp1_coalition_authorized
+		}
+		available = {
+			date > 1939.12.31
+			is_faction_leader = yes
+			is_subject = no
+			has_country_flag = rpx_fp1_rival_locked
+			var:rpx_fp1_rival_id = {
+				rpx_fp1_eligible_coalition_target = yes
+			}
+		}
+		complete_effect = {
+			rpx_fp1_authorize_coalition_war = yes
+		}
+		ai_will_do = {
+			factor = 0.01
+			modifier = {
+				factor = 10000
+				check_variable = {
+					rpx_fp1_coalition_ready = 1
+				}
+			}
+			modifier = {
+				factor = 0
+				check_variable = {
+					rpx_fp1_coalition_ready = 0
+				}
+			}
+		}
+	}
+	rpx_founding_retry = {
+		icon = generic_political_actions
+		cost = 0
+		days_re_enable = 90
+		visible = {
+			has_completed_focus = rpx_fp1_establish_independent_league
+			rpx_founding_independent = yes
+		}
+		available = {
+			NOT = {
+				has_country_flag = rpx_flag_founding_pending
+			}
+			NOT = {
+				has_country_flag = rpx_flag_founding_reserved
+			}
+			NOT = {
+				has_country_flag = rpx_flag_founding_cooldown
+			}
+			OR = {
+				is_ai = no
+				AND = {
+					check_variable = {
+						rpx_founding_credible = 1
+					}
+					check_variable = {
+						rpx_founding_partner_available = 1
+					}
+				}
+			}
+		}
+		complete_effect = {
+			rpx_fp1_create_league_runtime = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.05
+				check_variable = {
+					rpx_founding_viable_leader = 1
+				}
+			}
+			modifier = {
+				factor = 10
+				check_variable = {
+					rpx_founding_recent_rejection = 1
+				}
+			}
+		}
+	}
+}

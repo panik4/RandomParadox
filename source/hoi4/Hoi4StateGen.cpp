@@ -3,6 +3,35 @@
 
 namespace Rpx::Hoi4 {
 
+void applyLandResourceCoverage(std::vector<float> &layer,
+                               const std::vector<int> &landPixels,
+                               double cutoff, double minimumCoverage) {
+  std::vector<float> weights;
+  weights.reserve(landPixels.size());
+  for (const auto pixel : landPixels) {
+    const auto value = layer.at(pixel);
+    if (!std::isfinite(value) || value < 0)
+      throw std::invalid_argument("Invalid resource weight");
+    weights.push_back(value);
+  }
+  std::fill(layer.begin(), layer.end(), 0.0f);
+  if (weights.empty())
+    return;
+  if (minimumCoverage > 0) {
+    const auto required =
+        static_cast<std::size_t>(std::ceil(weights.size() * minimumCoverage));
+    auto sorted = weights;
+    std::nth_element(sorted.begin(), sorted.begin() + required - 1,
+                     sorted.end(), std::greater<float>());
+    cutoff = std::min(cutoff, static_cast<double>(sorted[required - 1]));
+    if (*std::max_element(weights.begin(), weights.end()) == 0)
+      std::fill(weights.begin(), weights.end(), 1.0f);
+  }
+  for (std::size_t i = 0; i < landPixels.size(); ++i)
+    if (weights[i] >= cutoff)
+      layer[landPixels[i]] = weights[i];
+}
+
 void generateStateResources(Hoi4Config modConfig, Arda::ArdaConfig &ardaConfig,
                             Fwg::Areas::AreaData &areaData,
                             Fwg::Climate::ClimateData &climateData,
@@ -13,6 +42,16 @@ void generateStateResources(Hoi4Config modConfig, Arda::ArdaConfig &ardaConfig,
     std::vector<float> layer;
   };
   Fwg::Utils::Randomisation::resetRandomisation();
+  std::vector<int> landPixels;
+  for (const auto &region : ardaGen->ardaData.areaData.regions)
+    if (region->isLand())
+      for (const auto &province : region->provinces)
+        if (province->isLand())
+          for (const auto pixel : province->getNonOwningPixelView())
+            landPixels.push_back(pixel);
+  std::sort(landPixels.begin(), landPixels.end());
+  landPixels.erase(std::unique(landPixels.begin(), landPixels.end()),
+                   landPixels.end());
 
   std::vector<std::future<ResourceGenResult>> futures;
   futures.reserve(modConfig.resConfigs.size());
@@ -25,13 +64,35 @@ void generateStateResources(Hoi4Config modConfig, Arda::ArdaConfig &ardaConfig,
   for (const auto &resConfig : modConfig.resConfigs) {
     futures.emplace_back(std::async(
         std::launch::async,
-        [&resConfig, &seeds, &modConfig, &areaData,
-         &climateData]() -> ResourceGenResult {
+        [&resConfig, &seeds, &modConfig, &areaData, &climateData,
+         &landPixels]() -> ResourceGenResult {
           std::vector<float> resPrev;
 
+          auto uncut = resConfig;
+          uncut.noiseConfig.cutOff = 0;
+          const auto seed = seeds[&resConfig - &modConfig.resConfigs[0]];
           resPrev = Arda::Resources::generateResourceLayer(
-              resConfig, seeds[&resConfig - &modConfig.resConfigs[0]], areaData,
-              climateData);
+              uncut, seed, areaData, climateData);
+          const auto coverage =
+              resConfig.name == "coal" || resConfig.name == "steel" ? 0.20
+              : resConfig.name == "aluminium" || resConfig.name == "tungsten"
+                  ? 0.10
+                  : 0.05;
+          applyLandResourceCoverage(
+              resPrev, landPixels,
+              resConfig.random ? resConfig.noiseConfig.cutOff : 0,
+              resConfig.random ? coverage : 0);
+          if (resConfig.name == "rubber" && !landPixels.empty() &&
+              std::none_of(resPrev.begin(), resPrev.end(),
+                           [](float v) { return v > 0; })) {
+            uncut.random = true;
+            uncut.noiseConfig = Arda::Utils::defaultNoise;
+            uncut.noiseConfig.cutOff = 0;
+            resPrev = Arda::Resources::generateResourceLayer(
+                uncut, seed, areaData, climateData);
+            applyLandResourceCoverage(resPrev, landPixels,
+                                      Arda::Utils::defaultNoise.cutOff, 0.05);
+          }
           return {&resConfig, std::move(resPrev)};
         }));
   }

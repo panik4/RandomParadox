@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Faceted octagon</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polygon fill="white" points="16,4 36,4 48,16 48,36 36,48 16,48 4,36 4,16"/>
+<polygon fill="black" points="43,26 34.315,29.444 38.021,38.021 29.444,34.315 26,43 22.556,34.315 13.979,38.021 17.685,29.444 9,26 17.685,22.556 13.979,13.979 22.556,17.685 26,9 29.444,17.685 38.021,13.979 34.315,22.556"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

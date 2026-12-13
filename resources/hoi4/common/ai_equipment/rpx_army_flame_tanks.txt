@@ -1,0 +1,36 @@
+# Country-agnostic light flame support design; unlock matches the reference project.
+rpx_catalogue_light_flame_tanks = {
+    category = land
+    blocked_for = {}
+    available_for = {}
+    roles = { land_light_tank_flame }
+    priority = {
+        factor = 1000
+        modifier = { factor = 0 NOT = { has_dlc = "No Step Back" } }
+    }
+    rpx_light_flame_tank = {
+        priority = { factor = 100 }
+        enable = {
+            has_dlc = "No Step Back"
+            has_tech = basic_light_tank_chassis
+            has_tech = tech_engineers
+            is_special_project_completed = sp:sp_land_flamethrower_tank
+        }
+        target_variant = {
+            match_value = 1000
+            type = light_tank_flame_chassis
+            modules = {
+                main_armament_slot = flamethrower
+                turret_type_slot = tank_light_one_man_tank_turret
+                suspension_type_slot = tank_bogie_suspension
+                armor_type_slot = tank_riveted_armor
+                engine_type_slot = tank_gasoline_engine
+                special_type_slot_1 = empty
+                special_type_slot_2 = empty
+                special_type_slot_3 = empty
+                special_type_slot_4 = empty
+            }
+            upgrades = { tank_nsb_engine_upgrade = 3 tank_nsb_armor_upgrade = 1 }
+        }
+    }
+}

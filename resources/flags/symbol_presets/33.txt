@@ -1,0 +1,2 @@
+# Circle of eight stars;original procedural geometry, see sources/33.svg
+true;none,fascism,democratic,communism,neutrality;28;40;48;

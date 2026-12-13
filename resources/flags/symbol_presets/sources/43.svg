@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Mirrored spear fans</title>
+<desc>Original geometry authored for RandomParadox. No imported image, font, icon, or traced artwork.</desc>
+<defs><mask id="shape" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="52"><rect width="52" height="52" fill="black"/>
+<polyline fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" points="26,7 26,46"/>
+<polygon fill="white" points="26,40 21,22 18,10 15,23"/>
+<polygon fill="white" points="26,40 16,17 13,12 10,20"/>
+<polygon fill="white" points="26,40 11,12 8,14 5,17"/>
+<polygon fill="white" points="26,40 31,22 34,10 37,23"/>
+<polygon fill="white" points="26,40 36,17 39,12 42,20"/>
+<polygon fill="white" points="26,40 41,12 44,14 47,17"/>
+</mask></defs>
+<rect width="52" height="52" fill="white" mask="url(#shape)"/>
+</svg>

@@ -1,23 +1,19 @@
 #pragma once
 #include "ArdaUI/ArdaUI.h"
-#include "FastWorldGenerator.h"
-#include "Hoi4UI.h"
 #include "MapEditorState.h"
-#include "RpxPrerequisiteChecker.h"
-#include "eu4/Eu4Generator.h"
-#include "eu5/Eu5Generator.h"
-#include "hoi4/Hoi4Generator.h"
-#include "misc/cpp/imgui_stdlib.h"
-#include "stb_image.h"
-#include "utils/RpxUtils.h"
-#include "vic3/Splnet.h"
-#include "vic3/Vic3Generator.h"
-#include <boost/property_tree/json_parser.hpp>
+#include "generic/ModGenerator.h"
 #include <boost/property_tree/ptree.hpp>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
+namespace Rpx::UI {
+class MapEditorModule;
+}
+namespace Rpx::Vic3 {
+class Generator;
+}
 // Short alias for this namespace
 namespace pt = boost::property_tree;
 struct GameConfig {
@@ -29,7 +25,9 @@ struct GameConfig {
 using Vic3Gen = Rpx::Vic3::Generator;
 
 class GUI : public Arda::ArdaUI {
+  // Lifecycle and application controls
   void onCivilisationUpdated() override;
+  int showModuleGeneric();
   std::vector<GameConfig> gameConfigs;
   pt::ptree rpdConf;
   std::string configSubFolder;
@@ -37,15 +35,9 @@ class GUI : public Arda::ArdaUI {
   std::shared_ptr<Rpx::ModGenerator> activeGenerator;
   bool pathsInitialized = false;
   bool validatedPaths = false;
-  bool countryDetailsPending() const {
-    const auto generator = std::dynamic_pointer_cast<Hoi4Gen>(activeGenerator);
-    return generator && !generator->hasCountryDetailsData();
-  }
 
   Rpx::UI::MapEditorState mapEditorState;
-  bool strategicRegionBorderPaint = false;
-  int selectedStrategicRegionID = -1;
-  // configuration
+  // Configuration
   void initGameConfigs();
   std::shared_ptr<Rpx::ModGenerator> createGenerator(GameType gameType) const;
   const GameConfig &gameConfig(GameType gameType) const;
@@ -61,7 +53,7 @@ class GUI : public Arda::ArdaUI {
   }
   int showConfigure(Fwg::Cfg &cfg);
   int showRpdxConfigure();
-  // generic scenario stuff
+  // Map editor
   void processMapEditorSelection();
   std::shared_ptr<Arda::ArdaRegion> getSelectedMapEditorState() const;
   std::shared_ptr<Arda::ArdaProvince> getSelectedMapEditorProvince() const;
@@ -80,21 +72,19 @@ class GUI : public Arda::ArdaUI {
       Fwg::UI::Elements::GridLayout &grid);
   void applyCountryBorderPaint(const std::shared_ptr<Arda::ArdaRegion> &state);
   void refreshMapEditorVisualization();
-  void refreshStrategicRegionVisualization();
   void showMapEditorLayer();
   void countryEdit();
   void stateEdit();
   void countryDrag();
-  int showCountryTab(Fwg::Cfg &cfg);
 
-  int showModuleGeneric();
-  void stratRegionEdit();
-  int showStrategicRegionTab(Fwg::Cfg &cfg,
-                             std::shared_ptr<Rpx::ModGenerator> &generator);
-  // HOI stuff
-  void pathWarning(std::exception e, const Rpx::ModGenerator &generator);
+  void showCountryEditorControls() override;
+  void showCountryEditorContents() override;
+  void onCountryTabActivated() override;
+  void onCountryImportCompleted() override;
+  // Game tabs
+  void showCountryGameActions(Fwg::Cfg &cfg) override;
+  bool countryDetailsPending() const;
   int showHoi4Finalise();
-  // Vic3 stuff
   int showVic3Configure(std::shared_ptr<Vic3Gen> generator);
   void showSplineTab();
   int showVic3Finalise();

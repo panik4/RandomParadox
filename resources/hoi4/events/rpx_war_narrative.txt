@@ -1,0 +1,226 @@
+add_namespace = rpx_story
+country_event = {
+	id = rpx_story.1
+	title = rpx_story.1.t
+	desc = rpx_story.1.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+country_event = {
+	id = rpx_story.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_war = yes
+				is_in_faction = yes
+			}
+			every_other_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					OR = {
+						is_subject = no
+						is_subject_of = ROOT
+					}
+					NOT = {
+						has_war_with = ROOT
+					}
+					any_country = {
+						has_war_with = ROOT
+						NOT = {
+							has_war_with = PREV
+						}
+						NOT = {
+							is_in_faction_with = PREV
+						}
+						PREV = {
+							NOT = {
+								has_non_aggression_pact_with = PREV
+							}
+							NOT = {
+								has_truce_with = PREV
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = rpx_story_invitation_pending
+						}
+					}
+					set_country_flag = {
+						flag = rpx_story_invitation_pending
+						days = 30
+					}
+					country_event = {
+						id = rpx_story.3
+						days = 1
+					}
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_story.3
+	title = rpx_story.3.t
+	desc = rpx_story.3.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	timeout_days = 30
+	option = {
+		name = rpx_story.decline
+		ai_chance = {
+			factor = 0
+		}
+	}
+	option = {
+		name = rpx_story.join
+		ai_chance = {
+			factor = 100
+		}
+		trigger = {
+			FROM = {
+				exists = yes
+				has_war = yes
+			}
+			is_in_faction_with = FROM
+			OR = {
+				is_subject = no
+				is_subject_of = FROM
+			}
+			NOT = {
+				has_war_with = FROM
+			}
+		}
+		FROM = {
+			every_enemy_country = {
+				limit = {
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
+				ROOT = {
+					if = {
+						limit = {
+							NOT = {
+								has_non_aggression_pact_with = PREV
+							}
+							NOT = {
+								has_truce_with = PREV
+							}
+						}
+						add_to_war = {
+							targeted_alliance = FROM
+							enemy = PREV
+							hostility_reason = asked_to_join
+						}
+					}
+				}
+			}
+		}
+	}
+}
+news_event = {
+	id = rpx_story.10
+	title = rpx_story.10.t
+	desc = rpx_story.10.d
+	picture = GFX_report_event_generic_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+news_event = {
+	id = rpx_story.11
+	title = rpx_story.11.t
+	desc = rpx_story.11.d
+	picture = GFX_report_event_generic_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+news_event = {
+	id = rpx_story.12
+	title = rpx_story.12.t
+	desc = rpx_story.12.d
+	picture = GFX_report_event_generic_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+news_event = {
+	id = rpx_story.13
+	title = rpx_story.13.t
+	desc = rpx_story.13.d
+	picture = GFX_report_event_generic_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+news_event = {
+	id = rpx_story.14
+	title = rpx_story.14.t
+	desc = rpx_story.14.d
+	picture = GFX_report_event_generic_speech
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+country_event = {
+	id = rpx_story.20
+	title = rpx_story.20.t
+	desc = rpx_story.20.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+country_event = {
+	id = rpx_story.21
+	title = rpx_story.21.t
+	desc = rpx_story.21.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+country_event = {
+	id = rpx_story.22
+	title = rpx_story.22.t
+	desc = rpx_story.22.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}
+country_event = {
+	id = rpx_story.23
+	title = rpx_story.23.t
+	desc = rpx_story.23.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = rpx_story.ok
+	}
+}

@@ -2,7 +2,10 @@
 #include "RandNum.h"
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <regex>
+#include <set>
+#include <stdexcept>
 
 namespace Rpx::Hoi4::FocusGen {
 
@@ -379,8 +382,7 @@ void generateFocusFiles(
     // Process selected files: extract focuses, offset x positions
     std::string combinedFocuses;
     int cumulativeX = 0;
-    int prevRootX = 0;
-    int prevMaxX = 0;
+    int previousRightEdge = 0;
     const int BUFFER = 7;
     bool first = true;
 
@@ -392,23 +394,7 @@ void generateFocusFiles(
                           std::istreambuf_iterator<char>());
       file.close();
 
-      int treeMinX = 0, treeMaxX = 0;
-      std::regex xRegex("x\\s*=\\s*(-?\\d+)");
-      auto itBegin =
-          std::sregex_iterator(content.begin(), content.end(), xRegex);
-      auto itEnd = std::sregex_iterator();
-      for (auto it = itBegin; it != itEnd; ++it) {
-        int x = std::stoi((*it)[1].str());
-        treeMaxX = std::max(treeMaxX, x);
-        treeMinX = std::min(treeMinX, x);
-      }
-
-      if (first) {
-        cumulativeX = 0;
-        first = false;
-      } else {
-        cumulativeX = prevRootX + prevMaxX - treeMinX + BUFFER;
-      }
+      std::regex xRegex("\\bx\\s*=\\s*(-?\\d+)");
 
       // Extract focus = { ... } blocks by brace matching
       std::vector<std::string> focusBlocks;
@@ -430,10 +416,54 @@ void generateFocusFiles(
         focusBlocks.push_back(content.substr(start, pos - start));
       }
 
-      // Only offset x for root focuses (no prerequisite).
-      // Children use relative_position_id so their x stays as-is.
+      if (focusBlocks.empty())
+        continue;
+      const std::regex idRegex("\\bid\\s*=\\s*(\\w+)");
+      const std::regex anchorRegex("\\brelative_position_id\\s*=\\s*(\\w+)");
+      std::map<std::string, std::pair<int, std::string>> localPositions;
+      for (const auto &block : focusBlocks) {
+        std::smatch id, x, anchor;
+        if (!std::regex_search(block, id, idRegex))
+          throw std::runtime_error("Focus without ID in " + filePath);
+        std::regex_search(block, x, xRegex);
+        std::regex_search(block, anchor, anchorRegex);
+        if (!localPositions
+                 .emplace(id[1].str(),
+                          std::make_pair(x.empty() ? 0 : std::stoi(x[1].str()),
+                                         anchor.empty() ? std::string{}
+                                                        : anchor[1].str()))
+                 .second)
+          throw std::runtime_error("Duplicate focus ID in " + filePath);
+      }
+      std::map<std::string, int> absoluteX;
+      std::set<std::string> active;
+      std::function<int(const std::string &)> resolveX =
+          [&](const std::string &id) {
+            if (absoluteX.contains(id))
+              return absoluteX.at(id);
+            if (!localPositions.contains(id) || !active.insert(id).second)
+              throw std::runtime_error("Invalid focus positioning anchor " +
+                                       id + " in " + filePath);
+            const auto &[x, anchor] = localPositions.at(id);
+            const int result = x + (anchor.empty() ? 0 : resolveX(anchor));
+            active.erase(id);
+            absoluteX[id] = result;
+            return result;
+          };
+      int treeMinX = resolveX(localPositions.begin()->first);
+      int treeMaxX = treeMinX;
+      for (const auto &[id, position] : localPositions) {
+        const int x = resolveX(id);
+        treeMinX = std::min(treeMinX, x);
+        treeMaxX = std::max(treeMaxX, x);
+      }
+      cumulativeX = first ? 0 : previousRightEdge + BUFFER - treeMinX;
+      first = false;
+
+      // Shift absolute anchors, including focuses that have prerequisites.
+      // Relative children inherit the shift through their positioning anchor.
       for (auto &block : focusBlocks) {
-        if (block.find("prerequisite") == std::string::npos) {
+        if (block.find("relative_position_id") == std::string::npos) {
           // This is a ROOT focus — offset its x by cumulativeX
           std::string result;
           size_t lastPos = 0;
@@ -457,8 +487,7 @@ void generateFocusFiles(
         }
       }
 
-      prevRootX = cumulativeX;
-      prevMaxX = treeMaxX;
+      previousRightEdge = cumulativeX + treeMaxX;
     }
 
     // Build final focus tree per country

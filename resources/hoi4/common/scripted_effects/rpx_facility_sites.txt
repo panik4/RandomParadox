@@ -1,0 +1,1 @@
+rpx_facility_initialize_scenario = { }

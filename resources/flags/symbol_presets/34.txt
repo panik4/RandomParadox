@@ -1,0 +1,2 @@
+# Triple orbital frame;original procedural geometry, see sources/34.svg
+true;none,fascism,democratic,communism,neutrality;28;40;48;

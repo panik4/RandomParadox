@@ -1,0 +1,2 @@
+# Three interlocked loops;original procedural geometry, see sources/37.svg
+true;none,fascism,democratic,communism,neutrality;28;40;48;

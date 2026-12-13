@@ -1,0 +1,8 @@
+Development affects industrialisation and cities.
+- Generate with Random Modifiers: Randomly sets a modifier per continent before generating development.
+- Generate with Current Modifiers: Keeps the current continent modifiers.
+
+Edit modifiers in the list, or click a continent on the map and edit its selected modifier. Development still depends on climate and habitability, so 1.0 does not mean fully developed land.
+Min / Max Development sets the range for random continent modifiers.
+You may also drop in a grayscale PNG or BMP matching the map dimensions after cutting/scaling. The blue channel is sampled at each province's centre.
+The development image is written to Maps/world/development.png when previewed at debug level above 5.

@@ -1,0 +1,5 @@
+rpx_oil_refineries = {
+enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } synthetic_refinery < 3 has_tech = synth_oil_experiments }
+abort_when_not_enabled = yes
+ai_strategy = { type = building_target id = synthetic_refinery value = 3 }
+}

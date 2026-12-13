@@ -1,0 +1,4545 @@
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_light_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_light
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_light
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_light_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_light
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_light
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_light_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_light
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_light
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_light_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_light
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_light
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_light_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_light
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_light
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_light_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_light
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_light
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_light_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_light
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_light
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_light_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_light
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_light
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_light_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_light
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_light
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_light_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_light
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_light
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_light_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_light
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_light
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_light_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_light
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_light
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_depth_charges_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_depth_charges
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_depth_charges
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_depth_charges_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_depth_charges
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_depth_charges
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_depth_charges_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_depth_charges
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_depth_charges
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_depth_charges_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_depth_charges
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_depth_charges
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_depth_charges_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_depth_charges
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_depth_charges
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_depth_charges_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_depth_charges
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_depth_charges
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_depth_charges_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_depth_charges
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_depth_charges
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_depth_charges_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_depth_charges
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_depth_charges
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_depth_charges_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_depth_charges
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_depth_charges
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_depth_charges_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_depth_charges
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_depth_charges
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_depth_charges_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_depth_charges
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_depth_charges
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_depth_charges_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_depth_charges
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_depth_charges
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sonar_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sonar
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sonar
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sonar_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sonar
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sonar
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sonar_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sonar
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sonar
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_sonar_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_sonar
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_sonar
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_sonar_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_sonar
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_sonar
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_sonar_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_sonar
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_sonar
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_sonar_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_sonar
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_sonar
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_sonar_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_sonar
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_sonar
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_sonar_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_sonar
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_sonar
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_sonar_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_sonar
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_sonar
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_sonar_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_sonar
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_sonar
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_sonar_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_sonar
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_sonar
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_cruiser_armor_scheme_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_cruiser_armor_scheme
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_cruiser_armor_scheme
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_cruiser_armor_scheme_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_cruiser_armor_scheme
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_cruiser_armor_scheme
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_cruiser_armor_scheme_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_cruiser_armor_scheme
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_cruiser_armor_scheme
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_heavy_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_heavy
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_heavy
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_heavy_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_heavy
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_heavy
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_heavy_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_heavy
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_heavy
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_heavy_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_heavy
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_heavy
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_heavy_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_heavy
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_heavy
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_heavy_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_heavy
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_heavy
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_heavy_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_heavy
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_heavy
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_heavy_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_heavy
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_heavy
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_heavy_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_heavy
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_heavy
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_heavy_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_heavy
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_heavy
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_heavy_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_heavy
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_heavy
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_heavy_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_heavy
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_heavy
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_armor_scheme_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_armor_scheme
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_armor_scheme
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_armor_scheme_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_armor_scheme
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_armor_scheme
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_armor_scheme_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_armor_scheme
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_armor_scheme
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_armor_scheme_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_armor_scheme
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_armor_scheme
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_armor_scheme_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_armor_scheme
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_armor_scheme
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_armor_scheme_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_armor_scheme
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_armor_scheme
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_carrier_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_carrier
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_carrier
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_carrier_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_carrier
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_carrier
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_carrier_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_carrier
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_carrier
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_carrier_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_carrier
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_carrier
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_carrier_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_carrier
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_carrier
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_carrier_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_carrier
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_carrier
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_carrier_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_carrier
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_carrier
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_carrier_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_carrier
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_carrier
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_carrier_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_carrier
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_carrier
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_ship_hull_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_ship_hull_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_ship_hull_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_ship_hull_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_ship_hull_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_ship_hull_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_hull_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_hull_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_hull_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_hull_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_hull_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_hull_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_submarine_snorkel_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_submarine_snorkel
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_submarine_snorkel
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_submarine_snorkel_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_submarine_snorkel
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_submarine_snorkel
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_submarine_snorkel_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_submarine_snorkel
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_submarine_snorkel
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_snorkel_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine_snorkel
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine_snorkel
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_snorkel_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine_snorkel
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine_snorkel
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_snorkel_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine_snorkel
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine_snorkel
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sp_aip_engine_improved_tech_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sp_aip_engine_improved_tech
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sp_aip_engine_improved_tech
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sp_aip_engine_improved_tech_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sp_aip_engine_improved_tech
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sp_aip_engine_improved_tech
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sp_aip_engine_improved_tech_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sp_aip_engine_improved_tech
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sp_aip_engine_improved_tech
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sp_aip_engine_advanced_tech_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sp_aip_engine_advanced_tech
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sp_aip_engine_advanced_tech
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sp_aip_engine_advanced_tech_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sp_aip_engine_advanced_tech
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sp_aip_engine_advanced_tech
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_sp_aip_engine_advanced_tech_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_sp_aip_engine_advanced_tech
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = sp_aip_engine_advanced_tech
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_shell_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_shell
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_shell
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_shell_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_shell
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_shell
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_shell_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_shell
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_shell
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_shell_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_shell
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_shell
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_shell_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_shell
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_shell
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_shell_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_shell
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_shell
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_light_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_light_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_light_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_light_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_light_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_light_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_heavy_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_heavy_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_heavy_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_heavy_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_heavy_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_heavy_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_shell_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_shell
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_shell
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_shell_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_shell
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_shell
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_shell_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_shell
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_shell
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_shell_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_shell
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_shell
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_shell_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_shell
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_shell
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_shell_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_shell
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_shell
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_dp_light_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_dp_light_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_dp_light_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_dp_light_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_dp_light_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_dp_light_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_dp_light_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_dp_light_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_dp_light_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_dp_light_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_dp_light_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_dp_light_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_dp_light_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_dp_light_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_dp_light_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_dp_light_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_dp_light_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_dp_light_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_dp_light_battery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_dp_light_battery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_dp_light_battery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_dp_light_battery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_dp_light_battery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_dp_light_battery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_dp_light_battery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_dp_light_battery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_dp_light_battery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_torpedo_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_torpedo
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_torpedo
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_torpedo_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_torpedo
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_torpedo
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_torpedo_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_torpedo
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_torpedo
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_homing_torpedo_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_homing_torpedo
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = homing_torpedo
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_homing_torpedo_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_homing_torpedo
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = homing_torpedo
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_homing_torpedo_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_homing_torpedo
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = homing_torpedo
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_torpedo_launcher_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_torpedo_launcher
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_torpedo_launcher
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_torpedo_launcher_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_torpedo_launcher
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_torpedo_launcher
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_ship_torpedo_launcher_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_ship_torpedo_launcher
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_ship_torpedo_launcher
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_torpedo_launcher_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_torpedo_launcher
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_torpedo_launcher
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_torpedo_launcher_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_torpedo_launcher
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_torpedo_launcher
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_ship_torpedo_launcher_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_ship_torpedo_launcher
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_ship_torpedo_launcher
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_ship_torpedo_launcher_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_ship_torpedo_launcher
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_ship_torpedo_launcher
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_ship_torpedo_launcher_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_ship_torpedo_launcher
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_ship_torpedo_launcher
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_modern_ship_torpedo_launcher_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_modern_ship_torpedo_launcher
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = modern_ship_torpedo_launcher
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_1
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_1
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_1
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_2
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_2
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_2
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_3
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_3
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_damage_control_3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_damage_control_3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = damage_control_3
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_1_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_1
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_1
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_1_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_1
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_1
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_1_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_1
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_1
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_2
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_2
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_2
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_3_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_3
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_3
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_3_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_3
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_3
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fire_control_methods_3_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fire_control_methods_3
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fire_control_methods_3
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_naval_mines_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_naval_mines
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_naval_mines
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_naval_mines_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_naval_mines
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_naval_mines
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_naval_mines_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_naval_mines
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_naval_mines
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_submarine_mine_laying_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_submarine_mine_laying
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = submarine_mine_laying
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_submarine_mine_laying_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_submarine_mine_laying
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = submarine_mine_laying
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_submarine_mine_laying_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_submarine_mine_laying
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = submarine_mine_laying
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_mine_laying_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine_mine_laying
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine_mine_laying
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_mine_laying_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine_mine_laying
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine_mine_laying
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_mine_laying_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine_mine_laying
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine_mine_laying
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_naval_mines_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_naval_mines
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_naval_mines
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_naval_mines_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_naval_mines
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_naval_mines
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_naval_mines_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_naval_mines
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_naval_mines
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_naval_mines_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_naval_mines
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_naval_mines
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_naval_mines_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_naval_mines
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_naval_mines
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_naval_mines_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_naval_mines
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_naval_mines
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airdrop_mines_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airdrop_mines
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airdrop_mines
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airdrop_mines_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airdrop_mines
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airdrop_mines
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airdrop_mines_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airdrop_mines
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airdrop_mines
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airdrop_mines_bba_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airdrop_mines_bba
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airdrop_mines_bba
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airdrop_mines_bba_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airdrop_mines_bba
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airdrop_mines_bba
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airdrop_mines_bba_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airdrop_mines_bba
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airdrop_mines_bba
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airsweep_mines_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airsweep_mines
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airsweep_mines
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airsweep_mines_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airsweep_mines
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airsweep_mines
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airsweep_mines_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airsweep_mines
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airsweep_mines
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airsweep_mines_bba_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airsweep_mines_bba
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airsweep_mines_bba
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airsweep_mines_bba_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airsweep_mines_bba
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airsweep_mines_bba
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_airsweep_mines_bba_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_airsweep_mines_bba
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = airsweep_mines_bba
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_destroyer_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_destroyer
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_destroyer
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_destroyer_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_destroyer
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_destroyer
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_destroyer_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_destroyer
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_destroyer
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_destroyer_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_destroyer
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_destroyer
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_destroyer_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_destroyer
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_destroyer
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_destroyer_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_destroyer
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_destroyer
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_destroyer_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_destroyer
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_destroyer
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_destroyer_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_destroyer
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_destroyer
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_destroyer_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_destroyer
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_destroyer
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_destroyer_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_destroyer
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_destroyer
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_destroyer_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_destroyer
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_destroyer
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_destroyer_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_destroyer
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_destroyer
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_light_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_light_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_light_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_light_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_light_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_light_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_light_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_light_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_light_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_light_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_light_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_light_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_light_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_light_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_light_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_light_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_light_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_light_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_light_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_light_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_light_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_heavy_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_heavy_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_heavy_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_heavy_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_heavy_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_heavy_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_heavy_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_heavy_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_heavy_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_heavy_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_heavy_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_heavy_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_heavy_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_heavy_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_heavy_cruiser_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_heavy_cruiser
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_cruiser
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_heavy_cruiser_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_heavy_cruiser
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_cruiser
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_heavy_cruiser_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_heavy_cruiser
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_heavy_cruiser
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_battleship_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_battleship
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_battleship
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_battleship_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_battleship
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_battleship
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_battleship_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_battleship
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_battleship
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_battleship_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_battleship
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_battleship
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_battleship_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_battleship
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_battleship
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_battleship_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_battleship
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_battleship
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_battleship_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_battleship
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_battleship
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_battleship_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_battleship
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_battleship
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_battleship_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_battleship
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_battleship
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_battleship_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_battleship
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_battleship
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_battleship_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_battleship
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_battleship
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_battleship_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_battleship
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_battleship
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_heavy_battleship2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_heavy_battleship2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_battleship2
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_heavy_battleship2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_heavy_battleship2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_battleship2
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_heavy_battleship2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_heavy_battleship2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = heavy_battleship2
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_carrier_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_carrier
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_carrier
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_carrier_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_carrier
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_carrier
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_carrier_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_carrier
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_carrier
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_carrier_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_carrier
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_carrier
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_carrier_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_carrier
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_carrier
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_carrier_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_carrier
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_carrier
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_carrier_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_carrier
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_carrier
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_carrier_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_carrier
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_carrier
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_carrier_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_carrier
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_carrier
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_carrier_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_carrier
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_carrier
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_carrier_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_carrier
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_carrier
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_carrier_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_carrier
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_carrier
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_early_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_early_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = early_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_basic_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_basic_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_improved_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_improved_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_submarine_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_submarine
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_submarine
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_submarine_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_submarine
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_submarine
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_advanced_submarine_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_advanced_submarine
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_submarine
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fleet_submarines_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fleet_submarines
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fleet_submarines
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fleet_submarines_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fleet_submarines
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fleet_submarines
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_fleet_submarines_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_fleet_submarines
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = fleet_submarines
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_gw_artillery_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_gw_artillery
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gw_artillery
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_gw_artillery_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_gw_artillery
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gw_artillery
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_gw_artillery_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_gw_artillery
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = gw_artillery
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_interwar_antiair_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_interwar_antiair
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antiair
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_interwar_antiair_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_interwar_antiair
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antiair
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_interwar_antiair_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_interwar_antiair
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antiair
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_antiair2_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_antiair2
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair2
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_antiair2_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_antiair2
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair2
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_antiair2_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_antiair2
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair2
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_antiair5_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_antiair5
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair5
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_antiair5_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_antiair5
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair5
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_antiair5_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_antiair5
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = antiair5
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_cavity_magnatron_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_cavity_magnatron
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cavity_magnatron
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_cavity_magnatron_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_cavity_magnatron
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cavity_magnatron
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_cavity_magnatron_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_cavity_magnatron
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = cavity_magnatron
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_phased_array_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_phased_array
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = phased_array
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_phased_array_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_phased_array
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = phased_array
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_phased_array_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_phased_array
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = phased_array
+		value = 60
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_monopulse_radar_20 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_monopulse_radar
+			value = 20
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = monopulse_radar
+		value = 20
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_monopulse_radar_40 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_monopulse_radar
+			value = 40
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = monopulse_radar
+		value = 40
+	}
+}
+rpx_monthly_navy_research_research_weight_factor_monopulse_radar_60 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_navy_research_research_weight_factor_monopulse_radar
+			value = 60
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_weight_factor
+		id = monopulse_radar
+		value = 60
+	}
+}

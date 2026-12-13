@@ -1,0 +1,145 @@
+{
+  "landmarks": {
+    "names": [
+      "Winter", "Dawn", "Founders'", "Silver", "Unity", "Lantern",
+      "Amber", "Ivory", "Scarlet", "Golden", "Emerald", "Sapphire",
+      "Crimson", "Violet", "Pearl", "Copper", "Bronze", "Iron",
+      "Marble", "Granite", "Obsidian", "Alabaster", "Crystal", "Jade",
+      "Oak", "Elm", "Ash", "Willow", "Birch", "Cedar",
+      "Cypress", "Laurel", "Linden", "Chestnut", "Rowan", "Juniper",
+      "Rose", "Lily", "Iris", "Poppy", "Thistle", "Clover",
+      "Raven", "Falcon", "Eagle", "Heron", "Swan", "Lark",
+      "Lion", "Stag", "Wolf", "Fox", "Griffin", "Phoenix",
+      "Morning", "Twilight", "Evening", "Midnight", "Sunrise", "Sunset",
+      "Spring", "Summer", "Autumn", "Solstice", "Equinox", "Harvest",
+      "Crescent", "Star", "Comet", "Sun", "Moon", "Seven Stars",
+      "Liberty", "Concord", "Remembrance", "Hope", "Promise", "Resolve",
+      "Jubilee", "Centenary", "Charter", "Covenant", "Pioneers'", "Citizens'",
+      "Scholars'", "Artisans'", "Weavers'", "Printers'", "Masons'", "Merchants'",
+      "Pilgrims'", "Ancestors'", "Sentinels'", "Watchmen's", "Travelers'", "Poets'"
+    ],
+    "types": ["Hall", "Tower", "Gallery", "Pavilion", "Exchange", "Court", "Library", "Archive", "Rotunda", "House", "Palace", "Conservatory"]
+  },
+  "reports": {
+    "capital_fall": {
+      "titles": ["The Fall of {city}", "{city}: A Capital Lost", "Enemy Flags over {city}"],
+      "openings": [
+        "The news that so many in {owner} dreaded has arrived: {city} has fallen. Forces of {captor} now hold the capital, and the familiar flags have come down.",
+        "The capital is lost. After anxious hours of rumours and denials, reports confirm that {city} is under {captor_adj} control. Across {owner}, families gather around their radios to hear what comes next.",
+        "For those who called {city} untouchable, the reports are almost impossible to believe. The capital of {owner} is now held by {captor}, and a name once spoken with pride is being repeated in disbelief."
+      ],
+      "closings": [
+        "For {owner}, this is a wound that reaches far beyond the front. People who have never walked its streets speak of {city} as though they have lost their own home. Whether grief hardens into resolve or despair remains to be seen.",
+        "In {captor}, the fall of the capital is being celebrated as a triumph. In {owner}, the same dispatches are met with silence, anger, and the question no official can easily answer: how could it come to this?",
+        "The city that gave a nation its ceremonies, its crowded holidays, and so many of its memories now flies another flag. The fate of {city} will weigh on every promise of victory still being made."
+      ]
+    },
+    "city_fall": {
+      "titles": ["The Fall of {city}", "{city} Changes Hands", "The Battle for {city}"],
+      "openings": [
+        "{city} has fallen to {captor}. Behind that short announcement lie streets full of memories, shuttered homes, and people waiting to learn what the new uniforms will mean for them.",
+        "The reports from {city} are confirmed: forces of {captor} have taken the city from {loser}. For those with family there, the military maps suddenly feel painfully personal.",
+        "Another familiar name has become a war bulletin. {city}, in the homeland of {owner}, is now under {captor_adj} control, and anxious relatives search every dispatch for a scrap of news."
+      ],
+      "closings": [
+        "For {loser}, the loss will be measured in more than ground surrendered. Letters will go unanswered, familiar journeys will become impossible, and the name of {city} will carry a new bitterness.",
+        "The soldiers of {captor} have a victory to write home about. Behind the doors of {city}, residents listen to unfamiliar footsteps and wonder how long the new order will last.",
+        "Far from the front, people mark {city} on their maps. Those who know it need no map at all: they remember a doorway, a shop, a voice, and hope that something of their city will survive the war."
+      ]
+    },
+    "capital_recovery": {
+      "titles": ["{city} Recovered", "The Return to {city}", "The Capital Restored"],
+      "openings": [
+        "{city} is back in the hands of {owner}. At first the reports were scarcely believed; then came confirmation that forces of {captor} had recovered the capital, and people began repeating the news through tears.",
+        "The familiar flag flies over {city} again. The capital has been recovered from {loser}, bringing {owner} a moment that many had feared they would never live to see.",
+        "After the anguish of its loss, {city} has returned to the control of {owner}. News of the capital's recovery is passing from radio sets to crowded doorways, from whispered questions to cries of relief."
+      ],
+      "closings": [
+        "Joy has not erased the cost of getting here. Amid the embraces and raised flags are people searching the returning faces for someone who is still missing. For {owner}, hope and grief have arrived together.",
+        "For {owner}, the capital's return is a promise made visible. Those who kept faith with {city} can finally speak its name with something other than dread, even as they fear what another reversal would bring.",
+        "The return of {owner_adj} authority has given the country a day it will remember. Alongside the celebrations are quieter reunions, empty places at family tables, and a fierce determination never to lose {city} again."
+      ]
+    },
+    "city_recovery": {
+      "titles": ["{city} Recovered", "The Return to {city}", "{city} Returns to {owner}"],
+      "openings": [
+        "Forces of {captor} have recovered {city}, restoring it to {owner}. Residents step cautiously into the streets, searching the returning uniforms for familiar faces.",
+        "The occupation of {city} has ended, and the city is once again held by {owner}. For families who have waited for this news, relief comes with an almost painful fear of believing it too soon.",
+        "{city} has been recovered from {loser}. As control returns to {owner}, doors open along the streets and voices call out the names of people who have not yet come home."
+      ],
+      "closings": [
+        "For {owner}, this is a victory with a human face: a parent at a doorway, an old friend recognized, a letter that may finally reach its destination. Such moments are small beside the maps, and everything to those living them.",
+        "The return of {owner_adj} authority brings relief to many, but certainty to few. People who have watched the flags change before know how fragile a promise of safety can be.",
+        "There are cheers in {city}, and there are people too overcome to cheer. The city has returned; now its inhabitants must discover who and what the war has left for them."
+      ]
+    }
+  },
+  "scenes": {
+    "resistance": {
+      "fall": [
+        "The last defenders gathered around the {landmark}, calling to one another across streets they could no longer hold. When their resistance finally gave way, witnesses remember the sudden quiet as clearly as the fighting. A new flag now hangs above the entrance.",
+        "Witnesses describe a stubborn defence of the {landmark}. Exhausted couriers carried the same orders through its passages: hold on, help is coming. In the end, the defenders withdrew, and the promised relief never reached them.",
+        "At the {landmark}, defenders made a strongpoint of a place some had visited as children. They held its approaches until they could hold no longer. The captors entered a building whose familiar rooms had become the setting of a final stand."
+      ],
+      "recovery": [
+        "At the {landmark}, where the earlier defenders had held on for so long, returning troops raised their flag before a gathering crowd. Some applauded; others stood silent, remembering the people who had not returned to see it.",
+        "Returning soldiers gathered at the {landmark}, the scene of the city's earlier resistance. An older resident touched the sleeve of a young sentry and tried to speak, but could only nod.",
+        "New sentries took their posts at the {landmark} while residents told them of the earlier stand. They listened without interrupting. For a moment, guarding the building seemed less an order than a promise to those who had defended it before."
+      ]
+    },
+    "withdrawal": {
+      "fall": [
+        "The final withdrawal left the {landmark} almost deserted. Half-packed cases and abandoned orders lay beside its doors. A resident who watched the last soldiers leave said that none would meet the eyes of the people standing outside.",
+        "Rear guards lingered at the {landmark}, urging stragglers to keep moving as the remaining defenders pulled away. One soldier turned back for a final look before an officer caught his arm and led him on.",
+        "Officers at the {landmark} tried to direct the retreat while messengers asked which roads were still open. Their maps remained pinned to the walls when the captors entered; a few hurried lines in pencil marked the last attempt to bring everyone out."
+      ],
+      "recovery": [
+        "At the {landmark}, veterans of the earlier withdrawal stopped to look at the entrance they had once left behind. One of them put down his pack and sat on the steps. This time, he said, he was in no hurry to leave.",
+        "The {landmark}, abandoned during the city's fall, has become a meeting point again. Residents pressed around returning soldiers, offering names and addresses, asking whether anyone had heard of a son, a sister, a husband.",
+        "Returning officers unfolded fresh maps at the {landmark}, where their predecessors had directed the retreat. Outside, a small crowd waited to hear whether the troops had come to stay. The answer brought the first hesitant cheers."
+      ]
+    },
+    "orderly": {
+      "fall": [
+        "At the {landmark}, local representatives handed over the keys without ceremony. The official carrying them paused before letting go. In the street, residents watched the old guards leave and the new sentries take their places.",
+        "The old flag was lowered at the {landmark} before a silent crowd. A caretaker folded it carefully, smoothing each crease with his hands, while the occupying guard waited for him to finish.",
+        "Incoming patrols established their headquarters at the {landmark}. Notices announcing the new authority covered the entrance. People stopped to read them, then moved on quietly, speaking only when they were well out of earshot."
+      ],
+      "recovery": [
+        "The keys to the {landmark} were handed back to returning officials. This time, the hands receiving them trembled. The crowd waited until the new guards were in place before someone finally began to applaud.",
+        "At the {landmark}, returning guards took their posts and the familiar flag rose again. People watched it climb in a silence that broke into cheers only when it reached the top.",
+        "Returning officials entered the {landmark}, where the occupation had announced itself. Outside, residents lingered long after the change of guard, reluctant to leave a sight they had waited so long to see."
+      ]
+    },
+    "confusion": {
+      "fall": [
+        "At the {landmark}, soldiers and officials searched for commanders who had already gone. Orders contradicted one another. A young messenger kept asking whom he should report to, until someone took the dispatch from his hands and told him to save himself.",
+        "The {landmark} filled with frightened couriers and patrols that no longer knew which streets were held. An officer shouted for silence, then found he had no answer to their questions. Advancing troops secured the building as the defence unraveled around it.",
+        "Rumours of withdrawal spread around the {landmark}, each more desperate than the last. People called out for orders, for transport, for someone they had lost in the crowd. By the time reliable instructions arrived, the defenders had dispersed."
+      ],
+      "recovery": [
+        "Returning officers established a command post at the {landmark}, where the earlier defence had dissolved into confusion. Residents gathered to ask their questions again. This time someone stayed to answer them.",
+        "At the {landmark}, messengers now wait for instructions beneath a clearly marked command post. Those who remember the panic of the city's fall find comfort in the ordinary sight of orders being given and understood.",
+        "A crowd gathered outside the {landmark}, remembering the desperate confusion of the earlier fall. A returning officer stepped out to speak to them. He could promise little, but he gave his name and said where he could be found."
+      ]
+    }
+  },
+  "geography": [
+    {"requires": "forest", "fall": "Scattered defenders reportedly slipped away through the nearby woodland.", "recovery": "Returning patrols emerged from the nearby woodland before entering the city."},
+    {"requires": "hills", "fall": "Small groups of retreating soldiers were seen making for the nearby hills.", "recovery": "Lookouts in the nearby hills watched the returning columns approach the city."},
+    {"requires": "mountain", "fall": "The retreat continued toward the nearby mountain country, where the departing troops hoped to regroup.", "recovery": "Messengers carried news of the recovery toward positions in the nearby mountains."},
+    {"requires": "marsh", "fall": "Local guides reportedly led some of the departing soldiers along paths through the nearby marshland.", "recovery": "Patrols returning through the nearby marshland brought word that the city had changed hands again."},
+    {"requires": "plains", "fall": "Columns of departing troops could be seen crossing the open country beyond the city.", "recovery": "Returning columns crossed the open country beyond the city before taking up their posts."},
+    {"requires": "desert", "fall": "Dust marked the route of departing columns into the dry country beyond the city.", "recovery": "Dust rose over the dry approaches as returning columns entered the city."},
+    {"requires": "river", "fall": "Patrols were posted along the local river as the new authority sought to secure its banks.", "recovery": "Returning patrols took up positions along the local river to mark the restored control."},
+    {"requires": "harbour", "fall": "At the harbour, incoming sentries watched over the quays as the city changed hands.", "recovery": "The familiar flag was raised at the harbour as returning sentries took charge of the quays."}
+  ],
+  "acknowledgements": {
+    "owner_fall": ["We will not forget {city}.", "How could we let this happen?", "We must find the strength to go on."],
+    "owner_recovery": ["{city} is ours again!", "At last, we have come home.", "If only they could all be here to see it."],
+    "captor_fall": ["{city} is in our hands!", "Let them hear of this victory at home.", "Raise our flag. We have earned this day."],
+    "captor_recovery": ["We have kept our promise to return.", "Our troops have come home.", "Remember those who brought us here."],
+    "observer_fall": ["What must its people be feeling?", "A bitter day for those who called it home.", "How much more will this war take?"],
+    "observer_recovery": ["They had almost stopped hoping.", "May they never have to leave again.", "A day of joy, and of remembrance."]
+  }
+}

@@ -93,7 +93,7 @@ bool Hoi4Country::addAirBase(int level) {
                      [](const auto &b) { return b.name == "air_base"; }))
       continue;
     eligible.push_back(region);
-    // Old snapshots contain a site but no runtime score; preserve that site.
+    // Sites with unknown suitability retain a neutral allocation weight.
     total +=
         region->airfieldSuitability > 0 ? region->airfieldSuitability : 1.0;
   }
