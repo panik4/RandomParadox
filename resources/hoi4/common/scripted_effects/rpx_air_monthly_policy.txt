@@ -3565,6 +3565,12 @@ rpx_recalculate_air_policy = {
 			rpx_ai_target_air_production_equipment_production_factor_naval_bomber = 0
 		}
 		set_variable = {
+			rpx_ai_target_air_production_equipment_production_min_factories_cv_fighter = 0
+		}
+		set_variable = {
+			rpx_ai_target_air_production_equipment_production_min_factories_cv_naval_bomber = 0
+		}
+		set_variable = {
 			rpx_ai_target_air_production_equipment_production_factor_scout_plane = 0
 		}
 		set_variable = {
@@ -5499,6 +5505,25 @@ rpx_recalculate_air_policy = {
 			}
 			add_to_variable = {
 				rpx_ai_target_air_production_equipment_production_factor_naval_bomber = 100
+			}
+		}
+		if = {
+			limit = {
+				has_navy_size = {
+					unit = carrier
+					size > 0
+				}
+				check_variable = {
+					var = rpx_policy_input_air_0
+					value = 3
+					compare = greater_than
+				}
+			}
+			add_to_variable = {
+				rpx_ai_target_air_production_equipment_production_min_factories_cv_fighter = 1
+			}
+			add_to_variable = {
+				rpx_ai_target_air_production_equipment_production_min_factories_cv_naval_bomber = 1
 			}
 		}
 		if = {

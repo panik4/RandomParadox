@@ -3,8 +3,17 @@ anti_air_equipment
 anti_tank_equipment
 arms_factory
 artillery_equipment
+battle_cruiser
+battleship
+carrier
 cas
+convoy
+destroyer
+dockyard
 fighter
+fuel_gain_factor
+fuel_gain_factor_from_states
+heavy_cruiser
 heavy_fighter
 heavy_tank_aa_chassis
 heavy_tank_artillery_chassis
@@ -12,6 +21,7 @@ heavy_tank_chassis
 heavy_tank_destroyer_chassis
 industrial_complex
 infantry_equipment
+light_cruiser
 light_tank_aa_chassis
 light_tank_artillery_chassis
 light_tank_chassis
@@ -23,7 +33,9 @@ medium_tank_chassis
 medium_tank_destroyer_chassis
 motorized_equipment
 motorized_rocket_equipment
+oil
 rocket_artillery_equipment
 strategic_bomber
+submarine
 support_equipment
 tactical_bomber

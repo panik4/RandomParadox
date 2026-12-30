@@ -1,6 +1,45 @@
 rpx_recalculate_industry_construction = {
 	hidden_effect = {
 		set_variable = {
+			rpx_ai_situation_geography_owned_states = 0
+		}
+		set_variable = {
+			rpx_ai_situation_geography_coastal_states = 0
+		}
+		set_variable = {
+			rpx_ai_situation_geography_coastal_share = 0
+		}
+		every_owned_state = {
+			PREV = {
+				add_to_variable = {
+					rpx_ai_situation_geography_owned_states = 1
+				}
+			}
+			if = {
+				limit = {
+					is_coastal = yes
+				}
+				PREV = {
+					add_to_variable = {
+						rpx_ai_situation_geography_coastal_states = 1
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					rpx_ai_situation_geography_owned_states > 0
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_geography_coastal_share = rpx_ai_situation_geography_coastal_states
+			}
+			divide_variable = {
+				rpx_ai_situation_geography_coastal_share = rpx_ai_situation_geography_owned_states
+			}
+		}
+		set_variable = {
 			rpx_ai_situation_industry_civilian_construction = 0
 		}
 		set_variable = {
@@ -524,6 +563,81 @@ rpx_recalculate_industry_construction = {
 		}
 		if = {
 			limit = {
+				check_variable = {
+					rpx_ai_situation_geography_coastal_states > 0
+				}
+				check_variable = {
+					var = rpx_ai_situation_geography_coastal_share
+					value = 0
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_industry_dockyards_construction = 10
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					rpx_ai_situation_geography_coastal_states > 0
+				}
+				check_variable = {
+					var = rpx_ai_situation_geography_coastal_share
+					value = 0.1
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_industry_dockyards_construction = 15
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					rpx_ai_situation_geography_coastal_states > 0
+				}
+				check_variable = {
+					var = rpx_ai_situation_geography_coastal_share
+					value = 0.25
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_industry_dockyards_construction = 20
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					rpx_ai_situation_geography_coastal_states > 0
+				}
+				check_variable = {
+					var = rpx_ai_situation_geography_coastal_share
+					value = 0.5
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_industry_dockyards_construction = 25
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					rpx_ai_situation_geography_coastal_states > 0
+				}
+				check_variable = {
+					var = rpx_ai_situation_geography_coastal_share
+					value = 0.75
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_industry_dockyards_construction = 35
+			}
+		}
+		if = {
+			limit = {
 				OR = {
 					AND = {
 						has_variable = rpx_ai_pref_econ_dockyards
@@ -790,8 +904,8 @@ rpx_recalculate_industry_construction = {
 		}
 		if = {
 			limit = {
-				any_owned_state = {
-					is_coastal = yes
+				check_variable = {
+					rpx_ai_situation_geography_coastal_states > 0
 				}
 			}
 			set_variable = {
@@ -801,7 +915,7 @@ rpx_recalculate_industry_construction = {
 		clamp_variable = {
 			var = rpx_ai_target_industry_dockyard_to_military_ratio
 			min = 0
-			max = 50
+			max = 85
 		}
 	}
 }

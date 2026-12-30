@@ -7,54 +7,31 @@ rpx_fp1_package_1_select_claim = {
 				has_country_flag = rpx_fp1_package_1_registered
 			}
 		}
-		random_neighbor_country = {
+		rpx_territorial_choose_target = yes
+		if = {
 			limit = {
-				exists = yes
-				is_subject = no
-				has_capitulated = no
-				NOT = {
-					has_government = ROOT
-				}
-				NOT = {
-					is_in_faction_with = ROOT
-				}
-				NOT = {
-					has_war_with = ROOT
-				}
-				NOT = {
-					has_non_aggression_pact_with = ROOT
-				}
-				NOT = {
-					any_owned_state = {
-						is_claimed_by = ROOT
-					}
-				}
-				any_owned_state = {
-					any_neighbor_state = {
-						is_owned_by = ROOT
-					}
-					NOT = {
-						is_core_of = ROOT
-					}
-				}
+				has_variable = rpx_territorial_selected
 			}
-			event_target:rpx_fp_claimant = {
-				set_variable = {
-					rpx_fp1_package_1_target = PREV.id
-				}
-			}
-			random_owned_state = {
-				limit = {
-					any_neighbor_state = {
-						is_owned_by = event_target:rpx_fp_claimant
-					}
-					NOT = {
-						is_core_of = event_target:rpx_fp_claimant
+			var:rpx_territorial_selected = {
+				event_target:rpx_fp_claimant = {
+					set_variable = {
+						rpx_fp1_package_1_target = PREV.id
 					}
 				}
-				rpx_fp1_package_1_record_state = yes
+				random_owned_state = {
+					limit = {
+						any_neighbor_state = {
+							is_owned_by = event_target:rpx_fp_claimant
+						}
+						NOT = {
+							is_core_of = event_target:rpx_fp_claimant
+						}
+					}
+					rpx_fp1_package_1_record_state = yes
+				}
 			}
 		}
+		rpx_fp1_package_1_assess_attack = yes
 	}
 	if = {
 		limit = {
@@ -96,6 +73,22 @@ rpx_fp1_package_1_present_demand = {
 						has_non_aggression_pact_with = ROOT
 					}
 				}
+				PREV = {
+					set_country_flag = rpx_fp1_package_1_presented
+				}
+				if = {
+					limit = {
+						NOT = {
+							is_in_array = {
+								array = rpx_territorial_claimants
+								value = PREV.id
+							}
+						}
+					}
+					add_to_array = {
+						rpx_territorial_claimants = PREV.id
+					}
+				}
 				country_event = {
 					id = rpx_border_demands.1
 					days = 1
@@ -105,38 +98,40 @@ rpx_fp1_package_1_present_demand = {
 	}
 }
 rpx_fp1_package_1_enforce_claim = {
+	log = "RPX_TERRITORIAL event=authorization_attempt actor=[THIS.GetTag] package=rpx_fp1_package_1 target=[?rpx_fp1_package_1_target.GetTag] ready=[?rpx_fp1_package_1_attack_ready|0] reason=[?rpx_fp1_package_1_attack_reason|0]"
+	set_country_flag = rpx_fp1_package_1_enforcement_attempted
+	rpx_fp1_package_1_assess_attack = yes
 	if = {
 		limit = {
-			date > 1938.12.31
-			is_subject = no
-			has_country_flag = rpx_fp1_package_1_registered
-			has_country_flag = rpx_fp1_package_1_rejected
-			has_variable = rpx_fp1_package_1_target
-			var:rpx_fp1_package_1_target = {
-				exists = yes
-				is_subject = no
-				NOT = {
-					has_government = ROOT
+			rpx_fp1_package_1_war_legal = yes
+			OR = {
+				is_ai = no
+				check_variable = {
+					rpx_fp1_package_1_attack_ready = 1
 				}
-				NOT = {
-					is_in_faction_with = ROOT
-				}
-				NOT = {
-					has_war_with = ROOT
-				}
-				NOT = {
-					has_non_aggression_pact_with = ROOT
-				}
-			}
-			all_of_scopes = {
-				array = rpx_fp1_package_1_states
-				is_owned_by = var:ROOT.rpx_fp1_package_1_target
 			}
 		}
 		create_wargoal = {
 			type = take_state_focus
 			target = var:rpx_fp1_package_1_target
 			generator = rpx_fp1_package_1_states
+		}
+		if = {
+			limit = {
+				has_wargoal_against = var:rpx_fp1_package_1_target
+			}
+			log = "RPX_TERRITORIAL event=goal_granted actor=[THIS.GetTag] package=rpx_fp1_package_1 target=[?rpx_fp1_package_1_target.GetTag] ready=[?rpx_fp1_package_1_attack_ready|0] reason=[?rpx_fp1_package_1_attack_reason|0]"
+		}
+		else = {
+			log = "RPX_TERRITORIAL event=goal_grant_failed actor=[THIS.GetTag] package=rpx_fp1_package_1 target=[?rpx_fp1_package_1_target.GetTag] ready=[?rpx_fp1_package_1_attack_ready|0] reason=[?rpx_fp1_package_1_attack_reason|0]"
+		}
+	}
+	else = {
+		log = "RPX_TERRITORIAL event=authorization_withheld actor=[THIS.GetTag] package=rpx_fp1_package_1 target=[?rpx_fp1_package_1_target.GetTag] ready=[?rpx_fp1_package_1_attack_ready|0] reason=[?rpx_fp1_package_1_attack_reason|0]"
+		rpx_fp1_package_1_war_legal_log_failures = yes
+		country_event = {
+			id = rpx_territorial.1
+			days = 1
 		}
 	}
 }
@@ -149,54 +144,31 @@ rpx_fp1_package_2_select_claim = {
 				has_country_flag = rpx_fp1_package_2_registered
 			}
 		}
-		random_neighbor_country = {
+		rpx_territorial_choose_target = yes
+		if = {
 			limit = {
-				exists = yes
-				is_subject = no
-				has_capitulated = no
-				NOT = {
-					has_government = ROOT
-				}
-				NOT = {
-					is_in_faction_with = ROOT
-				}
-				NOT = {
-					has_war_with = ROOT
-				}
-				NOT = {
-					has_non_aggression_pact_with = ROOT
-				}
-				NOT = {
-					any_owned_state = {
-						is_claimed_by = ROOT
-					}
-				}
-				any_owned_state = {
-					any_neighbor_state = {
-						is_owned_by = ROOT
-					}
-					NOT = {
-						is_core_of = ROOT
-					}
-				}
+				has_variable = rpx_territorial_selected
 			}
-			event_target:rpx_fp_claimant = {
-				set_variable = {
-					rpx_fp1_package_2_target = PREV.id
-				}
-			}
-			random_owned_state = {
-				limit = {
-					any_neighbor_state = {
-						is_owned_by = event_target:rpx_fp_claimant
-					}
-					NOT = {
-						is_core_of = event_target:rpx_fp_claimant
+			var:rpx_territorial_selected = {
+				event_target:rpx_fp_claimant = {
+					set_variable = {
+						rpx_fp1_package_2_target = PREV.id
 					}
 				}
-				rpx_fp1_package_2_record_state = yes
+				random_owned_state = {
+					limit = {
+						any_neighbor_state = {
+							is_owned_by = event_target:rpx_fp_claimant
+						}
+						NOT = {
+							is_core_of = event_target:rpx_fp_claimant
+						}
+					}
+					rpx_fp1_package_2_record_state = yes
+				}
 			}
 		}
+		rpx_fp1_package_2_assess_attack = yes
 	}
 	if = {
 		limit = {
@@ -238,6 +210,22 @@ rpx_fp1_package_2_present_demand = {
 						has_non_aggression_pact_with = ROOT
 					}
 				}
+				PREV = {
+					set_country_flag = rpx_fp1_package_2_presented
+				}
+				if = {
+					limit = {
+						NOT = {
+							is_in_array = {
+								array = rpx_territorial_claimants
+								value = PREV.id
+							}
+						}
+					}
+					add_to_array = {
+						rpx_territorial_claimants = PREV.id
+					}
+				}
 				country_event = {
 					id = rpx_border_demands.2
 					days = 1
@@ -247,38 +235,40 @@ rpx_fp1_package_2_present_demand = {
 	}
 }
 rpx_fp1_package_2_enforce_claim = {
+	log = "RPX_TERRITORIAL event=authorization_attempt actor=[THIS.GetTag] package=rpx_fp1_package_2 target=[?rpx_fp1_package_2_target.GetTag] ready=[?rpx_fp1_package_2_attack_ready|0] reason=[?rpx_fp1_package_2_attack_reason|0]"
+	set_country_flag = rpx_fp1_package_2_enforcement_attempted
+	rpx_fp1_package_2_assess_attack = yes
 	if = {
 		limit = {
-			date > 1938.12.31
-			is_subject = no
-			has_country_flag = rpx_fp1_package_2_registered
-			has_country_flag = rpx_fp1_package_2_rejected
-			has_variable = rpx_fp1_package_2_target
-			var:rpx_fp1_package_2_target = {
-				exists = yes
-				is_subject = no
-				NOT = {
-					has_government = ROOT
+			rpx_fp1_package_2_war_legal = yes
+			OR = {
+				is_ai = no
+				check_variable = {
+					rpx_fp1_package_2_attack_ready = 1
 				}
-				NOT = {
-					is_in_faction_with = ROOT
-				}
-				NOT = {
-					has_war_with = ROOT
-				}
-				NOT = {
-					has_non_aggression_pact_with = ROOT
-				}
-			}
-			all_of_scopes = {
-				array = rpx_fp1_package_2_states
-				is_owned_by = var:ROOT.rpx_fp1_package_2_target
 			}
 		}
 		create_wargoal = {
 			type = take_state_focus
 			target = var:rpx_fp1_package_2_target
 			generator = rpx_fp1_package_2_states
+		}
+		if = {
+			limit = {
+				has_wargoal_against = var:rpx_fp1_package_2_target
+			}
+			log = "RPX_TERRITORIAL event=goal_granted actor=[THIS.GetTag] package=rpx_fp1_package_2 target=[?rpx_fp1_package_2_target.GetTag] ready=[?rpx_fp1_package_2_attack_ready|0] reason=[?rpx_fp1_package_2_attack_reason|0]"
+		}
+		else = {
+			log = "RPX_TERRITORIAL event=goal_grant_failed actor=[THIS.GetTag] package=rpx_fp1_package_2 target=[?rpx_fp1_package_2_target.GetTag] ready=[?rpx_fp1_package_2_attack_ready|0] reason=[?rpx_fp1_package_2_attack_reason|0]"
+		}
+	}
+	else = {
+		log = "RPX_TERRITORIAL event=authorization_withheld actor=[THIS.GetTag] package=rpx_fp1_package_2 target=[?rpx_fp1_package_2_target.GetTag] ready=[?rpx_fp1_package_2_attack_ready|0] reason=[?rpx_fp1_package_2_attack_reason|0]"
+		rpx_fp1_package_2_war_legal_log_failures = yes
+		country_event = {
+			id = rpx_territorial.1
+			days = 1
 		}
 	}
 }
@@ -291,54 +281,31 @@ rpx_fp1_package_3_select_claim = {
 				has_country_flag = rpx_fp1_package_3_registered
 			}
 		}
-		random_neighbor_country = {
+		rpx_territorial_choose_target = yes
+		if = {
 			limit = {
-				exists = yes
-				is_subject = no
-				has_capitulated = no
-				NOT = {
-					has_government = ROOT
-				}
-				NOT = {
-					is_in_faction_with = ROOT
-				}
-				NOT = {
-					has_war_with = ROOT
-				}
-				NOT = {
-					has_non_aggression_pact_with = ROOT
-				}
-				NOT = {
-					any_owned_state = {
-						is_claimed_by = ROOT
-					}
-				}
-				any_owned_state = {
-					any_neighbor_state = {
-						is_owned_by = ROOT
-					}
-					NOT = {
-						is_core_of = ROOT
-					}
-				}
+				has_variable = rpx_territorial_selected
 			}
-			event_target:rpx_fp_claimant = {
-				set_variable = {
-					rpx_fp1_package_3_target = PREV.id
-				}
-			}
-			random_owned_state = {
-				limit = {
-					any_neighbor_state = {
-						is_owned_by = event_target:rpx_fp_claimant
-					}
-					NOT = {
-						is_core_of = event_target:rpx_fp_claimant
+			var:rpx_territorial_selected = {
+				event_target:rpx_fp_claimant = {
+					set_variable = {
+						rpx_fp1_package_3_target = PREV.id
 					}
 				}
-				rpx_fp1_package_3_record_state = yes
+				random_owned_state = {
+					limit = {
+						any_neighbor_state = {
+							is_owned_by = event_target:rpx_fp_claimant
+						}
+						NOT = {
+							is_core_of = event_target:rpx_fp_claimant
+						}
+					}
+					rpx_fp1_package_3_record_state = yes
+				}
 			}
 		}
+		rpx_fp1_package_3_assess_attack = yes
 	}
 	if = {
 		limit = {
@@ -380,6 +347,22 @@ rpx_fp1_package_3_present_demand = {
 						has_non_aggression_pact_with = ROOT
 					}
 				}
+				PREV = {
+					set_country_flag = rpx_fp1_package_3_presented
+				}
+				if = {
+					limit = {
+						NOT = {
+							is_in_array = {
+								array = rpx_territorial_claimants
+								value = PREV.id
+							}
+						}
+					}
+					add_to_array = {
+						rpx_territorial_claimants = PREV.id
+					}
+				}
 				country_event = {
 					id = rpx_border_demands.3
 					days = 1
@@ -389,38 +372,40 @@ rpx_fp1_package_3_present_demand = {
 	}
 }
 rpx_fp1_package_3_enforce_claim = {
+	log = "RPX_TERRITORIAL event=authorization_attempt actor=[THIS.GetTag] package=rpx_fp1_package_3 target=[?rpx_fp1_package_3_target.GetTag] ready=[?rpx_fp1_package_3_attack_ready|0] reason=[?rpx_fp1_package_3_attack_reason|0]"
+	set_country_flag = rpx_fp1_package_3_enforcement_attempted
+	rpx_fp1_package_3_assess_attack = yes
 	if = {
 		limit = {
-			date > 1938.12.31
-			is_subject = no
-			has_country_flag = rpx_fp1_package_3_registered
-			has_country_flag = rpx_fp1_package_3_rejected
-			has_variable = rpx_fp1_package_3_target
-			var:rpx_fp1_package_3_target = {
-				exists = yes
-				is_subject = no
-				NOT = {
-					has_government = ROOT
+			rpx_fp1_package_3_war_legal = yes
+			OR = {
+				is_ai = no
+				check_variable = {
+					rpx_fp1_package_3_attack_ready = 1
 				}
-				NOT = {
-					is_in_faction_with = ROOT
-				}
-				NOT = {
-					has_war_with = ROOT
-				}
-				NOT = {
-					has_non_aggression_pact_with = ROOT
-				}
-			}
-			all_of_scopes = {
-				array = rpx_fp1_package_3_states
-				is_owned_by = var:ROOT.rpx_fp1_package_3_target
 			}
 		}
 		create_wargoal = {
 			type = take_state_focus
 			target = var:rpx_fp1_package_3_target
 			generator = rpx_fp1_package_3_states
+		}
+		if = {
+			limit = {
+				has_wargoal_against = var:rpx_fp1_package_3_target
+			}
+			log = "RPX_TERRITORIAL event=goal_granted actor=[THIS.GetTag] package=rpx_fp1_package_3 target=[?rpx_fp1_package_3_target.GetTag] ready=[?rpx_fp1_package_3_attack_ready|0] reason=[?rpx_fp1_package_3_attack_reason|0]"
+		}
+		else = {
+			log = "RPX_TERRITORIAL event=goal_grant_failed actor=[THIS.GetTag] package=rpx_fp1_package_3 target=[?rpx_fp1_package_3_target.GetTag] ready=[?rpx_fp1_package_3_attack_ready|0] reason=[?rpx_fp1_package_3_attack_reason|0]"
+		}
+	}
+	else = {
+		log = "RPX_TERRITORIAL event=authorization_withheld actor=[THIS.GetTag] package=rpx_fp1_package_3 target=[?rpx_fp1_package_3_target.GetTag] ready=[?rpx_fp1_package_3_attack_ready|0] reason=[?rpx_fp1_package_3_attack_reason|0]"
+		rpx_fp1_package_3_war_legal_log_failures = yes
+		country_event = {
+			id = rpx_territorial.1
+			days = 1
 		}
 	}
 }

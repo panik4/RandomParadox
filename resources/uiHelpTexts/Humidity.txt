@@ -1,3 +1,5 @@
-Generate humidity or load a grayscale map: black is dry, white is wet. The blue channel supplies values from 0 to 1. Base Humidity controls overall moisture.
-Apply elevation effect when loading applies elevation and rain-shadow effects. Then generate Climate Zones to use the current humidity.
+Generate annual precipitation or load a grayscale annual-total map. Values are liquid-equivalent precipitation in mm/year, including snowfall. Black means zero; white means Import white (default 5000 mm/year). The blue channel uses this fixed scale, with 8-bit quantization. Colour previews are not import templates.
+The current generator remains a provisional heuristic: its existing moisture score is multiplied by Generation scale (default 3000 mm/year). Precipitation multiplier controls the score. Stored and imported amounts can exceed the generator's range. No monthly rainfall is calculated.
+Apply elevation effect when loading applies elevation and rain-shadow adjustments in mm. Then regenerate Climate Zones, rivers and weather to use the new precipitation.
+The colour preview uses a fixed 0-5000 mm/year scale; brighter amounts saturate visually without changing stored values.
 Experimental Annual Winds provides full-resolution direction/speed previews and export. These winds do not affect existing climate generation. Regenerate after changing wind settings or map geometry.

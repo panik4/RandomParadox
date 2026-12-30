@@ -1,5 +1,11 @@
 A tab to generate, load, and edit strategic regions.
-The Region Factor increases the requested number of regions. The final number can differ. Min Distance Factor currently has no effect.
+Region Factor scales the requested number of strategic regions. Higher values produce more, smaller regions. It must be greater than 0; the final count can differ from the target.
+
+Island Area Fraction sets the small-island threshold as a fraction of the target land strategic region area (default 0.25). Small islands can join nearby mainland regions. Offshore island groups reaching the threshold receive land strategic regions; smaller groups remain part of sea regions. A value of 0 makes every island group eligible for a land region.
+
+Coastal Reach sets the maximum shoreline gap for attaching small islands to mainland regions (default 0.5). Island Gap sets the maximum shoreline gap for merging offshore islands (default 1.0). Island Group Extent limits the distance between island centers in a group (default 2.0), keeping groups compact.
+
+These three distance values multiply the square root of the target land region area, measured in pixels. They are relative scales, not kilometres. Increasing Region Factor reduces this reference area and therefore these distances. Coastal Reach 0 disables mainland attachment; Island Gap 0 or Island Group Extent 0 disables offshore grouping. States remain indivisible. Regenerate strategic regions to apply changes.
 
 Generate Template saves a map to Maps/areas/strategicRegionTemplate.png. White state borders are guides.
 
@@ -7,4 +13,4 @@ Solid colour input assigns whole states by their overlap with each colour. Black
 
 With Draw-borders off, click a region to select it. Turn it on and click states to move them to the selected region. Empty regions are removed. Generation and import replace the existing regions.
 
-Keep Ignore strategic region validation failures off to check connectivity and land/sea composition. Bypassing these checks can produce invalid maps. Fix invalid manual edits before export.
+Keep Ignore strategic region validation failures off to check centroids, connectivity and land/sea composition. Bypassing these checks can produce invalid maps. Fix invalid manual edits before export.

@@ -9,68 +9,8 @@ country_event = {
 	desc = faction_alignment.1.d
 	picture = GFX_report_event_generic_sign_treaty2
 	trigger = {
-		NOT = {
-			is_subject = yes
-		}
-		NOT = {
-			is_in_faction = yes
-		}
-		NOT = {
-			has_capitulated = yes
-		}
-		NOT = {
-			has_country_flag = rpx_flag_membership_application_cooldown
-		}
-		any_other_country = {
-			is_faction_leader = yes
-			NOT = {
-				is_subject = yes
-			}
-			has_government = ROOT
-			NOT = {
-				has_war_with = ROOT
-			}
-			NOT = {
-				any_other_country = {
-					is_in_faction_with = PREV
-					has_war_with = ROOT
-				}
-			}
-		}
-		OR = {
-			has_defensive_war = yes
-			AND = {
-				date > 1937.12.31
-				is_subject = no
-				NOT = {
-					is_in_faction = yes
-				}
-				any_neighbor_country = {
-					NOT = {
-						has_government = ROOT
-					}
-					OR = {
-						has_war_support > 0.5
-						has_idea = war_economy
-						has_idea = partial_economic_mobilisation
-					}
-					NOT = {
-						is_in_faction_with = ROOT
-					}
-					strength_ratio = {
-						tag = ROOT
-						ratio > 1.2
-					}
-				}
-				any_other_country = {
-					is_faction_leader = yes
-					has_government = ROOT
-					NOT = {
-						has_war_with = ROOT
-					}
-				}
-			}
-		}
+		is_subject = yes
+		is_subject = no
 	}
 	mean_time_to_happen = {
 		days = 180
@@ -217,58 +157,8 @@ country_event = {
 	desc = faction_alignment.5.d
 	picture = GFX_report_event_fascist_speech
 	trigger = {
-		NOT = {
-			is_subject = yes
-		}
-		NOT = {
-			is_in_faction = yes
-		}
-		NOT = {
-			has_capitulated = yes
-		}
-		NOT = {
-			has_country_flag = rpx_flag_membership_application_cooldown
-		}
-		any_other_country = {
-			is_faction_leader = yes
-			NOT = {
-				is_subject = yes
-			}
-			has_government = ROOT
-			NOT = {
-				has_war_with = ROOT
-			}
-			NOT = {
-				any_other_country = {
-					is_in_faction_with = PREV
-					has_war_with = ROOT
-				}
-			}
-		}
-		OR = {
-			has_defensive_war = yes
-			AND = {
-				date > 1937.12.31
-				has_government = fascism
-				is_subject = no
-				NOT = {
-					is_in_faction = yes
-				}
-				OR = {
-					has_war_support > 0.4
-					has_idea = partial_economic_mobilisation
-					has_idea = war_economy
-				}
-				any_other_country = {
-					is_faction_leader = yes
-					has_government = fascism
-					NOT = {
-						has_war_with = ROOT
-					}
-				}
-			}
-		}
-		has_government = fascism
+		is_subject = yes
+		is_subject = no
 	}
 	mean_time_to_happen = {
 		days = 360
@@ -398,58 +288,8 @@ country_event = {
 	desc = faction_alignment.7.d
 	picture = GFX_report_event_iww_demonstration
 	trigger = {
-		NOT = {
-			is_subject = yes
-		}
-		NOT = {
-			is_in_faction = yes
-		}
-		NOT = {
-			has_capitulated = yes
-		}
-		NOT = {
-			has_country_flag = rpx_flag_membership_application_cooldown
-		}
-		any_other_country = {
-			is_faction_leader = yes
-			NOT = {
-				is_subject = yes
-			}
-			has_government = ROOT
-			NOT = {
-				has_war_with = ROOT
-			}
-			NOT = {
-				any_other_country = {
-					is_in_faction_with = PREV
-					has_war_with = ROOT
-				}
-			}
-		}
-		OR = {
-			has_defensive_war = yes
-			AND = {
-				date > 1937.12.31
-				has_government = communism
-				is_subject = no
-				NOT = {
-					is_in_faction = yes
-				}
-				OR = {
-					has_war_support > 0.4
-					has_idea = partial_economic_mobilisation
-					has_idea = war_economy
-				}
-				any_other_country = {
-					is_faction_leader = yes
-					has_government = communism
-					NOT = {
-						has_war_with = ROOT
-					}
-				}
-			}
-		}
-		has_government = communism
+		is_subject = yes
+		is_subject = no
 	}
 	mean_time_to_happen = {
 		days = 360

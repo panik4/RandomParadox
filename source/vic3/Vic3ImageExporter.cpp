@@ -260,8 +260,11 @@ void ImageExporter::Vic3ColourMaps(
                                       path + "/water/flowmap.dds",
                                       gli::format::FORMAT_BGR8_UNORM_PACK32);
   // colormap_tree.dds
+  auto encodedWetness = climateData.annualPrecipitationMm;
+  for (auto &value : encodedWetness)
+    value = std::clamp(value / 3000.0f, 0.0f, 1.0f) * 255.0f;
   auto humidityMap =
-      Fwg::Gfx::Image(config.width, config.height, 24, climateData.humidities);
+      Fwg::Gfx::Image(config.width, config.height, 24, encodedWetness);
   scaledMap =
       Util::scale(humidityMap, config.width / 8, config.height / 8, false);
   auto scaledHeight =
@@ -274,14 +277,13 @@ void ImageExporter::Vic3ColourMaps(
     for (auto w = 0; w < imageWidth; w++) {
       // use imagewidth here, as we simply compare two equally sized images
       auto referenceIndex = h * imageWidth + w;
-      double referenceHumidity =
-          (double)scaledMap[referenceIndex].getBlue() / 255.0;
+      double wetness = (double)scaledMap[referenceIndex].getBlue() / 255.0;
       auto imageIndex =
           imageHeight * imageWidth - (h * imageWidth + (imageWidth - w));
       imageIndex *= 4;
       auto c = scaledMap[referenceIndex];
-      Fwg::Gfx::Colour col = baseColour * referenceHumidity +
-                             baseColour2 * (1.0 - referenceHumidity);
+      Fwg::Gfx::Colour col =
+          baseColour * wetness + baseColour2 * (1.0 - wetness);
       if (scaledHeight[referenceIndex].getBlue() <
           (double)Cfg::Values().terrainConfig.seaLevel) {
         col = {74, 131, 129};

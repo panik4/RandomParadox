@@ -3,7 +3,7 @@
 
 rpx_airforce_state = {
 	enable = { always = yes }
-	icon = GFX_idea_generic_sea_focused_navy
+	icon = GFX_idea_generic_air_fighter
 	# Multi-effect airforce readiness bonuses seeded from national character spirits.
 	ace_effectiveness_factor = rpx_air_ace_effectiveness_var
 	air_accidents_factor = rpx_air_accidents_var
@@ -46,7 +46,7 @@ rpx_airforce_state = {
 
 rpx_army_state = {
 	enable = { always = yes }
-	icon = GFX_idea_generic_sea_focused_navy
+	icon = GFX_idea_generic_infantry_bonus
 	# Multi-effect army readiness bonuses seeded from national character spirits.
 	amphibious_invasion = rpx_army_amphibious_var
 	amphibious_invasion_defence = rpx_army_amphibious_def_var
@@ -194,6 +194,8 @@ rpx_political_state = {
 	intel_network_gain_factor = rpx_pol_intel_network_var
 	intelligence_agency_defense = rpx_pol_agency_defense_var
 	legitimacy_gain_factor = rpx_pol_legitimacy_var
+	mobilization_laws_cost_factor = rpx_pol_mobilization_law_cost_var
+	mobilization_speed = rpx_pol_mobilization_speed_var
 	neutrality_acceptance = rpx_pol_neutrality_acceptance_var
 	neutrality_drift = rpx_pol_neutrality_drift_var
 	non_core_manpower = rpx_pol_non_core_manpower_var

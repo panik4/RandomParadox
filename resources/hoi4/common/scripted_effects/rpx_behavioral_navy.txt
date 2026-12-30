@@ -34,6 +34,9 @@ rpx_grant_random_navy_spirit = {
 			modifier = {
 				factor = 0
 				NOT = {
+					any_owned_state = {
+						is_coastal = yes
+					}
 					has_navy_size = {
 						size > 9
 					}
@@ -92,6 +95,9 @@ rpx_grant_random_navy_spirit = {
 			modifier = {
 				factor = 0
 				NOT = {
+					any_owned_state = {
+						is_coastal = yes
+					}
 					has_navy_size = {
 						archetype = ship_hull_heavy
 						size > 0
@@ -107,6 +113,9 @@ rpx_grant_random_navy_spirit = {
 			modifier = {
 				factor = 0
 				NOT = {
+					any_owned_state = {
+						is_coastal = yes
+					}
 					has_navy_size = {
 						size > 0
 					}
@@ -159,6 +168,9 @@ rpx_grant_random_navy_spirit = {
 			modifier = {
 				factor = 0
 				NOT = {
+					any_owned_state = {
+						is_coastal = yes
+					}
 					has_navy_size = {
 						size > 0
 					}
@@ -173,6 +185,9 @@ rpx_grant_random_navy_spirit = {
 			modifier = {
 				factor = 0
 				NOT = {
+					any_owned_state = {
+						is_coastal = yes
+					}
 					has_navy_size = {
 						size > 0
 					}

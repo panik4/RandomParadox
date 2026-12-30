@@ -1,0 +1,93 @@
+rpx_membership_free = {
+	rpx_territorial_membership_allowed = yes
+	exists = yes
+	is_subject = no
+	is_in_faction = no
+	has_capitulated = no
+	NOT = {
+		has_country_flag = rpx_membership_pending
+	}
+	NOT = {
+		has_country_flag = rpx_flag_founding_reserved
+	}
+	NOT = {
+		has_country_flag = rpx_flag_founding_pending
+	}
+}
+rpx_membership_opportunity_valid = {
+	rpx_membership_free = yes
+	has_variable = rpx_membership_selected
+	var:rpx_membership_selected = {
+		exists = yes
+		is_faction_leader = yes
+		has_capitulated = no
+		NOT = {
+			has_war_with = ROOT
+		}
+	}
+	OR = {
+		NOT = {
+			check_variable = {
+				rpx_membership_wait^rpx_membership_selected_faction > 0
+			}
+		}
+		has_country_flag = rpx_membership_emergency
+	}
+}
+rpx_membership_candidate = {
+	exists = yes
+	is_subject = no
+	is_faction_leader = yes
+	has_capitulated = no
+	OR = {
+		event_target:rpx_membership_actor = {
+			has_government = neutrality
+		}
+		rpx_membership_same = yes
+	}
+	NOT = {
+		has_war_with = event_target:rpx_membership_actor
+	}
+	NOT = {
+		any_other_country = {
+			is_in_faction_with = PREV
+			has_war_with = event_target:rpx_membership_actor
+		}
+	}
+}
+rpx_membership_same = {
+	OR = {
+		AND = {
+			has_government = democratic
+			event_target:rpx_membership_actor = {
+				has_government = democratic
+			}
+		}
+		AND = {
+			has_government = communism
+			event_target:rpx_membership_actor = {
+				has_government = communism
+			}
+		}
+		AND = {
+			has_government = fascism
+			event_target:rpx_membership_actor = {
+				has_government = fascism
+			}
+		}
+		AND = {
+			has_government = neutrality
+			event_target:rpx_membership_actor = {
+				has_government = neutrality
+			}
+		}
+	}
+}
+rpx_membership_neighbor = {
+	any_neighbor_country = {
+		OR = {
+			tag = event_target:rpx_membership_leader
+			is_in_faction_with = event_target:rpx_membership_leader
+		}
+	}
+}

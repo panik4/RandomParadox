@@ -1,0 +1,143 @@
+rpx_recalculate_fuel_forecast = { hidden_effect = {
+set_variable = { rpx_ai_fuel_demand_sample = 0 }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_motorized_equipment }
+multiply_temp_variable = { rpx_response_fuel_term = 4 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_mechanized_equipment }
+multiply_temp_variable = { rpx_response_fuel_term = 7 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_light_tank_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 9 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_light_tank_artillery_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 9 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_light_tank_destroyer_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 9 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_light_tank_aa_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 9 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_medium_tank_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 12 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_medium_tank_artillery_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 12 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_medium_tank_destroyer_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 12 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_medium_tank_aa_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 12 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_heavy_tank_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 16 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_heavy_tank_artillery_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 16 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_heavy_tank_destroyer_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 16 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_equipment_heavy_tank_aa_chassis }
+multiply_temp_variable = { rpx_response_fuel_term = 16 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_deployed_planes }
+multiply_temp_variable = { rpx_response_fuel_term = 1 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_aircraft_heavy_fighter }
+multiply_temp_variable = { rpx_response_fuel_term = 1 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_aircraft_tactical_bomber }
+multiply_temp_variable = { rpx_response_fuel_term = 1 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_observed_aircraft_strategic_bomber }
+multiply_temp_variable = { rpx_response_fuel_term = 1 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_ships_with_type@submarine }
+multiply_temp_variable = { rpx_response_fuel_term = 6 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_ships_with_type@destroyer }
+multiply_temp_variable = { rpx_response_fuel_term = 6 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_ships_with_type@light_cruiser }
+multiply_temp_variable = { rpx_response_fuel_term = 12 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_ships_with_type@heavy_cruiser }
+multiply_temp_variable = { rpx_response_fuel_term = 24 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_ships_with_type@battleship }
+multiply_temp_variable = { rpx_response_fuel_term = 36 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_ships_with_type@battle_cruiser }
+multiply_temp_variable = { rpx_response_fuel_term = 36 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = num_ships_with_type@carrier }
+multiply_temp_variable = { rpx_response_fuel_term = 36 }
+add_to_variable = { rpx_ai_fuel_demand_sample = rpx_response_fuel_term }
+set_variable = { rpx_ai_fuel_oil_produced = resource_produced@oil }
+set_variable = { rpx_ai_fuel_oil_imported = resource_imported@oil }
+set_variable = { rpx_ai_fuel_oil_exported = resource_exported@oil }
+set_variable = { rpx_ai_fuel_oil_consumed = resource_consumed@oil }
+set_variable = { rpx_ai_fuel_usable_oil = rpx_ai_fuel_oil_produced }
+add_to_variable = { rpx_ai_fuel_usable_oil = rpx_ai_fuel_oil_imported }
+subtract_from_variable = { rpx_ai_fuel_usable_oil = rpx_ai_fuel_oil_exported }
+subtract_from_variable = { rpx_ai_fuel_usable_oil = rpx_ai_fuel_oil_consumed }
+if = { limit = { check_variable = { var = rpx_ai_fuel_usable_oil value = 0 compare = less_than } } set_variable = { rpx_ai_fuel_usable_oil = 0 }
+ }
+set_temp_variable = { rpx_response_fuel_term = 1 }
+add_to_temp_variable = { rpx_response_fuel_term = modifier@fuel_gain_factor }
+set_variable = { rpx_ai_fuel_daily_oil_fuel = rpx_ai_fuel_usable_oil }
+multiply_variable = { rpx_ai_fuel_daily_oil_fuel = 48 }
+multiply_variable = { rpx_ai_fuel_daily_oil_fuel = rpx_response_fuel_term }
+set_temp_variable = { rpx_response_fuel_term = 1 }
+add_to_temp_variable = { rpx_response_fuel_term = modifier@fuel_gain_factor_from_states }
+set_variable = { rpx_ai_fuel_refinery_daily_rate = 48 }
+multiply_variable = { rpx_ai_fuel_refinery_daily_rate = rpx_response_fuel_term }
+set_variable = { rpx_ai_fuel_refineries = total_constructed_refinery }
+set_variable = { rpx_ai_fuel_daily_refinery_fuel = rpx_ai_fuel_refineries }
+multiply_variable = { rpx_ai_fuel_daily_refinery_fuel = rpx_ai_fuel_refinery_daily_rate }
+set_variable = { rpx_ai_fuel_supply_sample = 48 }
+add_to_variable = { rpx_ai_fuel_supply_sample = rpx_ai_fuel_daily_oil_fuel }
+add_to_variable = { rpx_ai_fuel_supply_sample = rpx_ai_fuel_daily_refinery_fuel }
+if = { limit = { has_variable = rpx_ai_fuel_demand } multiply_variable = { rpx_ai_fuel_demand = 0.75 }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_fuel_demand_sample }
+multiply_temp_variable = { rpx_response_fuel_term = 0.25 }
+add_to_variable = { rpx_ai_fuel_demand = rpx_response_fuel_term }
+multiply_variable = { rpx_ai_fuel_supply = 0.75 }
+set_temp_variable = { rpx_response_fuel_term = rpx_ai_fuel_supply_sample }
+multiply_temp_variable = { rpx_response_fuel_term = 0.25 }
+add_to_variable = { rpx_ai_fuel_supply = rpx_response_fuel_term }
+ }
+else = { set_variable = { rpx_ai_fuel_demand = rpx_ai_fuel_demand_sample }
+set_variable = { rpx_ai_fuel_supply = rpx_ai_fuel_supply_sample }
+}
+set_variable = { rpx_ai_fuel_daily_deficit = rpx_ai_fuel_demand }
+subtract_from_variable = { rpx_ai_fuel_daily_deficit = rpx_ai_fuel_supply }
+set_variable = { rpx_ai_fuel_reserve_capacity = rpx_ai_fuel_demand }
+multiply_variable = { rpx_ai_fuel_reserve_capacity = 30 }
+set_variable = { rpx_ai_fuel_storage_capacity = max_fuel_k }
+multiply_variable = { rpx_ai_fuel_storage_capacity = 1000 }
+set_variable = { rpx_ai_fuel_supply_band = 0 }
+set_variable = { rpx_ai_fuel_storage_band = 0 }
+if = { limit = { check_variable = { var = rpx_ai_fuel_demand value = 0 compare = greater_than } check_variable = { var = rpx_ai_fuel_daily_deficit value = rpx_ai_fuel_refinery_daily_rate compare = greater_than_or_equals } } set_temp_variable = { rpx_response_fuel_term = rpx_ai_fuel_daily_deficit }
+divide_temp_variable = { rpx_response_fuel_term = rpx_ai_fuel_demand }
+if = { limit = { check_variable = { var = rpx_response_fuel_term value = 0.1 compare = greater_than_or_equals } } set_variable = { rpx_ai_fuel_supply_band = 1 }
+ }
+if = { limit = { check_variable = { var = rpx_response_fuel_term value = 0.25 compare = greater_than_or_equals } } set_variable = { rpx_ai_fuel_supply_band = 2 }
+ }
+if = { limit = { check_variable = { var = rpx_response_fuel_term value = 0.5 compare = greater_than_or_equals } } set_variable = { rpx_ai_fuel_supply_band = 3 }
+ }
+ }
+if = { limit = { check_variable = { var = rpx_ai_fuel_reserve_capacity value = 0 compare = greater_than } check_variable = { var = rpx_ai_fuel_supply value = rpx_ai_fuel_demand compare = greater_than_or_equals } } set_temp_variable = { rpx_response_fuel_term = rpx_ai_fuel_reserve_capacity }
+subtract_from_temp_variable = { rpx_response_fuel_term = rpx_ai_fuel_storage_capacity }
+divide_temp_variable = { rpx_response_fuel_term = rpx_ai_fuel_reserve_capacity }
+if = { limit = { check_variable = { var = rpx_response_fuel_term value = 0.1 compare = greater_than_or_equals } } set_variable = { rpx_ai_fuel_storage_band = 1 }
+ }
+if = { limit = { check_variable = { var = rpx_response_fuel_term value = 0.25 compare = greater_than_or_equals } } set_variable = { rpx_ai_fuel_storage_band = 2 }
+ }
+if = { limit = { check_variable = { var = rpx_response_fuel_term value = 0.5 compare = greater_than_or_equals } } set_variable = { rpx_ai_fuel_storage_band = 3 }
+ }
+ }
+} }
+rpx_debug_fuel_forecast = { log = "RPX FUEL [THIS.GetTag] demand_sample=[?rpx_ai_fuel_demand_sample] supply_sample=[?rpx_ai_fuel_supply_sample] demand=[?rpx_ai_fuel_demand] supply=[?rpx_ai_fuel_supply] oil_produced=[?rpx_ai_fuel_oil_produced] oil_imported=[?rpx_ai_fuel_oil_imported] oil_exported=[?rpx_ai_fuel_oil_exported] oil_consumed=[?rpx_ai_fuel_oil_consumed] daily_oil_fuel=[?rpx_ai_fuel_daily_oil_fuel] refineries=[?rpx_ai_fuel_refineries] daily_refinery_fuel=[?rpx_ai_fuel_daily_refinery_fuel] storage_capacity=[?rpx_ai_fuel_storage_capacity] reserve_capacity=[?rpx_ai_fuel_reserve_capacity] supply_band=[?rpx_ai_fuel_supply_band] storage_band=[?rpx_ai_fuel_storage_band]" }

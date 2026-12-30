@@ -13,9 +13,11 @@ external/RandomParadox_Documentation
 external/rpx_resources*
 external/Hoi4GameFiles
 external/Tasks
+docs
 
 # Generic directories
 .vs/
+.cache/
 /out/
 /build/
 /build-*/
@@ -24,6 +26,7 @@ external/Tasks
 /Release*/
 CMakeFiles/
 packages/
+tools
 
 # File types
 *.obj
@@ -39,6 +42,9 @@ packages/
 *.idb
 *.log
 *.tmp
+# Compilation scripts
+*.ps1
+*.cmd
 tests/*.md
 
 # Generated CMake and Visual Studio files

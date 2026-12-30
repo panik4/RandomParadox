@@ -42,10 +42,11 @@ ImageExporter::ImageExporter(const std::string &gamePath,
 
 ImageExporter::~ImageExporter() {}
 
-void ImageExporter::dump8BitCities(const Image &climateIn,
-                                   const std::string &path,
-                                   const std::string &colourMapKey,
-                                   const bool cut) const {
+void ImageExporter::dump8BitCities(
+    const Image &climateIn,
+    const std::vector<std::shared_ptr<Arda::ArdaProvince>> &provinces,
+    const std::string &path, const std::string &colourMapKey,
+    const bool cut) const {
   Utils::Logging::logLine("ImageExporter::Writing cities to ",
                           Fwg::Utils::userFilter(path, Cfg::Values().username));
   Image cities(Cfg::Values().width, Cfg::Values().height, 8);
@@ -54,9 +55,41 @@ void ImageExporter::dump8BitCities(const Image &climateIn,
     cities.setColourAtIndex(
         i,
         cities.lookUp(
-            climateIn[i] == Cfg::Values().climateConfig.climateColours["ocean"]
+            climateIn[i] ==
+                    Cfg::Values()
+                        .climateConfig
+                        .climateClass(
+                            static_cast<Fwg::Climate::Detail::ClimateClassId>(
+                                16))
+                        .primaryColour
                 ? 15
                 : 1));
+  constexpr int paletteIndices[] = {15, 0, 1, 2};
+  const auto waterColour =
+      Cfg::Values()
+          .climateConfig
+          .climateClass(Fwg::Climate::Detail::ClimateClassId::WATER)
+          .primaryColour;
+  for (const auto &province : provinces) {
+    if (!province || province->isSea() || province->isLake())
+      continue;
+    std::shared_ptr<Arda::Culture> dominant;
+    double largestShare = 0.0;
+    for (const auto &[culture, share] : province->cultures) {
+      if (culture && share > largestShare) {
+        dominant = culture;
+        largestShare = share;
+      }
+    }
+    if (!dominant)
+      continue;
+    if (dominant->cityStyle < 0 || dominant->cityStyle >= 4)
+      throw std::invalid_argument("Invalid culture city style");
+    const auto colour = cities.lookUp(paletteIndices[dominant->cityStyle]);
+    for (const int pixel : province->pixels)
+      if (climateIn[pixel] != waterColour)
+        cities.setColourAtIndex(pixel, colour);
+  }
   Bmp::save8bit(cities, path);
 }
 

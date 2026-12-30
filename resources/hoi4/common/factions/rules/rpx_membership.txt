@@ -1,0 +1,4 @@
+rpx_joining_rule_compatible = {
+ type = joining_rules ai_will_do = { base = 0 }
+ trigger = { rpx_territorial_membership_allowed = yes FROM = { rpx_territorial_membership_allowed = yes } OR = { has_government = FROM has_government = neutrality } }
+}

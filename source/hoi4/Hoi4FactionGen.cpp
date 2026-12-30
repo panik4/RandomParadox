@@ -206,7 +206,7 @@ generateFactionFoundingScripts(const Hoi4Data &data,
         " manifest = " + manifest +
         " can_leader_join_other_factions = no "
         "visible = { always = no } default_rules = { "
-        "joining_rule_same_ideology change_leader_rule_industry } }\n";
+        "rpx_joining_rule_compatible change_leader_rule_industry } }\n";
     out.localisation += " " + key + "_default:0 \"Founding Charter\"\n";
   }
   return out;
@@ -254,7 +254,7 @@ std::string factionDefinitions(const Hoi4Data &data) {
         " = {\n name = " + faction->faction_template +
         "_name\n icon = " + icon + "\n manifest = " + manifest +
         "\n can_leader_join_other_factions = no\n visible = { always = no }\n"
-        " default_rules = {\n joining_rule_same_ideology\n "
+        " default_rules = {\n rpx_joining_rule_compatible\n "
         "change_leader_rule_industry\n";
     if (!expansionist && !communist)
       result += " joining_rule_has_no_offensive_war\n";

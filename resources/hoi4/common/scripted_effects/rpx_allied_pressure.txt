@@ -1,0 +1,27 @@
+rpx_pressure_report_20 = {
+ if = { limit = { is_major = yes } news_event = { id = rpx_allied_pressure.120 } }
+ else = { every_other_country = { limit = { is_in_faction_with = PREV has_war_together_with = PREV }
+ country_event = { id = rpx_allied_pressure.21 } } }
+}
+rpx_pressure_report_40 = {
+ if = { limit = { is_major = yes } news_event = { id = rpx_allied_pressure.140 } }
+ else = { every_other_country = { limit = { is_in_faction_with = PREV has_war_together_with = PREV }
+ country_event = { id = rpx_allied_pressure.41 } } }
+}
+rpx_pressure_report_60 = {
+ if = { limit = { is_major = yes } news_event = { id = rpx_allied_pressure.160 } }
+ else = { every_other_country = { limit = { is_in_faction_with = PREV has_war_together_with = PREV }
+ country_event = { id = rpx_allied_pressure.61 } } }
+}
+rpx_pressure_report_0 = {
+ if = { limit = { is_major = yes } news_event = { id = rpx_allied_pressure.100 } }
+ else = { every_other_country = { limit = { is_in_faction_with = PREV has_war_together_with = PREV }
+ country_event = { id = rpx_allied_pressure.1 } } }
+}
+rpx_pressure_tick = { hidden_effect = { if = { limit = { has_war = no } clr_country_flag = rpx_pressure_20 clr_country_flag = rpx_pressure_40 clr_country_flag = rpx_pressure_60 clr_country_flag = rpx_pressure_0 clr_country_flag = rpx_pressure_recovering clr_country_flag = rpx_pressure_delay } else_if = { limit = { has_capitulated = no } if = { limit = { NOT = { surrender_progress < 0.6 } NOT = { has_country_flag = rpx_pressure_60 } } set_country_flag = rpx_pressure_20 set_country_flag = rpx_pressure_40 set_country_flag = rpx_pressure_60 rpx_pressure_report_60 = yes } else_if = { limit = { NOT = { surrender_progress < 0.4 } NOT = { has_country_flag = rpx_pressure_40 } } set_country_flag = rpx_pressure_20 set_country_flag = rpx_pressure_40 rpx_pressure_report_40 = yes } else_if = { limit = { NOT = { surrender_progress < 0.2 } NOT = { has_country_flag = rpx_pressure_20 } } set_country_flag = rpx_pressure_20 rpx_pressure_report_20 = yes } if = { limit = { has_country_flag = rpx_pressure_20 NOT = { has_country_flag = rpx_pressure_0 } surrender_progress < 0.1 }
+ if = { limit = { NOT = { has_country_flag = rpx_pressure_recovering } }
+ set_country_flag = rpx_pressure_recovering set_country_flag = { flag = rpx_pressure_delay days = 30 } }
+ else_if = { limit = { NOT = { has_country_flag = rpx_pressure_delay } }
+ set_country_flag = rpx_pressure_0 rpx_pressure_report_0 = yes }
+ } else = { clr_country_flag = rpx_pressure_recovering clr_country_flag = rpx_pressure_delay }
+ } else = { clr_country_flag = rpx_pressure_recovering clr_country_flag = rpx_pressure_delay } } }

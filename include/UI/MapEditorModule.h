@@ -19,7 +19,10 @@ enum EditorChange : unsigned {
   EconomyChanged = 1,
   ResourcesChanged = 2,
   PoliticsChanged = 4,
-  IdentityChanged = 8
+  IdentityChanged = 8,
+  ArmsFactoriesChanged = 16,
+  CivilianFactoriesChanged = 32,
+  DockyardsChanged = 64
 };
 
 class MapEditorModule {

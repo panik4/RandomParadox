@@ -1,25 +1,220 @@
-rpx_oil_research_synth_oil_experiments = {
-enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+rpx_oil_research_fuel_silos_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } OR = { AND = { check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } NOT = { AND = { NOT = { fuel_ratio < 0.5 } check_variable = { var = rpx_ai_fuel_storage_band value = 1 compare = greater_than } } } } AND = { check_variable = { var = rpx_ai_fuel_storage_band value = 1 compare = equals } NOT = { fuel_ratio < 0.5 } NOT = { check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = greater_than } } } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_silos value = 25 }
+}
+rpx_oil_research_synth_oil_experiments_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = synth_oil_experiments value = 25 }
+}
+rpx_oil_research_oil_processing_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = oil_processing value = 25 }
+}
+rpx_oil_research_improved_oil_processing_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = improved_oil_processing value = 25 }
+}
+rpx_oil_research_advanced_oil_processing_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = advanced_oil_processing value = 25 }
+}
+rpx_oil_research_modern_oil_processing_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = modern_oil_processing value = 25 }
+}
+rpx_oil_research_fuel_refining_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining value = 25 }
+}
+rpx_oil_research_fuel_refining2_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining2 value = 25 }
+}
+rpx_oil_research_fuel_refining3_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining3 value = 25 }
+}
+rpx_oil_research_fuel_refining4_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining4 value = 25 }
+}
+rpx_oil_research_fuel_refining5_1 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining5 value = 25 }
+}
+rpx_oil_research_fuel_silos_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } OR = { AND = { check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } NOT = { AND = { NOT = { fuel_ratio < 0.5 } check_variable = { var = rpx_ai_fuel_storage_band value = 2 compare = greater_than } } } } AND = { check_variable = { var = rpx_ai_fuel_storage_band value = 2 compare = equals } NOT = { fuel_ratio < 0.5 } NOT = { check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = greater_than } } } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_silos value = 50 }
+}
+rpx_oil_research_synth_oil_experiments_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = synth_oil_experiments value = 50 }
+}
+rpx_oil_research_oil_processing_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = oil_processing value = 50 }
+}
+rpx_oil_research_improved_oil_processing_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = improved_oil_processing value = 50 }
+}
+rpx_oil_research_advanced_oil_processing_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = advanced_oil_processing value = 50 }
+}
+rpx_oil_research_modern_oil_processing_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = modern_oil_processing value = 50 }
+}
+rpx_oil_research_fuel_refining_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining value = 50 }
+}
+rpx_oil_research_fuel_refining2_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining2 value = 50 }
+}
+rpx_oil_research_fuel_refining3_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining3 value = 50 }
+}
+rpx_oil_research_fuel_refining4_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining4 value = 50 }
+}
+rpx_oil_research_fuel_refining5_2 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining5 value = 50 }
+}
+rpx_oil_research_fuel_silos_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } OR = { AND = { check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } NOT = { AND = { NOT = { fuel_ratio < 0.5 } check_variable = { var = rpx_ai_fuel_storage_band value = 3 compare = greater_than } } } } AND = { check_variable = { var = rpx_ai_fuel_storage_band value = 3 compare = equals } NOT = { fuel_ratio < 0.5 } NOT = { check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = greater_than } } } } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_silos value = 75 }
+}
+rpx_oil_research_synth_oil_experiments_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = synth_oil_experiments value = 75 }
+}
+rpx_oil_research_oil_processing_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = oil_processing value = 75 }
+}
+rpx_oil_research_improved_oil_processing_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = improved_oil_processing value = 75 }
+}
+rpx_oil_research_advanced_oil_processing_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = advanced_oil_processing value = 75 }
+}
+rpx_oil_research_modern_oil_processing_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = modern_oil_processing value = 75 }
+}
+rpx_oil_research_fuel_refining_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining value = 75 }
+}
+rpx_oil_research_fuel_refining2_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining2 value = 75 }
+}
+rpx_oil_research_fuel_refining3_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining3 value = 75 }
+}
+rpx_oil_research_fuel_refining4_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining4 value = 75 }
+}
+rpx_oil_research_fuel_refining5_3 = {
+enable = { NOT = { AND = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } } } check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining5 value = 75 }
+}
+rpx_oil_research_fuel_silos_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_silos value = 100 }
+}
+rpx_oil_research_synth_oil_experiments_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
 abort_when_not_enabled = yes
 ai_strategy = { type = research_weight_factor id = synth_oil_experiments value = 100 }
 }
-rpx_oil_research_oil_processing = {
-enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+rpx_oil_research_oil_processing_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
 abort_when_not_enabled = yes
 ai_strategy = { type = research_weight_factor id = oil_processing value = 100 }
 }
-rpx_oil_research_improved_oil_processing = {
-enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+rpx_oil_research_improved_oil_processing_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
 abort_when_not_enabled = yes
 ai_strategy = { type = research_weight_factor id = improved_oil_processing value = 100 }
 }
-rpx_oil_research_advanced_oil_processing = {
-enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+rpx_oil_research_advanced_oil_processing_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
 abort_when_not_enabled = yes
 ai_strategy = { type = research_weight_factor id = advanced_oil_processing value = 100 }
 }
-rpx_oil_research_modern_oil_processing = {
-enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } }
+rpx_oil_research_modern_oil_processing_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
 abort_when_not_enabled = yes
 ai_strategy = { type = research_weight_factor id = modern_oil_processing value = 100 }
+}
+rpx_oil_research_fuel_refining_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining value = 100 }
+}
+rpx_oil_research_fuel_refining2_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining2 value = 100 }
+}
+rpx_oil_research_fuel_refining3_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining3 value = 100 }
+}
+rpx_oil_research_fuel_refining4_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining4 value = 100 }
+}
+rpx_oil_research_fuel_refining5_emergency = {
+enable = { fuel_ratio < 0.1 check_variable = { var = fuel_k value = 10 compare = less_than } }
+abort_when_not_enabled = yes
+ai_strategy = { type = research_weight_factor id = fuel_refining5 value = 100 }
 }

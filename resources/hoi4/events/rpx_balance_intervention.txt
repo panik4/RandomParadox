@@ -1,0 +1,51 @@
+add_namespace = rpx_balance
+news_event = {
+	id = rpx_balance.1
+	title = rpx_balance.1.t
+	desc = rpx_balance.1.d
+	is_triggered_only = yes
+	picture = GFX_report_event_military_planning
+	option = {
+		name = rpx_balance.ok
+	}
+}
+country_event = {
+	id = rpx_balance.2
+	title = rpx_balance.2.t
+	desc = rpx_balance.2.d
+	is_triggered_only = yes
+	picture = GFX_report_event_military_planning
+	option = {
+		name = rpx_balance.ok
+	}
+}
+news_event = {
+	id = rpx_balance.3
+	title = rpx_balance.3.t
+	desc = rpx_balance.3.d
+	is_triggered_only = yes
+	picture = GFX_report_event_military_planning
+	option = {
+		name = rpx_balance.ok
+	}
+}
+news_event = {
+	id = rpx_balance.4
+	title = rpx_balance.4.t
+	desc = rpx_balance.4.d
+	is_triggered_only = yes
+	picture = GFX_report_event_military_planning
+	option = {
+		name = rpx_balance.ok
+	}
+}
+news_event = {
+	id = rpx_balance.5
+	title = rpx_balance.5.t
+	desc = rpx_balance.5.d
+	is_triggered_only = yes
+	picture = GFX_report_event_military_planning
+	option = {
+		name = rpx_balance.ok
+	}
+}

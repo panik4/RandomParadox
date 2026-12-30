@@ -23,7 +23,8 @@ void evaluateCountryGoals(
 
 // generate focus trees from pre-made template files
 void generateFocusFiles(
-    std::vector<std::shared_ptr<Hoi4Country>> &hoi4Countries);
+    std::vector<std::shared_ptr<Hoi4Country>> &hoi4Countries,
+    const std::string &directory = {});
 
 }; // namespace FocusGen
 } // namespace Rpx::Hoi4

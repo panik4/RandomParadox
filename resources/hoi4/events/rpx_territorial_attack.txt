@@ -1,0 +1,11 @@
+add_namespace = rpx_territorial
+country_event = {
+	id = rpx_territorial.1
+	title = rpx_territorial.withheld.t
+	desc = rpx_territorial.withheld.d
+	is_triggered_only = yes
+	picture = GFX_report_event_military_planning
+	option = {
+		name = rpx_territorial.ok
+	}
+}

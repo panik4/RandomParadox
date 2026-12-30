@@ -1,0 +1,1372 @@
+focus_tree = {
+	id = rpx_navy1_surface_fleet_focus
+	country = {
+		factor = 0
+	}
+	default = no
+	focus = {
+		id = rpx_navy1_naval_service_framework
+		x = 0
+		y = 0
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_naval_service_framework_reward = yes
+		}
+	}
+	focus = {
+		id = rpx_navy1_fleet_exercise_program
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_fleet_exercise_program_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_naval_service_framework
+		}
+		relative_position_id = rpx_navy1_naval_service_framework
+	}
+	focus = {
+		id = rpx_navy1_damage_control_schools
+		x = -2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_damage_control_schools_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_fleet_exercise_program
+		}
+		relative_position_id = rpx_navy1_fleet_exercise_program
+	}
+	focus = {
+		id = rpx_navy1_task_force_signals
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_task_force_signals_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_fleet_exercise_program
+		}
+		relative_position_id = rpx_navy1_fleet_exercise_program
+	}
+	focus = {
+		id = rpx_navy1_establishment_1
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_establishment_1_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_damage_control_schools
+		}
+		prerequisite = {
+			focus = rpx_navy1_task_force_signals
+		}
+		relative_position_id = rpx_navy1_damage_control_schools
+	}
+	focus = {
+		id = rpx_navy1_refit_planning_office
+		x = -2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_refit_planning_office_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_establishment_1
+		}
+		relative_position_id = rpx_navy1_establishment_1
+	}
+	focus = {
+		id = rpx_navy1_joint_maritime_planning
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_joint_maritime_planning_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_establishment_1
+		}
+		relative_position_id = rpx_navy1_establishment_1
+	}
+	focus = {
+		id = rpx_navy1_fuel_management_service
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_fuel_management_service_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_refit_planning_office
+		}
+		relative_position_id = rpx_navy1_refit_planning_office
+	}
+	focus = {
+		id = rpx_navy1_sustained_fleet_readiness
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_sustained_fleet_readiness_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_fuel_management_service
+		}
+		prerequisite = {
+			focus = rpx_navy1_joint_maritime_planning
+		}
+		relative_position_id = rpx_navy1_fuel_management_service
+	}
+	focus = {
+		id = rpx_navy1_local_readiness
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_local_readiness_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_sustained_fleet_readiness
+		}
+		relative_position_id = rpx_navy1_sustained_fleet_readiness
+	}
+	focus = {
+		id = rpx_navy1_task_force_coordination
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_task_force_coordination_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_local_readiness
+		}
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_establishment_3
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_establishment_3_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_task_force_coordination
+		}
+		relative_position_id = rpx_navy1_task_force_coordination
+	}
+	focus = {
+		id = rpx_navy1_professional_maritime_service
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_professional_maritime_service_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_establishment_3
+		}
+		relative_position_id = rpx_navy1_establishment_3
+	}
+	focus = {
+		id = rpx_navy1_torpedo_attack_practice
+		x = -8
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_destroyer
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_torpedo_attack_practice_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_fleet_exercise_program
+		}
+		relative_position_id = rpx_navy1_fleet_exercise_program
+	}
+	focus = {
+		id = rpx_navy1_coordinated_screen_flotillas
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_focus_generic_destroyer
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_coordinated_screen_flotillas_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_torpedo_attack_practice
+		}
+		relative_position_id = rpx_navy1_torpedo_attack_practice
+	}
+	focus = {
+		id = rpx_navy1_escort_contact_procedures
+		x = -5
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_escort_contact_procedures_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_fleet_exercise_program
+		}
+		relative_position_id = rpx_navy1_fleet_exercise_program
+	}
+	focus = {
+		id = rpx_navy1_protected_maritime_lifelines
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_protected_maritime_lifelines_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_escort_contact_procedures
+		}
+		relative_position_id = rpx_navy1_escort_contact_procedures
+	}
+	focus = {
+		id = rpx_navy1_controlled_minefields
+		x = 5
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_controlled_minefields_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_fleet_exercise_program
+		}
+		relative_position_id = rpx_navy1_fleet_exercise_program
+	}
+	focus = {
+		id = rpx_navy1_coastal_warning_network
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_coastal_warning_network_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_controlled_minefields
+		}
+		relative_position_id = rpx_navy1_controlled_minefields
+	}
+	focus = {
+		id = rpx_navy1_secure_coastal_approaches
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_secure_coastal_approaches_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_coastal_warning_network
+		}
+		relative_position_id = rpx_navy1_coastal_warning_network
+	}
+	focus = {
+		id = rpx_navy1_extended_reach
+		x = -6
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_extended_reach_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_refit_planning_office
+		}
+		mutually_exclusive = {
+			focus = rpx_navy1_rapid_turnaround
+		}
+		relative_position_id = rpx_navy1_refit_planning_office
+	}
+	focus = {
+		id = rpx_navy1_rapid_turnaround
+		x = -4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_rapid_turnaround_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_refit_planning_office
+		}
+		mutually_exclusive = {
+			focus = rpx_navy1_extended_reach
+		}
+		relative_position_id = rpx_navy1_refit_planning_office
+	}
+	focus = {
+		id = rpx_navy1_surface_search_trials
+		x = -8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_surface_search_trials_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_local_readiness
+		}
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_shore_based_maritime_aviation
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_shore_based_maritime_aviation_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_surface_search_trials
+		}
+		relative_position_id = rpx_navy1_surface_search_trials
+	}
+	focus = {
+		id = rpx_navy1_maritime_picture_coordination
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_maritime_picture_coordination_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_shore_based_maritime_aviation
+		}
+		relative_position_id = rpx_navy1_shore_based_maritime_aviation
+	}
+	focus = {
+		id = rpx_navy1_cruiser_protection_standards
+		x = -4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_cruiser
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_cruiser_protection_standards_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_local_readiness
+		}
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_independent_cruiser_groups
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_cruiser
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_independent_cruiser_groups_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_cruiser_protection_standards
+		}
+		relative_position_id = rpx_navy1_cruiser_protection_standards
+	}
+	focus = {
+		id = rpx_navy1_submerged_handling_trials
+		x = 4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_submarine
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_submerged_handling_trials_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_local_readiness
+		}
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_patrol_reporting_procedures
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_submarine
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_patrol_reporting_procedures_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_submerged_handling_trials
+		}
+		relative_position_id = rpx_navy1_submerged_handling_trials
+	}
+	focus = {
+		id = rpx_navy1_sustained_submarine_operations
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_submarine
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_sustained_submarine_operations_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_patrol_reporting_procedures
+		}
+		relative_position_id = rpx_navy1_patrol_reporting_procedures
+	}
+	focus = {
+		id = rpx_navy1_quiet_boats
+		x = -1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_quiet_boats_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_sustained_submarine_operations
+		}
+		mutually_exclusive = {
+			focus = rpx_navy1_patrol_boats
+		}
+		relative_position_id = rpx_navy1_sustained_submarine_operations
+	}
+	focus = {
+		id = rpx_navy1_patrol_boats
+		x = 1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_patrol_boats_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_sustained_submarine_operations
+		}
+		mutually_exclusive = {
+			focus = rpx_navy1_quiet_boats
+		}
+		relative_position_id = rpx_navy1_sustained_submarine_operations
+	}
+	focus = {
+		id = rpx_navy1_raider_contact_coordination
+		x = 8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_raider_contact_coordination_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_local_readiness
+		}
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_sustained_commerce_interdiction
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_sustained_commerce_interdiction_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_raider_contact_coordination
+		}
+		relative_position_id = rpx_navy1_raider_contact_coordination
+	}
+	focus = {
+		id = rpx_navy1_capital_protection_standards
+		x = -8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_battleship
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_capital_protection_standards_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_professional_maritime_service
+		}
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_capital_squadron_operations
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_battleship
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 9
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_capital_squadron_operations_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_capital_protection_standards
+		}
+		relative_position_id = rpx_navy1_capital_protection_standards
+	}
+	focus = {
+		id = rpx_navy1_flight_deck_procedures
+		x = -4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_carrier
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_flight_deck_procedures_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_professional_maritime_service
+		}
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_carrier_strike_coordination
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_carrier
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_carrier_strike_coordination_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_flight_deck_procedures
+		}
+		relative_position_id = rpx_navy1_flight_deck_procedures
+	}
+	focus = {
+		id = rpx_navy1_sustained_carrier_operations
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_carrier
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 9
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_sustained_carrier_operations_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_carrier_strike_coordination
+		}
+		relative_position_id = rpx_navy1_carrier_strike_coordination
+	}
+	focus = {
+		id = rpx_navy1_bombardment_liaison
+		x = 8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_bombardment_liaison_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_professional_maritime_service
+		}
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_landing_escort_coordination
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_landing_escort_coordination_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_bombardment_liaison
+		}
+		relative_position_id = rpx_navy1_bombardment_liaison
+	}
+	focus = {
+		id = rpx_navy1_gun_primacy_0
+		x = 0
+		y = 3
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_gun_primacy_0_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_professional_maritime_service
+		}
+		mutually_exclusive = {
+			focus = rpx_navy1_carrier_primacy_0
+		}
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_gun_primacy_1
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_gun_primacy_1_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_gun_primacy_0
+		}
+		relative_position_id = rpx_navy1_gun_primacy_0
+	}
+	focus = {
+		id = rpx_navy1_gun_primacy_2
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_gun_primacy_2_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_gun_primacy_1
+		}
+		relative_position_id = rpx_navy1_gun_primacy_1
+	}
+	focus = {
+		id = rpx_navy1_carrier_primacy_0
+		x = 4
+		y = 3
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_carrier_primacy_0_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_professional_maritime_service
+		}
+		mutually_exclusive = {
+			focus = rpx_navy1_gun_primacy_0
+		}
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_carrier_primacy_1
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_carrier_primacy_1_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_carrier_primacy_0
+		}
+		relative_position_id = rpx_navy1_carrier_primacy_0
+	}
+	focus = {
+		id = rpx_navy1_carrier_primacy_2
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = {
+			FOCUS_FILTER_NAVY
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_carrier_primacy_2_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_navy1_carrier_primacy_1
+		}
+		relative_position_id = rpx_navy1_carrier_primacy_1
+	}
+}

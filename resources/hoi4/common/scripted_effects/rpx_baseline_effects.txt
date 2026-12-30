@@ -845,6 +845,8 @@ rpx_calc_political_baseline = {
 	set_variable = { rpx_pol_ideology_boost_var = 0 }
 	set_variable = { rpx_pol_intel_network_var = 0 }
 	set_variable = { rpx_pol_legitimacy_var = 0 }
+	set_variable = { rpx_pol_mobilization_law_cost_var = 0 }
+	set_variable = { rpx_pol_mobilization_speed_var = 0 }
 	set_variable = { rpx_pol_neutrality_acceptance_var = 0 }
 	set_variable = { rpx_pol_neutrality_drift_var = 0 }
 	set_variable = { rpx_pol_non_core_manpower_var = 0 }

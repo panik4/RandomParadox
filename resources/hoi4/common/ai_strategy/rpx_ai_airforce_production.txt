@@ -733,6 +733,36 @@ rpx_monthly_air_production_equipment_production_factor_naval_bomber_100 = {
 		value = 100
 	}
 }
+rpx_monthly_air_production_equipment_production_min_factories_cv_fighter_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_min_factories_cv_fighter
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = cv_fighter
+		value = 1
+	}
+}
+rpx_monthly_air_production_equipment_production_min_factories_cv_naval_bomber_1 = {
+	enable = {
+		check_variable = {
+			var = rpx_ai_target_air_production_equipment_production_min_factories_cv_naval_bomber
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = cv_naval_bomber
+		value = 1
+	}
+}
 rpx_monthly_air_production_equipment_production_factor_scout_plane_20 = {
 	enable = {
 		check_variable = {

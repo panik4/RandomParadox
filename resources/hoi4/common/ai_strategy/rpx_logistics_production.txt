@@ -1,0 +1,74 @@
+# Live logistics safeguards, independent of monthly preference projections.
+
+# Vanilla default_produce_some_trucks_for_buffer, preserved verbatim in behavior.
+rpx_truck_buffer = {
+    enable = {
+        num_of_military_factories > 12
+        has_tech = tech_trucks
+        has_equipment = { motorized_equipment < 3000 }
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = equipment_production_min_factories_archetype
+        id = motorized_equipment
+        value = 1
+    }
+}
+
+# Monthly stored-convoy / total-dockyard proxy; bands are mutually exclusive.
+# Convoy threat selects the strongest boost instead of stacking another +50.
+rpx_convoy_shortage_critical = {
+    enable = {
+        any_owned_state = { is_coastal = yes }
+        num_of_naval_factories > 0
+        has_variable = rpx_ai_convoys_per_dockyard
+        OR = {
+            check_variable = { var = rpx_ai_convoys_per_dockyard value = 30 compare = less_than }
+            convoy_threat > 0.2
+        }
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = unit_ratio id = convoy value = 50 }
+}
+
+rpx_convoy_shortage_medium = {
+    enable = {
+        any_owned_state = { is_coastal = yes }
+        num_of_naval_factories > 0
+        has_variable = rpx_ai_convoys_per_dockyard
+        NOT = { convoy_threat > 0.2 }
+        check_variable = { var = rpx_ai_convoys_per_dockyard value = 30 compare = greater_than_or_equals }
+        check_variable = { var = rpx_ai_convoys_per_dockyard value = 40 compare = less_than }
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = unit_ratio id = convoy value = 30 }
+}
+
+rpx_convoy_shortage_low = {
+    enable = {
+        any_owned_state = { is_coastal = yes }
+        num_of_naval_factories > 0
+        has_variable = rpx_ai_convoys_per_dockyard
+        NOT = { convoy_threat > 0.2 }
+        check_variable = { var = rpx_ai_convoys_per_dockyard value = 40 compare = greater_than_or_equals }
+        check_variable = { var = rpx_ai_convoys_per_dockyard value = 50 compare = less_than }
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = unit_ratio id = convoy value = 10 }
+}
+
+# Additive with RPX's -5 baseline: net +5 while any shortage/threat is active.
+# Allocation requests do not reorder lines or reserve their resources.
+rpx_convoy_shortage_surplus = {
+    enable = {
+        any_owned_state = { is_coastal = yes }
+        num_of_naval_factories > 0
+        has_variable = rpx_ai_convoys_per_dockyard
+        OR = {
+            check_variable = { var = rpx_ai_convoys_per_dockyard value = 50 compare = less_than }
+            convoy_threat > 0.2
+        }
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = equipment_production_surplus_management id = convoy value = 10 }
+}

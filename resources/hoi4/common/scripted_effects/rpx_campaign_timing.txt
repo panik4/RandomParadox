@@ -1,0 +1,8 @@
+rpx_enable_fast_diplomacy_test = {
+	set_global_flag = rpx_fast_diplomacy_test
+	log = "RPX_TEST_TIMING mode=accelerated regional=1936 escalation=1937 faction_wars=1937 probabilities=10/20/30 warning_days=90"
+}
+rpx_disable_fast_diplomacy_test = {
+	clr_global_flag = rpx_fast_diplomacy_test
+	log = "RPX_TEST_TIMING mode=normal regional=1937 escalation=1940 faction_wars=1939 probabilities=10/20/30 warning_days=90"
+}

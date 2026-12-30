@@ -23,14 +23,14 @@ struct Place {
   int id;
   std::string name, owner;
   double importance;
-  bool city, capital, major;
+  bool capital;
 };
 } // namespace
 NarrativeScripts
 generateNarrativeScripts(const Hoi4Data &data,
                          const CityReportCatalogue &catalogue) {
   NarrativeScripts out;
-  out.localisation = "l_language:\n rpx_places_ok:0 \"Acknowledged\"\n";
+  out.localisation = "l_language:\n";
   out.events = "add_namespace = rpx_places\n";
   out.effects = "rpx_story_record_tick = {\n";
   std::vector<Place> places;
@@ -58,16 +58,11 @@ generateNarrativeScripts(const Hoi4Data &data,
     const auto &tag = country->tag;
     double total = 0;
     std::string controlled;
-    std::vector<Place> cities, regions;
+    std::vector<Place> cities;
     auto states = country->hoi4Regions;
     std::sort(states.begin(), states.end(),
               [](const auto &a, const auto &b) { return a->ID < b->ID; });
     for (const auto &state : states) {
-      regions.push_back(
-          {state->ID + 1, state->name, tag,
-           static_cast<double>(state->civilianFactories + state->armsFactories +
-                               state->dockyards),
-           false, false, false});
       for (const auto &[province, vp] : state->victoryPointsMap) {
         if (!vp || vp->amount <= 0)
           continue;
@@ -80,9 +75,8 @@ generateNarrativeScripts(const Hoi4Data &data,
           cities.push_back(
               {province + 1,
                vp->location ? vp->location->name : country->name + " Capital",
-               tag, static_cast<double>(vp->amount), true,
-               state->ID == country->capitalRegionID,
-               country->rank == Arda::Rank::GreatPower});
+               tag, static_cast<double>(vp->amount),
+               state->ID == country->capitalRegionID});
       }
     }
     out.effects += "if = { limit = { tag = " + tag +
@@ -125,8 +119,8 @@ generateNarrativeScripts(const Hoi4Data &data,
                   candidate->ID < province)))
               province = candidate->ID;
       if (province >= 0)
-        cities.push_back({province + 1, country->name + " Capital", tag, 0,
-                          true, true, false});
+        cities.push_back(
+            {province + 1, country->name + " Capital", tag, 0, true});
       else
         Fwg::Utils::Logging::logLine(
             "HOI4: Cannot generate capital report for ", tag,
@@ -136,28 +130,16 @@ generateNarrativeScripts(const Hoi4Data &data,
       return !city.capital && city.importance < 8;
     });
     places.insert(places.end(), cities.begin(), cities.end());
-    std::sort(regions.begin(), regions.end(), [](const auto &a, const auto &b) {
-      return a.importance != b.importance ? a.importance > b.importance
-                                          : a.id < b.id;
-    });
-    if (regions.size() > 3)
-      regions.resize(3);
-    places.insert(places.end(), regions.begin(), regions.end());
   }
   out.effects += "}\n rpx_story_place_tick = {\n";
   int event = 1;
   for (const auto &place : places) {
-    const auto stem = std::string("rpx_place_") +
-                      (place.city ? "city_" : "state_") +
-                      std::to_string(place.id);
-    const auto control =
-        std::string(place.city ? "controls_province = " : "controls_state = ") +
-        std::to_string(place.id);
-    const bool headline =
-        place.city && (place.capital || place.importance >= 10);
+    const auto stem = "rpx_place_city_" + std::to_string(place.id);
+    const auto control = "controls_province = " + std::to_string(place.id);
+    const bool headline = place.capital || place.importance >= 10;
     CityReportContext context{
         place.owner, place.name, place.id, place.capital, {}};
-    if (place.city) {
+    {
       if (const auto found = provinces.find(place.id - 1);
           found != provinces.end()) {
         const auto &province = found->second;
@@ -234,7 +216,7 @@ generateNarrativeScripts(const Hoi4Data &data,
                     ".t desc = " + eid +
                     ".d picture = GFX_report_event_soldiers_marching "
                     "is_triggered_only = yes ";
-      if (place.city) {
+      {
         const auto text = composeCityReport(catalogue, context, recapture != 0);
         out.events += "option = { name = " + eid +
                       ".owner trigger = { tag = "
@@ -255,19 +237,7 @@ generateNarrativeScripts(const Hoi4Data &data,
                             "\n " + eid + ".captor:0 " +
                             quote(text.captorOption) + "\n " + eid +
                             ".observer:0 " + quote(text.observerOption) + "\n";
-        continue;
       }
-      out.events += "option = { name = rpx_places_ok } }\n";
-      out.localisation +=
-          " " + eid + ".t:0 " +
-          quote(place.name + (recapture ? " Recovered" : " Falls")) + "\n";
-      out.localisation +=
-          " " + eid + ".d:0 " +
-          quote(recapture ? place.name + " has returned to the control of " +
-                                "[" + place.owner + ".GetName]."
-                          : place.name + " has fallen to "
-                                         "[rpx_story_captor.GetName].") +
-          "\n";
     }
     out.effects += "if = { limit = { check_variable = { rpx_story_place_found "
                    "> 0 } } set_variable = { " +

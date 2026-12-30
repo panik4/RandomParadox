@@ -72,15 +72,18 @@ public:
   bool hasStateEconomyData() const;
   bool hasStateResourcesData() const;
   bool hasCountryDetailsData() const;
+  bool hasMilitaryData() const;
   void onResourceConfigurationChanged();
   void onIndustryConfigurationChanged();
-  void onMilitaryConfigurationChanged();
-  void onStateEconomyEdited();
+  void onMilitaryConfigurationChanged(unsigned branches = UpdateMilitary);
+  void onStateEconomyEdited(unsigned affected = UpdateMilitary |
+                                                UpdateFactions);
   void onStateResourcesEdited();
+  void onScenarioNamesEdited() { generationState.prepared = false; }
   void onCountryTerritoryEdited();
   void onCountryIdentityEdited(Hoi4Country &country);
   void onCountryPoliticsEdited(Hoi4Country &country);
-  void invalidateStateEconomy() { economyDataChanged(); }
+  void invalidateStateEconomy() { invalidateStateEconomyData(); }
   void invalidateResources();
   void invalidateCountryDetails();
   void regenerateStateData();
@@ -88,16 +91,28 @@ public:
   bool generateRemaining() override;
   void regenerateCharactersAndAppearance();
   void rebuildFactions(bool rebalanceGovernments = false);
-  void regenerateStateEconomy() { generateStateSpecifics(); }
-  void recalculateCountryDetails();
+  void regenerateStateEconomy();
+  void recalculateCountryDetails(bool preserveMilitary = false);
+  void generateInitialMilitary();
   void regenerateCountryPolitics() { generateSoftCountryDetails(); }
   void generateStateSpecifics();
+  void generateStateEconomy(bool industry, bool infrastructure, bool sites,
+                            bool preserveAuthored);
   void generateStateResources();
   void refreshCountryTerritoryData();
   void generateCountryTechnologies();
   void generateCountryForces();
   void recalculateCountryMilitaryData();
   void regenerateCountryForces();
+  void regenerateMilitaryBranches(unsigned branches,
+                                  const std::string &tag = {});
+  void updateResearchSlots();
+  std::vector<Faction> factionDraft() const;
+  void applyFactionDraft(std::vector<Faction> factions);
+  unsigned pendingOptionalUpdates() const;
+  void recalculateOptionals(unsigned updates);
+  bool completeScenario();
+  void completeCountryDetails();
 
 private:
   void refreshMilitaryInputs();
@@ -108,7 +123,7 @@ public:
   void nameCountries() override;
   // area dependent country specifics: unit gen, tech, characters, army/navy/air
   // focus, naval bases, airports, logistics
-  void generateHardCountrySpecifics();
+  void generateHardCountrySpecifics(bool preserveMilitary = false);
   void deriveCountrySpecificsFromSimulation();
   Fwg::PrerequisiteResult countryDerivationPrerequisites() const override;
   void deriveCountriesFromSimulation() override;
@@ -123,6 +138,7 @@ public:
 
   // calculate how strong each country is
   void finaliseData();
+  void finaliseData(const Hoi4ExportOptions &options);
 
   // print world info to console
   void printStatistics();
@@ -137,7 +153,9 @@ public:
   virtual void generate();
   virtual void initImageExporter();
   void writeLocalisation();
+  void writeLocalisation(const Hoi4ExportOptions &options);
   virtual void writeTextFiles(bool scenarioDetails);
+  void writeTextFiles(const Hoi4ExportOptions &options);
   virtual void writeImages();
   void save(const std::string &path, const Fwg::Cfg &config) override;
   void load(const std::string &path, Fwg::Cfg &config) override;

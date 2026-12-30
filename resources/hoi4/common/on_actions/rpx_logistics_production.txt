@@ -1,0 +1,10 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            every_country = { rpx_refresh_convoy_reserves = yes }
+        }
+    }
+    on_monthly = {
+        effect = { rpx_refresh_convoy_reserves = yes }
+    }
+}

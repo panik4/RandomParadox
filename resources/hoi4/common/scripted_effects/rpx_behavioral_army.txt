@@ -16,6 +16,22 @@ rpx_assign_military_character = {
 		}
 		70 = {
 			rpx_grant_random_military_spirit = yes
+			if = {
+				limit = {
+					NOT = {
+						any_owned_state = {
+							is_coastal = yes
+						}
+					}
+				}
+				random_list = {
+					85 = {
+					}
+					15 = {
+						rpx_grant_random_military_spirit = yes
+					}
+				}
+			}
 		}
 	}
 }

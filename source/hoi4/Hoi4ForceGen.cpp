@@ -1,4 +1,5 @@
 #include "hoi4/Hoi4ForceGen.h"
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
@@ -304,7 +305,8 @@ void generateAirVariants(Hoi4Config modConfig, Hoi4Data &modData) {
       throw std::runtime_error("No available airfield site for country " +
                                country->tag);
     double airforceStrength = country->airFocus * country->armsFactories *
-                              modConfig.startingAirforceStrengthFactor;
+                              country->forceStrengthFactor(
+                                  2, modConfig.startingAirforceStrengthFactor);
     if (!std::isfinite(airforceStrength) || airforceStrength < 0.0)
       throw std::invalid_argument(
           "Invalid airforce strength for airbase allocation");
@@ -365,7 +367,8 @@ void generateCountryUnits(Hoi4Config modConfig, Hoi4Data &modData,
     // first determine total army strength based on arms industry
     // TODO add a factor to settings
     country->totalArmyStrength =
-        country->armsFactories * 10.0 * modConfig.startingArmyStrengthFactor;
+        country->armsFactories * 10.0 *
+        country->forceStrengthFactor(0, modConfig.startingArmyStrengthFactor);
 
     // basic idea: we create unit templates first. We start with irregulars,
     // then infantry only, then infantry with support, then infantry with
@@ -444,33 +447,20 @@ void generateCountryUnits(Hoi4Config modConfig, Hoi4Data &modData,
         createDivisionTemplates(desiredDivisionTemplates, allowedRegimentTypes,
                                 allowedSupportRegimentTypes);
 
-    // at the end, we evaluate which of these templates is used with which
-    // share, as a developed country for example will NOT use irregular
-    // infantry in its army, but a minor power might. the more developed we
-    // are, the more likely we are to use the more expensive divisions
-    auto &development = country->technologyLevel;
+    // Relative weights at the low and high ends of development.
+    static const std::map<DivisionType, std::pair<double, double>> weights{
+        {DivisionType::Militia, {40, 4}},
+        {DivisionType::Infantry, {38, 32}},
+        {DivisionType::Cavalry, {22, 4}},
+        {DivisionType::SupportedInfantry, {12, 30}},
+        {DivisionType::HeavyArtilleryInfantry, {8, 24}},
+        {DivisionType::Motorized, {5, 16}},
+        {DivisionType::SupportedMotorized, {3, 16}},
+        {DivisionType::HeavyArtilleryMotorized, {2, 14}}};
+    const double development = std::clamp(country->technologyLevel, 0.0, 1.0);
     for (auto &division : country->divisionTemplates) {
-      if (division.type == DivisionType::Militia) {
-        division.armyShare = 0.35 - development;
-      } else if (division.type == DivisionType::Cavalry) {
-        division.armyShare = 0.2 - (development - 0.3);
-      } else if (division.type == DivisionType::Infantry) {
-        division.armyShare = 0.2 - (development - 0.3);
-      } else if (division.type == DivisionType::SupportedInfantry) {
-        division.armyShare = 0.2 - (development - 0.4);
-      } else if (division.type == DivisionType::HeavyArtilleryInfantry) {
-        division.armyShare = 0.2 - (development - 0.4);
-      } else if (division.type == DivisionType::Motorized) {
-        division.armyShare = 0.1 - (development - 0.5);
-      } else if (division.type == DivisionType::SupportedMotorized) {
-        division.armyShare = 0.1 - (development - 0.6);
-      } else if (division.type == DivisionType::HeavyArtilleryMotorized) {
-        division.armyShare = 0.1 - (development - 0.6);
-      } else if (division.type == DivisionType::Armor) {
-        division.armyShare = 0.1 - (development - 0.7);
-      }
-      // clamp to non-negative to prevent negative shares
-      division.armyShare = std::max(0.0, division.armyShare);
+      const auto &[low, high] = weights.at(division.type);
+      division.armyShare = std::lerp(low, high, development);
     }
     // now normalise the shares so we get a sum of 1
     double sum = 0.0;
@@ -608,8 +598,9 @@ void generateCountryNavies(
 
     // determine the total tonnage by taking the naval focus times the
     // countries naval industry
-    auto totalTonnage = country->navalFocus * country->dockyards * 400.0 *
-                        modConfig.startingNavyStrengthFactor;
+    auto totalTonnage =
+        country->navalFocus * country->dockyards * 400.0 *
+        country->forceStrengthFactor(1, modConfig.startingNavyStrengthFactor);
 
     // calculate amount of convoys based on tonnage
     if (!std::isfinite(totalTonnage) || totalTonnage < 0.0)
@@ -619,7 +610,8 @@ void generateCountryNavies(
     if (convoyCount > std::numeric_limits<int>::max())
       throw std::overflow_error(
           "Convoy count exceeds the signed integer range");
-    country->convoyAmount = static_cast<int>(convoyCount);
+    if (!country->hasImportedField(16))
+      country->convoyAmount = static_cast<int>(convoyCount);
 
     // now determine the composition of the navy, first the share of carriers,
     // battleships and screens

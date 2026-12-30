@@ -1,0 +1,11 @@
+add_namespace = rpx_membership_news
+news_event = {
+	id = rpx_membership_news.1
+	title = rpx_membership_news.1.t
+	desc = rpx_membership_news.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = rpx_membership_news.1.a
+	}
+}

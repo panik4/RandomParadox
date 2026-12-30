@@ -30,7 +30,7 @@ void distributeVictoryPoints(
     std::vector<std::shared_ptr<Arda::ArdaProvince>> &ardaProvinces);
 // generate characters
 void generateCharacters(Hoi4Data &modData);
-void generateFocusTrees(Hoi4Data &modData);
+void generateFocusTrees(Hoi4Data &modData, const std::string &directory = {});
 void generateRandomDecisions(
     Hoi4Data &modData,
     std::vector<std::shared_ptr<Arda::ArdaRegion>> &ardaRegions);

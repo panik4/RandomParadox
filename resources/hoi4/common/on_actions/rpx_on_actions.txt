@@ -13,8 +13,6 @@ on_actions = {
 				rpx_assign_airforce_character = yes
 				rpx_initialize_tradition_preferences = yes
 				rpx_setup_industrial_base = yes
-				rpx_setup_economy_health = yes
-				rpx_assign_economy_spirit = yes
 				rpx_setup_valiant_defense = yes
 				rpx_setup_army_state = yes
 				rpx_setup_airforce_state = yes
@@ -31,7 +29,6 @@ on_actions = {
 	on_monthly = {
 		effect = {
 			rpx_update_valiant_defense = yes
-			rpx_assign_economy_spirit = yes
 		}
 	}
 	on_daily = {
@@ -133,29 +130,45 @@ on_actions = {
 	}
 	on_startup = {
 		effect = {
-			every_country = {
-				rpx_observe_opponent_forces = yes
-			}
 			set_temp_variable = {
 				rpx_schedule_slot = 0
 			}
 			every_country = {
 				set_variable = {
+					rpx_policy_slot = rpx_schedule_slot
+				}
+				set_variable = {
 					rpx_policy_phase = rpx_schedule_slot
+				}
+				modulo_variable = {
+					rpx_policy_phase = 28
 				}
 				add_to_temp_variable = {
 					rpx_schedule_slot = 1
 				}
-				modulo_temp_variable = {
-					rpx_schedule_slot = 28
-				}
+				rpx_policy_select_intervals = yes
+			}
+			set_variable = {
+				global.rpx_policy_next_slot = rpx_schedule_slot
+			}
+			every_country = {
+				rpx_observe_opponent_forces = yes
+			}
+			every_country = {
+				rpx_sync_company_preferences = yes
 				if = {
 					limit = {
 						is_ai = yes
 					}
 					rpx_policy_initialize = yes
 				}
+				rpx_policy_stagger_background = yes
 			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			rpx_policy_select_intervals = yes
 		}
 	}
 	on_daily = {

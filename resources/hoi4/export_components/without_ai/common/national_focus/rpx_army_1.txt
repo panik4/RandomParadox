@@ -1,0 +1,3006 @@
+focus_tree = {
+	id = rpx_army1_army_1_focus
+	country = {
+		factor = 0
+	}
+	default = no
+	focus = {
+		id = rpx_army1_military_reform
+		icon = GFX_focus_generic_military_academy
+		x = 0
+		y = 0
+		cost = 4
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_military_reform_reward = yes
+		}
+	}
+	focus = {
+		id = rpx_army1_infantry_weapons
+		icon = GFX_goal_generic_small_arms
+		prerequisite = {
+			focus = rpx_army1_military_reform
+		}
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_militia
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_infantry_weapons_reward = yes
+		}
+		relative_position_id = rpx_army1_military_reform
+	}
+	focus = {
+		id = rpx_army1_expand_the_infantry_establishment
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = {
+			focus = rpx_army1_infantry_weapons
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_prioritize_infantry_equipment_quality
+		}
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_militia
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_multiethnic
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_militarized
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_expand_the_infantry_establishment_reward = yes
+		}
+		relative_position_id = rpx_army1_infantry_weapons
+	}
+	focus = {
+		id = rpx_army1_prioritize_infantry_equipment_quality
+		icon = GFX_goal_generic_special_forces
+		prerequisite = {
+			focus = rpx_army1_infantry_weapons
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_expand_the_infantry_establishment
+		}
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_officer_corps
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_prioritize_infantry_equipment_quality_reward = yes
+		}
+		relative_position_id = rpx_army1_infantry_weapons
+	}
+	focus = {
+		id = rpx_army1_infantry_field_exercises
+		icon = GFX_goal_generic_small_arms
+		prerequisite = {
+			focus = rpx_army1_cohesive_infantry_formations
+			focus = rpx_army1_expand_the_reserve_system
+		}
+		x = 0
+		y = 5
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+		}
+		completion_reward = {
+			rpx_army1_infantry_field_exercises_reward = yes
+		}
+		relative_position_id = rpx_army1_infantry_weapons
+	}
+	focus = {
+		id = rpx_army1_motorize_infantry_transport
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = {
+			focus = rpx_army1_infantry_field_exercises
+		}
+		x = -1
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_cavalry
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_motorize_infantry_transport_reward = yes
+		}
+		relative_position_id = rpx_army1_infantry_field_exercises
+	}
+	focus = {
+		id = rpx_army1_specialist_infantry_schools
+		icon = GFX_goal_generic_special_forces
+		prerequisite = {
+			focus = rpx_army1_infantry_field_exercises
+		}
+		x = -1
+		y = 2
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mountain
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_specialist_infantry_schools_reward = yes
+		}
+		relative_position_id = rpx_army1_infantry_field_exercises
+	}
+	focus = {
+		id = rpx_army1_expand_the_reserve_system
+		icon = GFX_focus_generic_manpower
+		prerequisite = {
+			focus = rpx_army1_expand_the_infantry_establishment
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_militia
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_multiethnic
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_young_nation
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_expand_the_reserve_system_reward = yes
+		}
+		relative_position_id = rpx_army1_expand_the_infantry_establishment
+	}
+	focus = {
+		id = rpx_army1_armor_program
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = {
+			focus = rpx_army1_military_reform
+		}
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_armor_program_reward = yes
+		}
+		relative_position_id = rpx_army1_military_reform
+	}
+	focus = {
+		id = rpx_army1_light_armor_exploit_the_gaps
+		icon = GFX_focus_generic_tankette
+		prerequisite = {
+			focus = rpx_army1_armor_program
+		}
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_light_armor_exploit_the_gaps_reward = yes
+		}
+		relative_position_id = rpx_army1_armor_program
+	}
+	focus = {
+		id = rpx_army1_heavy_armor_break_the_line
+		icon = GFX_focus_generic_heavy_tank
+		prerequisite = {
+			focus = rpx_army1_armor_program
+		}
+		x = 5
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_heavy_armor_break_the_line_reward = yes
+		}
+		relative_position_id = rpx_army1_armor_program
+	}
+	focus = {
+		id = rpx_army1_protected_infantry_for_armored_operations
+		icon = GFX_focus_generic_mechanized
+		prerequisite = {
+			focus = rpx_army1_armor_program
+		}
+		x = 7
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_protected_infantry_for_armored_operations_reward = yes
+		}
+		relative_position_id = rpx_army1_armor_program
+	}
+	focus = {
+		id = rpx_army1_heavy_armor_development
+		icon = GFX_focus_generic_heavy_tank
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_heavy_armor_development_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_heavy_armor_break_the_line
+		}
+		cost = 5
+		relative_position_id = rpx_army1_heavy_armor_break_the_line
+		mutually_exclusive = {
+			focus = rpx_army1_light_armor_development
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_medium_armor_development
+		}
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_heavy_assault_preparations
+		icon = GFX_focus_generic_heavy_tank
+		prerequisite = {
+			focus = rpx_army1_heavy_armor_development
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_heavy_assault_preparations_reward = yes
+		}
+		relative_position_id = rpx_army1_heavy_armor_development
+	}
+	focus = {
+		id = rpx_army1_standardize_armored_production
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = {
+			focus = rpx_army1_protected_infantry_for_armored_operations
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_standardize_armored_production_reward = yes
+		}
+		relative_position_id = rpx_army1_protected_infantry_for_armored_operations
+	}
+	focus = {
+		id = rpx_army1_organize_army_fire_support
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = {
+			focus = rpx_army1_military_reform
+		}
+		x = 17
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_organize_army_fire_support_reward = yes
+		}
+		relative_position_id = rpx_army1_military_reform
+	}
+	focus = {
+		id = rpx_army1_sustained_gunfire
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = {
+			focus = rpx_army1_organize_army_fire_support
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_sustained_gunfire_reward = yes
+		}
+		relative_position_id = rpx_army1_organize_army_fire_support
+	}
+	focus = {
+		id = rpx_army1_concentrated_rocket_salvos
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = {
+			focus = rpx_army1_organize_army_fire_support
+		}
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_concentrated_rocket_salvos_reward = yes
+		}
+		relative_position_id = rpx_army1_organize_army_fire_support
+	}
+	focus = {
+		mutually_exclusive = {
+			focus = rpx_army1_rocket_battery_standardization
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_self_propelled_vehicle_maintenance
+		}
+		id = rpx_army1_gun_maintenance_services
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = {
+			focus = rpx_army1_sustained_gunfire
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_gun_maintenance_services_reward = yes
+		}
+		relative_position_id = rpx_army1_sustained_gunfire
+	}
+	focus = {
+		mutually_exclusive = {
+			focus = rpx_army1_gun_maintenance_services
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_self_propelled_vehicle_maintenance
+		}
+		id = rpx_army1_rocket_battery_standardization
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = {
+			focus = rpx_army1_concentrated_rocket_salvos
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_revolutionary
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_rocket_battery_standardization_reward = yes
+		}
+		relative_position_id = rpx_army1_concentrated_rocket_salvos
+	}
+	focus = {
+		id = rpx_army1_coordinate_fire_support
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = {
+			focus = rpx_army1_coordinated_gun_batteries
+			focus = rpx_army1_coordinated_rocket_salvos
+			focus = rpx_army1_armored_fire_coordination
+		}
+		x = 2
+		y = 6
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_coordinate_fire_support_reward = yes
+		}
+		relative_position_id = rpx_army1_organize_army_fire_support
+	}
+	focus = {
+		id = rpx_army1_army_staff_studies
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = {
+			focus = rpx_army1_military_reform
+		}
+		x = -7
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_army_staff_studies_reward = yes
+		}
+		relative_position_id = rpx_army1_military_reform
+	}
+	focus = {
+		id = rpx_army1_develop_the_officer_corps
+		icon = GFX_focus_generic_military_academy
+		prerequisite = {
+			focus = rpx_army1_army_staff_studies
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_officer_corps
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_develop_the_officer_corps_reward = yes
+		}
+		relative_position_id = rpx_army1_army_staff_studies
+	}
+	focus = {
+		mutually_exclusive = {
+			focus = rpx_army1_prepare_the_defense
+		}
+		id = rpx_army1_seize_the_initiative
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = {
+			focus = rpx_army1_develop_the_officer_corps
+		}
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_officer_corps
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_revolutionary
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_seize_the_initiative_reward = yes
+		}
+		relative_position_id = rpx_army1_develop_the_officer_corps
+	}
+	focus = {
+		mutually_exclusive = {
+			focus = rpx_army1_seize_the_initiative
+		}
+		id = rpx_army1_prepare_the_defense
+		icon = GFX_goal_generic_defence
+		prerequisite = {
+			focus = rpx_army1_develop_the_officer_corps
+		}
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_civilian_tradition
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_neutral_tradition
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_isolationist
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_prepare_the_defense_reward = yes
+		}
+		relative_position_id = rpx_army1_develop_the_officer_corps
+	}
+	focus = {
+		id = rpx_army1_field_support
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		prerequisite = {
+			focus = rpx_army1_military_reform
+		}
+		x = -12
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_field_support_reward = yes
+		}
+		relative_position_id = rpx_army1_military_reform
+	}
+	focus = {
+		id = rpx_army1_organize_field_engineers
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = {
+			focus = rpx_army1_field_support
+		}
+		x = -4
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_organize_field_engineers_reward = yes
+		}
+		relative_position_id = rpx_army1_field_support
+	}
+	focus = {
+		id = rpx_army1_bridging_and_obstacle_clearance
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = {
+			focus = rpx_army1_organize_field_engineers
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_bridging_and_obstacle_clearance_reward = yes
+		}
+		relative_position_id = rpx_army1_organize_field_engineers
+	}
+	focus = {
+		id = rpx_army1_assault_engineering
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = {
+			focus = rpx_army1_bridging_and_obstacle_clearance
+		}
+		x = 1
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_assault_engineering_reward = yes
+		}
+		relative_position_id = rpx_army1_bridging_and_obstacle_clearance
+	}
+	focus = {
+		id = rpx_army1_standardize_fortification_works
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = {
+			focus = rpx_army1_assault_engineering
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_standardize_fortification_works_reward = yes
+		}
+		relative_position_id = rpx_army1_assault_engineering
+	}
+	focus = {
+		id = rpx_army1_prepare_fortified_sectors
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = {
+			focus = rpx_army1_standardize_fortification_works
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_civilian_tradition
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_neutral_tradition
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_prepare_fortified_sectors_reward = yes
+		}
+		relative_position_id = rpx_army1_standardize_fortification_works
+	}
+	focus = {
+		id = rpx_army1_plan_the_breakthrough
+		icon = GFX_focus_generic_army_attack
+		prerequisite = {
+			focus = rpx_army1_seize_the_initiative
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_officer_corps
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_revolutionary
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_plan_the_breakthrough_reward = yes
+		}
+		relative_position_id = rpx_army1_seize_the_initiative
+	}
+	focus = {
+		id = rpx_army1_organize_defensive_reserves
+		icon = GFX_goal_generic_defence
+		prerequisite = {
+			focus = rpx_army1_prepare_the_defense
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_civilian_tradition
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_neutral_tradition
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_isolationist
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_organize_defensive_reserves_reward = yes
+		}
+		relative_position_id = rpx_army1_prepare_the_defense
+	}
+	focus = {
+		id = rpx_army1_economize_transport_fuel
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = {
+			focus = rpx_army1_field_support
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_cavalry
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_economize_transport_fuel_reward = yes
+		}
+		relative_position_id = rpx_army1_field_support
+	}
+	focus = {
+		id = rpx_army1_rationalize_field_supply
+		icon = GFX_focus_generic_truck
+		prerequisite = {
+			focus = rpx_army1_field_support
+		}
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_rationalize_field_supply_reward = yes
+		}
+		relative_position_id = rpx_army1_field_support
+	}
+	focus = {
+		id = rpx_army1_transport_maintenance_depots
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = {
+			focus = rpx_army1_economize_transport_fuel
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_transport_maintenance_depots_reward = yes
+		}
+		relative_position_id = rpx_army1_economize_transport_fuel
+	}
+	focus = {
+		id = rpx_army1_forward_supply_reserves
+		icon = GFX_focus_generic_truck
+		prerequisite = {
+			focus = rpx_army1_rationalize_field_supply
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_forward_supply_reserves_reward = yes
+		}
+		relative_position_id = rpx_army1_rationalize_field_supply
+	}
+	focus = {
+		id = rpx_army1_coordinate_army_sustainment
+		icon = GFX_focus_generic_advanced_military_studies
+		prerequisite = {
+			focus = rpx_army1_equipment_recovery_teams
+			focus = rpx_army1_assault_engineering
+		}
+		x = 0
+		y = 4
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_coordinate_army_sustainment_reward = yes
+		}
+		relative_position_id = rpx_army1_field_support
+	}
+	focus = {
+		id = rpx_army1_army_anti_tank_schools
+		icon = GFX_focus_generic_anti_tank_guns
+		prerequisite = {
+			focus = rpx_army1_organize_army_fire_support
+		}
+		x = -3
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_army_anti_tank_schools_reward = yes
+		}
+		relative_position_id = rpx_army1_organize_army_fire_support
+	}
+	focus = {
+		id = rpx_army1_standardize_anti_tank_gun_production
+		icon = GFX_focus_generic_anti_tank_guns
+		prerequisite = {
+			focus = rpx_army1_army_anti_tank_schools
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_standardize_anti_tank_gun_production_reward = yes
+		}
+		relative_position_id = rpx_army1_army_anti_tank_schools
+	}
+	focus = {
+		id = rpx_army1_layered_anti_tank_defense
+		icon = GFX_focus_generic_anti_tank_guns
+		prerequisite = {
+			focus = rpx_army1_standardize_anti_tank_gun_production
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories > 25
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_layered_anti_tank_defense_reward = yes
+		}
+		relative_position_id = rpx_army1_standardize_anti_tank_gun_production
+	}
+	focus = {
+		id = rpx_army1_mobile_tank_hunters
+		icon = GFX_focus_generic_anti_tank_guns
+		prerequisite = {
+			focus = rpx_army1_layered_anti_tank_defense
+		}
+		x = 1
+		y = 2
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories > 25
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_mobile_tank_hunters_reward = yes
+		}
+		relative_position_id = rpx_army1_layered_anti_tank_defense
+		mutually_exclusive = {
+			focus = rpx_army1_distributed_anti_tank_guns
+		}
+	}
+	focus = {
+		id = rpx_army1_field_anti_aircraft_batteries
+		icon = GFX_focus_generic_air_defense
+		prerequisite = {
+			focus = rpx_army1_organize_army_fire_support
+		}
+		x = -6
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_field_anti_aircraft_batteries_reward = yes
+		}
+		relative_position_id = rpx_army1_organize_army_fire_support
+	}
+	focus = {
+		id = rpx_army1_modernize_field_anti_aircraft_weapons
+		icon = GFX_focus_generic_air_defense
+		prerequisite = {
+			focus = rpx_army1_field_anti_aircraft_batteries
+		}
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_modernize_field_anti_aircraft_weapons_reward = yes
+		}
+		relative_position_id = rpx_army1_field_anti_aircraft_batteries
+	}
+	focus = {
+		id = rpx_army1_standardize_mass_infantry_equipment
+		icon = GFX_focus_generic_manpower
+		prerequisite = {
+			focus = rpx_army1_expand_the_reserve_system
+		}
+		x = -1
+		y = 1
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_militia
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_multiethnic
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_standardize_mass_infantry_equipment_reward = yes
+		}
+		relative_position_id = rpx_army1_expand_the_reserve_system
+	}
+	focus = {
+		id = rpx_army1_cohesive_infantry_formations
+		icon = GFX_focus_generic_advanced_military_studies
+		prerequisite = {
+			focus = rpx_army1_prioritize_infantry_equipment_quality
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_officer_corps
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_cohesive_infantry_formations_reward = yes
+		}
+		relative_position_id = rpx_army1_prioritize_infantry_equipment_quality
+	}
+	focus = {
+		id = rpx_army1_equipment_care_standards
+		icon = GFX_goal_generic_special_forces
+		prerequisite = {
+			focus = rpx_army1_infantry_field_exercises
+		}
+		x = 1
+		y = 1
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_equipment_care_standards_reward = yes
+		}
+		relative_position_id = rpx_army1_infantry_field_exercises
+	}
+	focus = {
+		id = rpx_army1_armored_field_maintenance
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = {
+			focus = rpx_army1_standardize_armored_production
+		}
+		x = 0
+		y = 3
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories < 25
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_mechanized
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_industrial_complex
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_armored_field_maintenance_reward = yes
+		}
+		relative_position_id = rpx_army1_standardize_armored_production
+	}
+	focus = {
+		id = rpx_army1_standardize_fire_support_equipment
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = {
+			focus = rpx_army1_coordinate_fire_support
+		}
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_artillery
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_standardize_fire_support_equipment_reward = yes
+		}
+		relative_position_id = rpx_army1_coordinate_fire_support
+	}
+	focus = {
+		id = rpx_army1_exploit_operational_experience
+		icon = GFX_focus_generic_army_attack
+		prerequisite = {
+			focus = rpx_army1_plan_the_breakthrough
+		}
+		x = -1
+		y = 2
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 15
+				num_of_military_factories < 45
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_officer_corps
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_revolutionary
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_exploit_operational_experience_reward = yes
+		}
+		relative_position_id = rpx_army1_plan_the_breakthrough
+	}
+	focus = {
+		id = rpx_army1_counterattack_from_prepared_positions
+		icon = GFX_goal_generic_defence
+		prerequisite = {
+			focus = rpx_army1_organize_defensive_reserves
+		}
+		x = 1
+		y = 2
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_military_factories < 15
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 30
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_civilian_tradition
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_neutral_tradition
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_counterattack_from_prepared_positions_reward = yes
+		}
+		relative_position_id = rpx_army1_organize_defensive_reserves
+	}
+	focus = {
+		id = rpx_army1_infantry_and_armor_liaison
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = {
+			focus = rpx_army1_infantry_field_exercises
+		}
+		prerequisite = {
+			focus = rpx_army1_armored_field_maintenance
+		}
+		x = 3
+		y = 7
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+			modifier = {
+				factor = 0.5
+				num_of_military_factories > 60
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_officer_corps
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_infantry_and_armor_liaison_reward = yes
+		}
+		relative_position_id = rpx_army1_military_reform
+	}
+	focus = {
+		id = rpx_army1_sustain_army_equipment_production
+		icon = GFX_focus_generic_total_war
+		prerequisite = {
+			focus = rpx_army1_standardize_fire_support_equipment
+		}
+		x = 0
+		y = 1
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		complete_tooltip = {
+			add_to_variable = {
+				rpx_army_focus_production_speed_industrial_complex_factor_var = -0.02
+				tooltip = rpx_army_reward_production_speed_industrial_complex_factor_tt
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = rpx_army1_sustain_army_equipment_production_idea_equipment_applied
+					}
+				}
+				add_equipment_bonus = {
+					name = rpx_army1_sustain_army_equipment_production_idea
+					bonus = {
+						infantry_equipment = {
+							build_cost_ic = -0.04
+							instant = yes
+						}
+						artillery_equipment = {
+							build_cost_ic = -0.04
+							instant = yes
+						}
+						support_equipment = {
+							build_cost_ic = -0.04
+							instant = yes
+						}
+						rocket_artillery_equipment = {
+							build_cost_ic = -0.04
+							instant = yes
+						}
+						motorized_rocket_equipment = {
+							build_cost_ic = -0.04
+							instant = yes
+						}
+					}
+				}
+				set_country_flag = rpx_army1_sustain_army_equipment_production_idea_equipment_applied
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_militarized
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_sustain_army_equipment_production_reward = yes
+		}
+		relative_position_id = rpx_army1_standardize_fire_support_equipment
+	}
+	focus = {
+		id = rpx_army1_integrated_army_exercises
+		icon = GFX_focus_generic_total_war
+		prerequisite = {
+			focus = rpx_army1_coordinate_army_sustainment
+		}
+		prerequisite = {
+			focus = rpx_army1_infantry_field_exercises
+		}
+		prerequisite = {
+			focus = rpx_army1_army_air_liaison
+		}
+		prerequisite = {
+			focus = rpx_army1_infantry_and_armor_liaison
+		}
+		x = -2
+		y = 10
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		continue_if_invalid = yes
+		complete_tooltip = {
+			add_to_variable = {
+				rpx_army_org_var = 0.08
+				tooltip = rpx_army_reward_army_org_factor_tt
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_mil_professional_army
+			}
+			modifier = {
+				factor = 2
+				has_idea = rpx_char_militarized
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_army1_integrated_army_exercises_reward = yes
+		}
+		relative_position_id = rpx_army1_military_reform
+	}
+	focus = {
+		id = rpx_army1_medium_armor_balance_the_force
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = {
+			focus = rpx_army1_armor_program
+		}
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_medium_armor_balance_the_force_reward = yes
+		}
+		relative_position_id = rpx_army1_armor_program
+	}
+	focus = {
+		id = rpx_army1_distributed_anti_tank_guns
+		icon = GFX_focus_generic_anti_tank_guns
+		prerequisite = {
+			focus = rpx_army1_layered_anti_tank_defense
+		}
+		x = -1
+		y = 2
+		cost = 7
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_distributed_anti_tank_guns_reward = yes
+		}
+		relative_position_id = rpx_army1_layered_anti_tank_defense
+		mutually_exclusive = {
+			focus = rpx_army1_mobile_tank_hunters
+		}
+	}
+	focus = {
+		id = rpx_army1_field_radio_networks
+		icon = GFX_focus_generic_military_academy
+		prerequisite = {
+			focus = rpx_army1_develop_the_officer_corps
+		}
+		x = 0
+		y = 3
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_field_radio_networks_reward = yes
+		}
+		relative_position_id = rpx_army1_develop_the_officer_corps
+	}
+	focus = {
+		id = rpx_army1_signals_coordination
+		icon = GFX_focus_generic_military_academy
+		prerequisite = {
+			focus = rpx_army1_field_radio_networks
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_signals_coordination_reward = yes
+		}
+		relative_position_id = rpx_army1_field_radio_networks
+	}
+	focus = {
+		id = rpx_army1_field_medical_service
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		prerequisite = {
+			focus = rpx_army1_field_support
+		}
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_field_medical_service_reward = yes
+		}
+		relative_position_id = rpx_army1_field_support
+	}
+	focus = {
+		id = rpx_army1_casualty_evacuation
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		prerequisite = {
+			focus = rpx_army1_field_medical_service
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_casualty_evacuation_reward = yes
+		}
+		relative_position_id = rpx_army1_field_medical_service
+	}
+	focus = {
+		id = rpx_army1_replacement_training_depots
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		prerequisite = {
+			focus = rpx_army1_casualty_evacuation
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_replacement_training_depots_reward = yes
+		}
+		relative_position_id = rpx_army1_casualty_evacuation
+	}
+	focus = {
+		id = rpx_army1_army_air_liaison
+		icon = GFX_focus_generic_military_academy
+		prerequisite = {
+			focus = rpx_army1_coordinate_fire_support
+		}
+		x = -2
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_army_air_liaison_reward = yes
+		}
+		relative_position_id = rpx_army1_coordinate_fire_support
+	}
+	focus = {
+		id = rpx_army1_equipment_recovery_teams
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		prerequisite = {
+			focus = rpx_army1_transport_maintenance_depots
+		}
+		prerequisite = {
+			focus = rpx_army1_casualty_evacuation
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_equipment_recovery_teams_reward = yes
+		}
+		relative_position_id = rpx_army1_transport_maintenance_depots
+	}
+	focus = {
+		id = rpx_army1_difficult_terrain_training
+		icon = GFX_goal_generic_special_forces
+		prerequisite = {
+			focus = rpx_army1_specialist_infantry_schools
+		}
+		x = 0
+		y = 1
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_difficult_terrain_training_reward = yes
+		}
+		relative_position_id = rpx_army1_specialist_infantry_schools
+	}
+	focus = {
+		id = rpx_army1_light_armor_development
+		icon = GFX_focus_generic_tankette
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_light_armor_development_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_light_armor_exploit_the_gaps
+		}
+		cost = 5
+		relative_position_id = rpx_army1_light_armor_exploit_the_gaps
+		mutually_exclusive = {
+			focus = rpx_army1_medium_armor_development
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_heavy_armor_development
+		}
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_light_formation_integration
+		icon = GFX_focus_generic_tankette
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_light_formation_integration_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_light_armor_development
+		}
+		cost = 5
+		relative_position_id = rpx_army1_light_armor_development
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_light_deep_exploitation
+		icon = GFX_focus_generic_tankette
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_light_deep_exploitation_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_light_formation_integration
+		}
+		cost = 7
+		relative_position_id = rpx_army1_light_formation_integration
+		mutually_exclusive = {
+			focus = rpx_army1_light_infantry_close_support
+		}
+		x = -1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_light_infantry_close_support
+		icon = GFX_focus_generic_tankette
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_light_infantry_close_support_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_light_formation_integration
+		}
+		cost = 7
+		relative_position_id = rpx_army1_light_formation_integration
+		mutually_exclusive = {
+			focus = rpx_army1_light_deep_exploitation
+		}
+		x = 1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_medium_armor_development
+		icon = GFX_goal_generic_army_tanks
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_medium_armor_development_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_medium_armor_balance_the_force
+		}
+		cost = 5
+		relative_position_id = rpx_army1_medium_armor_balance_the_force
+		mutually_exclusive = {
+			focus = rpx_army1_light_armor_development
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_heavy_armor_development
+		}
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_medium_formation_integration
+		icon = GFX_goal_generic_army_tanks
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_medium_formation_integration_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_medium_armor_development
+		}
+		cost = 5
+		relative_position_id = rpx_army1_medium_armor_development
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_medium_mobile_warfare
+		icon = GFX_goal_generic_army_tanks
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_medium_mobile_warfare_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_medium_formation_integration
+		}
+		cost = 7
+		relative_position_id = rpx_army1_medium_formation_integration
+		mutually_exclusive = {
+			focus = rpx_army1_medium_concentrated_breakthrough
+		}
+		x = -1
+		y = 2
+	}
+	focus = {
+		id = rpx_army1_medium_concentrated_breakthrough
+		icon = GFX_goal_generic_army_tanks
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_medium_concentrated_breakthrough_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_medium_formation_integration
+		}
+		cost = 7
+		relative_position_id = rpx_army1_medium_formation_integration
+		mutually_exclusive = {
+			focus = rpx_army1_medium_mobile_warfare
+		}
+		x = 1
+		y = 2
+	}
+	focus = {
+		id = rpx_army1_heavy_fortified_line_assault
+		icon = GFX_focus_generic_heavy_tank
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_heavy_fortified_line_assault_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_heavy_assault_preparations
+		}
+		cost = 7
+		relative_position_id = rpx_army1_heavy_assault_preparations
+		mutually_exclusive = {
+			focus = rpx_army1_heavy_anti_armor_formations
+		}
+		x = -1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_heavy_anti_armor_formations
+		icon = GFX_focus_generic_heavy_tank
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_heavy_anti_armor_formations_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_heavy_assault_preparations
+		}
+		cost = 7
+		relative_position_id = rpx_army1_heavy_assault_preparations
+		mutually_exclusive = {
+			focus = rpx_army1_heavy_fortified_line_assault
+		}
+		x = 1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_integrated_ground_air_defense
+		icon = GFX_focus_generic_air_defense
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_integrated_ground_air_defense_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_modernize_field_anti_aircraft_weapons
+		}
+		cost = 5
+		relative_position_id = rpx_army1_modernize_field_anti_aircraft_weapons
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_concentrated_air_denial
+		icon = GFX_focus_generic_air_defense
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_concentrated_air_denial_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_integrated_ground_air_defense
+		}
+		cost = 7
+		relative_position_id = rpx_army1_integrated_ground_air_defense
+		mutually_exclusive = {
+			focus = rpx_army1_mobile_divisional_air_protection
+		}
+		x = -1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_mobile_divisional_air_protection
+		icon = GFX_focus_generic_air_defense
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_mobile_divisional_air_protection_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_integrated_ground_air_defense
+		}
+		cost = 7
+		relative_position_id = rpx_army1_integrated_ground_air_defense
+		mutually_exclusive = {
+			focus = rpx_army1_concentrated_air_denial
+		}
+		x = 1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_coordinated_gun_batteries
+		icon = GFX_goal_generic_army_artillery
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+		}
+		completion_reward = {
+			rpx_army1_coordinated_gun_batteries_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_gun_maintenance_services
+		}
+		cost = 5
+		relative_position_id = rpx_army1_gun_maintenance_services
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_concentrated_bombardment
+		icon = GFX_goal_generic_army_artillery2
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+		}
+		completion_reward = {
+			rpx_army1_concentrated_bombardment_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_coordinated_gun_batteries
+		}
+		cost = 7
+		relative_position_id = rpx_army1_coordinated_gun_batteries
+		mutually_exclusive = {
+			focus = rpx_army1_defensive_fire_networks
+		}
+		x = -1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_defensive_fire_networks
+		icon = GFX_goal_generic_army_artillery2
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories < 15
+			}
+		}
+		completion_reward = {
+			rpx_army1_defensive_fire_networks_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_coordinated_gun_batteries
+		}
+		cost = 7
+		relative_position_id = rpx_army1_coordinated_gun_batteries
+		mutually_exclusive = {
+			focus = rpx_army1_concentrated_bombardment
+		}
+		x = 1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_coordinated_rocket_salvos
+		icon = GFX_goal_generic_army_artillery2
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_coordinated_rocket_salvos_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_rocket_battery_standardization
+		}
+		cost = 5
+		relative_position_id = rpx_army1_rocket_battery_standardization
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_breakthrough_saturation
+		icon = GFX_goal_generic_army_artillery2
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_breakthrough_saturation_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_coordinated_rocket_salvos
+		}
+		cost = 7
+		relative_position_id = rpx_army1_coordinated_rocket_salvos
+		mutually_exclusive = {
+			focus = rpx_army1_mobile_rocket_concentrations
+		}
+		x = -1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_mobile_rocket_concentrations
+		icon = GFX_goal_generic_army_artillery2
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_army1_mobile_rocket_concentrations_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_coordinated_rocket_salvos
+		}
+		cost = 7
+		relative_position_id = rpx_army1_coordinated_rocket_salvos
+		mutually_exclusive = {
+			focus = rpx_army1_breakthrough_saturation
+		}
+		x = 1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_self_propelled_batteries
+		icon = GFX_focus_generic_self_propelled_gun
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_self_propelled_batteries_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_organize_army_fire_support
+		}
+		cost = 5
+		relative_position_id = rpx_army1_organize_army_fire_support
+		x = 8
+		y = 1
+	}
+	focus = {
+		mutually_exclusive = {
+			focus = rpx_army1_rocket_battery_standardization
+		}
+		mutually_exclusive = {
+			focus = rpx_army1_gun_maintenance_services
+		}
+		id = rpx_army1_self_propelled_vehicle_maintenance
+		icon = GFX_focus_generic_self_propelled_gun
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_self_propelled_vehicle_maintenance_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_self_propelled_batteries
+		}
+		cost = 5
+		relative_position_id = rpx_army1_self_propelled_batteries
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_armored_fire_coordination
+		icon = GFX_focus_generic_self_propelled_gun
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_armored_fire_coordination_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_self_propelled_vehicle_maintenance
+		}
+		cost = 5
+		relative_position_id = rpx_army1_self_propelled_vehicle_maintenance
+		x = 0
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_assault_gun_support
+		icon = GFX_focus_generic_self_propelled_gun
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_assault_gun_support_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_armored_fire_coordination
+		}
+		cost = 7
+		relative_position_id = rpx_army1_armored_fire_coordination
+		mutually_exclusive = {
+			focus = rpx_army1_mobile_armored_artillery
+		}
+		x = -1
+		y = 1
+	}
+	focus = {
+		id = rpx_army1_mobile_armored_artillery
+		icon = GFX_focus_generic_self_propelled_gun
+		search_filters = {
+			FOCUS_FILTER_ARMY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				num_of_military_factories > 40
+			}
+		}
+		completion_reward = {
+			rpx_army1_mobile_armored_artillery_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_army1_armored_fire_coordination
+		}
+		cost = 7
+		relative_position_id = rpx_army1_armored_fire_coordination
+		mutually_exclusive = {
+			focus = rpx_army1_assault_gun_support
+		}
+		x = 1
+		y = 1
+	}
+}

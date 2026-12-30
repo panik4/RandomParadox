@@ -30,38 +30,7 @@ rpx_fp1_propose_access = {
 }
 
 rpx_fp1_propose_invitation = {
-	if = {
-		limit = {
-			is_faction_leader = yes
-			NOT = {
-				is_subject = yes
-			}
-		}
-		random_other_country = {
-			limit = {
-				NOT = {
-					is_subject = yes
-				}
-				NOT = {
-					is_in_faction = yes
-				}
-				has_government = ROOT
-				NOT = {
-					has_war_with = ROOT
-				}
-				NOT = {
-					any_other_country = {
-						is_in_faction_with = ROOT
-						has_war_with = PREV
-					}
-				}
-			}
-			country_event = {
-				id = rpx_diplomatic_requests.2
-				days = 1
-			}
-		}
-	}
+	rpx_membership_recruit = yes
 }
 
 rpx_fp1_propose_membership = {
@@ -74,7 +43,7 @@ rpx_fp1_propose_membership = {
 				is_in_faction = yes
 			}
 		}
-		rpx_founding_send_application = yes
+		rpx_membership_send = yes
 	}
 }
 

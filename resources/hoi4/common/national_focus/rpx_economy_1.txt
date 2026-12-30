@@ -3,7 +3,7 @@ focus_tree = {
 	country = { factor = 0 }
 	default = no
 	focus = {
-		id = rpx_econ1_industrial_survey
+		id = rpx_econ1_open_development_sites
 		icon = GFX_focus_generic_industry_1
 		x = 0
 		y = 0
@@ -12,26 +12,20 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_industrial_survey_reward = yes
-		}
-	}
-	focus = {
-		id = rpx_econ1_open_development_sites
-		icon = GFX_focus_generic_industry_1
-		x = 0
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
 		}
 		completion_reward = {
 			rpx_econ1_open_development_sites_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_industrial_survey }
 		available = {
 			any_owned_state = {
 				is_core_of = ROOT
@@ -43,35 +37,6 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = rpx_econ1_industrial_survey
-	}
-	focus = {
-		id = rpx_econ1_first_factory_districts
-		icon = GFX_focus_generic_industry_1
-		x = 0
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_first_factory_districts_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_open_development_sites }
-		available = {
-			any_owned_state = {
-				is_core_of = ROOT
-				is_controlled_by = ROOT
-				free_building_slots = {
-					building = industrial_complex
-					size > 1
-					include_locked = yes
-				}
-			}
-		}
-		relative_position_id = rpx_econ1_open_development_sites
 	}
 	focus = {
 		id = rpx_econ1_industrial_investment_board
@@ -83,28 +48,22 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
 		}
 		completion_reward = {
 			rpx_econ1_industrial_investment_board_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_first_factory_districts }
-		relative_position_id = rpx_econ1_first_factory_districts
-	}
-	focus = {
-		id = rpx_econ1_civilian_works_program
-		icon = GFX_focus_generic_industry_1
-		x = -20
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_civilian_works_program_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_industrial_investment_board }
+		prerequisite = { focus = rpx_econ1_open_development_sites }
+		relative_position_id = rpx_econ1_open_development_sites
 		available = {
 			any_owned_state = {
 				is_core_of = ROOT
@@ -116,128 +75,152 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = rpx_econ1_industrial_investment_board
 	}
 	focus = {
 		id = rpx_econ1_regional_workshops
 		icon = GFX_focus_generic_industry_1
-		x = 0
+		x = -5
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 0 compare = equals }
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { rpx_ai_pref_econ_civilian_industry < 0 }
+							}
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { rpx_ai_pref_econ_civilian_industry < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 10 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+								check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 25 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_civilian_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_civilian_industry
+									check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 25 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+								check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 40 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_civilian_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_civilian_industry
+									check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 40 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_regional_workshops_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_civilian_works_program }
-		available = {
-			any_owned_state = {
-				is_core_of = ROOT
-				is_controlled_by = ROOT
-				free_building_slots = {
-					building = industrial_complex
-					size > 1
-					include_locked = yes
-				}
-			}
-		}
-		relative_position_id = rpx_econ1_civilian_works_program
-	}
-	focus = {
-		id = rpx_econ1_expand_consumer_industries
-		icon = GFX_focus_generic_industry_1
-		x = 0
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_expand_consumer_industries_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_regional_workshops }
-		available = {
-			any_owned_state = {
-				is_core_of = ROOT
-				is_controlled_by = ROOT
-				free_building_slots = {
-					building = industrial_complex
-					size > 1
-					include_locked = yes
-				}
-			}
-		}
-		relative_position_id = rpx_econ1_regional_workshops
-	}
-	focus = {
-		id = rpx_econ1_construction_supply_firms
-		icon = GFX_focus_generic_industry_1
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_construction_supply_firms_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_expand_consumer_industries }
-		relative_position_id = rpx_econ1_expand_consumer_industries
-	}
-	focus = {
-		id = rpx_econ1_civilian_industrial_networks
-		icon = GFX_focus_generic_industry_1
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_civilian_industrial_networks_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_construction_supply_firms }
-		relative_position_id = rpx_econ1_construction_supply_firms
-	}
-	focus = {
-		id = rpx_econ1_mature_civilian_industry
-		icon = GFX_focus_generic_industry_1
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_mature_civilian_industry_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_civilian_industrial_networks }
-		relative_position_id = rpx_econ1_civilian_industrial_networks
-	}
-	focus = {
-		id = rpx_econ1_armaments_workshops
-		icon = GFX_goal_generic_construct_mil_factory
-		x = -17
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_armaments_workshops_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_industrial_investment_board }
 		available = {
@@ -245,7 +228,7 @@ focus_tree = {
 				is_core_of = ROOT
 				is_controlled_by = ROOT
 				free_building_slots = {
-					building = arms_factory
+					building = industrial_complex
 					size > 1
 					include_locked = yes
 				}
@@ -256,123 +239,148 @@ focus_tree = {
 	focus = {
 		id = rpx_econ1_machine_tool_plants
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 0
+		x = -7
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_military_factories > 9
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 0 compare = equals }
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { rpx_ai_pref_econ_military_industry < 0 }
+							}
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { rpx_ai_pref_econ_military_industry < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 10 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { var = rpx_ai_pref_econ_military_industry value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+								check_variable = { var = rpx_ai_target_industry_military_construction_score value = 25 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_military_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_military_industry
+									check_variable = { var = rpx_ai_pref_econ_military_industry value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 25 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { var = rpx_ai_pref_econ_military_industry value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+								check_variable = { var = rpx_ai_target_industry_military_construction_score value = 40 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_military_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_military_industry
+									check_variable = { var = rpx_ai_pref_econ_military_industry value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 40 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { var = rpx_ai_pref_econ_military_industry value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_machine_tool_plants_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_armaments_workshops }
-		available = {
-			any_owned_state = {
-				is_core_of = ROOT
-				is_controlled_by = ROOT
-				free_building_slots = {
-					building = arms_factory
-					size > 1
-					include_locked = yes
-				}
-			}
-		}
-		relative_position_id = rpx_econ1_armaments_workshops
-	}
-	focus = {
-		id = rpx_econ1_expand_arms_factories
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 0
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_expand_arms_factories_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_machine_tool_plants }
-		available = {
-			any_owned_state = {
-				is_core_of = ROOT
-				is_controlled_by = ROOT
-				free_building_slots = {
-					building = arms_factory
-					size > 1
-					include_locked = yes
-				}
-			}
-		}
-		relative_position_id = rpx_econ1_machine_tool_plants
-	}
-	focus = {
-		id = rpx_econ1_component_suppliers
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_component_suppliers_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_expand_arms_factories }
-		relative_position_id = rpx_econ1_expand_arms_factories
-	}
-	focus = {
-		id = rpx_econ1_coordinated_armament_production
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_coordinated_armament_production_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_component_suppliers }
-		relative_position_id = rpx_econ1_component_suppliers
-	}
-	focus = {
-		id = rpx_econ1_mature_armament_industry
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_mature_armament_industry_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_coordinated_armament_production }
-		relative_position_id = rpx_econ1_coordinated_armament_production
-	}
-	focus = {
-		id = rpx_econ1_coastal_industrial_sites
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = -14
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_coastal_industrial_sites_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_industrial_investment_board }
 		available = {
@@ -380,11 +388,10 @@ focus_tree = {
 				is_core_of = ROOT
 				is_controlled_by = ROOT
 				free_building_slots = {
-					building = dockyard
+					building = arms_factory
 					size > 1
 					include_locked = yes
 				}
-				is_coastal = yes
 			}
 		}
 		relative_position_id = rpx_econ1_industrial_investment_board
@@ -392,163 +399,519 @@ focus_tree = {
 	focus = {
 		id = rpx_econ1_shipyard_construction
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 0
+		x = -9
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_naval_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_naval_factories > 9
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 0 compare = equals }
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { rpx_ai_pref_econ_dockyards < 0 }
+							}
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { rpx_ai_pref_econ_dockyards < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 10 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { var = rpx_ai_pref_econ_dockyards value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+								check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 25 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_dockyards_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_dockyards
+									check_variable = { var = rpx_ai_pref_econ_dockyards value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 25 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { var = rpx_ai_pref_econ_dockyards value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+								check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 40 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_dockyards_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_dockyards
+									check_variable = { var = rpx_ai_pref_econ_dockyards value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 40 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { var = rpx_ai_pref_econ_dockyards value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_shipyard_construction_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_coastal_industrial_sites }
-		available = {
-			any_owned_state = {
-				is_core_of = ROOT
-				is_controlled_by = ROOT
-				free_building_slots = {
-					building = dockyard
-					size > 1
-					include_locked = yes
-				}
-				is_coastal = yes
-			}
-		}
-		relative_position_id = rpx_econ1_coastal_industrial_sites
-	}
-	focus = {
-		id = rpx_econ1_marine_engineering_shops
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 0
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_marine_engineering_shops_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_shipyard_construction }
-		available = {
-			any_owned_state = {
-				is_core_of = ROOT
-				is_controlled_by = ROOT
-				free_building_slots = {
-					building = dockyard
-					size > 1
-					include_locked = yes
-				}
-				is_coastal = yes
-			}
-		}
-		relative_position_id = rpx_econ1_shipyard_construction
-	}
-	focus = {
-		id = rpx_econ1_dockside_suppliers
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_dockside_suppliers_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_marine_engineering_shops }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-			}
-		}
-		relative_position_id = rpx_econ1_marine_engineering_shops
-	}
-	focus = {
-		id = rpx_econ1_shipyard_coordination
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_shipyard_coordination_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_dockside_suppliers }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-			}
-		}
-		relative_position_id = rpx_econ1_dockside_suppliers
-	}
-	focus = {
-		id = rpx_econ1_mature_maritime_industry
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_mature_maritime_industry_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_shipyard_coordination }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-			}
-		}
-		relative_position_id = rpx_econ1_shipyard_coordination
-	}
-	focus = {
-		id = rpx_econ1_survey_freight_routes
-		icon = GFX_focus_generic_railroad
-		x = -11
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_survey_freight_routes_reward = yes
-		}
 		prerequisite = { focus = rpx_econ1_industrial_investment_board }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = dockyard
+					size > 1
+					include_locked = yes
+				}
+				is_coastal = yes
+			}
+		}
 		relative_position_id = rpx_econ1_industrial_investment_board
 	}
 	focus = {
 		id = rpx_econ1_trunk_transport_links
 		icon = GFX_focus_generic_railroad
+		x = 5
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_infrastructure
+						check_variable = { rpx_ai_pref_econ_infrastructure < 0 }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_railways
+						check_variable = { rpx_ai_pref_econ_railways < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_infrastructure
+						check_variable = { var = rpx_ai_pref_econ_infrastructure value = 2 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_railways
+						check_variable = { var = rpx_ai_pref_econ_railways value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_infrastructure
+							check_variable = { var = rpx_ai_pref_econ_infrastructure value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_railways
+							check_variable = { var = rpx_ai_pref_econ_railways value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_infrastructure
+						check_variable = { var = rpx_ai_pref_econ_infrastructure value = 5 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_railways
+						check_variable = { var = rpx_ai_pref_econ_railways value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_infrastructure
+							check_variable = { var = rpx_ai_pref_econ_infrastructure value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_railways
+							check_variable = { var = rpx_ai_pref_econ_railways value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_infrastructure
+						check_variable = { var = rpx_ai_pref_econ_infrastructure value = 8 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_railways
+						check_variable = { var = rpx_ai_pref_econ_railways value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_econ1_trunk_transport_links_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_industrial_investment_board }
+		relative_position_id = rpx_econ1_industrial_investment_board
+		available = {
+		}
+	}
+	focus = {
+		id = rpx_econ1_production_methods_trials
+		icon = GFX_focus_generic_mass_production
 		x = 0
 		y = 1
-		cost = 7
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_skilled_workforce
+						check_variable = { rpx_ai_pref_econ_skilled_workforce < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_skilled_workforce
+						check_variable = { var = rpx_ai_pref_econ_skilled_workforce value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_skilled_workforce
+							check_variable = { var = rpx_ai_pref_econ_skilled_workforce value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_skilled_workforce
+						check_variable = { var = rpx_ai_pref_econ_skilled_workforce value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_skilled_workforce
+							check_variable = { var = rpx_ai_pref_econ_skilled_workforce value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_skilled_workforce
+						check_variable = { var = rpx_ai_pref_econ_skilled_workforce value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_econ1_production_methods_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_industrial_investment_board }
+		relative_position_id = rpx_econ1_industrial_investment_board
+		available = {
+		}
+	}
+	focus = {
+		id = rpx_econ1_stable_production_runs
+		icon = GFX_focus_generic_mass_production
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_mass_production
+						check_variable = { rpx_ai_pref_econ_mass_production < 0 }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_standardization
+						check_variable = { rpx_ai_pref_econ_standardization < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_mass_production
+						check_variable = { var = rpx_ai_pref_econ_mass_production value = 2 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_standardization
+						check_variable = { var = rpx_ai_pref_econ_standardization value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_mass_production
+							check_variable = { var = rpx_ai_pref_econ_mass_production value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_standardization
+							check_variable = { var = rpx_ai_pref_econ_standardization value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_mass_production
+						check_variable = { var = rpx_ai_pref_econ_mass_production value = 5 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_standardization
+						check_variable = { var = rpx_ai_pref_econ_standardization value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_mass_production
+							check_variable = { var = rpx_ai_pref_econ_mass_production value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_standardization
+							check_variable = { var = rpx_ai_pref_econ_standardization value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_mass_production
+						check_variable = { var = rpx_ai_pref_econ_mass_production value = 8 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_standardization
+						check_variable = { var = rpx_ai_pref_econ_standardization value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_econ1_stable_production_runs_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_production_methods_trials }
+		mutually_exclusive = { focus = rpx_econ1_adaptable_production_lines }
+		relative_position_id = rpx_econ1_production_methods_trials
+		available = {
+		}
+	}
+	focus = {
+		id = rpx_econ1_adaptable_production_lines
+		icon = GFX_focus_generic_mass_production
+		x = 3
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_conversion
+						check_variable = { rpx_ai_pref_econ_industrial_conversion < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_conversion
+						check_variable = { var = rpx_ai_pref_econ_industrial_conversion value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_industrial_conversion
+							check_variable = { var = rpx_ai_pref_econ_industrial_conversion value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_conversion
+						check_variable = { var = rpx_ai_pref_econ_industrial_conversion value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_industrial_conversion
+							check_variable = { var = rpx_ai_pref_econ_industrial_conversion value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_conversion
+						check_variable = { var = rpx_ai_pref_econ_industrial_conversion value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_econ1_adaptable_production_lines_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_production_methods_trials }
+		mutually_exclusive = { focus = rpx_econ1_stable_production_runs }
+		relative_position_id = rpx_econ1_production_methods_trials
+		available = {
+		}
+	}
+	focus = {
+		id = rpx_econ1_quality_control_services
+		icon = GFX_focus_generic_mass_production
+		x = 1
+		y = 1
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			rpx_econ1_trunk_transport_links_reward = yes
+			rpx_econ1_quality_control_services_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_survey_freight_routes }
-		relative_position_id = rpx_econ1_survey_freight_routes
+		prerequisite = { focus = rpx_econ1_stable_production_runs focus = rpx_econ1_adaptable_production_lines }
+		relative_position_id = rpx_econ1_stable_production_runs
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_regional_connections
+		id = rpx_econ1_construction_equipment_pools
 		icon = GFX_focus_generic_railroad
 		x = 0
 		y = 1
@@ -559,9 +922,10 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			rpx_econ1_regional_connections_reward = yes
+			rpx_econ1_construction_equipment_pools_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_trunk_transport_links }
+		relative_position_id = rpx_econ1_trunk_transport_links
 		available = {
 			any_owned_state = {
 				is_core_of = ROOT
@@ -573,48 +937,14 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = rpx_econ1_trunk_transport_links
 	}
 	focus = {
-		id = rpx_econ1_construction_equipment_pools
-		icon = GFX_focus_generic_railroad
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_construction_equipment_pools_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_regional_connections }
-		relative_position_id = rpx_econ1_regional_connections
-	}
-	focus = {
-		id = rpx_econ1_standard_building_methods
-		icon = GFX_focus_generic_railroad
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_standard_building_methods_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_construction_equipment_pools }
-		relative_position_id = rpx_econ1_construction_equipment_pools
-	}
-	focus = {
+		relative_position_id = rpx_econ1_production_methods_trials
 		id = rpx_econ1_integrated_freight_network
 		icon = GFX_focus_generic_railroad
 		x = 0
-		y = 1
-		cost = 7
+		y = 5
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -623,119 +953,18 @@ focus_tree = {
 		completion_reward = {
 			rpx_econ1_integrated_freight_network_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_standard_building_methods }
-		relative_position_id = rpx_econ1_standard_building_methods
-	}
-	focus = {
-		id = rpx_econ1_technical_apprenticeships
-		icon = GFX_focus_generic_mass_production
-		x = -8
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_technical_apprenticeships_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_industrial_investment_board }
-		relative_position_id = rpx_econ1_industrial_investment_board
-	}
-	focus = {
-		id = rpx_econ1_skilled_industrial_workforce
-		icon = GFX_focus_generic_mass_production
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_skilled_industrial_workforce_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_technical_apprenticeships }
-		relative_position_id = rpx_econ1_technical_apprenticeships
-	}
-	focus = {
-		id = rpx_econ1_production_methods_trials
-		icon = GFX_focus_generic_mass_production
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_production_methods_trials_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_skilled_industrial_workforce }
-		relative_position_id = rpx_econ1_skilled_industrial_workforce
-	}
-	focus = {
-		id = rpx_econ1_stable_production_runs
-		icon = GFX_focus_generic_mass_production
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_stable_production_runs_reward = yes
-		}
 		prerequisite = { focus = rpx_econ1_production_methods_trials }
-		mutually_exclusive = { focus = rpx_econ1_adaptable_production_lines }
-		relative_position_id = rpx_econ1_production_methods_trials
+		prerequisite = { focus = rpx_econ1_construction_supply_firms }
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_adaptable_production_lines
-		icon = GFX_focus_generic_mass_production
-		x = 2
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_adaptable_production_lines_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_production_methods_trials }
-		mutually_exclusive = { focus = rpx_econ1_stable_production_runs }
-		relative_position_id = rpx_econ1_production_methods_trials
-	}
-	focus = {
-		id = rpx_econ1_quality_control_services
-		icon = GFX_focus_generic_mass_production
-		x = 1
-		y = 2
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_quality_control_services_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_stable_production_runs focus = rpx_econ1_adaptable_production_lines }
-		relative_position_id = rpx_econ1_production_methods_trials
-	}
-	focus = {
+		relative_position_id = rpx_econ1_quality_control_services
 		id = rpx_econ1_industrial_process_integration
 		icon = GFX_focus_generic_mass_production
 		x = 0
-		y = 1
-		cost = 7
+		y = 4
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -745,65 +974,89 @@ focus_tree = {
 			rpx_econ1_industrial_process_integration_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_quality_control_services }
-		relative_position_id = rpx_econ1_quality_control_services
+		prerequisite = { focus = rpx_econ1_integrated_freight_network }
+		prerequisite = { focus = rpx_econ1_secure_industrial_inputs }
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_resource_survey
 		icon = GFX_focus_generic_resource_extraction
-		x = -2
+		x = 0
 		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { rpx_ai_pref_econ_resource_extraction < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_resource_extraction
+							check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_resource_extraction
+							check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_resource_survey_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_industrial_investment_board }
-		relative_position_id = rpx_econ1_industrial_investment_board
+		prerequisite = { focus = rpx_econ1_construction_equipment_pools }
+		relative_position_id = rpx_econ1_construction_equipment_pools
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_mine_development
+		mutually_exclusive = { focus = rpx_econ1_diversified_supply_contracts }
+		id = rpx_econ1_recovery_and_recycling
 		icon = GFX_focus_generic_resource_extraction
 		x = -1
 		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_mine_development_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_resource_survey }
-		relative_position_id = rpx_econ1_resource_survey
-	}
-	focus = {
-		id = rpx_econ1_ore_processing
-		icon = GFX_focus_generic_resource_extraction
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_ore_processing_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_mine_development }
-		relative_position_id = rpx_econ1_mine_development
-	}
-	focus = {
-		id = rpx_econ1_recovery_and_recycling
-		icon = GFX_focus_generic_resource_extraction
-		x = 0
-		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -812,32 +1065,18 @@ focus_tree = {
 		completion_reward = {
 			rpx_econ1_recovery_and_recycling_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_ore_processing }
-		relative_position_id = rpx_econ1_ore_processing
+		prerequisite = { focus = rpx_econ1_resource_survey }
+		relative_position_id = rpx_econ1_resource_survey
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_import_handling_facilities
+		mutually_exclusive = { focus = rpx_econ1_recovery_and_recycling }
+		id = rpx_econ1_diversified_supply_contracts
 		icon = GFX_focus_generic_resource_extraction
 		x = 1
 		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_import_handling_facilities_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_resource_survey }
-		relative_position_id = rpx_econ1_resource_survey
-	}
-	focus = {
-		id = rpx_econ1_diversified_supply_contracts
-		icon = GFX_focus_generic_resource_extraction
-		x = 0
-		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -846,51 +1085,185 @@ focus_tree = {
 		completion_reward = {
 			rpx_econ1_diversified_supply_contracts_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_import_handling_facilities }
-		relative_position_id = rpx_econ1_import_handling_facilities
+		prerequisite = { focus = rpx_econ1_resource_survey }
+		relative_position_id = rpx_econ1_resource_survey
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_domestic_supply_priority
 		icon = GFX_focus_generic_resource_extraction
-		x = -1
-		y = 4
-		cost = 7
+		x = 0
+		y = 1
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { rpx_ai_pref_econ_resource_extraction < 0 }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_autarky
+						check_variable = { rpx_ai_pref_econ_autarky < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 2 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_autarky
+						check_variable = { var = rpx_ai_pref_econ_autarky value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_resource_extraction
+							check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_autarky
+							check_variable = { var = rpx_ai_pref_econ_autarky value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 5 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_autarky
+						check_variable = { var = rpx_ai_pref_econ_autarky value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_resource_extraction
+							check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_autarky
+							check_variable = { var = rpx_ai_pref_econ_autarky value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_resource_extraction
+						check_variable = { var = rpx_ai_pref_econ_resource_extraction value = 8 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_autarky
+						check_variable = { var = rpx_ai_pref_econ_autarky value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_domestic_supply_priority_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_ore_processing focus = rpx_econ1_diversified_supply_contracts }
+		prerequisite = { focus = rpx_econ1_recovery_and_recycling focus = rpx_econ1_diversified_supply_contracts }
 		mutually_exclusive = { focus = rpx_econ1_international_procurement_priority }
-		relative_position_id = rpx_econ1_resource_survey
+		relative_position_id = rpx_econ1_recovery_and_recycling
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_international_procurement_priority
 		icon = GFX_focus_generic_resource_extraction
-		x = 1
-		y = 4
-		cost = 7
+		x = 2
+		y = 1
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_trade
+						check_variable = { rpx_ai_pref_econ_trade < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_trade
+						check_variable = { var = rpx_ai_pref_econ_trade value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_trade
+							check_variable = { var = rpx_ai_pref_econ_trade value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_trade
+						check_variable = { var = rpx_ai_pref_econ_trade value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_trade
+							check_variable = { var = rpx_ai_pref_econ_trade value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_trade
+						check_variable = { var = rpx_ai_pref_econ_trade value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_international_procurement_priority_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_ore_processing focus = rpx_econ1_diversified_supply_contracts }
+		prerequisite = { focus = rpx_econ1_recovery_and_recycling focus = rpx_econ1_diversified_supply_contracts }
 		mutually_exclusive = { focus = rpx_econ1_domestic_supply_priority }
-		relative_position_id = rpx_econ1_resource_survey
+		relative_position_id = rpx_econ1_recovery_and_recycling
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_secure_industrial_inputs
 		icon = GFX_focus_generic_resource_extraction
-		x = 0
-		y = 5
-		cost = 7
+		x = 1
+		y = 1
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -900,41 +1273,121 @@ focus_tree = {
 			rpx_econ1_secure_industrial_inputs_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_domestic_supply_priority focus = rpx_econ1_international_procurement_priority }
-		prerequisite = { focus = rpx_econ1_ore_processing focus = rpx_econ1_diversified_supply_contracts }
-		relative_position_id = rpx_econ1_resource_survey
+		relative_position_id = rpx_econ1_domestic_supply_priority
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_chemical_industry_survey
+		relative_position_id = rpx_econ1_regional_workshops
+		id = rpx_econ1_storage_and_distribution
 		icon = GFX_goal_generic_oil_refinery
-		x = 3
-		y = 1
-		cost = 7
+		x = -6
+		y = 0
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_synthetics
+						check_variable = { rpx_ai_pref_econ_synthetics < 0 }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_fuel_security
+						check_variable = { rpx_ai_pref_econ_fuel_security < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_synthetics
+						check_variable = { var = rpx_ai_pref_econ_synthetics value = 2 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_fuel_security
+						check_variable = { var = rpx_ai_pref_econ_fuel_security value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_synthetics
+							check_variable = { var = rpx_ai_pref_econ_synthetics value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_fuel_security
+							check_variable = { var = rpx_ai_pref_econ_fuel_security value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_synthetics
+						check_variable = { var = rpx_ai_pref_econ_synthetics value = 5 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_fuel_security
+						check_variable = { var = rpx_ai_pref_econ_fuel_security value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_synthetics
+							check_variable = { var = rpx_ai_pref_econ_synthetics value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_fuel_security
+							check_variable = { var = rpx_ai_pref_econ_fuel_security value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_synthetics
+						check_variable = { var = rpx_ai_pref_econ_synthetics value = 8 compare = greater_than_or_equals }
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_fuel_security
+						check_variable = { var = rpx_ai_pref_econ_fuel_security value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
 		}
 		completion_reward = {
-			rpx_econ1_chemical_industry_survey_reward = yes
+			rpx_econ1_storage_and_distribution_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_industrial_investment_board }
-		relative_position_id = rpx_econ1_industrial_investment_board
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_refinery_investment
+		id = rpx_econ1_fuel_processing_standards
 		icon = GFX_goal_generic_oil_refinery
 		x = -1
 		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			rpx_econ1_refinery_investment_reward = yes
+			rpx_econ1_fuel_processing_standards_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_chemical_industry_survey }
+		prerequisite = { focus = rpx_econ1_storage_and_distribution }
+		relative_position_id = rpx_econ1_storage_and_distribution
 		available = {
 			any_owned_state = {
 				is_core_of = ROOT
@@ -946,65 +1399,13 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = rpx_econ1_chemical_industry_survey
-	}
-	focus = {
-		id = rpx_econ1_fuel_processing_standards
-		icon = GFX_goal_generic_oil_refinery
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_fuel_processing_standards_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_refinery_investment }
-		relative_position_id = rpx_econ1_refinery_investment
-	}
-	focus = {
-		id = rpx_econ1_storage_and_distribution
-		icon = GFX_goal_generic_oil_refinery
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_storage_and_distribution_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_fuel_processing_standards }
-		relative_position_id = rpx_econ1_fuel_processing_standards
-	}
-	focus = {
-		id = rpx_econ1_synthetic_materials_plants
-		icon = GFX_goal_generic_oil_refinery
-		x = 1
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_synthetic_materials_plants_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_chemical_industry_survey }
-		relative_position_id = rpx_econ1_chemical_industry_survey
 	}
 	focus = {
 		id = rpx_econ1_synthetic_process_improvement
 		icon = GFX_goal_generic_oil_refinery
-		x = 0
+		x = 1
 		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1013,83 +1414,89 @@ focus_tree = {
 		completion_reward = {
 			rpx_econ1_synthetic_process_improvement_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_synthetic_materials_plants }
-		relative_position_id = rpx_econ1_synthetic_materials_plants
+		prerequisite = { focus = rpx_econ1_storage_and_distribution }
+		relative_position_id = rpx_econ1_storage_and_distribution
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_industrial_risk_survey
-		icon = GFX_focus_generic_worker_administration
-		x = 7
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_industrial_risk_survey_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_industrial_investment_board }
-		relative_position_id = rpx_econ1_industrial_investment_board
-	}
-	focus = {
+		relative_position_id = rpx_econ1_regional_workshops
 		id = rpx_econ1_emergency_repair_services
 		icon = GFX_focus_generic_worker_administration
-		x = 0
+		x = 2
 		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_logistics
+						check_variable = { rpx_ai_pref_econ_logistics < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_logistics
+						check_variable = { var = rpx_ai_pref_econ_logistics value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_logistics
+							check_variable = { var = rpx_ai_pref_econ_logistics value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_logistics
+						check_variable = { var = rpx_ai_pref_econ_logistics value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_logistics
+							check_variable = { var = rpx_ai_pref_econ_logistics value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_logistics
+						check_variable = { var = rpx_ai_pref_econ_logistics value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_emergency_repair_services_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_industrial_risk_survey }
-		relative_position_id = rpx_econ1_industrial_risk_survey
-	}
-	focus = {
-		id = rpx_econ1_protected_utilities
-		icon = GFX_focus_generic_worker_administration
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
+		prerequisite = { focus = rpx_econ1_regional_workshops }
+		prerequisite = { focus = rpx_econ1_production_methods_trials }
+		available = {
 		}
-		completion_reward = {
-			rpx_econ1_protected_utilities_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_emergency_repair_services }
-		relative_position_id = rpx_econ1_emergency_repair_services
-	}
-	focus = {
-		id = rpx_econ1_distributed_repair_workshops
-		icon = GFX_focus_generic_worker_administration
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_distributed_repair_workshops_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_protected_utilities }
-		relative_position_id = rpx_econ1_protected_utilities
 	}
 	focus = {
 		id = rpx_econ1_industrial_recovery_planning
 		icon = GFX_focus_generic_worker_administration
 		x = 0
-		y = 2
-		cost = 7
+		y = 1
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1098,49 +1505,89 @@ focus_tree = {
 		completion_reward = {
 			rpx_econ1_industrial_recovery_planning_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_distributed_repair_workshops }
-		relative_position_id = rpx_econ1_distributed_repair_workshops
+		prerequisite = { focus = rpx_econ1_emergency_repair_services }
+		relative_position_id = rpx_econ1_emergency_repair_services
+		available = {
+		}
 	}
 	focus = {
-		id = rpx_econ1_industrial_laboratories
-		icon = GFX_focus_generic_education
-		x = 10
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_industrial_laboratories_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_industrial_investment_board }
-		relative_position_id = rpx_econ1_industrial_investment_board
-	}
-	focus = {
+		relative_position_id = rpx_econ1_industrial_process_integration
 		id = rpx_econ1_applied_engineering_institutes
 		icon = GFX_focus_generic_education
 		x = 0
 		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_research
+						check_variable = { rpx_ai_pref_econ_industrial_research < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_research
+						check_variable = { var = rpx_ai_pref_econ_industrial_research value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_industrial_research
+							check_variable = { var = rpx_ai_pref_econ_industrial_research value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_research
+						check_variable = { var = rpx_ai_pref_econ_industrial_research value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_pref_econ_industrial_research
+							check_variable = { var = rpx_ai_pref_econ_industrial_research value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_econ_industrial_research
+						check_variable = { var = rpx_ai_pref_econ_industrial_research value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_applied_engineering_institutes_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_industrial_laboratories }
-		relative_position_id = rpx_econ1_industrial_laboratories
+		prerequisite = { focus = rpx_econ1_industrial_process_integration }
+		available = {
+		}
 	}
 	focus = {
+		relative_position_id = rpx_econ1_applied_engineering_institutes
 		id = rpx_econ1_national_technical_university
 		icon = GFX_focus_generic_education
-		x = 4
-		y = 4
-		cost = 7
+		x = 0
+		y = 1
+		cost = 10
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1150,7 +1597,6 @@ focus_tree = {
 			rpx_econ1_national_technical_university_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_applied_engineering_institutes }
-		prerequisite = { focus = rpx_econ1_skilled_industrial_workforce }
 		available = {
 			amount_research_slots < 5
 			custom_trigger_tooltip = {
@@ -1189,49 +1635,499 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = rpx_econ1_industrial_investment_board
 	}
 	focus = {
-		id = rpx_econ1_long_term_capital_investment
-		icon = GFX_focus_generic_industry_1
-		x = 13
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_long_term_capital_investment_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_industrial_investment_board }
-		mutually_exclusive = { focus = rpx_econ1_accelerated_rearmament }
-		relative_position_id = rpx_econ1_industrial_investment_board
-	}
-	focus = {
+		relative_position_id = rpx_econ1_regional_workshops
 		id = rpx_econ1_civilian_capital_programs
 		icon = GFX_focus_generic_industry_1
-		x = 0
+		x = -1
 		y = 1
-		cost = 7
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 0 compare = equals }
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { rpx_ai_pref_econ_civilian_industry < 0 }
+							}
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { rpx_ai_pref_econ_civilian_industry < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 10 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+								check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 25 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_civilian_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_civilian_industry
+									check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 25 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+								check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 40 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_civilian_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_civilian_industry
+									check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_civilian_construction_score
+							check_variable = { var = rpx_ai_target_industry_civilian_construction_score value = 40 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_civilian_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_civilian_industry
+								check_variable = { var = rpx_ai_pref_econ_civilian_industry value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_econ1_civilian_capital_programs_reward = yes
 		}
-		prerequisite = { focus = rpx_econ1_long_term_capital_investment }
-		relative_position_id = rpx_econ1_long_term_capital_investment
+		prerequisite = { focus = rpx_econ1_regional_workshops }
+		available = {
+		}
+		mutually_exclusive = { focus = rpx_econ1_factory_conversion_preparations }
+	}
+	focus = {
+		relative_position_id = rpx_econ1_machine_tool_plants
+		id = rpx_econ1_factory_conversion_preparations
+		icon = GFX_focus_generic_industry_1
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 0 compare = equals }
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { rpx_ai_pref_econ_military_industry < 0 }
+							}
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { rpx_ai_pref_econ_military_industry < 0 }
+							}
+						}
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_war_mobilization
+						check_variable = { rpx_ai_pref_econ_war_mobilization < 0 }
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 10 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { var = rpx_ai_pref_econ_military_industry value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_war_mobilization
+						check_variable = { var = rpx_ai_pref_econ_war_mobilization value = 2 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+								check_variable = { var = rpx_ai_target_industry_military_construction_score value = 25 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_military_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_military_industry
+									check_variable = { var = rpx_ai_pref_econ_military_industry value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_war_mobilization
+							check_variable = { var = rpx_ai_pref_econ_war_mobilization value = 5 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 25 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { var = rpx_ai_pref_econ_military_industry value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_war_mobilization
+						check_variable = { var = rpx_ai_pref_econ_war_mobilization value = 5 compare = greater_than_or_equals }
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+								check_variable = { var = rpx_ai_target_industry_military_construction_score value = 40 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_military_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_military_industry
+									check_variable = { var = rpx_ai_pref_econ_military_industry value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+						AND = {
+							has_variable = rpx_ai_pref_econ_war_mobilization
+							check_variable = { var = rpx_ai_pref_econ_war_mobilization value = 8 compare = greater_than_or_equals }
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_military_construction_score
+							check_variable = { var = rpx_ai_target_industry_military_construction_score value = 40 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_military_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_military_industry
+								check_variable = { var = rpx_ai_pref_econ_military_industry value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+					AND = {
+						has_variable = rpx_ai_pref_econ_war_mobilization
+						check_variable = { var = rpx_ai_pref_econ_war_mobilization value = 8 compare = greater_than_or_equals }
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_econ1_factory_conversion_preparations_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_machine_tool_plants }
+		available = {
+		}
+		mutually_exclusive = { focus = rpx_econ1_civilian_capital_programs }
+	}
+	focus = {
+		id = rpx_econ1_construction_supply_firms
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_construction_supply_firms_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_regional_workshops }
+		relative_position_id = rpx_econ1_regional_workshops
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = rpx_econ1_mature_civilian_industry
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_mature_civilian_industry_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_construction_supply_firms }
+		relative_position_id = rpx_econ1_construction_supply_firms
+		available = {
+		}
+	}
+	focus = {
+		id = rpx_econ1_component_suppliers
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_military_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_component_suppliers_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_machine_tool_plants }
+		relative_position_id = rpx_econ1_machine_tool_plants
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = rpx_econ1_mature_armament_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_mature_armament_industry_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_component_suppliers }
+		relative_position_id = rpx_econ1_component_suppliers
+		available = {
+		}
+	}
+	focus = {
+		id = rpx_econ1_dockside_suppliers
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_naval_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_naval_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_dockside_suppliers_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_shipyard_construction }
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = dockyard
+					size > 1
+					include_locked = yes
+				}
+				is_coastal = yes
+			}
+			any_owned_state = {
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ1_shipyard_construction
+	}
+	focus = {
+		id = rpx_econ1_mature_maritime_industry
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_mature_maritime_industry_reward = yes
+		}
+		prerequisite = { focus = rpx_econ1_dockside_suppliers }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ1_dockside_suppliers
 	}
 	focus = {
 		id = rpx_econ1_consumer_supply_investment
 		icon = GFX_focus_generic_industry_1
 		x = 0
-		y = 1
-		cost = 7
+		y = 2
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1241,49 +2137,17 @@ focus_tree = {
 			rpx_econ1_consumer_supply_investment_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_civilian_capital_programs }
+		prerequisite = { focus = rpx_econ1_construction_supply_firms }
 		relative_position_id = rpx_econ1_civilian_capital_programs
-	}
-	focus = {
-		id = rpx_econ1_accelerated_rearmament
-		icon = GFX_focus_generic_industry_1
-		x = 15
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
+		available = {
 		}
-		completion_reward = {
-			rpx_econ1_accelerated_rearmament_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_industrial_investment_board }
-		mutually_exclusive = { focus = rpx_econ1_long_term_capital_investment }
-		relative_position_id = rpx_econ1_industrial_investment_board
-	}
-	focus = {
-		id = rpx_econ1_factory_conversion_preparations
-		icon = GFX_focus_generic_industry_1
-		x = 0
-		y = 1
-		cost = 7
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_econ1_factory_conversion_preparations_reward = yes
-		}
-		prerequisite = { focus = rpx_econ1_accelerated_rearmament }
-		relative_position_id = rpx_econ1_accelerated_rearmament
 	}
 	focus = {
 		id = rpx_econ1_sustained_rearmament_investment
 		icon = GFX_focus_generic_industry_1
 		x = 0
-		y = 1
-		cost = 7
+		y = 2
+		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1294,13 +2158,15 @@ focus_tree = {
 		}
 		prerequisite = { focus = rpx_econ1_factory_conversion_preparations }
 		relative_position_id = rpx_econ1_factory_conversion_preparations
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_national_industrial_coordination
 		icon = GFX_focus_generic_industry_1
-		x = -9
-		y = 7
-		cost = 7
+		x = -2
+		y = 2
+		cost = 10
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1312,15 +2178,16 @@ focus_tree = {
 		prerequisite = { focus = rpx_econ1_mature_civilian_industry focus = rpx_econ1_mature_armament_industry }
 		prerequisite = { focus = rpx_econ1_mature_civilian_industry focus = rpx_econ1_mature_maritime_industry }
 		prerequisite = { focus = rpx_econ1_mature_armament_industry focus = rpx_econ1_mature_maritime_industry }
-		prerequisite = { focus = rpx_econ1_industrial_process_integration }
-		relative_position_id = rpx_econ1_industrial_investment_board
+		relative_position_id = rpx_econ1_mature_civilian_industry
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_large_scale_industrial_integration
 		icon = GFX_focus_generic_industry_1
-		x = -6
-		y = 8
-		cost = 7
+		x = 0
+		y = 1
+		cost = 10
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1330,16 +2197,16 @@ focus_tree = {
 			rpx_econ1_large_scale_industrial_integration_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_national_industrial_coordination }
-		prerequisite = { focus = rpx_econ1_integrated_freight_network }
-		prerequisite = { focus = rpx_econ1_secure_industrial_inputs }
-		relative_position_id = rpx_econ1_industrial_investment_board
+		relative_position_id = rpx_econ1_national_industrial_coordination
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_advanced_industrial_economy
 		icon = GFX_focus_generic_industry_1
-		x = -3
-		y = 9
-		cost = 7
+		x = 4
+		y = 1
+		cost = 10
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1349,14 +2216,16 @@ focus_tree = {
 			rpx_econ1_advanced_industrial_economy_reward = yes
 		}
 		prerequisite = { focus = rpx_econ1_large_scale_industrial_integration }
-		prerequisite = { focus = rpx_econ1_industrial_recovery_planning }
-		relative_position_id = rpx_econ1_industrial_investment_board
+		prerequisite = { focus = rpx_econ1_applied_engineering_institutes }
+		relative_position_id = rpx_econ1_large_scale_industrial_integration
+		available = {
+		}
 	}
 	focus = {
 		id = rpx_econ1_industrial_research_federation
 		icon = GFX_focus_generic_industry_1
-		x = 2
-		y = 10
+		x = 0
+		y = 2
 		cost = 12
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available_if_capitulated = yes
@@ -1412,6 +2281,6 @@ focus_tree = {
 				}
 			}
 		}
-		relative_position_id = rpx_econ1_industrial_investment_board
+		relative_position_id = rpx_econ1_advanced_industrial_economy
 	}
 }

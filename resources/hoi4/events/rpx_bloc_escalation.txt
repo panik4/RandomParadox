@@ -9,6 +9,7 @@ country_event = {
 	immediate = {
 		set_country_flag = {
 			flag = rpx_escalation_offer_pending
+			value = 1
 			days = 30
 		}
 		set_variable = {
@@ -39,8 +40,10 @@ country_event = {
 				rpx_escalation_offer_affordable = 1
 			}
 		}
+		log = "RPX_CORRIDOR event=offer_assessment actor=[?rpx_escalation_offer_actor.GetTag] serial=[?rpx_escalation_offer_serial|0] candidate=[THIS.GetTag] enemy=[?rpx_escalation_offer_enemy.GetTag] affordable=[?rpx_escalation_offer_affordable|0] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3] friendly_land=[?rpx_dip_friendly_land|2] enemy_land=[?rpx_dip_enemy_land|2]"
 	}
 	option = {
+		log = "RPX_CRISIS event=rpx_escalation.refuse actor=[?rpx_escalation_offer_actor.GetTag] serial=[?rpx_escalation_offer_serial|0] respondent=[THIS.GetTag] affordable=[?rpx_escalation_offer_affordable|0]"
 		name = rpx_escalation.refuse
 		ai_chance = {
 			factor = 50
@@ -72,6 +75,7 @@ country_event = {
 		}
 	}
 	option = {
+		log = "RPX_CRISIS event=rpx_escalation.cooperate actor=[?rpx_escalation_offer_actor.GetTag] serial=[?rpx_escalation_offer_serial|0] respondent=[THIS.GetTag] affordable=[?rpx_escalation_offer_affordable|0]"
 		name = rpx_escalation.cooperate
 		trigger = {
 			rpx_escalation_offer_live = yes
@@ -144,6 +148,7 @@ country_event = {
 						}
 						set_country_flag = {
 							flag = rpx_escalation_cooldown
+							value = 1
 							days = 90
 						}
 						rpx_escalation_finish = yes

@@ -177,6 +177,10 @@ void GUI::showGenericCountryEditor(
         }
       }
       activeGenerator->ardaData.countries.insert({country->tag, country});
+      if (auto generator =
+              std::dynamic_pointer_cast<Hoi4Gen>(activeGenerator)) {
+        generator->onCountryTerritoryEdited();
+      }
       mapEditorState.selectedCountryTag = country->tag;
       mapEditorState.borderPaintCountryTag = country->tag;
       for (auto &region : country->ownedRegions) {
@@ -191,8 +195,12 @@ void GUI::showGenericCountryEditor(
     refreshMapEditorVisualization();
   }
 
-  grid.AddInputText("Country Name", &country->name);
-  grid.AddInputText("Adjective", &country->adjective);
+  const bool nameChanged = grid.AddInputText("Country Name", &country->name);
+  const bool adjectiveChanged =
+      grid.AddInputText("Adjective", &country->adjective);
+  if (nameChanged || adjectiveChanged)
+    if (auto generator = std::dynamic_pointer_cast<Hoi4Gen>(activeGenerator))
+      generator->onScenarioNamesEdited();
 
   if (const auto *module = getMapEditorModule()) {
     const auto changes = module->showCountryEditor(country, grid);
@@ -241,7 +249,9 @@ void GUI::showGenericStateEditor(
   ImGui::SeparatorText("State Details");
   Fwg::UI::Elements::GridLayout grid(2, scaled(180.0f), scaled(12.0f),
                                      scaled(180.0f));
-  grid.AddInputText("State Name", &state->name);
+  if (grid.AddInputText("State Name", &state->name))
+    if (auto generator = std::dynamic_pointer_cast<Hoi4Gen>(activeGenerator))
+      generator->onScenarioNamesEdited();
   if (state->owner) {
     grid.AddText("Owner", "%s", state->owner->tag.c_str());
   }
@@ -256,8 +266,17 @@ void GUI::showGenericStateEditor(
   if (const auto *module = getMapEditorModule()) {
     const auto changes = module->showStateEditor(state, grid);
     if (auto generator = std::dynamic_pointer_cast<Hoi4Gen>(activeGenerator)) {
-      if (changes & Rpx::UI::EconomyChanged)
-        generator->onStateEconomyEdited();
+      if (changes & Rpx::UI::EconomyChanged) {
+        using namespace Rpx::Hoi4;
+        unsigned affected = 0;
+        if (changes & Rpx::UI::ArmsFactoriesChanged)
+          affected |= UpdateArmy | UpdateAir | UpdateFactions;
+        if (changes & Rpx::UI::DockyardsChanged)
+          affected |= UpdateNavy | UpdateFactions;
+        if (changes & Rpx::UI::CivilianFactoriesChanged)
+          affected |= UpdateFactions;
+        generator->onStateEconomyEdited(affected);
+      }
       if (changes & Rpx::UI::ResourcesChanged)
         generator->onStateResourcesEdited();
     }
@@ -470,8 +489,22 @@ void GUI::countryDrag() {
         Fwg::Utils::Logging::logLine(
             "Applying state input from file: ",
             Fwg::Utils::userFilter(uiContext.draggedFile, cfg.username));
+        std::vector<std::pair<std::shared_ptr<Arda::ArdaRegion>, double>>
+            previousPopulation;
+        if (Arda::PrerequisiteChecker::canEditPopulation(*activeGenerator)
+                .ready())
+          for (const auto &state : activeGenerator->ardaData.areaData.regions)
+            if (state && state->isLand() && !state->ardaProvinces.empty())
+              previousPopulation.emplace_back(state, state->totalPopulation);
         activeGenerator->regionMappingPath = uiContext.draggedFile;
         activeGenerator->applyRegionInput();
+        std::erase_if(previousPopulation, [](const auto &entry) {
+          return entry.first->totalPopulation == entry.second;
+        });
+        for (auto &[state, previous] : previousPopulation)
+          std::swap(state->totalPopulation, previous);
+        for (const auto &[state, imported] : previousPopulation)
+          activeGenerator->setRegionPopulation(state, imported);
         if (auto generator =
                 std::dynamic_pointer_cast<Hoi4Gen>(activeGenerator))
           generator->onStateEconomyEdited();
@@ -491,7 +524,24 @@ void GUI::countryDrag() {
             "countryMappings.txt");
       }
     } else {
-      loadCountryInput(uiContext.draggedFile, false);
+      if (activeGenerator->gameType == GameType::Hoi4 &&
+          activeGenerator->hasCountriesData()) {
+        pendingCountryImage = uiContext.draggedFile;
+      } else {
+        loadCountryInput(uiContext.draggedFile, false);
+      }
+    }
+  }
+  if (!pendingCountryImage.empty()) {
+    ImGui::TextWrapped("Importing this map replaces country boundaries and "
+                       "existing country edits.");
+    if (ImGui::Button("Replace country map")) {
+      loadCountryInput(pendingCountryImage, false);
+      pendingCountryImage.clear();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Cancel map replacement")) {
+      pendingCountryImage.clear();
     }
   }
 }
@@ -500,6 +550,7 @@ void GUI::showCountryEditorControls() {
   const char *editorLayers[] = {"Countries", "States",     "Provinces",
                                 "Locations", "Continents", "Strategic Regions"};
   auto selectedLayer = static_cast<int>(mapEditorState.activeLayer);
+  ImGui::SetNextItemWidth(scaled(200.0f));
   if (ImGui::Combo("Editor layer", &selectedLayer, editorLayers,
                    IM_ARRAYSIZE(editorLayers))) {
     mapEditorState.activeLayer =
@@ -519,8 +570,11 @@ void GUI::showCountryEditorControls() {
     }
     refreshMapEditorVisualization();
   }
-  ImGui::Checkbox("Draw-borders", &mapEditorState.drawBorders);
-  ImGui::SameLine();
+  if (mapEditorState.activeLayer == Rpx::UI::MapEditorLayer::States) {
+    mapEditorState.drawBorders = false;
+  } else if (activeGenerator->gameType != GameType::Hoi4) {
+    ImGui::Checkbox("Draw-borders", &mapEditorState.drawBorders);
+  }
 }
 void GUI::showCountryEditorContents() {
   countryDrag();

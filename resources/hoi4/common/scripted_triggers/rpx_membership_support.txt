@@ -11,6 +11,15 @@ rpx_membership_request_valid = {
 	}
 	FROM = {
 		exists = yes
+		has_country_flag = rpx_membership_pending
+		check_variable = {
+			var = rpx_membership_selected
+			value = ROOT.id
+			compare = equals
+		}
+	}
+	FROM = {
+		exists = yes
 		NOT = {
 			is_subject = yes
 		}
@@ -20,7 +29,10 @@ rpx_membership_request_valid = {
 		NOT = {
 			has_capitulated = yes
 		}
-		has_government = ROOT
+		OR = {
+			has_government = ROOT
+			has_government = neutrality
+		}
 	}
 	FROM = {
 		exists = yes
@@ -28,6 +40,23 @@ rpx_membership_request_valid = {
 			any_other_country = {
 				is_in_faction_with = ROOT
 				has_war_with = PREV
+			}
+		}
+	}
+}
+rpx_membership_admissible = {
+	var:rpx_membership_applicant = {
+		rpx_territorial_membership_allowed = yes
+	}
+	OR = {
+		check_variable = {
+			rpx_membership_new_wars = 0
+		}
+		rpx_dip_affordable = yes
+		AND = {
+			is_ai = no
+			check_variable = {
+				rpx_dip_known = 1
 			}
 		}
 	}

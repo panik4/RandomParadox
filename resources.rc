@@ -3,8 +3,8 @@
 IDI_ICON1 ICON "worldmap.ico"
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 0,11,1
- PRODUCTVERSION 0,11,1
+ FILEVERSION 0,12,0
+ PRODUCTVERSION 0,12,0
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0x0L
  FILEOS 0x40004L
@@ -16,11 +16,11 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "panik4"
             VALUE "FileDescription", "A random world generator and custom map generation tool for some games from paradox interactive"
-            VALUE "FileVersion", "0.11.1"
+            VALUE "FileVersion", "0.12.0"
 			VALUE "InternalName", "RandomParadox.exe"
 			VALUE "OriginalFilename", "RandomParadox.exe"
             VALUE "ProductName", "RandomParadox"
-            VALUE "ProductVersion", "0.11.1"
+            VALUE "ProductVersion", "0.12.0"
             VALUE "LegalCopyright", "Copyright (C) 2026 panik4"
         END
     END

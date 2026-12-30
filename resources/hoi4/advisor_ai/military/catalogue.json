@@ -1,0 +1,1717 @@
+[
+  {
+    "trait": "air_air_combat_training_1",
+    "family": "air_air_combat_training_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_air_combat_training_2",
+    "family": "air_air_combat_training_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_air_combat_training_3",
+    "family": "air_air_combat_training_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_air_superiority_1",
+    "family": "air_air_superiority_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_superiority",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_superiority"
+    ]
+  },
+  {
+    "trait": "air_air_superiority_2",
+    "family": "air_air_superiority_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_superiority",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_superiority"
+    ]
+  },
+  {
+    "trait": "air_air_superiority_3",
+    "family": "air_air_superiority_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_superiority",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_superiority"
+    ]
+  },
+  {
+    "trait": "air_airborne_1",
+    "family": "air_airborne_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "airborne",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "airborne"
+    ]
+  },
+  {
+    "trait": "air_airborne_2",
+    "family": "air_airborne_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "airborne",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "airborne"
+    ]
+  },
+  {
+    "trait": "air_airborne_3",
+    "family": "air_airborne_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "airborne",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "airborne"
+    ]
+  },
+  {
+    "trait": "air_bomber_interception_1",
+    "family": "air_bomber_interception_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_interception",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_interception"
+    ]
+  },
+  {
+    "trait": "air_bomber_interception_2",
+    "family": "air_bomber_interception_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_interception",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_interception"
+    ]
+  },
+  {
+    "trait": "air_bomber_interception_3",
+    "family": "air_bomber_interception_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_interception",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_interception"
+    ]
+  },
+  {
+    "trait": "air_chief_all_weather_1",
+    "family": "air_chief_all_weather_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_all_weather",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "air_all_weather"
+    ]
+  },
+  {
+    "trait": "air_chief_all_weather_2",
+    "family": "air_chief_all_weather_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_all_weather",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "air_all_weather"
+    ]
+  },
+  {
+    "trait": "air_chief_all_weather_3",
+    "family": "air_chief_all_weather_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_all_weather",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "air_all_weather"
+    ]
+  },
+  {
+    "trait": "air_chief_ground_support_1",
+    "family": "air_chief_ground_support_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_superiority",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "air_superiority"
+    ]
+  },
+  {
+    "trait": "air_chief_ground_support_2",
+    "family": "air_chief_ground_support_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_superiority",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "air_superiority"
+    ]
+  },
+  {
+    "trait": "air_chief_ground_support_3",
+    "family": "air_chief_ground_support_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_superiority",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "air_superiority"
+    ]
+  },
+  {
+    "trait": "air_chief_night_operations_1",
+    "family": "air_chief_night_operations_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_all_weather",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "air_all_weather"
+    ]
+  },
+  {
+    "trait": "air_chief_night_operations_2",
+    "family": "air_chief_night_operations_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_all_weather",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "air_all_weather"
+    ]
+  },
+  {
+    "trait": "air_chief_night_operations_3",
+    "family": "air_chief_night_operations_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_all_weather",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "air_all_weather"
+    ]
+  },
+  {
+    "trait": "air_chief_old_guard",
+    "family": "air_chief_old_guard",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "neutral",
+    "tier": 0,
+    "amount": 0,
+    "preferences": []
+  },
+  {
+    "trait": "air_chief_reform_1",
+    "family": "air_chief_reform_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_chief_reform_2",
+    "family": "air_chief_reform_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_chief_reform_3",
+    "family": "air_chief_reform_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_chief_safety_1",
+    "family": "air_chief_safety_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_chief_safety_2",
+    "family": "air_chief_safety_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_chief_safety_3",
+    "family": "air_chief_safety_",
+    "slot": "air_chief",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_close_air_support_1",
+    "family": "air_close_air_support_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_ground_support",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_ground_support"
+    ]
+  },
+  {
+    "trait": "air_close_air_support_2",
+    "family": "air_close_air_support_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_ground_support",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_ground_support"
+    ]
+  },
+  {
+    "trait": "air_close_air_support_3",
+    "family": "air_close_air_support_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_ground_support",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_ground_support"
+    ]
+  },
+  {
+    "trait": "air_naval_strike_1",
+    "family": "air_naval_strike_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_naval_strike",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_naval_strike"
+    ]
+  },
+  {
+    "trait": "air_naval_strike_2",
+    "family": "air_naval_strike_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_naval_strike",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_naval_strike"
+    ]
+  },
+  {
+    "trait": "air_naval_strike_3",
+    "family": "air_naval_strike_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_naval_strike",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_naval_strike"
+    ]
+  },
+  {
+    "trait": "air_pilot_training_1",
+    "family": "air_pilot_training_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_pilot_training_2",
+    "family": "air_pilot_training_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_pilot_training_3",
+    "family": "air_pilot_training_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_training",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_training"
+    ]
+  },
+  {
+    "trait": "air_strategic_bombing_1",
+    "family": "air_strategic_bombing_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_strategic_bombing",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_strategic_bombing"
+    ]
+  },
+  {
+    "trait": "air_strategic_bombing_2",
+    "family": "air_strategic_bombing_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_strategic_bombing",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_strategic_bombing"
+    ]
+  },
+  {
+    "trait": "air_strategic_bombing_3",
+    "family": "air_strategic_bombing_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_strategic_bombing",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_strategic_bombing"
+    ]
+  },
+  {
+    "trait": "air_tactical_bombing_1",
+    "family": "air_tactical_bombing_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_ground_support",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "air_ground_support"
+    ]
+  },
+  {
+    "trait": "air_tactical_bombing_2",
+    "family": "air_tactical_bombing_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_ground_support",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "air_ground_support"
+    ]
+  },
+  {
+    "trait": "air_tactical_bombing_3",
+    "family": "air_tactical_bombing_",
+    "slot": "high_command",
+    "service": "air",
+    "direction": "air_ground_support",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "air_ground_support"
+    ]
+  },
+  {
+    "trait": "army_CombinedArms_1",
+    "family": "army_CombinedArms_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "motorized+mechanized",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "motorized",
+      "mechanized"
+    ]
+  },
+  {
+    "trait": "army_CombinedArms_2",
+    "family": "army_CombinedArms_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "motorized+mechanized",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "motorized",
+      "mechanized"
+    ]
+  },
+  {
+    "trait": "army_CombinedArms_3",
+    "family": "army_CombinedArms_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "motorized+mechanized",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "motorized",
+      "mechanized"
+    ]
+  },
+  {
+    "trait": "army_armored_1",
+    "family": "army_armored_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "armor",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "armor"
+    ]
+  },
+  {
+    "trait": "army_armored_2",
+    "family": "army_armored_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "armor",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "armor"
+    ]
+  },
+  {
+    "trait": "army_armored_3",
+    "family": "army_armored_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "armor",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "armor"
+    ]
+  },
+  {
+    "trait": "army_artillery_1",
+    "family": "army_artillery_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "artillery",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "artillery"
+    ]
+  },
+  {
+    "trait": "army_artillery_2",
+    "family": "army_artillery_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "artillery",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "artillery"
+    ]
+  },
+  {
+    "trait": "army_artillery_3",
+    "family": "army_artillery_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "artillery",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "artillery"
+    ]
+  },
+  {
+    "trait": "army_cavalry_1",
+    "family": "army_cavalry_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "maneuver",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "maneuver"
+    ]
+  },
+  {
+    "trait": "army_cavalry_2",
+    "family": "army_cavalry_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "maneuver",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "maneuver"
+    ]
+  },
+  {
+    "trait": "army_cavalry_3",
+    "family": "army_cavalry_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "maneuver",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "maneuver"
+    ]
+  },
+  {
+    "trait": "army_chief_defensive_1",
+    "family": "army_chief_defensive_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "defensive",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "defensive"
+    ]
+  },
+  {
+    "trait": "army_chief_defensive_2",
+    "family": "army_chief_defensive_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "defensive",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "defensive"
+    ]
+  },
+  {
+    "trait": "army_chief_defensive_3",
+    "family": "army_chief_defensive_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "defensive",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "defensive"
+    ]
+  },
+  {
+    "trait": "army_chief_drill_1",
+    "family": "army_chief_drill_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_drill_2",
+    "family": "army_chief_drill_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_drill_3",
+    "family": "army_chief_drill_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_entrenchment_1",
+    "family": "army_chief_entrenchment_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "fortification",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "fortification"
+    ]
+  },
+  {
+    "trait": "army_chief_entrenchment_2",
+    "family": "army_chief_entrenchment_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "fortification",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "fortification"
+    ]
+  },
+  {
+    "trait": "army_chief_entrenchment_3",
+    "family": "army_chief_entrenchment_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "fortification",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "fortification"
+    ]
+  },
+  {
+    "trait": "army_chief_maneuver_1",
+    "family": "army_chief_maneuver_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "maneuver",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "maneuver"
+    ]
+  },
+  {
+    "trait": "army_chief_maneuver_2",
+    "family": "army_chief_maneuver_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "maneuver",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "maneuver"
+    ]
+  },
+  {
+    "trait": "army_chief_maneuver_3",
+    "family": "army_chief_maneuver_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "maneuver",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "maneuver"
+    ]
+  },
+  {
+    "trait": "army_chief_morale_1",
+    "family": "army_chief_morale_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "logistics",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "logistics"
+    ]
+  },
+  {
+    "trait": "army_chief_morale_2",
+    "family": "army_chief_morale_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "logistics",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "logistics"
+    ]
+  },
+  {
+    "trait": "army_chief_morale_3",
+    "family": "army_chief_morale_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "logistics",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "logistics"
+    ]
+  },
+  {
+    "trait": "army_chief_offensive_1",
+    "family": "army_chief_offensive_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "offensive",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "offensive"
+    ]
+  },
+  {
+    "trait": "army_chief_offensive_2",
+    "family": "army_chief_offensive_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "offensive",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "offensive"
+    ]
+  },
+  {
+    "trait": "army_chief_offensive_3",
+    "family": "army_chief_offensive_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "offensive",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "offensive"
+    ]
+  },
+  {
+    "trait": "army_chief_organizational_1",
+    "family": "army_chief_organizational_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_organizational_2",
+    "family": "army_chief_organizational_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_organizational_3",
+    "family": "army_chief_organizational_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_planning_1",
+    "family": "army_chief_planning_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "battleplans",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "battleplans"
+    ]
+  },
+  {
+    "trait": "army_chief_planning_2",
+    "family": "army_chief_planning_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "battleplans",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "battleplans"
+    ]
+  },
+  {
+    "trait": "army_chief_planning_3",
+    "family": "army_chief_planning_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "battleplans",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "battleplans"
+    ]
+  },
+  {
+    "trait": "army_chief_reform_1",
+    "family": "army_chief_reform_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_reform_2",
+    "family": "army_chief_reform_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_chief_reform_3",
+    "family": "army_chief_reform_",
+    "slot": "army_chief",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_commando_1",
+    "family": "army_commando_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "special_forces",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "special_forces"
+    ]
+  },
+  {
+    "trait": "army_commando_2",
+    "family": "army_commando_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "special_forces",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "special_forces"
+    ]
+  },
+  {
+    "trait": "army_commando_3",
+    "family": "army_commando_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "special_forces",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "special_forces"
+    ]
+  },
+  {
+    "trait": "army_concealment_1",
+    "family": "army_concealment_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "defensive",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "defensive"
+    ]
+  },
+  {
+    "trait": "army_concealment_2",
+    "family": "army_concealment_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "defensive",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "defensive"
+    ]
+  },
+  {
+    "trait": "army_concealment_3",
+    "family": "army_concealment_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "defensive",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "defensive"
+    ]
+  },
+  {
+    "trait": "army_entrenchment_1",
+    "family": "army_entrenchment_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "fortification",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "fortification"
+    ]
+  },
+  {
+    "trait": "army_entrenchment_2",
+    "family": "army_entrenchment_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "fortification",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "fortification"
+    ]
+  },
+  {
+    "trait": "army_entrenchment_3",
+    "family": "army_entrenchment_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "fortification",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "fortification"
+    ]
+  },
+  {
+    "trait": "army_infantry_1",
+    "family": "army_infantry_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "infantry",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "infantry"
+    ]
+  },
+  {
+    "trait": "army_infantry_2",
+    "family": "army_infantry_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "infantry",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "infantry"
+    ]
+  },
+  {
+    "trait": "army_infantry_3",
+    "family": "army_infantry_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "infantry",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "infantry"
+    ]
+  },
+  {
+    "trait": "army_logistics_1",
+    "family": "army_logistics_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "logistics",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "logistics"
+    ]
+  },
+  {
+    "trait": "army_logistics_2",
+    "family": "army_logistics_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "logistics",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "logistics"
+    ]
+  },
+  {
+    "trait": "army_logistics_3",
+    "family": "army_logistics_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "logistics",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "logistics"
+    ]
+  },
+  {
+    "trait": "army_radio_intelligence_1",
+    "family": "army_radio_intelligence_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "reconnaissance",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "reconnaissance"
+    ]
+  },
+  {
+    "trait": "army_radio_intelligence_2",
+    "family": "army_radio_intelligence_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "reconnaissance",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "reconnaissance"
+    ]
+  },
+  {
+    "trait": "army_radio_intelligence_3",
+    "family": "army_radio_intelligence_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "reconnaissance",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "reconnaissance"
+    ]
+  },
+  {
+    "trait": "army_regrouping_1",
+    "family": "army_regrouping_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_regrouping_2",
+    "family": "army_regrouping_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "army_regrouping_3",
+    "family": "army_regrouping_",
+    "slot": "high_command",
+    "service": "army",
+    "direction": "professionalism",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "professionalism"
+    ]
+  },
+  {
+    "trait": "navy_amphibious_assault_1",
+    "family": "navy_amphibious_assault_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_amphibious_support",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_amphibious_support"
+    ]
+  },
+  {
+    "trait": "navy_amphibious_assault_2",
+    "family": "navy_amphibious_assault_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_amphibious_support",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_amphibious_support"
+    ]
+  },
+  {
+    "trait": "navy_amphibious_assault_3",
+    "family": "navy_amphibious_assault_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_amphibious_support",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_amphibious_support"
+    ]
+  },
+  {
+    "trait": "navy_anti_submarine_1",
+    "family": "navy_anti_submarine_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_detection",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_detection"
+    ]
+  },
+  {
+    "trait": "navy_anti_submarine_2",
+    "family": "navy_anti_submarine_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_detection",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_detection"
+    ]
+  },
+  {
+    "trait": "navy_anti_submarine_3",
+    "family": "navy_anti_submarine_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_detection",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_detection"
+    ]
+  },
+  {
+    "trait": "navy_capital_ship_1",
+    "family": "navy_capital_ship_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_capital_ships",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_capital_ships"
+    ]
+  },
+  {
+    "trait": "navy_capital_ship_2",
+    "family": "navy_capital_ship_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_capital_ships",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_capital_ships"
+    ]
+  },
+  {
+    "trait": "navy_capital_ship_3",
+    "family": "navy_capital_ship_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_capital_ships",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_capital_ships"
+    ]
+  },
+  {
+    "trait": "navy_carrier_1",
+    "family": "navy_carrier_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_carriers",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_carriers"
+    ]
+  },
+  {
+    "trait": "navy_carrier_2",
+    "family": "navy_carrier_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_carriers",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_carriers"
+    ]
+  },
+  {
+    "trait": "navy_carrier_3",
+    "family": "navy_carrier_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_carriers",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_carriers"
+    ]
+  },
+  {
+    "trait": "navy_chief_commerce_raiding_1",
+    "family": "navy_chief_commerce_raiding_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_convoy_raiding",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "navy_convoy_raiding"
+    ]
+  },
+  {
+    "trait": "navy_chief_commerce_raiding_2",
+    "family": "navy_chief_commerce_raiding_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_convoy_raiding",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "navy_convoy_raiding"
+    ]
+  },
+  {
+    "trait": "navy_chief_commerce_raiding_3",
+    "family": "navy_chief_commerce_raiding_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_convoy_raiding",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "navy_convoy_raiding"
+    ]
+  },
+  {
+    "trait": "navy_chief_decisive_battle_1",
+    "family": "navy_chief_decisive_battle_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_surface_combat",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "navy_surface_combat"
+    ]
+  },
+  {
+    "trait": "navy_chief_decisive_battle_2",
+    "family": "navy_chief_decisive_battle_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_surface_combat",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "navy_surface_combat"
+    ]
+  },
+  {
+    "trait": "navy_chief_decisive_battle_3",
+    "family": "navy_chief_decisive_battle_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_surface_combat",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "navy_surface_combat"
+    ]
+  },
+  {
+    "trait": "navy_chief_maneuver_1",
+    "family": "navy_chief_maneuver_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_speed",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "navy_speed"
+    ]
+  },
+  {
+    "trait": "navy_chief_maneuver_2",
+    "family": "navy_chief_maneuver_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_speed",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "navy_speed"
+    ]
+  },
+  {
+    "trait": "navy_chief_maneuver_3",
+    "family": "navy_chief_maneuver_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_speed",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "navy_speed"
+    ]
+  },
+  {
+    "trait": "navy_chief_naval_aviation_1",
+    "family": "navy_chief_naval_aviation_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_carriers",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "navy_carriers"
+    ]
+  },
+  {
+    "trait": "navy_chief_naval_aviation_2",
+    "family": "navy_chief_naval_aviation_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_carriers",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "navy_carriers"
+    ]
+  },
+  {
+    "trait": "navy_chief_naval_aviation_3",
+    "family": "navy_chief_naval_aviation_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_carriers",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "navy_carriers"
+    ]
+  },
+  {
+    "trait": "navy_chief_old_guard",
+    "family": "navy_chief_old_guard",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "neutral",
+    "tier": 0,
+    "amount": 0,
+    "preferences": []
+  },
+  {
+    "trait": "navy_chief_reform_1",
+    "family": "navy_chief_reform_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_training",
+    "tier": 1,
+    "amount": 2,
+    "preferences": [
+      "navy_training"
+    ]
+  },
+  {
+    "trait": "navy_chief_reform_2",
+    "family": "navy_chief_reform_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_training",
+    "tier": 2,
+    "amount": 4,
+    "preferences": [
+      "navy_training"
+    ]
+  },
+  {
+    "trait": "navy_chief_reform_3",
+    "family": "navy_chief_reform_",
+    "slot": "navy_chief",
+    "service": "navy",
+    "direction": "navy_training",
+    "tier": 3,
+    "amount": 6,
+    "preferences": [
+      "navy_training"
+    ]
+  },
+  {
+    "trait": "navy_fleet_logistics_1",
+    "family": "navy_fleet_logistics_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_range",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_range"
+    ]
+  },
+  {
+    "trait": "navy_fleet_logistics_2",
+    "family": "navy_fleet_logistics_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_range",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_range"
+    ]
+  },
+  {
+    "trait": "navy_fleet_logistics_3",
+    "family": "navy_fleet_logistics_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_range",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_range"
+    ]
+  },
+  {
+    "trait": "navy_naval_air_defense_1",
+    "family": "navy_naval_air_defense_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_anti_air",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_anti_air"
+    ]
+  },
+  {
+    "trait": "navy_naval_air_defense_2",
+    "family": "navy_naval_air_defense_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_anti_air",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_anti_air"
+    ]
+  },
+  {
+    "trait": "navy_naval_air_defense_3",
+    "family": "navy_naval_air_defense_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_anti_air",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_anti_air"
+    ]
+  },
+  {
+    "trait": "navy_screen_1",
+    "family": "navy_screen_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_convoy_escort",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_convoy_escort"
+    ]
+  },
+  {
+    "trait": "navy_screen_2",
+    "family": "navy_screen_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_convoy_escort",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_convoy_escort"
+    ]
+  },
+  {
+    "trait": "navy_screen_3",
+    "family": "navy_screen_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_convoy_escort",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_convoy_escort"
+    ]
+  },
+  {
+    "trait": "navy_submarine_1",
+    "family": "navy_submarine_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_submarines",
+    "tier": 1,
+    "amount": 1,
+    "preferences": [
+      "navy_submarines"
+    ]
+  },
+  {
+    "trait": "navy_submarine_2",
+    "family": "navy_submarine_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_submarines",
+    "tier": 2,
+    "amount": 2,
+    "preferences": [
+      "navy_submarines"
+    ]
+  },
+  {
+    "trait": "navy_submarine_3",
+    "family": "navy_submarine_",
+    "slot": "high_command",
+    "service": "navy",
+    "direction": "navy_submarines",
+    "tier": 3,
+    "amount": 3,
+    "preferences": [
+      "navy_submarines"
+    ]
+  }
+]

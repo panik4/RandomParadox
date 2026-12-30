@@ -12,10 +12,31 @@
 
 namespace Rpx::Hoi4 {
 
+struct CompanyAssignment {
+  std::string profileId, displayName;
+  template <class Archive> void serialize(Archive &ar, unsigned int) {
+    ar & profileId & displayName;
+  }
+  bool operator==(const CompanyAssignment &) const = default;
+};
+
 class Hoi4Country : public Arda::Country {
 public:
   bool detailsInitialized = false;
   bool politicsInitialized = false;
+  unsigned importedCountryFields = 0;
+  bool authoredPolitics = false;
+  bool authoredAppearance = false;
+  std::array<float, 3> forceStrengthOverrides{-1.0f, -1.0f, -1.0f};
+  int researchSlotOverride = -1;
+  unsigned militaryUpdates = 0;
+  float forceStrengthFactor(std::size_t service, float fallback) const {
+    const auto value = forceStrengthOverrides.at(service);
+    return value < 0.0f ? fallback : value;
+  }
+  bool hasImportedField(unsigned column) const {
+    return (importedCountryFields & (1u << column)) != 0;
+  }
   Hoi4Country();
   Hoi4Country(std::string tag, int ID, std::string name, std::string adjective,
               Arda::Gfx::Flag flag);
@@ -45,6 +66,7 @@ public:
   // national focus
   std::string focusTree;
   std::string ideas;
+  std::vector<CompanyAssignment> companies;
   // navy
   int totalNavyStrength = 0;
   std::map<NavalHullType, std::vector<TechEra>> hullTech;

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <stdexcept>
 
 namespace Rpx::Hoi4 {
@@ -164,37 +165,55 @@ std::string Hoi4Country::exportLine() const {
 }
 
 void Hoi4Country::importLine(const std::vector<std::string> &tokens) {
-  if (tokens.size() > 7)
-    politicsInitialized = true;
-  if (tokens.size() > 6)
+  const auto provided = [&](unsigned index) {
+    return index < tokens.size() && !tokens[index].empty();
+  };
+  const auto number = [&](unsigned index, int limit) {
+    size_t parsed = 0;
+    const int value = std::stoi(tokens[index], &parsed);
+    if (parsed != tokens[index].size() || value < 0 || value > limit)
+      throw std::invalid_argument("Invalid HOI4 country mapping number");
+    return value;
+  };
+  int total = 0;
+  unsigned suppliedParties = 0;
+  for (unsigned index = 9; index <= 12; ++index) {
+    if (provided(index)) {
+      total += number(index, 100);
+      ++suppliedParties;
+    }
+  }
+  if (total > 100 || (suppliedParties == 4 && total != 100))
+    throw std::invalid_argument("Imported party popularity must total 100");
+  if (provided(6))
     fullName = tokens[6];
 
-  if (tokens.size() > 7) {
+  if (provided(7)) {
     const auto ideologyEntry = Arda::Utils::stringToIdeology.find(tokens[7]);
-    if (ideologyEntry != Arda::Utils::stringToIdeology.end())
-      this->ideology = ideologyEntry->second;
+    if (ideologyEntry == Arda::Utils::stringToIdeology.end())
+      throw std::invalid_argument("Unknown HOI4 ideology");
+    this->ideology = ideologyEntry->second;
   }
 
-  try {
-    if (tokens.size() > 8)
-      allowElections = std::stoi(tokens[8]) != 0;
-    for (std::size_t index = 0;
-         index < parties.size() && tokens.size() > 9 + index; ++index)
-      parties[index] = std::stoi(tokens[9 + index]);
-    if (tokens.size() > 13)
-      lastElection = tokens[13];
-    if (tokens.size() > 14)
-      warSupport = std::stoi(tokens[14]);
-    if (tokens.size() > 15)
-      stability = std::stoi(tokens[15]);
-    if (tokens.size() > 16)
-      convoyAmount = std::stoi(tokens[16]);
-    if (tokens.size() > 17)
-      researchSlots = std::stoi(tokens[17]);
-  } catch (const std::exception &e) {
-    Fwg::Utils::Logging::logLine("Invalid HOI4 country mapping data: ",
-                                 e.what());
+  if (provided(8))
+    allowElections = number(8, 1) != 0;
+  for (unsigned index = 0; index < parties.size(); ++index) {
+    if (provided(9 + index))
+      parties[index] = number(9 + index, 100);
   }
+  if (provided(13))
+    lastElection = tokens[13];
+  if (provided(14))
+    warSupport = number(14, 100);
+  if (provided(15))
+    stability = number(15, 100);
+  if (provided(16))
+    convoyAmount = number(16, std::numeric_limits<int>::max());
+  if (provided(17))
+    researchSlots = number(17, std::numeric_limits<int>::max());
+  for (unsigned index = 6; index <= 17; ++index)
+    if (provided(index))
+      importedCountryFields |= 1u << index;
 }
 
 template <class Archive>
@@ -202,12 +221,16 @@ void Hoi4Country::serialize(Archive &ar, const unsigned int /*version*/) {
   ar &boost::serialization::base_object<Arda::Country>(*this);
   ar & maleNamePool & femaleNamePool & surnamePool;
   ar & detailsInitialized & politicsInitialized;
+  ar & importedCountryFields & authoredPolitics & authoredAppearance;
+  ar & forceStrengthOverrides & researchSlotOverride & militaryUpdates;
   ar & fullName & gfxCulture & allowElections & parties & lastElection &
       warSupport & stability;
+  ar & conscriptionLaw & economyLaw & tradeLaw;
   ar & faction;
   ar & victoryPoints;
   ar & hoi4Regions;
   ar & focusTree & ideas;
+  ar & companies;
   ar & totalNavyStrength;
   auto writeEnumMap = [&](auto &m) {
     uint64_t sz = m.size();

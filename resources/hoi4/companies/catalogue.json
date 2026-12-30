@@ -1,0 +1,182 @@
+[
+  {
+    "id": "rpx_company_artillery",
+    "group": "materiel_manufacturer",
+    "label": "Arms Works"
+  },
+  {
+    "id": "rpx_company_assault_guns",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  },
+  {
+    "id": "rpx_company_bombers",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_capital_ships",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_carriers",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_coastal_fleet",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_construction",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_electronics",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_escorts",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_fighters",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_fuel_refining",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_general_armour",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  },
+  {
+    "id": "rpx_company_ground_support",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_heavy_fighters",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_heavy_tanks",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  },
+  {
+    "id": "rpx_company_infantry",
+    "group": "materiel_manufacturer",
+    "label": "Arms Works"
+  },
+  {
+    "id": "rpx_company_infantry_tanks",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  },
+  {
+    "id": "rpx_company_infrastructure",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_light_tanks",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  },
+  {
+    "id": "rpx_company_long_range_aircraft",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_long_range_fleet",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_medium_tanks",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  },
+  {
+    "id": "rpx_company_motorized",
+    "group": "materiel_manufacturer",
+    "label": "Arms Works"
+  },
+  {
+    "id": "rpx_company_naval_aircraft",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_naval_refit",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_production",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_raiding_cruisers",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_railways",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_recon_aircraft",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_resources",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_submarines",
+    "group": "naval_manufacturer",
+    "label": "Shipyards"
+  },
+  {
+    "id": "rpx_company_support",
+    "group": "materiel_manufacturer",
+    "label": "Arms Works"
+  },
+  {
+    "id": "rpx_company_synthetics",
+    "group": "industrial_concern",
+    "label": "Industries"
+  },
+  {
+    "id": "rpx_company_tactical_bombers",
+    "group": "aircraft_manufacturer",
+    "label": "Aircraft Works"
+  },
+  {
+    "id": "rpx_company_tank_destroyers",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  },
+  {
+    "id": "rpx_company_tank_refurbishment",
+    "group": "tank_manufacturer",
+    "label": "Armour Works"
+  }
+]

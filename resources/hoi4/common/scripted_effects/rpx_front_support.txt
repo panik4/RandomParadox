@@ -1,0 +1,507 @@
+rpx_observe_front_support_pressure = {
+	save_event_target_as = rpx_front_support_subject
+	set_variable = {
+		rpx_ai_situation_army_front_pressure = 0
+	}
+	set_variable = {
+		rpx_ai_situation_army_home_land_front = 0
+	}
+	if = {
+		limit = {
+			has_war = yes
+			has_capitulated = no
+		}
+		set_variable = {
+			rpx_ai_situation_army_front_pressure = 1
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				has_variable = rpx_ai_situation_threat_homeland_urgency
+			}
+			set_variable = {
+				rpx_ai_situation_army_front_pressure = rpx_ai_situation_threat_homeland_urgency
+			}
+		}
+		if = {
+			limit = {
+				any_home_area_neighbor_country = {
+					has_war_with = event_target:rpx_front_support_subject
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_army_home_land_front = 1
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_situation_army_front_pressure
+						value = 2
+						compare = less_than
+					}
+				}
+				set_variable = {
+					rpx_ai_situation_army_front_pressure = 2
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_army_front_pressure
+					value = 3
+					compare = less_than
+				}
+				OR = {
+					check_variable = {
+						var = surrender_progress
+						value = 0.1
+						compare = greater_than_or_equals
+					}
+					AND = {
+						is_ai = yes
+						check_variable = {
+							var = rpx_ai_situation_threat_war_delta
+							value = 0.02
+							compare = greater_than_or_equals
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_army_front_pressure = 3
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = surrender_progress
+					value = 0.3
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_situation_army_front_pressure = 4
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_situation_army_front_pressure
+			min = 1
+			max = 4
+		}
+	}
+}
+rpx_clear_front_support = {
+	set_variable = {
+		rpx_ai_target_army_home_front_support = 0
+	}
+	set_variable = {
+		rpx_ai_target_army_allied_front_support = 0
+	}
+	set_variable = {
+		rpx_ai_target_army_area_defense_release = 0
+	}
+	set_variable = {
+		rpx_ai_situation_army_allied_front_pressure = 0
+	}
+	clear_array = rpx_ai_front_support_partners_1
+	clear_array = rpx_ai_front_support_partners_2
+	clear_array = rpx_ai_front_support_partners_3
+}
+rpx_recalculate_front_support = {
+	rpx_clear_front_support = yes
+	rpx_observe_front_support_pressure = yes
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_ai_front_support_enabled
+			}
+		}
+		set_variable = {
+			rpx_ai_front_support_enabled = 1
+		}
+	}
+	save_event_target_as = rpx_front_support_observer
+	if = {
+		limit = {
+			is_ai = yes
+			has_war = yes
+			has_capitulated = no
+		}
+		for_each_loop = {
+			array = rpx_ai_strength_friendly
+			var:v = {
+				if = {
+					limit = {
+						exists = yes
+						has_capitulated = no
+						NOT = {
+							tag = event_target:rpx_front_support_observer
+						}
+						NOT = {
+							has_war_with = event_target:rpx_front_support_observer
+						}
+						has_war_together_with = event_target:rpx_front_support_observer
+						any_enemy_country = {
+							event_target:rpx_front_support_observer = {
+								has_war_with = PREV
+							}
+						}
+					}
+					rpx_observe_front_support_pressure = yes
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_ai_situation_army_home_land_front
+								value = 1
+								compare = equals
+							}
+						}
+						event_target:rpx_front_support_observer = {
+							if = {
+								limit = {
+									check_variable = {
+										var = rpx_ai_situation_army_allied_front_pressure
+										value = var:PREV.rpx_ai_situation_army_front_pressure
+										compare = less_than
+									}
+								}
+								set_variable = {
+									rpx_ai_situation_army_allied_front_pressure = PREV.rpx_ai_situation_army_front_pressure
+								}
+							}
+							if = {
+								limit = {
+									check_variable = {
+										var = PREV.rpx_ai_situation_army_front_pressure
+										value = 2
+										compare = equals
+									}
+								}
+								add_to_array = {
+									rpx_ai_front_support_partners_1 = PREV.id
+								}
+							}
+							if = {
+								limit = {
+									check_variable = {
+										var = PREV.rpx_ai_situation_army_front_pressure
+										value = 3
+										compare = equals
+									}
+								}
+								add_to_array = {
+									rpx_ai_front_support_partners_2 = PREV.id
+								}
+							}
+							if = {
+								limit = {
+									check_variable = {
+										var = PREV.rpx_ai_situation_army_front_pressure
+										value = 4
+										compare = equals
+									}
+								}
+								add_to_array = {
+									rpx_ai_front_support_partners_3 = PREV.id
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_army_home_land_front
+					value = 1
+					compare = equals
+				}
+				check_variable = {
+					var = rpx_ai_situation_army_front_pressure
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_home_front_support = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_army_front_pressure
+					value = 3
+					compare = less_than
+				}
+				check_variable = {
+					var = rpx_ai_situation_army_allied_front_pressure
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_allied_front_support = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_army_home_land_front
+					value = 1
+					compare = equals
+				}
+				check_variable = {
+					var = rpx_ai_situation_army_front_pressure
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_home_front_support = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_army_front_pressure
+					value = 3
+					compare = less_than
+				}
+				check_variable = {
+					var = rpx_ai_situation_army_allied_front_pressure
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_allied_front_support = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_army_home_land_front
+					value = 1
+					compare = equals
+				}
+				check_variable = {
+					var = rpx_ai_situation_army_front_pressure
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_home_front_support = 3
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_army_front_pressure
+					value = 3
+					compare = less_than
+				}
+				check_variable = {
+					var = rpx_ai_situation_army_allied_front_pressure
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_allied_front_support = 3
+			}
+		}
+		set_variable = {
+			rpx_ai_target_army_area_defense_release = rpx_ai_target_army_home_front_support
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_target_army_allied_front_support
+					value = var:rpx_ai_target_army_area_defense_release
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_area_defense_release = rpx_ai_target_army_allied_front_support
+			}
+		}
+	}
+}
+rpx_front_support_baseline = {
+	set_variable = {
+		rpx_ai_front_support_enabled = 0
+	}
+}
+rpx_front_support_enable = {
+	set_variable = {
+		rpx_ai_front_support_enabled = 1
+	}
+}
+rpx_refresh_generated_mod_front_support = {
+	every_country = {
+		limit = {
+			is_ai = yes
+		}
+		rpx_assess_offensive_confidence = yes
+		rpx_recalculate_front_support = yes
+	}
+}
+rpx_debug_front_support = {
+	log = "RPX FRONT SUPPORT [THIS.GetTag] enabled=[?rpx_ai_front_support_enabled] own_pressure=[?rpx_ai_situation_army_front_pressure] land_front=[?rpx_ai_situation_army_home_land_front] allied_pressure=[?rpx_ai_situation_army_allied_front_pressure] own_target=[?rpx_ai_target_army_home_front_support] allied_target=[?rpx_ai_target_army_allied_front_support] release_target=[?rpx_ai_target_army_area_defense_release]"
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_area_defense_release
+				value = 1
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT garrison weight=-15"
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_home_front_support
+				value = 1
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT own-front request=15"
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_allied_front_support
+				value = 1
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT allied maximum request=15 border encouragement=10"
+	}
+	for_each_loop = {
+		array = rpx_ai_front_support_partners_1
+		var:v = {
+			log = "RPX FRONT SUPPORT partner=[THIS.GetTag] tier=1"
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_area_defense_release
+				value = 2
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT garrison weight=-30"
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_home_front_support
+				value = 2
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT own-front request=30"
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_allied_front_support
+				value = 2
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT allied maximum request=30 border encouragement=20"
+	}
+	for_each_loop = {
+		array = rpx_ai_front_support_partners_2
+		var:v = {
+			log = "RPX FRONT SUPPORT partner=[THIS.GetTag] tier=2"
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_area_defense_release
+				value = 3
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT garrison weight=-50"
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_home_front_support
+				value = 3
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT own-front request=50"
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_front_support_enabled
+				value = 1
+				compare = equals
+			}
+			check_variable = {
+				var = rpx_ai_target_army_allied_front_support
+				value = 3
+				compare = equals
+			}
+		}
+		log = "RPX FRONT SUPPORT allied maximum request=50 border encouragement=30"
+	}
+	for_each_loop = {
+		array = rpx_ai_front_support_partners_3
+		var:v = {
+			log = "RPX FRONT SUPPORT partner=[THIS.GetTag] tier=3"
+		}
+	}
+}

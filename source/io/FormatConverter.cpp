@@ -1,146 +1,13 @@
 #include "civilisation/Topography.h"
 #include "climate/ClimateWeights.h"
 #include "hoi4/Hoi4Heightmap.h"
+#include "hoi4/Hoi4Trees.h"
 #include "hoi4/Hoi4WaterColour.h"
 #include "io/ImageExporter.h"
 namespace Rpx::Gfx {
 using namespace Fwg;
 using namespace Fwg::Gfx;
 
-const std::map<std::string, std::map<Gfx::Colour, int>>
-    ImageExporter::colourMaps{
-        {"terrainHoi4",
-         {{Cfg::Values().colours["rockyHills"], 2},
-          {Cfg::Values().colours["snowyHills"], 16},
-          {Cfg::Values().colours["rockyMountains"], 6},
-          {Cfg::Values().colours["snowyMountains"], 16},
-          {Cfg::Values().colours["rockyPeaks"], 11},
-          {Cfg::Values().colours["snowyPeaks"], 16},
-          {Cfg::Values().colours["grassland"], 0},
-          {Cfg::Values().colours["grasslandHills"], 17},
-          {Cfg::Values().colours["grasslandMountains"], 20},
-          {Cfg::Values().colours["desert"], 3},
-          {Cfg::Values().colours["desertHills"], 8},
-          {Cfg::Values().colours["desertMountains"], 10},
-          {Cfg::Values().colours["forest"], 4},
-          {Cfg::Values().colours["forestHills"], 1},
-          {Cfg::Values().colours["forestMountains"], 4},
-          {Cfg::Values().colours["savanna"], 0},
-          {Cfg::Values().colours["drysavanna"], 12},
-          {Cfg::Values().colours["jungle"], 21},
-          {Cfg::Values().colours["tundra"], 19},
-          {Cfg::Values().colours["ice"], 2},
-          {Cfg::Values().colours["marsh"], 9},
-          {Cfg::Values().colours["urban"], 13},
-          {Cfg::Values().colours["farm"], 5},
-          {Cfg::Values().colours["sea"], 15}}},
-        {"riversHoi4",
-         {{Cfg::Values().colours["land"], 255},
-          {Cfg::Values().colours["river"], 3},
-          {Cfg::Values().colours["river"] * 0.9, 3},
-          {Cfg::Values().colours["river"] * 0.8, 6},
-          {Cfg::Values().colours["river"] * 0.7, 6},
-          {Cfg::Values().colours["river"] * 0.6, 10},
-          {Cfg::Values().colours["river"] * 0.5, 11},
-          {Cfg::Values().colours["river"] * 0.3, 11},
-          {Cfg::Values().colours["river"] * 0.2, 11},
-          {Cfg::Values().colours["river"] * 0.1, 11},
-          {Cfg::Values().colours["sea"], 254},
-          {Cfg::Values().colours["riverStart"], 0},
-          {Cfg::Values().colours["riverStartTributary"], 3},
-          {Cfg::Values().colours["riverEnd"], 1}}},
-        {"treesHoi4",
-         {{Cfg::Values().colours["rockyHills"], 5},
-          {Cfg::Values().colours["snowyHills"], 5},
-          {Cfg::Values().colours["rockyMountains"], 5},
-          {Cfg::Values().colours["snowyMountains"], 5},
-          {Cfg::Values().colours["rockyPeaks"], 5},
-          {Cfg::Values().colours["snowyPeaks"], 5},
-          {Cfg::Values().colours["grassland"], 5},
-          {Cfg::Values().colours["grasslandHills"], 6},
-          {Cfg::Values().colours["grasslandMountains"], 6},
-          {Cfg::Values().colours["desert"], 2},
-          {Cfg::Values().colours["desertHills"], 2},
-          {Cfg::Values().colours["desertMountains"], 2},
-          {Cfg::Values().colours["forest"], 6},
-          {Cfg::Values().colours["forestHills"], 6},
-          {Cfg::Values().colours["forestMountains"], 6},
-          {Cfg::Values().colours["savanna"], 3},
-          {Cfg::Values().colours["drysavanna"], 2},
-          {Cfg::Values().colours["jungle"], 28},
-          {Cfg::Values().colours["tundra"], 5},
-          {Cfg::Values().colours["ice"], 5},
-          {Cfg::Values().colours["marsh"], 5},
-          {Cfg::Values().colours["urban"], 5},
-          {Cfg::Values().colours["farm"], 5},
-          {Cfg::Values().colours["empty"], 0},
-          {Cfg::Values().colours["sea"], 0}}},
-        {"riversEu4",
-         {{Cfg::Values().colours["land"], 255},
-          {Cfg::Values().colours["river"], 3},
-          {Cfg::Values().colours["river"] * 0.9, 3},
-          {Cfg::Values().colours["river"] * 0.8, 5},
-          {Cfg::Values().colours["river"] * 0.7, 7},
-          {Cfg::Values().colours["river"] * 0.6, 9},
-          {Cfg::Values().colours["river"] * 0.5, 10},
-          {Cfg::Values().colours["river"] * 0.4, 11},
-          {Cfg::Values().colours["sea"], 254},
-          {Cfg::Values().colours["riverStart"], 0},
-          {Cfg::Values().colours["riverStartTributary"], 3},
-          {Cfg::Values().colours["riverEnd"], 1}}},
-        {"treesEu4",
-         {{Cfg::Values().colours["rockyHills"], 0},
-          {Cfg::Values().colours["snowyHills"], 0},
-          {Cfg::Values().colours["rockyMountains"], 0},
-          {Cfg::Values().colours["snowyMountains"], 0},
-          {Cfg::Values().colours["rockyPeaks"], 0},
-          {Cfg::Values().colours["snowyPeaks"], 0},
-          {Cfg::Values().colours["grassland"], 0},
-          {Cfg::Values().colours["grasslandHills"], 0},
-          {Cfg::Values().colours["grasslandMountains"], 0},
-          {Cfg::Values().colours["desert"], 0},
-          {Cfg::Values().colours["desertHills"], 0},
-          {Cfg::Values().colours["desertMountains"], 0},
-          {Cfg::Values().colours["forest"], 6},
-          {Cfg::Values().colours["forestHills"], 6},
-          {Cfg::Values().colours["forestMountains"], 6},
-          {Cfg::Values().colours["savanna"], 0},
-          {Cfg::Values().colours["drysavanna"], 0},
-          {Cfg::Values().colours["jungle"], 28},
-          {Cfg::Values().colours["tundra"], 0},
-          {Cfg::Values().colours["ice"], 0},
-          {Cfg::Values().colours["marsh"], 0},
-          {Cfg::Values().colours["urban"], 0},
-          {Cfg::Values().colours["farm"], 0},
-          {Cfg::Values().colours["empty"], 0},
-          {Cfg::Values().colours["sea"], 0}}},
-        {"terrainEu4",
-         {{Cfg::Values().colours["rockyHills"], 1},
-          {Cfg::Values().colours["snowyHills"], 16},
-          {Cfg::Values().colours["rockyMountains"], 6},
-          {Cfg::Values().colours["snowyMountains"], 16},
-          {Cfg::Values().colours["rockyPeaks"], 6},
-          {Cfg::Values().colours["snowyPeaks"], 16},
-          {Cfg::Values().colours["grassland"], 0},
-          {Cfg::Values().colours["grasslandHills"], 0},
-          {Cfg::Values().colours["grasslandMountains"], 0},
-          {Cfg::Values().colours["desert"], 4},
-          {Cfg::Values().colours["desertHills"], 4},
-          {Cfg::Values().colours["desertMountains"], 4},
-          {Cfg::Values().colours["forest"], 1},
-          {Cfg::Values().colours["forestHills"], 1},
-          {Cfg::Values().colours["forestMountains"], 1},
-          {Cfg::Values().colours["savanna"], 0},
-          {Cfg::Values().colours["drysavanna"], 0},
-          {Cfg::Values().colours["jungle"], 28},
-          {Cfg::Values().colours["tundra"], 0},
-          {Cfg::Values().colours["ice"], 16},
-          {Cfg::Values().colours["marsh"], 0},
-          {Cfg::Values().colours["urban"], 0},
-          {Cfg::Values().colours["farm"], 0},
-          {Cfg::Values().colours["sea"], 15}}}
-
-    };
 using namespace Fwg::Climate::Detail;
 const std::map<std::string, std::map<int, int>> ImageExporter::indexMaps{
     {"terrainHoi4",
@@ -152,22 +19,22 @@ const std::map<std::string, std::map<int, int>> ImageExporter::indexMaps{
       {100 + (int)ClimateClassId::TROPICSMONSOON, 22},
       {200 + (int)ClimateClassId::TROPICSMONSOON, 27},
       {300 + (int)ClimateClassId::TROPICSMONSOON, 27},
-      {(int)ClimateClassId::TROPICSSAVANNA, 5},
-      {100 + (int)ClimateClassId::TROPICSSAVANNA, 18},
+      {(int)ClimateClassId::TROPICSSAVANNA, 0},
+      {100 + (int)ClimateClassId::TROPICSSAVANNA, 2},
       {200 + (int)ClimateClassId::TROPICSSAVANNA, 18},
       {300 + (int)ClimateClassId::TROPICSSAVANNA, 27},
       {(int)ClimateClassId::DESERT, 7},
-      {100 + (int)ClimateClassId::DESERT, 10},
-      {200 + (int)ClimateClassId::DESERT, 8},
+      {100 + (int)ClimateClassId::DESERT, 8},
+      {200 + (int)ClimateClassId::DESERT, 10},
       {300 + (int)ClimateClassId::DESERT, 31},
       {(int)ClimateClassId::COLDDESERT, 3},
       {100 + (int)ClimateClassId::COLDDESERT, 10},
       {200 + (int)ClimateClassId::COLDDESERT, 8},
-      {300 + (int)ClimateClassId::COLDDESERT, 16},
+      {300 + (int)ClimateClassId::COLDDESERT, 24},
       {(int)ClimateClassId::HOTSEMIARID, 0},
       {100 + (int)ClimateClassId::HOTSEMIARID, 20},
       {200 + (int)ClimateClassId::HOTSEMIARID, 19},
-      {300 + (int)ClimateClassId::HOTSEMIARID, 11},
+      {300 + (int)ClimateClassId::HOTSEMIARID, 24},
       {(int)ClimateClassId::COLDSEMIARID, 0},
       {100 + (int)ClimateClassId::COLDSEMIARID, 18},
       {200 + (int)ClimateClassId::COLDSEMIARID, 19},
@@ -185,7 +52,7 @@ const std::map<std::string, std::map<int, int>> ImageExporter::indexMaps{
       {200 + (int)ClimateClassId::TEMPERATECOLD, 16},
       {300 + (int)ClimateClassId::TEMPERATECOLD, 16},
       {(int)ClimateClassId::CONTINENTALHOT, 1},
-      {100 + (int)ClimateClassId::CONTINENTALHOT, 2},
+      {100 + (int)ClimateClassId::CONTINENTALHOT, 18},
       {200 + (int)ClimateClassId::CONTINENTALHOT, 20},
       {300 + (int)ClimateClassId::CONTINENTALHOT, 16},
       {(int)ClimateClassId::CONTINENTALWARM, 4},
@@ -194,10 +61,10 @@ const std::map<std::string, std::map<int, int>> ImageExporter::indexMaps{
       {300 + (int)ClimateClassId::CONTINENTALWARM, 16},
       {(int)ClimateClassId::CONTINENTALCOLD, 1},
       {100 + (int)ClimateClassId::CONTINENTALCOLD, 2},
-      {200 + (int)ClimateClassId::CONTINENTALCOLD, 16},
+      {200 + (int)ClimateClassId::CONTINENTALCOLD, 11},
       {300 + (int)ClimateClassId::CONTINENTALCOLD, 16},
-      {(int)ClimateClassId::POLARTUNDRA, 9},
-      {100 + (int)ClimateClassId::POLARTUNDRA, 12},
+      {(int)ClimateClassId::POLARTUNDRA, 4},
+      {100 + (int)ClimateClassId::POLARTUNDRA, 11},
       {200 + (int)ClimateClassId::POLARTUNDRA, 16},
       {300 + (int)ClimateClassId::POLARTUNDRA, 16},
       {(int)ClimateClassId::POLARARCTIC, 16},
@@ -450,9 +317,11 @@ void ImageExporter::dump8BitTerrain(
                  indexMaps.at("tree" + colourMapKey + gameTag).at(treeType)));
     }
   }
-  auto cityIndices = civLayer.getAll(Arda::Civilization::TopographyType::CITY);
-  for (auto cityIndex : cityIndices) {
-    hoi4terrain.setColourAtIndex(cityIndex, hoi4terrain.lookUp(13));
+  for (const auto type : {Arda::Civilization::TopographyType::CITY,
+                          Arda::Civilization::TopographyType::PORTCITY}) {
+    for (int pixel : civLayer.getAll(type)) {
+      hoi4terrain.setColourAtIndex(pixel, hoi4terrain.lookUp(13));
+    }
   }
   auto farmIndices =
       civLayer.getAll(Arda::Civilization::TopographyType::FARMLAND);
@@ -514,8 +383,6 @@ void ImageExporter::dump8BitTrees(
     const Arda::Civilization::CivilizationLayer &civLayer,
     const std::string &path, const std::string &colourMapKey,
     const bool cut) const {
-  const auto forestMask = Arda::Civilization::forestCoverageMask(
-      civLayer, Fwg::Cfg::Values().processingArea);
   auto &conf = Cfg::Values();
   Utils::Logging::logLine("ImageExporter::Writing trees to ",
                           Fwg::Utils::userFilter(path, conf.username));
@@ -528,50 +395,39 @@ void ImageExporter::dump8BitTrees(
   Image trees(static_cast<int>(conf.width / factor),
               static_cast<int>(conf.height / factor), 8);
   trees.colourtable = colourTables.at(colourMapKey + gameTag);
-  // we have to remove all coastal trees, as the downscaling can cause trees to
-  // appear in the water
-  auto forestTypes = climateIn.forestTypes;
-
-  // check if forestTypes is valid
-  if (forestTypes.size() != conf.processingArea) {
-    Utils::Logging::logLine("ImageExporter::Tree coverage size mismatch");
-    return;
-  }
-  // Check canopy coverage dimensions.
-  if (climateIn.forestDensity.size() != conf.processingArea) {
-    Utils::Logging::logLine("ImageExporter::Canopy coverage size mismatch");
-    return;
-  }
-
-  std::vector<int> offsets = {1, -1, conf.width,     -conf.width,
-                              2, -2, 2 * conf.width, -2 * conf.width};
-  for (auto i = 0; i < forestTypes.size(); i++) {
-    for (auto offset : offsets) {
-      if (i + offset < forestTypes.size() && i + offset >= 0) {
-        if (terrainData.elevationMeters.at(i + offset) <= 0.0) {
-          forestTypes[i] = Fwg::Climate::Detail::ForestType::NONE;
+  std::vector<Fwg::Climate::Detail::ForestType> forestTypes;
+  if (gameTag == "Hoi4") {
+    forestTypes = Rpx::Hoi4::resampleTrees(
+        terrainData.elevationMeters, climateIn.forestTypes, civLayer,
+        conf.climateConfig, conf.climateGenerationContext(), trees.width(),
+        trees.height());
+  } else {
+    // Other game exporters retain their existing point sampling.
+    const auto mask =
+        Arda::Civilization::forestCoverageMask(civLayer, conf.processingArea);
+    forestTypes.assign(trees.size(), Fwg::Climate::Detail::ForestType::NONE);
+    for (int y = 0; y < trees.height(); ++y)
+      for (int x = 0; x < trees.width(); ++x) {
+        const int sy =
+            std::min(static_cast<int>(std::ceil(y * factor)), conf.height - 1);
+        const int sx = std::min(static_cast<int>(x * factor), conf.width - 1);
+        const int source = sy * conf.width + sx;
+        bool coastal = terrainData.elevationMeters.at(source) <= 0;
+        for (int distance : {-2, -1, 1, 2}) {
+          if (sx + distance >= 0 && sx + distance < conf.width)
+            coastal |= terrainData.elevationMeters.at(source + distance) <= 0;
+          if (sy + distance >= 0 && sy + distance < conf.height)
+            coastal |= terrainData.elevationMeters.at(
+                           source + distance * conf.width) <= 0;
         }
+        if (mask[source] && !coastal)
+          forestTypes[y * trees.width() + x] = climateIn.forestTypes[source];
       }
-    }
   }
-
-  for (auto i = 0; i < trees.height(); i++) {
-    for (auto w = 0; w < trees.width(); w++) {
-      const int refHeight =
-          std::min(static_cast<int>(std::ceil(i * factor)), conf.height - 1);
-      const int refWidth =
-          std::min(static_cast<int>(w * factor), conf.width - 1);
-      const auto sourceIndex =
-          static_cast<std::size_t>(refHeight) * conf.width + refWidth;
-      auto treeType = (int)forestTypes[sourceIndex];
-      if (forestMask.at(sourceIndex)) {
-        // map the colour from
-        trees.setColourAtIndex(
-            i * trees.width() + w,
-            trees.lookUp(indexMaps.at(colourMapKey + gameTag).at(treeType)));
-      }
-    }
-  }
+  for (size_t pixel = 0; pixel < forestTypes.size(); ++pixel)
+    trees.setColourAtIndex(
+        pixel, trees.lookUp(indexMaps.at(colourMapKey + gameTag)
+                                .at(static_cast<int>(forestTypes[pixel]))));
 
   Bmp::save8bit(trees, path);
 }

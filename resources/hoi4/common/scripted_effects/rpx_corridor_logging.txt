@@ -1,0 +1,296 @@
+rpx_corridor_log_candidates = {
+	log = "RPX_CORRIDOR event=evaluation_begin actor=[THIS.GetTag] last_crisis_serial=[?rpx_escalation_serial|0] route_check=single_country_borders_only"
+	every_other_country = {
+		limit = {
+			rpx_escalation_borders_actor = yes
+		}
+		log = "RPX_CORRIDOR event=actor_border_candidate actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] "
+		if = {
+			limit = {
+				NOT = {
+					exists = yes
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.1.exists"
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_capitulated = no
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.2.has_capitulated"
+		}
+		if = {
+			limit = {
+				NOT = {
+					is_subject = no
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.3.is_subject"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						tag = event_target:rpx_escalation_actor
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.4.NOT_tag"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						is_in_faction_with = event_target:rpx_escalation_actor
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.5.NOT_is_in_faction_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						has_war_with = event_target:rpx_escalation_actor
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.6.NOT_has_war_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						has_non_aggression_pact_with = event_target:rpx_escalation_actor
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.7.NOT_has_non_aggression_pact_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						has_truce_with = event_target:rpx_escalation_actor
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.8.NOT_has_truce_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						is_guaranteed_by = event_target:rpx_escalation_actor
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.9.NOT_is_guaranteed_by"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						has_guaranteed = event_target:rpx_escalation_actor
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=target.10.NOT_has_guaranteed"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						has_country_flag = rpx_escalation_offer_pending
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=reservation.1.NOT_has_country_flag"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						has_country_flag = rpx_escalation_reserved
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=reservation.2.NOT_has_country_flag"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						has_country_flag = rpx_escalation_pending
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=reservation.3.NOT_has_country_flag"
+		}
+		if = {
+			limit = {
+				NOT = {
+					NOT = {
+						any_other_country = {
+							is_in_faction_with = PREV
+							OR = {
+								has_country_flag = rpx_escalation_reserved
+								has_country_flag = rpx_escalation_pending
+							}
+						}
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=reservation.4.NOT_any_other_country"
+		}
+		every_other_country = {
+			limit = {
+				is_neighbor_of = PREV
+				rpx_escalation_actor_enemy = yes
+			}
+			log = "RPX_CORRIDOR event=enemy_neighbor actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] "
+			if = {
+				limit = {
+					NOT = {
+						rpx_escalation_actor_enemy = yes
+					}
+				}
+				log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] failed=enemy.1.rpx_escalation_actor_enemy"
+			}
+			if = {
+				limit = {
+					NOT = {
+						NOT = {
+							has_war_with = PREV
+						}
+					}
+				}
+				log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] failed=enemy.2.NOT_has_war_with"
+			}
+			if = {
+				limit = {
+					NOT = {
+						NOT = {
+							is_in_faction_with = PREV
+						}
+					}
+				}
+				log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] failed=enemy.3.NOT_is_in_faction_with"
+			}
+			if = {
+				limit = {
+					NOT = {
+						NOT = {
+							has_non_aggression_pact_with = PREV
+						}
+					}
+				}
+				log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] failed=enemy.4.NOT_has_non_aggression_pact_with"
+			}
+			if = {
+				limit = {
+					NOT = {
+						NOT = {
+							has_truce_with = PREV
+						}
+					}
+				}
+				log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] failed=enemy.5.NOT_has_truce_with"
+			}
+			if = {
+				limit = {
+					NOT = {
+						NOT = {
+							is_guaranteed_by = PREV
+						}
+					}
+				}
+				log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] failed=enemy.6.NOT_is_guaranteed_by"
+			}
+			if = {
+				limit = {
+					NOT = {
+						NOT = {
+							has_guaranteed = PREV
+						}
+					}
+				}
+				log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] failed=enemy.7.NOT_has_guaranteed"
+			}
+			if = {
+				limit = {
+					rpx_escalation_actor_enemy = yes
+					NOT = {
+						has_war_with = PREV
+					}
+					NOT = {
+						is_in_faction_with = PREV
+					}
+					NOT = {
+						has_non_aggression_pact_with = PREV
+					}
+					NOT = {
+						has_truce_with = PREV
+					}
+					NOT = {
+						is_guaranteed_by = PREV
+					}
+					NOT = {
+						has_guaranteed = PREV
+					}
+				}
+				log = "RPX_CORRIDOR event=enemy_eligible actor=[rpx_escalation_actor.GetTag] candidate=[PREV.GetTag] enemy=[THIS.GetTag] "
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_neighbor_country = {
+						rpx_escalation_actor_enemy = yes
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=geography.no_neighbor_fighting_actor_bloc"
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_neighbor_country = {
+						rpx_escalation_actor_enemy = yes
+						NOT = {
+							has_war_with = PREV
+						}
+						NOT = {
+							is_in_faction_with = PREV
+						}
+						NOT = {
+							has_non_aggression_pact_with = PREV
+						}
+						NOT = {
+							has_truce_with = PREV
+						}
+						NOT = {
+							is_guaranteed_by = PREV
+						}
+						NOT = {
+							has_guaranteed = PREV
+						}
+					}
+				}
+			}
+			log = "RPX_CORRIDOR event=rejected actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] failed=geography.no_eligible_enemy_neighbor"
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				any_other_country = {
+					rpx_escalation_borders_actor = yes
+				}
+			}
+		}
+		log = "RPX_CORRIDOR event=no_actor_border_candidate actor=[rpx_escalation_actor.GetTag] candidate=[THIS.GetTag] "
+	}
+}

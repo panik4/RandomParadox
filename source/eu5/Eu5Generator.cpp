@@ -107,7 +107,7 @@ void Generator::configureModGen(const std::string &configSubFolder,
   //  passed to generic ScenarioGenerator
   ardaConfig.numCountries = eu5Conf.get<int>("scenario.numCountries");
   ardaConfig.generationAge = Arda::Utils::GenerationAge::Victorian;
-  ardaConfig.targetWorldPopulation = 1'000'000'000;
+  ardaConfig.calculateTargetWorldPopulation();
   ardaConfig.targetWorldGdp = 1'000'000'000'000;
 
   config.terrainConfig.seaLevel = 20;

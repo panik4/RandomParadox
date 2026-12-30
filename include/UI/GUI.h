@@ -37,6 +37,7 @@ class GUI : public Arda::ArdaUI {
   bool validatedPaths = false;
 
   Rpx::UI::MapEditorState mapEditorState;
+  std::string pendingCountryImage;
   // Configuration
   void initGameConfigs();
   std::shared_ptr<Rpx::ModGenerator> createGenerator(GameType gameType) const;
@@ -82,9 +83,8 @@ class GUI : public Arda::ArdaUI {
   void onCountryTabActivated() override;
   void onCountryImportCompleted() override;
   // Game tabs
-  void showCountryGameActions(Fwg::Cfg &cfg) override;
-  bool countryDetailsPending() const;
-  int showHoi4Finalise();
+  void showHoi4Scenario(Fwg::Cfg &cfg);
+  void showHoi4Exports();
   int showVic3Configure(std::shared_ptr<Vic3Gen> generator);
   void showSplineTab();
   int showVic3Finalise();

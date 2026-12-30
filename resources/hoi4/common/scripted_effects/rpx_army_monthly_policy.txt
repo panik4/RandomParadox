@@ -256,6 +256,164 @@ rpx_recalculate_army_policy = {
 				rpx_policy_input_army_23 = 1
 			}
 		}
+		set_temp_variable = {
+			rpx_tank_design_maneuver = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_pref_maneuver
+			}
+			set_temp_variable = {
+				rpx_tank_design_maneuver = rpx_ai_pref_maneuver
+			}
+		}
+		set_temp_variable = {
+			rpx_tank_design_defensive = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_pref_defensive
+			}
+			set_temp_variable = {
+				rpx_tank_design_defensive = rpx_ai_pref_defensive
+			}
+		}
+		set_temp_variable = {
+			rpx_tank_design_logistics = 0
+		}
+		if = {
+			limit = {
+				has_variable = rpx_ai_pref_logistics
+			}
+			set_temp_variable = {
+				rpx_tank_design_logistics = rpx_ai_pref_logistics
+			}
+		}
+		set_variable = {
+			rpx_ai_target_army_tank_package = 0
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_tank_design_maneuver
+					value = 2
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_tank_design_maneuver
+					value = rpx_tank_design_defensive
+					compare = greater_than
+				}
+				check_variable = {
+					var = rpx_tank_design_maneuver
+					value = rpx_tank_design_logistics
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_tank_package = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_tank_design_defensive
+					value = 2
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_tank_design_defensive
+					value = rpx_tank_design_maneuver
+					compare = greater_than
+				}
+				check_variable = {
+					var = rpx_tank_design_defensive
+					value = rpx_tank_design_logistics
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_tank_package = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_tank_design_logistics
+					value = 2
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_tank_design_logistics
+					value = rpx_tank_design_maneuver
+					compare = greater_than
+				}
+				check_variable = {
+					var = rpx_tank_design_logistics
+					value = rpx_tank_design_defensive
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_tank_package = 3
+			}
+		}
+		set_variable = {
+			rpx_ai_target_army_tank_piercing = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_anti_tank
+						check_variable = {
+							var = rpx_ai_pref_anti_tank
+							value = 2
+							compare = greater_than_or_equals
+						}
+					}
+					AND = {
+						has_variable = rpx_ai_pref_tank_destroyers
+						check_variable = {
+							var = rpx_ai_pref_tank_destroyers
+							value = 2
+							compare = greater_than_or_equals
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_tank_piercing = 1
+			}
+		}
+		set_variable = {
+			rpx_ai_target_army_tank_soft_attack = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = rpx_ai_pref_artillery
+						check_variable = {
+							var = rpx_ai_pref_artillery
+							value = 2
+							compare = greater_than_or_equals
+						}
+					}
+					AND = {
+						has_variable = rpx_ai_pref_self_propelled_artillery
+						check_variable = {
+							var = rpx_ai_pref_self_propelled_artillery
+							value = 2
+							compare = greater_than_or_equals
+						}
+					}
+				}
+			}
+			set_variable = {
+				rpx_ai_target_army_tank_soft_attack = 1
+			}
+		}
 		set_variable = {
 			rpx_ai_situation_army_low_oil = 0
 		}

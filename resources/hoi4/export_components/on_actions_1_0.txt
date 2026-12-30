@@ -1,0 +1,92 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				rpx_calc_world_context = yes
+			}
+			every_country = {
+				rpx_assign_development_spirit = yes
+				rpx_assign_social_character = yes
+				rpx_assign_admin_character = yes
+				rpx_assign_military_character = yes
+				rpx_assign_navy_character = yes
+				rpx_assign_airforce_character = yes
+				rpx_initialize_tradition_preferences = yes
+				rpx_setup_industrial_base = yes
+				rpx_setup_valiant_defense = yes
+				rpx_setup_army_state = yes
+				rpx_setup_airforce_state = yes
+				rpx_setup_navy_state = yes
+				rpx_setup_political_state = yes
+			}
+			every_country = {
+				set_variable = {
+					rpx_ai_threat_initialized = 1
+				}
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			rpx_update_valiant_defense = yes
+		}
+	}
+	on_startup = {
+		effect = {
+			set_temp_variable = {
+				rpx_schedule_slot = 0
+			}
+			every_country = {
+				set_variable = {
+					rpx_policy_slot = rpx_schedule_slot
+				}
+				set_variable = {
+					rpx_policy_phase = rpx_schedule_slot
+				}
+				modulo_variable = {
+					rpx_policy_phase = 28
+				}
+				add_to_temp_variable = {
+					rpx_schedule_slot = 1
+				}
+				rpx_policy_select_intervals = yes
+			}
+			set_variable = {
+				global.rpx_policy_next_slot = rpx_schedule_slot
+			}
+			every_country = {
+				rpx_observe_opponent_forces = yes
+			}
+			every_country = {
+				rpx_sync_company_preferences = yes
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					rpx_policy_initialize = yes
+				}
+				rpx_policy_stagger_background = yes
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			rpx_policy_select_intervals = yes
+		}
+	}
+	on_daily = {
+		effect = {
+			rpx_policy_tick = yes
+		}
+	}
+	on_war_relation_added = {
+		effect = {
+			ROOT = {
+				set_country_flag = rpx_policy_threat_due
+			}
+			FROM = {
+				set_country_flag = rpx_policy_threat_due
+			}
+		}
+	}
+}

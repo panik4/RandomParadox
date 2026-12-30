@@ -1,5 +1,6 @@
 #include "hoi4/Hoi4CountryGen.h"
 #include "countries/CountryRanking.h"
+#include "hoi4/Hoi4MilitaryAdvisors.h"
 #include "namegeneration/NameGenerator.h"
 
 namespace Rpx::Hoi4 {
@@ -220,12 +221,11 @@ void distributeVictoryPoints(
 void generateCharacters(Hoi4Data &modData) {
   std::map<Arda::Utils::Ideology, std::vector<std::string>> leaderTraits = {
       {Arda::Utils::Ideology::NONE,
-       {"cabinet_crisis", "headstrong", "humble", "inexperienced_monarch",
+       {"headstrong", "humble", "inexperienced_monarch",
         "socialite_connections", "staunch_constitutionalist", "gentle_scholar",
         "the_statist", "the_academic"}},
       {Arda::Utils::Ideology::NEUTRALITY,
-       {"cabinet_crisis",
-        "headstrong",
+       {"headstrong",
         "humble",
         "inexperienced_monarch",
         "socialite_connections",
@@ -249,10 +249,9 @@ void generateCharacters(Hoi4Data &modData) {
       {Arda::Utils::Ideology::FASCISM,
        {"autocratic_imperialist", "collaborator_king", "generallissimo",
         "inexperienced_imperialist", "spirit_of_genghis", "warmonger",
-        "the_young_magnate", "polemarch", "archon_basileus", "autokrator",
-        "basileus", "celebrity_junta_leader", "falangist_militarist",
-        "subservient_ultranationalist", "vapsid_economist", "militant_minister",
-        "dictator"}},
+        "the_young_magnate", "polemarch", "celebrity_junta_leader",
+        "falangist_militarist", "subservient_ultranationalist",
+        "vapsid_economist", "militant_minister", "dictator"}},
       {Arda::Utils::Ideology::COMMUNISM,
        {"political_dancer", "indomitable_perseverance",
         "mastermind_code_cracker", "polemarch", "reluctant_stalinist",
@@ -280,9 +279,9 @@ void generateCharacters(Hoi4Data &modData) {
       {Arda::Utils::Ideology::FASCISM,
        {"autocratic_imperialist", "collaborator_king", "generallissimo",
         "inexperienced_imperialist", "spirit_of_genghis", "warmonger",
-        "the_young_magnate", "polemarch", "archon_basileus", "autokrator",
-        "basileus", "celebrity_junta_leader", "subservient_ultranationalist",
-        "vapsid_economist", "militant_minister"}},
+        "the_young_magnate", "polemarch", "celebrity_junta_leader",
+        "subservient_ultranationalist", "vapsid_economist",
+        "militant_minister"}},
       {Arda::Utils::Ideology::COMMUNISM,
        {"political_dancer", "indomitable_perseverance",
         "mastermind_code_cracker", "polemarch", "reluctant_stalinist",
@@ -296,51 +295,8 @@ void generateCharacters(Hoi4Data &modData) {
         "liberal_democratic_paragon", "leftist_legionary", "veteran_minister",
         "democratic_crusader"}}};
 
-  std::vector<std::string> armyChiefTraits = {
-      "army_chief_defensive_",      "army_chief_offensive_",
-      "army_chief_drill_",          "army_chief_reform_",
-      "army_chief_organizational_", "army_chief_planning_",
-      "army_chief_morale_",         "army_chief_maneuver_",
-      "army_chief_entrenchment_"};
-
-  std::vector<std::string> airChiefTraits = {
-      "air_chief_reform_",         "air_chief_safety_",
-      "air_chief_old_guard",       "air_chief_night_operations_",
-      "air_chief_ground_support_", "air_chief_all_weather_"};
-
-  std::vector<std::string> navyChiefTraits = {
-      "navy_chief_naval_aviation_",   "navy_chief_decisive_battle_",
-      "navy_chief_commerce_raiding_", "navy_chief_old_guard",
-      "navy_chief_reform_",           "navy_chief_maneuver_"};
-
-  std::vector<std::string> highCommandTraits = {"navy_anti_submarine_",
-                                                "navy_naval_air_defense_",
-                                                "navy_fleet_logistics_",
-                                                "navy_amphibious_assault_",
-                                                "navy_submarine_",
-                                                "navy_capital_ship_",
-                                                "navy_screen_",
-                                                "navy_carrier_",
-                                                "air_air_combat_training_",
-                                                "air_naval_strike_",
-                                                "air_bomber_interception_",
-                                                "air_air_superiority_",
-                                                "air_close_air_support_",
-                                                "air_strategic_bombing_",
-                                                "air_tactical_bombing_",
-                                                "air_airborne_",
-                                                "air_pilot_training_",
-                                                "army_entrenchment_",
-                                                "army_armored_",
-                                                "army_artillery_",
-                                                "army_infantry_",
-                                                "army_commando_",
-                                                "army_cavalry_",
-                                                "army_CombinedArms_",
-                                                "army_regrouping_",
-                                                "army_concealment_",
-                                                "army_logistics_",
-                                                "army_radio_intelligence_"};
+  const auto militaryRules = loadMilitaryAdvisorRules(
+      Fwg::Cfg::Values().resourcePath + "hoi4/advisor_ai/military");
   std::vector<std::string> theoristTraits = {
       "military_theorist", "naval_theorist", "air_warfare_theorist"};
 
@@ -381,6 +337,14 @@ void generateCharacters(Hoi4Data &modData) {
     if (!country->ownedRegions.size())
       continue;
     country->characters.clear();
+    const auto militaryRoster = militaryAdvisorRoster(
+        militaryRules, country->tag, static_cast<uint64_t>(RandNum::seed()));
+    size_t militaryBatch = 0;
+    auto militaryTraits = [&](const std::string &slot, size_t count) {
+      const auto &roster = militaryRoster.at(slot);
+      const auto begin = roster.begin() + militaryBatch * count;
+      return std::vector<std::string>(begin, begin + count);
+    };
     // per country, we want to avoid duplicate names
     std::set<std::string> usedNames;
     // we want of every ideology: Neutral, Fascist, Communist, Democratic
@@ -390,10 +354,11 @@ void generateCharacters(Hoi4Data &modData) {
 
     auto createCharacter = [&](Arda::Type type, Arda::Utils::Ideology ideology,
                                const std::vector<std::string> &traits,
-                               int count, bool addLevel = false) {
+                               int count, bool ordered = false) {
       for (int i = 0; i < count; i++) {
         Arda::Character character;
         character.gender = Arda::Gender::Male;
+        int nameAttempts = 0;
         do {
           auto primaryCulture = country->getPrimaryCulture();
           if (!primaryCulture || !primaryCulture->language) {
@@ -412,6 +377,9 @@ void generateCharacters(Hoi4Data &modData) {
                     ->getRandomCapitalisedWordFromVocabulary("Surnames");
           }
 
+          if (++nameAttempts >= 32)
+            character.surname +=
+                " " + std::to_string(country->characters.size());
         } while (usedNames.find(character.name + " " + character.surname) !=
                  usedNames.end());
 
@@ -426,13 +394,9 @@ void generateCharacters(Hoi4Data &modData) {
           character.portraitPath = Fwg::Utils::Random::selectRandom(portraits);
         }
         if (traits.size()) {
-          auto trait = Fwg::Utils::Random::selectRandom(traits);
-          if (addLevel && !trait.contains("old_guard")) {
-            int level = RandNum::getRandom(1, 3);
-            character.traits.push_back(trait + std::to_string(level));
-          } else {
-            character.traits.push_back(trait);
-          }
+          const auto trait =
+              ordered ? traits.at(i) : Fwg::Utils::Random::selectRandom(traits);
+          character.traits.push_back(trait);
         }
         country->characters.push_back(character);
       }
@@ -447,63 +411,88 @@ void generateCharacters(Hoi4Data &modData) {
                       6);
 
       // 4 Command Generals
-      createCharacter(Arda::Type::ArmyChief, ideology, armyChiefTraits, 4,
-                      true);
+      createCharacter(Arda::Type::ArmyChief, ideology,
+                      militaryTraits("army_chief", 4), 4, true);
 
       // 2 Command Admirals
-      createCharacter(Arda::Type::NavyChief, ideology, navyChiefTraits, 2,
-                      true);
+      createCharacter(Arda::Type::NavyChief, ideology,
+                      militaryTraits("navy_chief", 2), 2, true);
 
       // 2 Airforce Chiefs
-      createCharacter(Arda::Type::AirForceChief, ideology, airChiefTraits, 2,
-                      true);
+      createCharacter(Arda::Type::AirForceChief, ideology,
+                      militaryTraits("air_chief", 2), 2, true);
 
       // 6 High Command
-      createCharacter(Arda::Type::HighCommand, ideology, highCommandTraits, 6,
-                      true);
+      createCharacter(Arda::Type::HighCommand, ideology,
+                      militaryTraits("high_command", 6), 6, true);
 
       // 2 Generals
       createCharacter(Arda::Type::ArmyGeneral, ideology, {}, 0);
 
       // 2 Admirals
       createCharacter(Arda::Type::FleetAdmiral, ideology, {}, 0);
+      ++militaryBatch;
     }
 
-    // 3 theorists, 1 per trait
-    for (int i = 0; i < 3; i++) {
-      Arda::Character theorist;
-      theorist.gender = Arda::Gender::Male;
-      do {
-        auto primaryCulture = country->getPrimaryCulture();
-        if (!primaryCulture || !primaryCulture->language) {
-          Fwg::Utils::Logging::logLine(
-              "Warning: Country " + country->name +
-              " has no primary culture, cannot generate theorist names");
-          theorist.name = "John";
-          theorist.surname =
-              "Doe " + std::to_string(country->characters.size());
-        } else {
-          theorist.name =
-              primaryCulture->language->getRandomCapitalisedWordFromVocabulary(
-                  "MaleNames");
-          theorist.surname =
-              primaryCulture->language->getRandomCapitalisedWordFromVocabulary(
-                  "Surnames");
-        }
-      } while (usedNames.find(theorist.name + " " + theorist.surname) !=
-               usedNames.end());
-
-      usedNames.insert(theorist.name + " " + theorist.surname);
-      theorist.ideology = Arda::Utils::Ideology::NEUTRALITY;
-      theorist.type = Arda::Type::Theorist;
-      theorist.traits.push_back(theoristTraits.at(i));
-      country->characters.push_back(theorist);
+    for (const auto &trait : theoristTraits)
+      createCharacter(Arda::Type::Theorist, Arda::Utils::Ideology::NEUTRALITY,
+                      {trait}, 1);
+    int generals = 2, marshals = 1;
+    switch (country->rank) {
+    case Arda::Rank::GreatPower:
+      generals = 12;
+      marshals = 3;
+      break;
+    case Arda::Rank::SecondaryPower:
+      generals = 8;
+      marshals = 2;
+      break;
+    case Arda::Rank::RegionalPower:
+      generals = 5;
+      break;
+    case Arda::Rank::LocalPower:
+      generals = 3;
+      break;
+    default:
+      break;
+    }
+    const auto firstCommander = country->characters.size();
+    createCharacter(Arda::Type::ArmyGeneral, country->ideology, {}, generals);
+    createCharacter(Arda::Type::FieldMarshal, country->ideology, {}, marshals);
+    const std::map<std::string, std::string> portraitCultures = {
+        {"african", "Africa"},
+        {"asian", "Asia"},
+        {"middle_eastern", "Arabia"},
+        {"southamerican", "South_America"}};
+    auto culture = portraitCultures.find(country->gfxCulture);
+    const auto portraitCulture =
+        culture == portraitCultures.end() ? "Europe" : culture->second;
+    for (auto i = firstCommander; i < country->characters.size(); ++i) {
+      auto &character = country->characters[i];
+      character.skill =
+          Fwg::Utils::Random::selectRandom(std::vector<int>{1, 2, 3}) +
+          (character.type == Arda::Type::FieldMarshal ? 1 : 0);
+      for (int point = 0; point < 3 * (character.skill - 1); ++point) {
+        auto index =
+            Fwg::Utils::Random::selectRandom(std::vector<int>{0, 1, 2, 3});
+        int *skills[] = {&character.attackSkill, &character.defenseSkill,
+                         &character.planningSkill, &character.logisticsSkill};
+        ++*skills[index];
+      }
+      if (Fwg::Utils::Random::selectRandom(std::vector<int>{0, 1}))
+        character.traits.push_back(Fwg::Utils::Random::selectRandom(
+            std::vector<std::string>{"old_guard", "career_officer",
+                                     "trait_cautious", "trait_reckless"}));
+      character.portraitPath =
+          "GFX_Portrait_" + std::string(portraitCulture) + "_Generic_land_" +
+          std::to_string(
+              Fwg::Utils::Random::selectRandom(std::vector<int>{1, 2, 3}));
     }
   }
 }
 
-void generateFocusTrees(Hoi4Data &modData) {
-  Hoi4::FocusGen::generateFocusFiles(modData.hoi4Countries);
+void generateFocusTrees(Hoi4Data &modData, const std::string &directory) {
+  Hoi4::FocusGen::generateFocusFiles(modData.hoi4Countries, directory);
 }
 
 void generateRandomDecisions(

@@ -2,6 +2,8 @@
 #include "areas/SuperRegion.h"
 #include "civilisation/Topography.h"
 #include "generic/StrategicRegion.h"
+#include "hoi4/Hoi4Companies.h"
+#include "hoi4/Hoi4ExportResources.h"
 #include "hoi4/Hoi4FacilityGen.h"
 #include "hoi4/Hoi4FactionGen.h"
 #include "hoi4/Hoi4NarrativeGen.h"
@@ -29,6 +31,64 @@ int researchSlotCount(double technologyLevel, double rankModifier) {
 }
 } // namespace Detail
 
+namespace {
+// Persist the simulation inputs used by HOI4 territory and politics projection.
+template <class Archive, class Map, class Fields>
+void archiveSimulationMap(Archive &ar, Map &map, Fields fields) {
+  std::size_t count = map.size();
+  ar & count;
+  if constexpr (Archive::is_loading::value) {
+    map.clear();
+    for (std::size_t i = 0; i < count; ++i) {
+      typename Map::key_type id{};
+      ar & id;
+      fields(map[id]);
+    }
+  } else {
+    for (auto &[key, value] : map) {
+      auto id = key;
+      ar & id;
+      fields(value);
+    }
+  }
+}
+
+template <class Archive>
+void archiveScenarioSimulation(Archive &ar,
+                               Arda::Simulation::SimulationExport &data) {
+  ar & data.year;
+  archiveSimulationMap(ar, data.provinces, [&](auto &province) {
+    ar & province.id & province.regionId & province.polityId &
+        province.cultureId & province.religionId & province.population &
+        province.normalizedPopulation & province.development &
+        province.normalizedDevelopment & province.overseas & province.colony;
+  });
+  archiveSimulationMap(ar, data.polities, [&](auto &entry) {
+    auto &polity = entry.polity;
+    ar & polity.id & polity.colour & polity.governmentForm & polity.stability &
+        polity.politicalPower & polity.militaryInfluence & polity.partyControl &
+        entry.provinceIds & entry.regionIds;
+  });
+  auto territory = [&](auto &entry) {
+    ar & entry.provinceIds & entry.regionIds;
+  };
+  archiveSimulationMap(ar, data.historicalPolityPeaks, territory);
+  archiveSimulationMap(ar, data.cores, territory);
+  archiveSimulationMap(ar, data.claims, territory);
+  archiveSimulationMap(ar, data.formables, [&](auto &entry) {
+    ar & entry.historicalPolityId & entry.requiredProvinceIds &
+        entry.requiredRegionIds & entry.currentOwnerId &
+        entry.candidateOwnerIds;
+  });
+  std::size_t claims = data.claimRecords.size();
+  ar & claims;
+  if constexpr (Archive::is_loading::value)
+    data.claimRecords.resize(claims);
+  for (auto &claim : data.claimRecords)
+    ar & claim.polityId & claim.regionId & claim.source;
+}
+} // namespace
+
 Generator::Generator(const std::string &configSubFolder,
                      const boost::property_tree::ptree &rpdConf)
     : Rpx::ModGenerator(configSubFolder, GameType::Hoi4, "hoi4.exe") {
@@ -55,6 +115,7 @@ bool Generator::createPaths() {
     // map
     remove_all(pathcfg.gameModPath + "/map/");
     remove_all(pathcfg.gameModPath + "/gfx");
+    remove_all(pathcfg.gameModPath + "/interface");
     remove_all(pathcfg.gameModPath + "/events/");
     remove_all(pathcfg.gameModPath + "/history");
     remove_all(pathcfg.gameModPath + "/common/");
@@ -145,16 +206,16 @@ void Generator::configureModGen(const std::string &configSubFolder,
         "Otherwise try running it through a json validator");
     system("pause");
   }
-  // Resource targets for generated worlds, scaled from base-game references.
+  // Raw 1936 state deposits from tools/hoi4_starting_totals.py.
   this->modConfig.resources = {
       {"aluminium",
-       {hoi4Conf.get<double>("hoi4.aluminiumFactor"), 3507.0, 0.3}},
-      {"coal", {hoi4Conf.get<double>("hoi4.coalFactor"), 6000.0, 0.2}},
-      {"chromium", {hoi4Conf.get<double>("hoi4.chromiumFactor"), 3125.0, 0.2}},
-      {"oil", {hoi4Conf.get<double>("hoi4.oilFactor"), 3660.0, 0.1}},
-      {"rubber", {hoi4Conf.get<double>("hoi4.rubberFactor"), 1029.0, 0.1}},
-      {"steel", {hoi4Conf.get<double>("hoi4.steelFactor"), 7686.0, 0.5}},
-      {"tungsten", {hoi4Conf.get<double>("hoi4.tungstenFactor"), 2376.0, 0.2}}};
+       {hoi4Conf.get<double>("hoi4.aluminiumFactor"), 1204.0, 0.3}},
+      {"coal", {hoi4Conf.get<double>("hoi4.coalFactor"), 1466.0, 0.2}},
+      {"chromium", {hoi4Conf.get<double>("hoi4.chromiumFactor"), 1345.0, 0.2}},
+      {"oil", {hoi4Conf.get<double>("hoi4.oilFactor"), 1210.0, 0.1}},
+      {"rubber", {hoi4Conf.get<double>("hoi4.rubberFactor"), 1032.0, 0.1}},
+      {"steel", {hoi4Conf.get<double>("hoi4.steelFactor"), 2596.0, 0.5}},
+      {"tungsten", {hoi4Conf.get<double>("hoi4.tungstenFactor"), 1346.0, 0.2}}};
   this->modConfig.weatherChances = {
       {"baseLightRainChance", hoi4Conf.get<double>("hoi4.baseLightRainChance")},
       {"baseHeavyRainChance", hoi4Conf.get<double>("hoi4.baseHeavyRainChance")},
@@ -172,10 +233,17 @@ void Generator::configureModGen(const std::string &configSubFolder,
 
   //  passed to generic Scenariohoi4Gen
   this->ardaConfig.numCountries = hoi4Conf.get<int>("scenario.numCountries");
+  auto &exports = modConfig.exportOptions;
+  exports.generatedCountries = hoi4Conf.get("export.generatedCountries", true);
+  exports.customAiAndNationalSystems =
+      hoi4Conf.get("export.customAiAndNationalSystems", true);
+  exports.customDecisions = hoi4Conf.get("export.customDecisions", true);
+  exports.focusTreesEventsAndDiplomacy =
+      hoi4Conf.get("export.focusTreesEventsAndDiplomacy", true);
   // force defaults for the game, if not set otherwise
   if (config.areaConfig.regions.targetLandAmount == 0 &&
       config.areaConfig.regions.autoLandParameters)
-    config.areaConfig.regions.targetLandAmount = 640;
+    config.areaConfig.regions.targetLandAmount = 800;
   // force defaults for the game, if not set otherwise
   if (config.areaConfig.regions.targetSeaAmount == 0 &&
       config.areaConfig.regions.autoSeaParameters)
@@ -193,8 +261,11 @@ void Generator::configureModGen(const std::string &configSubFolder,
   ardaConfig.locationConfig.agricultureFactor = 0.4;
   ardaConfig.locationConfig.urbanFactor = 0.4;
   this->ardaConfig.generationAge = Arda::Utils::GenerationAge::WorldWar;
+  ardaConfig.ageConfigs.at(ardaConfig.generationAge).targetWorldPopulation =
+      2'077'767'029;
   ardaConfig.calculateTargetWorldPopulation();
   ardaConfig.calculateTargetWorldGdp();
+  ardaConfig.targetWorldGdp = 1'000'000'000'000;
   // check if config settings are fine
   config.sanityCheck();
 }
@@ -320,23 +391,6 @@ void Generator::mapTerrain() {
       }
     }
   }
-  if (config.debugLevel > 5) {
-    const std::map<std::string, Fwg::Gfx::Colour> palette = {
-        {"sea", config.climateConfig.climateColours.at("ocean")},
-        {"lake", config.colours.at("lake")},
-        {"urban", config.topographyOverlayColours.at("urban")},
-        {"marsh", config.topographyOverlayColours.at("marsh")},
-        {"mountain", config.terrainConfig.elevationColours.at("mountains")},
-        {"hills", config.terrainConfig.elevationColours.at("hills")},
-        {"forest", Fwg::Gfx::Colour(16, 40, 8)},
-        {"jungle", config.climateConfig.climateColours.at("tropicsrainforest")},
-        {"desert", config.climateConfig.climateColours.at("desert")},
-        {"plains", config.terrainConfig.elevationColours.at("plains")}};
-    Png::save(Arda::Gfx::displayTerrainTypes(ardaData.areaData.provinces,
-                                             config.width, config.height,
-                                             palette),
-              config.mapsPath + "debug/typeMap.png");
-  }
 }
 
 void Generator::mapCountries() {
@@ -400,10 +454,16 @@ void Generator::mapCountries() {
       if (!ardaData.countries.contains(tag))
         replaced = true;
   }
-  if (changed)
+  if (replaced || (changed && previousCountries.empty()))
     invalidateCountryDetails();
+  else if (changed) {
+    generationState.optionalUpdates |=
+        UpdateTechnology | UpdateMilitary | UpdateFactions;
+    generationState.prepared = false;
+  }
   if (replaced) {
     modData.factions.clear();
+    generationState.factionsAuthored = false;
     modData.greatPowerIdeologyMap.clear();
     for (const auto &country : nextCountries)
       country->faction = nullptr;
@@ -413,33 +473,54 @@ void Generator::mapCountries() {
   modData.hoi4Countries = std::move(nextCountries);
 }
 void Generator::generateStateSpecifics() {
-  invalidateStateEconomyData();
+  generateStateEconomy(true, true, true, false);
+}
+
+void Generator::regenerateStateEconomy() {
+  generateStateEconomy(true, false, false, false);
+}
+
+void Generator::generateStateEconomy(bool industry, bool infrastructure,
+                                     bool sites, bool preserveAuthored) {
   PrerequisiteChecker::require(
       PrerequisiteChecker::canGenerateStateEconomy(*this),
       "Generate state economy");
+  if (infrastructure && !preserveAuthored)
+    for (const auto &state : modData.hoi4States)
+      state->authoredInfrastructure = 0;
   Rpx::Hoi4::generateStateSpecifics(modData, stats, ardaConfig, areaData,
                                     terrainData, ardaData.areaData.regions,
-                                    provinceMap);
-  generationState.economy = Fwg::Availability::Available;
+                                    provinceMap, industry, infrastructure,
+                                    sites, preserveAuthored);
+  if (industry && infrastructure && sites)
+    generationState.economy = Fwg::Availability::Available;
+  if (industry)
+    generationState.optionalUpdates &= ~UpdateIndustry;
+  onStateEconomyEdited((industry ? UpdateMilitary | UpdateFactions : 0u) |
+                       (sites ? UpdateNavy | UpdateAir : 0u));
   if (imageProgress && countryMap.size())
     imageProgress(visualiseCountries(countryMap, worldMap), {});
 }
 
 void Generator::generateStateResources() {
-  invalidateStateResourceData();
   PrerequisiteChecker::require(PrerequisiteChecker::canGenerateResources(*this),
                                "Generate state resources");
   Rpx::Hoi4::generateStateResources(modConfig, ardaConfig, areaData,
                                     climateData, shared_from_this());
+  for (auto &state : modData.hoi4States)
+    state->authoredResources = false;
   gatherStatistics();
   generationState.resources = Fwg::Availability::Available;
+  generationState.optionalUpdates &= ~UpdateResources;
   if (imageProgress && countryMap.size())
     imageProgress(visualiseCountries(countryMap, worldMap), {});
 }
 
 bool Generator::exportReady() const {
+  if (!hasCountriesData())
+    return false;
   for (const auto &country : modData.hoi4Countries) {
-    if (!ardaData.countries.contains(country->tag))
+    if (!country || !ardaData.countries.contains(country->tag))
       return false;
     for (const auto &region : country->ownedRegions) {
       if (std::find(modData.hoi4States.begin(), modData.hoi4States.end(),
@@ -447,20 +528,55 @@ bool Generator::exportReady() const {
           region->owner != country)
         return false;
     }
-  }
-  for (const auto &faction : modData.factions) {
-    if (!ardaData.countries.contains(faction->factionLeader))
-      return false;
-    for (const auto &tag : faction->memberTags)
-      if (!ardaData.countries.contains(tag))
+    const auto ownsProvince = [&](const auto &province) {
+      return province && province->owner == country->tag &&
+             std::ranges::find(country->ownedProvinces, province) !=
+                 country->ownedProvinces.end();
+    };
+    for (const auto &division : country->divisions)
+      if (!ownsProvince(division.location))
+        return false;
+    for (const auto &fleet : country->fleets)
+      if (!ownsProvince(fleet.startingPort) ||
+          std::ranges::none_of(country->hoi4Regions, [&](const auto &state) {
+            return state->navalBases.contains(fleet.startingPort->ID);
+          }))
+        return false;
+    for (const auto &base : country->airBases)
+      if (!base ||
+          std::ranges::none_of(country->hoi4Regions, [&](const auto &state) {
+            return state->ID == base->regionID && state->airBase == base;
+          }))
         return false;
   }
+  std::map<std::string, const Faction *> factionMembership;
+  for (const auto &faction : modData.factions) {
+    if (!faction || !ardaData.countries.contains(faction->factionLeader) ||
+        std::ranges::find(faction->memberTags, faction->factionLeader) ==
+            faction->memberTags.end())
+      return false;
+    for (const auto &tag : faction->memberTags) {
+      const auto member = ardaData.countries.find(tag);
+      if (member == ardaData.countries.end())
+        return false;
+      const auto country =
+          std::dynamic_pointer_cast<Hoi4Country>(member->second);
+      if (!country || country->ownedRegions.empty() ||
+          country->faction != faction ||
+          !factionMembership.emplace(tag, faction.get()).second)
+        return false;
+    }
+  }
+  for (const auto &country : modData.hoi4Countries)
+    if (country->faction && !factionMembership.contains(country->tag))
+      return false;
   return hasStateEconomyData() && hasStateResourcesData() &&
-         hasCountryDetailsData();
+         hasCountryDetailsData() && hasMilitaryData();
 }
 
 void Generator::regenerateStateData() {
-  invalidateStateResourceData();
+  PrerequisiteChecker::require(PrerequisiteChecker::canGenerateStateData(*this),
+                               "Generate state data");
   generateStateSpecifics();
   generateStateResources();
 }
@@ -472,6 +588,59 @@ void Generator::rebuildFactions(bool rebalanceGovernments) {
   if (rebalanceGovernments)
     balanceGreatPowers();
   generateAndBalanceFactions();
+  generationState.factionsAuthored = false;
+  generationState.optionalUpdates &= ~UpdateFactions;
+}
+
+std::vector<Faction> Generator::factionDraft() const {
+  std::vector<Faction> result;
+  for (const auto &faction : modData.factions)
+    if (faction)
+      result.push_back(*faction);
+  return result;
+}
+
+void Generator::applyFactionDraft(std::vector<Faction> factions) {
+  std::set<std::string> ids;
+  std::map<std::string, std::shared_ptr<Faction>> members;
+  std::vector<std::shared_ptr<Faction>> next;
+  for (const auto &faction : factions)
+    if (!faction.faction_template.empty() &&
+        !ids.insert(faction.faction_template).second)
+      throw std::invalid_argument("Duplicate faction identifier");
+  for (auto &faction : factions) {
+    if (faction.name.find_first_not_of(" \t\r\n") == std::string::npos ||
+        faction.name.find_first_of("\r\n") != std::string::npos ||
+        faction.ideology == Arda::Utils::Ideology::NONE ||
+        std::ranges::find(faction.memberTags, faction.factionLeader) ==
+            faction.memberTags.end())
+      throw std::invalid_argument(
+          "Each faction needs a name, ideology and leader in its roster");
+    if (faction.faction_template.empty()) {
+      const auto base = "rpx_generated_faction_" + faction.factionLeader;
+      faction.faction_template = base;
+      for (int suffix = 2; !ids.insert(faction.faction_template).second;
+           ++suffix)
+        faction.faction_template = base + "_" + std::to_string(suffix);
+    }
+    auto stored = std::make_shared<Faction>(std::move(faction));
+    for (const auto &tag : stored->memberTags) {
+      const auto found = ardaData.countries.find(tag);
+      if (found == ardaData.countries.end() || !found->second ||
+          found->second->ownedRegions.empty() ||
+          !members.emplace(tag, stored).second)
+        throw std::invalid_argument(
+            "Faction members must be on-map and appear in only one roster");
+    }
+    next.push_back(std::move(stored));
+  }
+  for (auto &country : modData.hoi4Countries) {
+    const auto member = members.find(country->tag);
+    country->faction = member == members.end() ? nullptr : member->second;
+  }
+  modData.factions = std::move(next);
+  generationState.factionsAuthored = true;
+  generationState.optionalUpdates &= ~UpdateFactions;
 }
 
 void Generator::refreshCountryTerritoryData() {
@@ -490,6 +659,7 @@ void Generator::regenerateCharactersAndAppearance() {
   for (const auto &country : modData.hoi4Countries) {
     assignAppearance(*country);
     country->detailsInitialized = true;
+    country->authoredAppearance = false;
   }
   generateCharacters(characters);
 }
@@ -601,7 +771,7 @@ void Generator::nameCountries() {
   }
 }
 
-void Generator::refreshMilitaryInputs() {
+void Generator::updateResearchSlots() {
   for (auto &country : modData.hoi4Countries) {
     if (country->ownedRegions.empty())
       continue;
@@ -619,9 +789,22 @@ void Generator::refreshMilitaryInputs() {
     }
 
     // rounded to the nearest integer
-    country->researchSlots =
-        Detail::researchSlotCount(country->technologyLevel, rankModifier);
+    if (country->researchSlotOverride >= 0)
+      country->researchSlots = country->researchSlotOverride;
+    else if (!country->hasImportedField(17))
+      country->researchSlots =
+          modConfig.researchSlotOverride >= 0
+              ? modConfig.researchSlotOverride
+              : Detail::researchSlotCount(country->technologyLevel,
+                                          rankModifier);
+  }
+}
 
+void Generator::refreshMilitaryInputs() {
+  updateResearchSlots();
+  for (auto &country : modData.hoi4Countries) {
+    if (country->ownedRegions.empty())
+      continue;
     // gather all naval bases from all regions
     std::vector<int> navalBases;
     for (auto &region : country->hoi4Regions) {
@@ -648,11 +831,15 @@ void Generator::refreshMilitaryInputs() {
   }
 }
 void Generator::recalculateCountryMilitaryData() {
-  const auto prerequisites = PrerequisiteChecker::canRecalculateMilitary(*this);
+  PrerequisiteChecker::require(
+      PrerequisiteChecker::canRecalculateMilitary(*this),
+      "Recalculate country military");
   clearCountryForces();
   for (const auto &country : modData.hoi4Countries) {
     if (!country)
       continue;
+    country->importedCountryFields &= ~(1u << 16);
+    country->militaryUpdates = 0;
     country->hullTech.clear();
     country->navyTechs.clear();
     country->shipClasses.clear();
@@ -661,25 +848,148 @@ void Generator::recalculateCountryMilitaryData() {
     country->airTechs.clear();
     country->industryElectronicTechs.clear();
   }
-  PrerequisiteChecker::require(prerequisites, "Recalculate country military");
   refreshCountryTerritoryData();
   refreshMilitaryInputs();
   generateCountryTechnologies();
   generateCountryForces();
-  generationState.countries = Fwg::Availability::Available;
+  generationState.optionalUpdates &= ~(UpdateTechnology | UpdateMilitary);
+  generationState.militaryGenerated = true;
 }
-void Generator::regenerateCountryForces() {
-  const auto prerequisites = PrerequisiteChecker::canRecalculateMilitary(*this);
-  clearCountryForces();
-  PrerequisiteChecker::require(prerequisites, "Regenerate country forces");
+
+void Generator::generateInitialMilitary() {
+  PrerequisiteChecker::require(
+      PrerequisiteChecker::canRecalculateMilitary(*this),
+      "Generate starting military");
+  if (hasMilitaryData())
+    return;
   refreshCountryTerritoryData();
   refreshMilitaryInputs();
+  generateCountryTechnologies();
   generateCountryForces();
-  generationState.countries = Fwg::Availability::Available;
+  generationState.optionalUpdates &= ~(UpdateTechnology | UpdateMilitary);
+  generationState.militaryGenerated = true;
 }
-void Generator::recalculateCountryDetails() {
-  generateHardCountrySpecifics();
-  if (modData.factions.empty())
+
+void Generator::regenerateCountryForces() {
+  regenerateMilitaryBranches(UpdateMilitary);
+}
+
+void Generator::regenerateMilitaryBranches(unsigned branches,
+                                           const std::string &tag) {
+  PrerequisiteChecker::require(PrerequisiteChecker::canRegenerateForces(*this),
+                               "Regenerate country forces");
+  refreshCountryTerritoryData();
+  refreshMilitaryInputs();
+  Hoi4Data selected;
+  Hoi4Data *target = &modData;
+  if (!tag.empty()) {
+    const auto found = ardaData.countries.find(tag);
+    if (found == ardaData.countries.end() ||
+        found->second->ownedRegions.empty())
+      throw std::invalid_argument("Select an on-map country");
+    selected.hoi4Countries.push_back(
+        std::static_pointer_cast<Hoi4Country>(found->second));
+    target = &selected;
+  }
+  if (branches & UpdateArmy) {
+    for (auto &country : target->hoi4Countries)
+      country->tankVariants.clear();
+    generateArmorVariants(*target);
+    generateCountryUnits(modConfig, *target, stats);
+    if (!tag.empty()) {
+      stats.resetDivisionStats();
+      for (const auto &country : modData.hoi4Countries)
+        for (const auto &division : country->divisions)
+          ++stats.divisionsByType[division.divisionTemplate.type];
+    }
+  }
+  if (branches & UpdateNavy) {
+    for (auto &country : target->hoi4Countries) {
+      country->importedCountryFields &= ~(1u << 16);
+      country->convoyAmount = 0;
+    }
+    generateCountryNavies(modConfig, *target, stats,
+                          ardaData.areaData.provinces);
+    if (!tag.empty()) {
+      stats.resetShipStats();
+      for (const auto &country : modData.hoi4Countries)
+        for (const auto &ship : country->ships)
+          if (ship)
+            ++stats.shipsByClass[ship->shipClass.type];
+    }
+    if (!(branches & UpdateAir)) {
+      if (tag.empty())
+        generationState.optionalUpdates |= UpdateAir;
+      else
+        selected.hoi4Countries.front()->militaryUpdates |= UpdateAir;
+    }
+  }
+  if (branches & UpdateAir) {
+    for (const auto &country : target->hoi4Countries)
+      for (auto &state : country->hoi4Regions)
+        state->airBase.reset();
+    generateAirVariants(modConfig, *target);
+  }
+  for (auto &country : target->hoi4Countries)
+    country->militaryUpdates &= ~branches;
+  if (tag.empty())
+    generationState.optionalUpdates &= ~(branches & UpdateMilitary);
+}
+
+unsigned Generator::pendingOptionalUpdates() const {
+  auto pending = generationState.optionalUpdates;
+  if (!hasStateEconomyData())
+    pending &= ~UpdateIndustry;
+  if (!hasStateResourcesData())
+    pending &= ~UpdateResources;
+  if (!hasMilitaryData()) {
+    pending &= ~(UpdateTechnology | UpdateMilitary);
+  } else {
+    for (const auto &country : modData.hoi4Countries)
+      if (!country->ownedRegions.empty())
+        pending |= country->militaryUpdates;
+  }
+  if (modData.factions.empty() && !generationState.factionsAuthored)
+    pending &= ~UpdateFactions;
+  return pending;
+}
+
+void Generator::recalculateOptionals(unsigned updates) {
+  updates &= pendingOptionalUpdates();
+  const auto run = [](const char *name, auto operation) {
+    try {
+      operation();
+      Fwg::Utils::Logging::logLine("Recalculated ", name);
+    } catch (const std::exception &error) {
+      throw std::runtime_error(std::string("Recalculation stopped at ") + name +
+                               ": " + error.what());
+    }
+  };
+  if (updates & UpdateIndustry)
+    run("industry", [&] { regenerateStateEconomy(); });
+  if (updates & UpdateResources)
+    run("resources", [&] { generateStateResources(); });
+  if (updates & UpdateTechnology)
+    run("technologies and forces", [&] { recalculateCountryMilitaryData(); });
+  else if (updates & UpdateMilitary) {
+    const auto global =
+        updates & generationState.optionalUpdates & UpdateMilitary;
+    if (global)
+      run("forces", [&] { regenerateMilitaryBranches(global); });
+    for (const auto &country : modData.hoi4Countries) {
+      const auto local = updates & country->militaryUpdates & UpdateMilitary;
+      if (local && !country->ownedRegions.empty())
+        run(country->tag.c_str(),
+            [&] { regenerateMilitaryBranches(local, country->tag); });
+    }
+  }
+  if (updates & UpdateFactions)
+    run("factions", [&] { rebuildFactions(); });
+}
+void Generator::recalculateCountryDetails(bool preserveMilitary) {
+  generateHardCountrySpecifics(preserveMilitary);
+  if (modData.factions.empty() && !generationState.factionsAuthored &&
+      PrerequisiteChecker::canRebuildFactions(*this).ready())
     rebuildFactions();
 }
 void Generator::generateSoftCountryDetails(bool onlyMissing) {
@@ -692,15 +1002,48 @@ void Generator::generateSoftCountryDetails(bool onlyMissing) {
     if (onlyMissing && country->politicsInitialized)
       continue;
     country->politicsInitialized = false;
+    if (!onlyMissing) {
+      country->importedCountryFields &= ~0xffc0u;
+      country->authoredPolitics = false;
+    }
+    const auto existingParties = country->parties;
+    const auto existingIdeology = country->ideology;
+    const auto existingElections = country->allowElections;
+    const auto existingDate = country->lastElection;
+    const auto existingWarSupport = country->warSupport;
+    const auto existingStability = country->stability;
     // select a random country ideology
     for (auto &popularity : country->parties) {
       popularity = RandNum::getRandom(1, 100);
     }
     country->normalisePartyPopularities();
+    int remaining = 100;
+    int missing = 0;
+    for (unsigned index = 0; index < country->parties.size(); ++index) {
+      if (country->hasImportedField(9 + index)) {
+        country->parties[index] = existingParties[index];
+        remaining -= existingParties[index];
+      } else {
+        ++missing;
+      }
+    }
+    if (missing && missing != static_cast<int>(country->parties.size())) {
+      if (remaining < 0)
+        throw std::invalid_argument("Imported party popularity exceeds 100");
+      for (unsigned index = 0; index < country->parties.size(); ++index) {
+        if (country->hasImportedField(9 + index))
+          continue;
+        const auto share = remaining / missing--;
+        country->parties[index] = share;
+        remaining -= share;
+      }
+    }
 
     const auto previousIdeology = country->ideology;
     country->ideology =
         selectPartyIdeology(country->parties, RandNum::getRandom(0, 4) == 0);
+    if (country->hasImportedField(7))
+      country->ideology = existingIdeology;
     // random stability between 0 and 100
     country->stability = RandNum::getRandom(0, 100);
     // random war support between 0 and 100, higher for fascist and communist
@@ -714,22 +1057,34 @@ void Generator::generateSoftCountryDetails(bool onlyMissing) {
 
     const auto authoredName = country->fullName;
     const bool preserveName =
-        onlyMissing && country->detailsInitialized && !authoredName.empty();
+        onlyMissing &&
+        (country->detailsInitialized || country->hasImportedField(6)) &&
+        !authoredName.empty();
     applyPoliticalDetails(*country, previousIdeology, ardaData.nData);
     if (preserveName)
       country->fullName = authoredName;
+    if (country->hasImportedField(8))
+      country->allowElections = existingElections;
+    if (country->hasImportedField(13))
+      country->lastElection = existingDate;
+    if (country->hasImportedField(14))
+      country->warSupport = existingWarSupport;
+    if (country->hasImportedField(15))
+      country->stability = existingStability;
     country->politicsInitialized = true;
   }
+  if (!onlyMissing)
+    generationState.optionalUpdates |= UpdateFactions;
   // now that politics are settled, AND hard data has been generated, we can
   // balance the great powers and factions
 }
 
-void Generator::generateHardCountrySpecifics() {
-  modData.unitStacks.clear();
-  invalidateCountryMechanics();
+void Generator::generateHardCountrySpecifics(bool preserveMilitary) {
   PrerequisiteChecker::require(
       PrerequisiteChecker::canGenerateCountryDetails(*this),
       "Generate country details");
+  if (!preserveMilitary)
+    invalidateCountryMechanics();
   refreshCountryTerritoryData();
   Fwg::Utils::Logging::logLine("HOI4: Choosing uniforms");
 
@@ -737,19 +1092,13 @@ void Generator::generateHardCountrySpecifics() {
   for (auto &country : modData.hoi4Countries) {
     if (!country->ownedRegions.size())
       continue;
-    // clear some info from all owned regions
-    for (auto &region : country->hoi4Regions) {
-      region->airBase = nullptr;
-    }
     // refresh the provinces
     country->evaluateProvinces();
     if (!country->detailsInitialized || country->gfxCulture.empty()) {
       assignAppearance(*country);
     }
   }
-  refreshMilitaryInputs();
-  generateCountryTechnologies();
-  generateCountryForces();
+  generateInitialMilitary();
   Hoi4Data newlyCreated;
   for (const auto &country : modData.hoi4Countries)
     if (country->characters.empty() && !country->ownedRegions.empty())
@@ -765,6 +1114,12 @@ void Generator::generateHardCountrySpecifics() {
   }
   for (auto &country : modData.hoi4Countries)
     country->generateNamePools();
+  const auto companyCatalogue = loadCompanyCatalogue(
+      Fwg::Cfg::Values().resourcePath + "hoi4/companies/catalogue.json");
+  for (auto &country : modData.hoi4Countries)
+    if (!country->ownedRegions.empty())
+      assignCompanies(*country, companyCatalogue,
+                      static_cast<uint64_t>(RandNum::seed()));
   distributeVictoryPoints(modData, ardaData.areaData.provinces);
   generationState.countries = Fwg::Availability::Available;
   if (imageProgress && countryMap.size())
@@ -775,6 +1130,7 @@ void Generator::deriveCountrySpecificsFromSimulation() {
   PrerequisiteChecker::require(
       PrerequisiteChecker::canGenerateCountryDetails(*this),
       "Derive country details");
+  refreshCountryTerritoryData();
   applySimulationPolitics();
   generateHardCountrySpecifics();
   rebuildFactions();
@@ -796,7 +1152,8 @@ void Generator::applySimulationPolitics(bool onlyMissing) {
       PrerequisiteChecker::canApplySimulationPolitics(*this),
       "Apply simulation politics");
   for (auto &country : modData.hoi4Countries) {
-    if (onlyMissing && country->politicsInitialized)
+    if (onlyMissing && (country->politicsInitialized ||
+                        (country->importedCountryFields & 0xff80u)))
       continue;
     if (country->ownedRegions.empty())
       continue;
@@ -806,6 +1163,11 @@ void Generator::applySimulationPolitics(bool onlyMissing) {
     if (polity == ardaData.simulationExport.polities.end())
       continue;
 
+    const auto fullName = country->fullName;
+    if (!onlyMissing) {
+      country->importedCountryFields &= ~0xffc0u;
+      country->authoredPolitics = false;
+    }
     const auto &simulationPolity = polity->second.polity;
     setSimulationParties(*country, polity->second);
     const auto previousIdeology = country->ideology;
@@ -816,8 +1178,14 @@ void Generator::applySimulationPolitics(bool onlyMissing) {
         std::clamp(3.0 * simulationPolity.militaryInfluence, 0.0, 1.0) *
         100.0));
     applyPoliticalDetails(*country, previousIdeology, ardaData.nData);
+    if (onlyMissing &&
+        (country->detailsInitialized || country->hasImportedField(6)) &&
+        !fullName.empty())
+      country->fullName = fullName;
     country->politicsInitialized = true;
   }
+  if (!onlyMissing)
+    generationState.optionalUpdates |= UpdateFactions;
 }
 
 void Generator::balanceGreatPowers() {
@@ -831,7 +1199,7 @@ void Generator::balanceGreatPowers() {
   std::vector<std::shared_ptr<Hoi4Country>> countries;
   double totalStrength = 0.0;
   for (const auto &country : modData.hoi4Countries) {
-    if (country->ownedRegions.empty())
+    if (country->ownedRegions.empty() || !strength.contains(country->ideology))
       continue;
     countries.push_back(country);
     strength.at(country->ideology) += country->importanceScore;
@@ -923,7 +1291,8 @@ void Generator::generateAndBalanceFactions() {
                                    {Arda::Utils::Ideology::NEUTRALITY, {}}};
   std::map<Arda::Utils::Ideology, std::shared_ptr<Hoi4Country>> leaders;
   for (const auto &country : modData.hoi4Countries) {
-    if (country->ownedRegions.empty())
+    if (country->ownedRegions.empty() ||
+        !modData.greatPowerIdeologyMap.contains(country->ideology))
       continue;
     if (country->rank == Arda::Rank::GreatPower)
       modData.greatPowerIdeologyMap.at(country->ideology).push_back(country);
@@ -973,9 +1342,39 @@ void Generator::generateWeather() {
     region->refreshWeather();
 }
 
-void Generator::finaliseData() {
-  PrerequisiteChecker::require(PrerequisiteChecker::canFinalise(*this),
+void Generator::finaliseData() { finaliseData(modConfig.exportOptions); }
+void Generator::finaliseData(const Hoi4ExportOptions &options) {
+  PrerequisiteChecker::require(PrerequisiteChecker::canFinalise(*this, options),
                                "Finalise HOI4 data");
+  // Preflight all component inputs before createPaths clears the old export.
+  const ExportResources resources(
+      std::filesystem::path(Fwg::Cfg::Values().resourcePath) / "hoi4", options);
+  for (const auto *relative :
+       {"common/ai_strategy/default.txt", "common/ai_templates/generic.txt",
+        "common/national_focus/generic.txt"}) {
+    const bool needed =
+        std::string_view(relative).starts_with("common/national_focus/")
+            ? !options.focusTreesEventsAndDiplomacy
+            : !options.customAiAndNationalSystems;
+    if (needed && !std::filesystem::is_regular_file(
+                      std::filesystem::path(pathcfg.gamePath) / relative))
+      throw std::runtime_error("Missing vanilla export fallback: " +
+                               std::string(relative));
+  }
+  // These optional products may have been skipped by an earlier export.
+  if (options.customDecisions)
+    generateRandomDecisions(modData, ardaData.areaData.regions);
+  if (options.focusTreesEventsAndDiplomacy && options.generatedCountries)
+    generateFocusTrees(
+        modData,
+        options.customAiAndNationalSystems
+            ? std::string{}
+            : (std::filesystem::path(Fwg::Cfg::Values().resourcePath) /
+               "hoi4/export_components/without_ai" / "common/national_focus")
+                      .generic_string() +
+                  "/");
+  if (generationState.prepared)
+    return;
   if (modData.unitStacks.empty()) {
     for (auto &province : ardaData.areaData.provinces)
       province->positions.clear();
@@ -1001,9 +1400,8 @@ void Generator::finaliseData() {
   generateLogistics(shared_from_this(), modData, areaData,
                     ardaData.areaData.provinces, provinceMap, countryMap);
   // evaluateCountryStrength(modData, stats, ardaData);
-  generateRandomDecisions(modData, ardaData.areaData.regions);
-  generateFocusTrees(modData);
   generateWeather();
+  generationState.prepared = true;
 }
 
 void Generator::printStatistics() {
@@ -1112,9 +1510,16 @@ void Generator::initImageExporter() {
   imageExporter = Gfx::Hoi4::ImageExporter(pathcfg.gamePath, "Hoi4");
 }
 
-void Generator::writeTextFiles(bool scenarioDetails) {
-  PrerequisiteChecker::require(PrerequisiteChecker::canWriteTextFiles(*this),
-                               "Export HOI4 text files");
+void Generator::writeTextFiles(bool /*scenarioDetails*/) {
+  writeTextFiles(modConfig.exportOptions);
+}
+void Generator::writeTextFiles(const Hoi4ExportOptions &options) {
+  const auto exportData = modData.forExport(options);
+  const ExportResources resources(
+      std::filesystem::path(Fwg::Cfg::Values().resourcePath) / "hoi4", options);
+  PrerequisiteChecker::require(
+      PrerequisiteChecker::canWriteTextFiles(*this, options),
+      "Export HOI4 text files");
   if (!Arda::Areas::refreshStrategicRegions(
           ardaData.areaData.superRegions, ardaData.areaData.regions,
           ignoreStrategicRegionValidationFailures))
@@ -1128,12 +1533,13 @@ void Generator::writeTextFiles(bool scenarioDetails) {
                      pathcfg.gameModPath, pathcfg.gameModsDirectory,
                      pathcfg.modName);
   tutorials(pathcfg.gameModPath + "tutorial/tutorial.txt");
-  Map::adj(pathcfg.gameModPath + "map/adjacencies.csv");
+  Map::adj(pathcfg.gameModPath + "map/adjacencies.csv", areaData);
   Map::adjacencyRules(pathcfg.gameModPath + "map/adjacency_rules.txt");
   Map::ambientObjects(pathcfg.gameModPath + "map/ambient_object.txt");
-  Map::supply(pathcfg.gameModPath + "map/", modData.supplyNodeConnections,
-              modData.supplyHubs);
-  Map::buildings(pathcfg.gameModPath + "map/buildings.txt", modData.hoi4States);
+  Map::supply(pathcfg.gameModPath + "map/", exportData.supplyNodeConnections,
+              exportData.supplyHubs);
+  Map::buildings(pathcfg.gameModPath + "map/buildings.txt",
+                 exportData.hoi4States);
   Map::continents(pathcfg.gameModPath + "map/continent.txt",
                   ardaData.areaData.continents,
                   pathcfg.gameModPath +
@@ -1145,152 +1551,184 @@ void Generator::writeTextFiles(bool scenarioDetails) {
                         modConfig.weatherChances,
                         ignoreStrategicRegionValidationFailures);
   Map::unitStacks(pathcfg.gameModPath + "map/unitstacks.txt",
-                  modData.unitStacks);
+                  exportData.unitStacks);
   Map::weatherPositions(pathcfg.gameModPath + "map/weatherpositions.txt",
                         ardaData.areaData.superRegions);
 
-  Countries::commonCountryTags(pathcfg.gameModPath +
-                                   "common/country_tags/02_countries.txt",
-                               modData.hoi4Countries);
+  const Parsing::CountryMap noCountries;
+  const auto &countries =
+      options.generatedCountries ? exportData.hoi4Countries : noCountries;
+  Countries::commonCountryTags(
+      pathcfg.gameModPath + "common/country_tags/02_countries.txt", countries);
   Countries::commonCountries(pathcfg.gameModPath + "common/countries/",
                              pathcfg.gamePath + "common/countries/colors.txt",
-                             modData.hoi4Countries);
+                             countries);
 
-  Countries::flags(pathcfg.gameModPath + "gfx/flags/", modData.hoi4Countries);
+  Countries::flags(pathcfg.gameModPath + "gfx/flags/", countries);
   Countries::historyCountries(pathcfg.gameModPath + "history/countries/",
-                              modData.hoi4Countries, pathcfg.gamePath,
+                              countries, pathcfg.gamePath,
                               Rpx::Hoi4::shipClassTypeMap);
-  if (scenarioDetails) {
+  if (options.customDecisions)
     Common::commonDecisions(pathcfg.gameModPath + "/common/decisions/",
-                            modData.decisionData);
-
+                            exportData.decisionData);
+  if (options.generatedCountries) {
     Countries::commonCharacters(pathcfg.gameModPath + "common/characters/",
-                                modData.hoi4Countries);
+                                exportData.hoi4Countries,
+                                options.customAiAndNationalSystems);
 
     Countries::commonNames(pathcfg.gameModPath + "common/names/00_names.txt",
-                           modData.hoi4Countries);
+                           exportData.hoi4Countries);
     Countries::historyUnits(pathcfg.gameModPath + "history/units/",
-                            modData.hoi4Countries);
-    Countries::ideas(pathcfg.gameModPath + "common/ideas/",
-                     modData.hoi4Countries);
-    Countries::foci(pathcfg.gameModPath + "common/national_focus/",
-                    modData.hoi4Countries);
+                            exportData.hoi4Countries);
+    if (options.focusTreesEventsAndDiplomacy)
+      Countries::foci(pathcfg.gameModPath + "common/national_focus/",
+                      exportData.hoi4Countries);
     // Countries::foci(pathcfg.gameModPath + "/common/national_focus//", //
-    // modData.hoi4Countries);
+    // exportData.hoi4Countries);
   }
 
-  Countries::portraits(pathcfg.gameModPath + "portraits/",
-                       modData.hoi4Countries);
+  Countries::ideas(pathcfg.gameModPath + "common/ideas/", countries);
+
+  Countries::portraits(pathcfg.gameModPath + "portraits/", countries);
   Countries::states(pathcfg.gameModPath + "history/states/",
-                    modData.hoi4States);
+                    exportData.hoi4States, options.generatedCountries);
   Compatibility::compatibilityFactionMechanics(pathcfg.gameModPath +
                                                "common/factions/");
   Fwg::Parsing::writeFile(pathcfg.gameModPath +
                               "common/factions/goals/rpx_generated_goals.txt",
-                          factionGoalDefinitions(modData));
+                          factionGoalDefinitions(exportData));
+  auto initialFactions = factionDefinitions(exportData);
+  if (!options.focusTreesEventsAndDiplomacy)
+    Rpx::Parsing::replaceOccurences(initialFactions,
+                                    "rpx_joining_rule_compatible",
+                                    "joining_rule_has_no_offensive_war");
   Fwg::Parsing::writeFile(
       pathcfg.gameModPath +
           "common/factions/templates/rpx_generated_factions.txt",
-      factionDefinitions(modData));
+      initialFactions);
   Compatibility::compatibilityNationalFocus(
       pathcfg.gameModPath + "common/national_focus/", pathcfg.gamePath);
+  if (!options.focusTreesEventsAndDiplomacy) {
+    const auto generic = std::filesystem::path(pathcfg.gamePath) /
+                         "common/national_focus/generic.txt";
+    std::filesystem::copy_file(
+        generic,
+        std::filesystem::path(pathcfg.gameModPath) /
+            "common/national_focus/generic.txt",
+        std::filesystem::copy_options::overwrite_existing);
+  }
 
-  aiStrategy(pathcfg.gameModPath + "common/", ardaData.areaData.continents);
-  // copy in generic events
-  events(pathcfg.gameModPath);
-  onActions(pathcfg.gameModPath);
-  commonBookmarks(pathcfg.gameModPath + "common/bookmarks/",
-                  modData.bookmarkCountries);
-  dynamicModifiers(Fwg::Cfg::Values().resourcePath +
-                       "/hoi4/common/dynamic_modifiers/",
-                   pathcfg.gameModPath + "common/dynamic_modifiers/");
-  scriptedEffects(Fwg::Cfg::Values().resourcePath +
-                      "/hoi4/common/scripted_effects/",
-                  pathcfg.gameModPath + "common/scripted_effects/");
-  scriptedTriggers(Fwg::Cfg::Values().resourcePath +
-                       "/hoi4/common/scripted_triggers/",
-                   pathcfg.gameModPath + "common/scripted_triggers/");
-  // Authored diplomacy/facility assets are separate from resource decisions.
-  for (const auto *relative :
-       {"common/opinion_modifiers/rpx_foreign_policy.txt",
-        "common/decisions/rpx_foreign_policy.txt",
-        "common/decisions/categories/rpx_foreign_policy.txt",
-        "common/decisions/rpx_facilities.txt",
-        "common/decisions/categories/rpx_facilities.txt"}) {
-    const auto source = std::filesystem::path(Fwg::Cfg::Values().resourcePath) /
-                        "hoi4" / relative;
-    if (std::filesystem::is_regular_file(source)) {
+  if (options.customAiAndNationalSystems)
+    aiStrategy(pathcfg.gameModPath + "common/", ardaData.areaData.continents);
+  if (!options.customAiAndNationalSystems) {
+    for (const auto *relative : {"common/ai_strategy/default.txt",
+                                 "common/ai_templates/generic.txt"}) {
       const auto target = std::filesystem::path(pathcfg.gameModPath) / relative;
       std::filesystem::create_directories(target.parent_path());
       std::filesystem::copy_file(
-          source, target, std::filesystem::copy_options::overwrite_existing);
+          std::filesystem::path(pathcfg.gamePath) / relative, target,
+          std::filesystem::copy_options::overwrite_existing);
     }
   }
-  const auto facilities = generateFacilityScripts(modData);
-  Fwg::Parsing::writeFile(pathcfg.gameModPath +
-                              "common/scripted_effects/rpx_facility_sites.txt",
-                          facilities.effects);
-  const auto narrative = generateNarrativeScripts(
-      modData, loadCityReportCatalogue(Fwg::Cfg::Values().resourcePath +
-                                       "hoi4/narrative/city_reports.json"));
-  Fwg::Parsing::writeFile(
-      pathcfg.gameModPath +
-          "common/scripted_effects/rpx_generated_narrative.txt",
-      narrative.effects);
-  Fwg::Parsing::writeFile(pathcfg.gameModPath +
-                              "common/on_actions/rpx_generated_narrative.txt",
-                          narrative.hooks);
-  Fwg::Parsing::writeFile(pathcfg.gameModPath +
-                              "events/rpx_generated_places.txt",
-                          narrative.events);
-  const auto founding = generateFactionFoundingScripts(
-      modData, loadFactionNameCatalogue(Fwg::Cfg::Values().resourcePath +
-                                        "hoi4/factions/names.json"));
-  Fwg::Parsing::writeFile(
-      pathcfg.gameModPath +
-          "common/scripted_effects/rpx_generated_faction_founding.txt",
-      founding.effects);
-  Fwg::Parsing::writeFile(
-      pathcfg.gameModPath +
-          "common/factions/templates/rpx_generated_founding.txt",
-      founding.templates);
+  resources.copyScripts(pathcfg.gameModPath);
+  if (!options.focusTreesEventsAndDiplomacy) {
+    std::filesystem::remove(std::filesystem::path(pathcfg.gameModPath) /
+                            "common/factions/rules/rpx_membership.txt");
+    std::filesystem::remove(std::filesystem::path(pathcfg.gameModPath) /
+                            "common/factions/rules/groups/rpx_membership.txt");
+  }
+  commonBookmarks(pathcfg.gameModPath + "common/bookmarks/",
+                  exportData.bookmarkCountries);
+  if (options.customAiAndNationalSystems || options.customDecisions) {
+    const auto facilities =
+        generateFacilityScripts(exportData, options.customAiAndNationalSystems);
+    Fwg::Parsing::writeFile(
+        pathcfg.gameModPath + "common/scripted_effects/rpx_facility_sites.txt",
+        facilities.effects);
+  }
+  if (options.focusTreesEventsAndDiplomacy) {
+    const auto narrative = generateNarrativeScripts(
+        exportData,
+        loadCityReportCatalogue(Fwg::Cfg::Values().resourcePath +
+                                "hoi4/narrative/city_reports.json"));
+    Fwg::Parsing::writeFile(
+        pathcfg.gameModPath +
+            "common/scripted_effects/rpx_generated_narrative.txt",
+        narrative.effects);
+    Fwg::Parsing::writeFile(pathcfg.gameModPath +
+                                "common/on_actions/rpx_generated_narrative.txt",
+                            narrative.hooks);
+    Fwg::Parsing::writeFile(pathcfg.gameModPath +
+                                "events/rpx_generated_places.txt",
+                            narrative.events);
+    const auto founding = generateFactionFoundingScripts(
+        exportData, loadFactionNameCatalogue(Fwg::Cfg::Values().resourcePath +
+                                             "hoi4/factions/names.json"));
+    Fwg::Parsing::writeFile(
+        pathcfg.gameModPath +
+            "common/scripted_effects/rpx_generated_faction_founding.txt",
+        founding.effects);
+    Fwg::Parsing::writeFile(
+        pathcfg.gameModPath +
+            "common/factions/templates/rpx_generated_founding.txt",
+        founding.templates);
+  }
+  if (options.generatedCountries)
+    writeCompanyPools(pathcfg.gameModPath, pathcfg.gamePath,
+                      exportData.hoi4Countries,
+                      loadCompanyCatalogue(Fwg::Cfg::Values().resourcePath +
+                                           "hoi4/companies/catalogue.json"));
 }
 void Generator::writeLocalisation() {
+  writeLocalisation(modConfig.exportOptions);
+}
+void Generator::writeLocalisation(const Hoi4ExportOptions &options) {
+  const auto exportData = modData.forExport(options);
 
   using namespace Parsing::Writing::Localisation;
-  Parsing::Writing::Detail::localisationWrite(
-      pathcfg.gameModPath +
-          "/localisation/language/rpx_generated_founding_l_language.yml",
-      generateFactionFoundingScripts(
-          modData, loadFactionNameCatalogue(Fwg::Cfg::Values().resourcePath +
-                                            "hoi4/factions/names.json"))
-          .localisation,
-      true);
-  Parsing::Writing::Detail::localisationWrite(
-      pathcfg.gameModPath +
-          "/localisation/language/rpx_generated_places_l_language.yml",
-      generateNarrativeScripts(
-          modData, loadCityReportCatalogue(Fwg::Cfg::Values().resourcePath +
-                                           "hoi4/narrative/city_reports.json"))
-          .localisation,
-      true);
-  Parsing::Writing::Detail::localisationWrite(
-      pathcfg.gameModPath +
-          "/localisation/language/rpx_generated_factions_l_language.yml",
-      factionLocalisation(modData), true);
-  decisionNames(pathcfg.gameModPath + "/localisation/language/",
-                modData.decisionData.decisionNames);
+  if (options.focusTreesEventsAndDiplomacy) {
+    Parsing::Writing::Detail::localisationWrite(
+        pathcfg.gameModPath +
+            "/localisation/language/rpx_generated_founding_l_language.yml",
+        generateFactionFoundingScripts(
+            exportData,
+            loadFactionNameCatalogue(Fwg::Cfg::Values().resourcePath +
+                                     "hoi4/factions/names.json"))
+            .localisation,
+        true);
+    Parsing::Writing::Detail::localisationWrite(
+        pathcfg.gameModPath +
+            "/localisation/language/rpx_generated_places_l_language.yml",
+        generateNarrativeScripts(
+            exportData,
+            loadCityReportCatalogue(Fwg::Cfg::Values().resourcePath +
+                                    "hoi4/narrative/city_reports.json"))
+            .localisation,
+        true);
+  }
+  if (options.generatedCountries)
+    Parsing::Writing::Detail::localisationWrite(
+        pathcfg.gameModPath +
+            "/localisation/language/rpx_generated_factions_l_language.yml",
+        factionLocalisation(exportData), true);
+  if (options.customDecisions)
+    decisionNames(pathcfg.gameModPath + "/localisation/language/",
+                  exportData.decisionData.decisionNames);
   stateNames(pathcfg.gameModPath + "/localisation/language/",
-             modData.hoi4Countries);
-  countryNames(pathcfg.gameModPath + "/localisation/language/",
-               modData.hoi4Countries, ardaData.nData);
+             exportData.hoi4States);
+  if (options.generatedCountries)
+    countryNames(pathcfg.gameModPath + "/localisation/language/",
+                 exportData.hoi4Countries, ardaData.nData);
   strategicRegionNames(pathcfg.gameModPath + "/localisation/language/",
                        ardaData.areaData.superRegions);
   victoryPointNames(pathcfg.gameModPath + "/localisation/language/",
-                    modData.hoi4States);
-  predefinedLocalisation(pathcfg.gameModPath + "/localisation/");
-  focusTreeLocalisation(pathcfg.gameModPath + "/localisation/",
-                        modData.hoi4Countries);
+                    exportData.hoi4States);
+  const ExportResources resources(
+      std::filesystem::path(Fwg::Cfg::Values().resourcePath) / "hoi4", options);
+  resources.writeLocalisation(pathcfg.gameModPath);
+  if (options.generatedCountries && options.focusTreesEventsAndDiplomacy)
+    focusTreeLocalisation(pathcfg.gameModPath + "/localisation/",
+                          exportData.hoi4Countries);
 }
 void Generator::writeImages() {
   PrerequisiteChecker::require(PrerequisiteChecker::canWriteImages(*this),
@@ -1302,8 +1740,9 @@ void Generator::writeImages() {
   imageExporter.dump8BitTerrain(terrainData, climateData, ardaData.civLayer,
                                 pathcfg.gameModPath + "/map/terrain.bmp",
                                 "terrain", false);
-  imageExporter.dump8BitCities(
-      climateMap, pathcfg.gameModPath + "/map/cities.bmp", "cities", false);
+  imageExporter.dump8BitCities(climateMap, ardaData.areaData.provinces,
+                               pathcfg.gameModPath + "/map/cities.bmp",
+                               "cities", false);
   imageExporter.dump8BitRivers(terrainData, climateData,
                                pathcfg.gameModPath + "/map/rivers", "rivers",
                                false);
@@ -1314,9 +1753,10 @@ void Generator::writeImages() {
                                   pathcfg.gameModPath + "/map/heightmap",
                                   "heightmap");
   imageExporter.dumpTerrainColourmap(
-      Arda::Gfx::displayWorldMap(*this, Cfg::Values()), ardaData.civLayer,
-      pathcfg.gameModPath, "/map/terrain/colormap_rgb_cityemissivemask_a.dds",
-      gli::format::FORMAT_BGR8_UNORM_PACK32, 2, false);
+      Arda::Gfx::displayWorldMap(*this, Cfg::Values(), false),
+      ardaData.civLayer, pathcfg.gameModPath,
+      "/map/terrain/colormap_rgb_cityemissivemask_a.dds",
+      gli::format::FORMAT_BGRA8_UNORM_PACK8, 2, false);
   imageExporter.dumpDDSFiles(
       terrainData.detailedHeightMap,
       pathcfg.gameModPath + "/map/terrain/colormap_water_", 8);
@@ -1500,10 +1940,17 @@ void Generator::save(const std::string &path, const Fwg::Cfg &config) {
   ar << pathcfg;
   ar << modData.hoi4States << modData.hoi4Countries;
   ar << modData.unitStacks;
-  ar << modData.supplyNodeConnections;
+  ar << modData.supplyNodeConnections << modData.supplyHubs;
   ar << generationState;
+  ar << modConfig.resources << modConfig.weatherChances
+     << modConfig.startingArmyStrengthFactor
+     << modConfig.startingNavyStrengthFactor
+     << modConfig.startingAirforceStrengthFactor
+     << modConfig.researchSlotOverride << civilisationGenerationMode;
+  ar << modConfig.exportOptions;
   ar << modData.factions;
   ar << modData.decisionData;
+  archiveScenarioSimulation(ar, ardaData.simulationExport);
   saveArdaState(ar);
 }
 
@@ -1520,9 +1967,15 @@ void Generator::load(const std::string &path, Fwg::Cfg &config) {
   ar >> pathcfg;
   ar >> modData.hoi4States >> modData.hoi4Countries;
   ar >> modData.unitStacks;
-  ar >> modData.supplyNodeConnections;
+  ar >> modData.supplyNodeConnections >> modData.supplyHubs;
   Hoi4GenerationState restoredReadiness;
   ar >> restoredReadiness;
+  ar >> modConfig.resources >> modConfig.weatherChances >>
+      modConfig.startingArmyStrengthFactor >>
+      modConfig.startingNavyStrengthFactor >>
+      modConfig.startingAirforceStrengthFactor >>
+      modConfig.researchSlotOverride >> civilisationGenerationMode;
+  ar >> modConfig.exportOptions;
   for (const auto status :
        {restoredReadiness.economy, restoredReadiness.resources,
         restoredReadiness.countries})
@@ -1531,6 +1984,7 @@ void Generator::load(const std::string &path, Fwg::Cfg &config) {
       throw std::invalid_argument("Invalid saved HOI4 readiness");
   ar >> modData.factions;
   ar >> modData.decisionData;
+  archiveScenarioSimulation(ar, ardaData.simulationExport);
 
   auto restoredUnitStacks = std::move(modData.unitStacks);
   mapProvinces();
@@ -1554,21 +2008,48 @@ namespace Rpx::Hoi4 {
 bool Generator::generateRemaining() {
   if (!Arda::ArdaGen::generateRemaining())
     return false;
+  return completeScenario();
+}
+
+void Generator::completeCountryDetails() {
+  if (!hasCountryDetailsData()) {
+    PrerequisiteChecker::require(
+        PrerequisiteChecker::canGenerateCountryDetails(*this),
+        "Complete country details");
+    refreshCountryTerritoryData();
+    if (civilisationGenerationMode == CivilisationGenerationMode::Simulation &&
+        !ardaData.simulationExport.polities.empty())
+      applySimulationPolitics(true);
+    recalculateCountryDetails(true);
+  }
+  if (!hasMilitaryData())
+    generateInitialMilitary();
+}
+
+bool Generator::completeScenario() {
   try {
+    if (!hasCountriesData()) {
+      if (!ardaData.countries.empty())
+        throw std::runtime_error(
+            "Existing countries have incomplete ownership. Repair the map or "
+            "explicitly replace the country distribution.");
+      if (civilisationGenerationMode == CivilisationGenerationMode::Simulation)
+        deriveCountries(ardaFactories.countryFactory);
+      else
+        generateCountries(ardaFactories.countryFactory);
+    }
     if (!hasStateEconomyData()) {
-      regenerateStateEconomy();
+      generateStateEconomy(true, true, true, true);
     }
     if (!hasStateResourcesData()) {
       generateStateResources();
     }
-    if (!hasCountryDetailsData()) {
-      if (civilisationGenerationMode == CivilisationGenerationMode::Simulation)
-        applySimulationPolitics(true);
-      recalculateCountryDetails();
-    }
+    completeCountryDetails();
     const auto ready = PrerequisiteChecker::canExportMod(*this);
     if (!ready.ready())
       ready.logMissing("complete remaining HOI4 data");
+    else
+      finaliseData();
     return ready.ready();
   } catch (const std::exception &error) {
     Fwg::Utils::Logging::logLine("Remaining HOI4 generation failed: ",

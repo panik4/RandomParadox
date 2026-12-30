@@ -145,7 +145,7 @@ void Generator::configureModGen(const std::string &configSubFolder,
   //  passed to generic ScenarioGenerator
   ardaConfig.numCountries = vic3Conf.get<int>("scenario.numCountries");
   ardaConfig.generationAge = Arda::Utils::GenerationAge::Victorian;
-  ardaConfig.targetWorldPopulation = 1'000'000'000;
+  ardaConfig.calculateTargetWorldPopulation();
   ardaConfig.targetWorldGdp = 1'000'000'000'000;
 
   config.terrainConfig.seaLevel = 18;
@@ -221,23 +221,6 @@ void Generator::mapTerrain() {
         }
       }
     }
-  }
-  if (config.debugLevel > 5) {
-    const std::map<std::string, Fwg::Gfx::Colour> palette = {
-        {"sea", config.climateConfig.climateColours.at("ocean")},
-        {"lake", config.colours.at("lake")},
-        {"urban", config.topographyOverlayColours.at("urban")},
-        {"marsh", config.topographyOverlayColours.at("marsh")},
-        {"mountain", config.terrainConfig.elevationColours.at("mountains")},
-        {"hills", config.terrainConfig.elevationColours.at("hills")},
-        {"forest", Fwg::Gfx::Colour(16, 40, 8)},
-        {"jungle", config.climateConfig.climateColours.at("tropicsrainforest")},
-        {"desert", config.climateConfig.climateColours.at("desert")},
-        {"plains", config.terrainConfig.elevationColours.at("plains")}};
-    Png::save(Arda::Gfx::displayTerrainTypes(ardaData.areaData.provinces,
-                                             config.width, config.height,
-                                             palette),
-              config.mapsPath + "debug/typeMap.png");
   }
 }
 

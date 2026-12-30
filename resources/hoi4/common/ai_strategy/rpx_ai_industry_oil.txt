@@ -1,5 +1,30 @@
-rpx_oil_refineries = {
-enable = { num_of_military_factories > 30 NOT = { has_resources_in_country = { resource = oil amount > 7 } } synthetic_refinery < 3 has_tech = synth_oil_experiments }
+rpx_oil_refineries_1 = {
+enable = { check_variable = { var = rpx_ai_fuel_supply_band value = 1 compare = equals } has_tech = synth_oil_experiments }
 abort_when_not_enabled = yes
-ai_strategy = { type = building_target id = synthetic_refinery value = 3 }
+ai_strategy = { type = build_building id = synthetic_refinery value = 1 }
+}
+rpx_oil_silo_buffer_1 = {
+enable = { check_variable = { var = rpx_ai_fuel_storage_band value = 1 compare = equals } NOT = { fuel_ratio < 0.5 } has_tech = fuel_silos }
+abort_when_not_enabled = yes
+ai_strategy = { type = build_building id = fuel_silo value = 1 }
+}
+rpx_oil_refineries_2 = {
+enable = { check_variable = { var = rpx_ai_fuel_supply_band value = 2 compare = equals } has_tech = synth_oil_experiments }
+abort_when_not_enabled = yes
+ai_strategy = { type = build_building id = synthetic_refinery value = 2.5 }
+}
+rpx_oil_silo_buffer_2 = {
+enable = { check_variable = { var = rpx_ai_fuel_storage_band value = 2 compare = equals } NOT = { fuel_ratio < 0.5 } has_tech = fuel_silos }
+abort_when_not_enabled = yes
+ai_strategy = { type = build_building id = fuel_silo value = 2.5 }
+}
+rpx_oil_refineries_3 = {
+enable = { check_variable = { var = rpx_ai_fuel_supply_band value = 3 compare = equals } has_tech = synth_oil_experiments }
+abort_when_not_enabled = yes
+ai_strategy = { type = build_building id = synthetic_refinery value = 5 }
+}
+rpx_oil_silo_buffer_3 = {
+enable = { check_variable = { var = rpx_ai_fuel_storage_band value = 3 compare = equals } NOT = { fuel_ratio < 0.5 } has_tech = fuel_silos }
+abort_when_not_enabled = yes
+ai_strategy = { type = build_building id = fuel_silo value = 5 }
 }

@@ -135,7 +135,7 @@ rpx_fp1_authorize_coalition_war = {
 	rpx_fp1_assess_coalitions = yes
 	if = {
 		limit = {
-			date > 1939.12.31
+			rpx_timing_escalation = yes
 			is_faction_leader = yes
 			is_subject = no
 			has_country_flag = rpx_fp1_rival_locked

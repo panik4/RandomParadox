@@ -35,6 +35,16 @@ void Region::importLine(const std::vector<std::string> &tokens) {
       civilianFactories = std::stoi(tokens[8]);
     if (tokens.size() > 9)
       dockyards = std::stoi(tokens[9]);
+    if (tokens.size() > 5)
+      authoredInfrastructure |= 1u;
+    if (tokens.size() > 6)
+      authoredInfrastructure |= 2u;
+    if (tokens.size() > 7)
+      authoredFactories |= 1u;
+    if (tokens.size() > 8)
+      authoredFactories |= 2u;
+    if (tokens.size() > 9)
+      authoredFactories |= 4u;
   } catch (const std::exception &e) {
     Fwg::Utils::Logging::logLine("Invalid HOI4 state mapping data: ", e.what());
   }
@@ -617,6 +627,7 @@ void Region::serialize(Archive &ar, const unsigned int /*version*/) {
   ar &boost::serialization::base_object<Arda::ArdaRegion>(*this);
   ar & identifier;
   ar & armsFactories & civilianFactories & dockyards;
+  ar & authoredFactories & authoredInfrastructure & authoredResources;
   ar & infrastructure & stateCategory & stratID;
   ar & airport & rocketsite & supplyNode;
   ar & totalVictoryPoints;

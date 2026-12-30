@@ -71,6 +71,7 @@ rpx_fp1_diplomatic_service_reward = {
 }
 
 rpx_fp1_establish_independent_league_reward = {
+	set_country_flag = rpx_founding_focus_unlocked
 	rpx_fp1_create_league_runtime = yes
 }
 

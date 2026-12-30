@@ -558,8 +558,9 @@ Fwg::Gfx::Image
 ImageExporter::dumpDecalMasks(const Fwg::Climate::ClimateData &climateData,
                               const std::string &path, int exportWidth,
                               int exportHeight) const {
-  auto imageHumidity = climateData.humidities;
-  Fwg::Utils::Containers::normalizeVector(imageHumidity, 0.0f, 255.0f);
+  auto imageHumidity = climateData.annualPrecipitationMm;
+  for (auto &value : imageHumidity)
+    value = std::clamp(value / 3000.0f, 0.0f, 1.0f) * 255.0f;
   auto scaledHeightmap = Fwg::Utils::Containers::scaleBufferWithInterpolation(
       imageHumidity, Fwg::Cfg::Values().width, Fwg::Cfg::Values().height,
       exportWidth, exportHeight);
@@ -668,8 +669,9 @@ ImageExporter::dumpTerrainMasks(const Fwg::Climate::ClimateData &climateData,
       {49, "water_mask"},
   };
 
-  auto imageHumidity = climateData.humidities;
-  Fwg::Utils::Containers::normalizeVector(imageHumidity, 0.0f, 255.0f);
+  auto imageHumidity = climateData.annualPrecipitationMm;
+  for (auto &value : imageHumidity)
+    value = std::clamp(value / 3000.0f, 0.0f, 1.0f) * 255.0f;
   for (int i = 0; i < 50; i++) {
     FastNoiseLite noiseGenerator;
     noiseGenerator.SetSeed(i);

@@ -11,10 +11,13 @@ struct Faction {
   std::string faction_template = "";
   std::string factionLeader = "";
   std::vector<std::string> memberTags;
+  bool authored = false;
+  bool operator==(const Faction &) const = default;
 
   template <class Archive>
   void serialize(Archive &ar, const unsigned int /*version*/) {
-    ar & name & ideology & faction_template & factionLeader & memberTags;
+    ar & name & ideology & faction_template & factionLeader & memberTags &
+        authored;
   }
 };
 

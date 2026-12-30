@@ -1,0 +1,70 @@
+rpx_timing_regional = {
+	OR = {
+		AND = {
+			NOT = {
+				has_global_flag = rpx_fast_diplomacy_test
+			}
+			date > 1936.12.31
+		}
+		AND = {
+			has_global_flag = rpx_fast_diplomacy_test
+			date > 1935.12.31
+		}
+	}
+}
+rpx_timing_faction_wars = {
+	OR = {
+		AND = {
+			NOT = {
+				has_global_flag = rpx_fast_diplomacy_test
+			}
+			date > 1938.12.31
+		}
+		AND = {
+			has_global_flag = rpx_fast_diplomacy_test
+			date > 1936.12.31
+		}
+	}
+}
+rpx_timing_escalation = {
+	OR = {
+		AND = {
+			NOT = {
+				has_global_flag = rpx_fast_diplomacy_test
+			}
+			date > 1939.12.31
+		}
+		AND = {
+			has_global_flag = rpx_fast_diplomacy_test
+			date > 1936.12.31
+		}
+	}
+}
+rpx_timing_escalation_second_year = {
+	OR = {
+		AND = {
+			NOT = {
+				has_global_flag = rpx_fast_diplomacy_test
+			}
+			date > 1940.12.31
+		}
+		AND = {
+			has_global_flag = rpx_fast_diplomacy_test
+			date > 1937.12.31
+		}
+	}
+}
+rpx_timing_escalation_third_year = {
+	OR = {
+		AND = {
+			NOT = {
+				has_global_flag = rpx_fast_diplomacy_test
+			}
+			date > 1941.12.31
+		}
+		AND = {
+			has_global_flag = rpx_fast_diplomacy_test
+			date > 1938.12.31
+		}
+	}
+}

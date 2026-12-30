@@ -1,0 +1,1 @@
+on_actions = { on_daily = { effect = { rpx_pressure_tick = yes } } }

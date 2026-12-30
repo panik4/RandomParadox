@@ -735,12 +735,14 @@ rpx_assess_threat = {
 		}
 		rpx_threat_shared_diagnostics = yes
 	}
+	rpx_policy_record_assessment = yes
 }
 rpx_threat_shared_diagnostics = {
 	hidden_effect = {
 		clear_array = rpx_ai_opponent_caution_1
 		clear_array = rpx_ai_opponent_caution_2
 		clear_array = rpx_ai_opponent_caution_3
+		save_event_target_as = rpx_threat_observer
 		set_variable = {
 			rpx_ai_situation_threat_fuel_shortage = 0
 		}
@@ -909,6 +911,7 @@ rpx_refresh_threat_full = {
 		rpx_assess_threat = yes
 		clr_country_flag = rpx_threat_full_refresh
 	}
+	rpx_policy_record_discovery = yes
 }
 rpx_refresh_threat_weekly = {
 	hidden_effect = {

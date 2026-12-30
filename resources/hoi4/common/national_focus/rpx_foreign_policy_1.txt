@@ -43,7 +43,7 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_1_claims
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = -16
+		x = -9
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -134,20 +134,33 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_1_enforcement
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					check_variable = { var = rpx_fp1_package_1_attack_ready value = 1 compare = equals }
+				}
+			}
 		}
 		completion_reward = {
 			rpx_fp1_border_package_1_enforcement_reward = yes
 		}
 		prerequisite = { focus = rpx_fp1_border_package_1_demands }
 		available = {
-			date > 1938.12.31
+			rpx_timing_regional = yes
+			OR = {
+				rpx_timing_faction_wars = yes
+				is_in_faction = no
+				var:rpx_fp1_package_1_target = {
+					is_in_faction = no
+				}
+			}
 			has_country_flag = rpx_fp1_package_1_registered
 			has_country_flag = rpx_fp1_package_1_rejected
 			var:rpx_fp1_package_1_target = {
@@ -174,8 +187,8 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_1_integration
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 2
-		y = 2
+		x = 1
+		y = 1
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -197,7 +210,7 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_2_claims
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = -11
+		x = -5
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -288,20 +301,33 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_2_enforcement
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					check_variable = { var = rpx_fp1_package_2_attack_ready value = 1 compare = equals }
+				}
+			}
 		}
 		completion_reward = {
 			rpx_fp1_border_package_2_enforcement_reward = yes
 		}
 		prerequisite = { focus = rpx_fp1_border_package_2_demands }
 		available = {
-			date > 1938.12.31
+			rpx_timing_regional = yes
+			OR = {
+				rpx_timing_faction_wars = yes
+				is_in_faction = no
+				var:rpx_fp1_package_2_target = {
+					is_in_faction = no
+				}
+			}
 			has_country_flag = rpx_fp1_package_2_registered
 			has_country_flag = rpx_fp1_package_2_rejected
 			var:rpx_fp1_package_2_target = {
@@ -328,8 +354,8 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_2_integration
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 2
-		y = 2
+		x = 1
+		y = 1
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -351,7 +377,7 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_3_claims
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = -6
+		x = -1
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -442,20 +468,33 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_3_enforcement
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					check_variable = { var = rpx_fp1_package_3_attack_ready value = 1 compare = equals }
+				}
+			}
 		}
 		completion_reward = {
 			rpx_fp1_border_package_3_enforcement_reward = yes
 		}
 		prerequisite = { focus = rpx_fp1_border_package_3_demands }
 		available = {
-			date > 1938.12.31
+			rpx_timing_regional = yes
+			OR = {
+				rpx_timing_faction_wars = yes
+				is_in_faction = no
+				var:rpx_fp1_package_3_target = {
+					is_in_faction = no
+				}
+			}
 			has_country_flag = rpx_fp1_package_3_registered
 			has_country_flag = rpx_fp1_package_3_rejected
 			var:rpx_fp1_package_3_target = {
@@ -482,8 +521,8 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_border_package_3_integration
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 2
-		y = 2
+		x = 1
+		y = 1
 		cost = 10
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -505,7 +544,7 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_prepare_security_alignment
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = -1
+		x = 3
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -617,10 +656,11 @@ focus_tree = {
 		relative_position_id = rpx_fp1_seek_membership
 	}
 	focus = {
+		relative_position_id = rpx_fp1_prepare_security_alignment
 		id = rpx_fp1_military_cooperation
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 0
-		y = 3
+		x = -2
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -648,12 +688,11 @@ focus_tree = {
 		complete_tooltip = {
 			custom_effect_tooltip = rpx_fp1_military_cooperation_effects_tt
 		}
-		relative_position_id = rpx_fp1_prepare_security_alignment
 	}
 	focus = {
 		id = rpx_fp1_establish_independent_league
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 2
+		x = 5
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -691,10 +730,11 @@ focus_tree = {
 		relative_position_id = rpx_fp1_diplomatic_service
 	}
 	focus = {
+		relative_position_id = rpx_fp1_establish_independent_league
 		id = rpx_fp1_invite_security_partners
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 2
-		y = 2
+		x = 0
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -704,7 +744,7 @@ focus_tree = {
 		completion_reward = {
 			rpx_fp1_invite_security_partners_reward = yes
 		}
-		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		prerequisite = { focus = rpx_fp1_establish_independent_league }
 		available = {
 			is_faction_leader = yes
 			is_subject = no
@@ -721,13 +761,13 @@ focus_tree = {
 		complete_tooltip = {
 			custom_effect_tooltip = rpx_fp1_invite_security_partners_effects_tt
 		}
-		relative_position_id = rpx_fp1_diplomatic_service
 	}
 	focus = {
+		relative_position_id = rpx_fp1_invite_security_partners
 		id = rpx_fp1_alliance_consultations
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 2
-		y = 3
+		x = 0
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -737,19 +777,18 @@ focus_tree = {
 		completion_reward = {
 			rpx_fp1_alliance_consultations_reward = yes
 		}
-		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		prerequisite = { focus = rpx_fp1_invite_security_partners }
 		available = {
 			is_in_faction = yes
 		}
 		complete_tooltip = {
 			custom_effect_tooltip = rpx_fp1_alliance_consultations_effects_tt
 		}
-		relative_position_id = rpx_fp1_diplomatic_service
 	}
 	focus = {
 		id = rpx_fp1_offer_protection
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 5
+		x = -7
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -785,7 +824,7 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_friendly_outreach
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 8
+		x = 7
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -813,10 +852,11 @@ focus_tree = {
 		relative_position_id = rpx_fp1_diplomatic_service
 	}
 	focus = {
+		relative_position_id = rpx_fp1_friendly_outreach
 		id = rpx_fp1_diplomatic_condemnation
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 8
-		y = 2
+		x = 0
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -826,7 +866,7 @@ focus_tree = {
 		completion_reward = {
 			rpx_fp1_diplomatic_condemnation_reward = yes
 		}
-		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		prerequisite = { focus = rpx_fp1_friendly_outreach }
 		available = {
 			any_neighbor_country = {
 				exists = yes
@@ -841,13 +881,13 @@ focus_tree = {
 		complete_tooltip = {
 			custom_effect_tooltip = rpx_fp1_diplomatic_condemnation_effects_tt
 		}
-		relative_position_id = rpx_fp1_diplomatic_service
 	}
 	focus = {
+		relative_position_id = rpx_fp1_diplomatic_condemnation
 		id = rpx_fp1_propose_nonaggression
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 8
-		y = 3
+		x = 0
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -857,7 +897,7 @@ focus_tree = {
 		completion_reward = {
 			rpx_fp1_propose_nonaggression_reward = yes
 		}
-		prerequisite = { focus = rpx_fp1_diplomatic_service }
+		prerequisite = { focus = rpx_fp1_diplomatic_condemnation }
 		available = {
 			is_subject = no
 			any_neighbor_country = {
@@ -874,13 +914,12 @@ focus_tree = {
 		complete_tooltip = {
 			custom_effect_tooltip = rpx_fp1_propose_nonaggression_effects_tt
 		}
-		relative_position_id = rpx_fp1_diplomatic_service
 	}
 	focus = {
 		id = rpx_fp1_reconsider_border_claims
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 10
-		y = 3
+		x = -3
+		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available_if_capitulated = no
@@ -939,7 +978,7 @@ focus_tree = {
 	focus = {
 		id = rpx_fp1_coalition_war_planning
 		icon = GFX_focus_generic_diplomatic_treaty
-		x = 13
+		x = 9
 		y = 1
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1022,7 +1061,7 @@ focus_tree = {
 		}
 		prerequisite = { focus = rpx_fp1_identify_rival_coalition }
 		available = {
-			date > 1939.12.31
+			rpx_timing_escalation = yes
 			is_faction_leader = yes
 			is_subject = no
 			has_country_flag = rpx_fp1_rival_locked

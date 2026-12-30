@@ -1,0 +1,432 @@
+add_namespace = rpx_membership
+country_event = {
+	id = rpx_membership.1
+	title = rpx_membership.1.t
+	desc = rpx_membership.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	trigger = {
+		rpx_membership_opportunity_valid = yes
+	}
+	mean_time_to_happen = {
+		days = 720
+		modifier = {
+			factor = 3
+			has_war = no
+		}
+		modifier = {
+			factor = 2
+			date < 1938.1.1
+		}
+		modifier = {
+			factor = 1
+			date < 1940.1.1
+			NOT = {
+				date < 1938.1.1
+			}
+		}
+		modifier = {
+			factor = 0.65
+			date < 1942.1.1
+			NOT = {
+				date < 1940.1.1
+			}
+		}
+		modifier = {
+			factor = 0.4
+			NOT = {
+				date < 1942.1.1
+			}
+		}
+		modifier = {
+			factor = 2
+			threat < 0.25
+		}
+		modifier = {
+			factor = 1
+			threat < 0.5
+			NOT = {
+				threat < 0.25
+			}
+		}
+		modifier = {
+			factor = 0.65
+			threat < 0.75
+			NOT = {
+				threat < 0.5
+			}
+		}
+		modifier = {
+			factor = 0.4
+			NOT = {
+				threat < 0.75
+			}
+		}
+		modifier = {
+			factor = 0.5
+			check_variable = {
+				rpx_membership_neighbor = 1
+			}
+		}
+		modifier = {
+			factor = 0.75
+			check_variable = {
+				rpx_membership_matching = 1
+			}
+		}
+		modifier = {
+			factor = 2
+			has_government = neutrality
+		}
+		modifier = {
+			factor = 0.75
+			check_variable = {
+				rpx_membership_common = 1
+			}
+		}
+		modifier = {
+			factor = 0.5
+			check_variable = {
+				rpx_membership_pressure = 1
+			}
+		}
+		modifier = {
+			factor = 0.333333
+			check_variable = {
+				rpx_membership_pressure = 2
+			}
+		}
+		modifier = {
+			factor = 0.1
+			has_defensive_war = yes
+		}
+		modifier = {
+			factor = 0.3
+			has_defensive_war = no
+			check_variable = {
+				var = rpx_ai_situation_threat_max_hostility
+				value = 90
+				compare = greater_than_or_equals
+			}
+		}
+		modifier = {
+			factor = 0.5
+			has_defensive_war = no
+			check_variable = {
+				var = rpx_ai_situation_threat_max_hostility
+				value = 80
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				rpx_ai_situation_threat_max_hostility < 90
+			}
+		}
+		modifier = {
+			factor = 0.75
+			has_defensive_war = no
+			check_variable = {
+				var = rpx_ai_situation_threat_max_hostility
+				value = 30
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				rpx_ai_situation_threat_max_hostility < 80
+			}
+		}
+	}
+	immediate = {
+		var:rpx_membership_selected = {
+			save_event_target_as = rpx_membership_leader
+		}
+		rpx_membership_open = yes
+		clr_country_flag = rpx_membership_emergency
+	}
+	timeout_days = 30
+	option = {
+		name = rpx_membership.decline
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 0.04
+				has_defensive_war = yes
+			}
+		}
+		clr_country_flag = rpx_membership_pending
+	}
+	option = {
+		name = rpx_membership.apply
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = .5
+				has_government = neutrality
+			}
+			modifier = {
+				factor = 100
+				has_defensive_war = yes
+			}
+			modifier = {
+				factor = 2
+				check_variable = {
+					rpx_membership_pressure = 1
+				}
+			}
+			modifier = {
+				factor = 3
+				check_variable = {
+					rpx_membership_pressure = 2
+				}
+			}
+		}
+		var:rpx_membership_selected = {
+			country_event = {
+				id = rpx_diplomatic_requests.1
+				days = 1
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_membership.2
+	hidden = yes
+	trigger = {
+		rpx_membership_opportunity_valid = yes
+	}
+	mean_time_to_happen = {
+		days = 720
+		modifier = {
+			factor = 3
+			has_war = no
+		}
+		modifier = {
+			factor = 2
+			date < 1938.1.1
+		}
+		modifier = {
+			factor = 1
+			date < 1940.1.1
+			NOT = {
+				date < 1938.1.1
+			}
+		}
+		modifier = {
+			factor = 0.65
+			date < 1942.1.1
+			NOT = {
+				date < 1940.1.1
+			}
+		}
+		modifier = {
+			factor = 0.4
+			NOT = {
+				date < 1942.1.1
+			}
+		}
+		modifier = {
+			factor = 2
+			threat < 0.25
+		}
+		modifier = {
+			factor = 1
+			threat < 0.5
+			NOT = {
+				threat < 0.25
+			}
+		}
+		modifier = {
+			factor = 0.65
+			threat < 0.75
+			NOT = {
+				threat < 0.5
+			}
+		}
+		modifier = {
+			factor = 0.4
+			NOT = {
+				threat < 0.75
+			}
+		}
+		modifier = {
+			factor = 0.5
+			check_variable = {
+				rpx_membership_neighbor = 1
+			}
+		}
+		modifier = {
+			factor = 0.75
+			check_variable = {
+				rpx_membership_matching = 1
+			}
+		}
+		modifier = {
+			factor = 2
+			has_government = neutrality
+		}
+		modifier = {
+			factor = 0.75
+			check_variable = {
+				rpx_membership_common = 1
+			}
+		}
+		modifier = {
+			factor = 0.5
+			check_variable = {
+				rpx_membership_pressure = 1
+			}
+		}
+		modifier = {
+			factor = 0.333333
+			check_variable = {
+				rpx_membership_pressure = 2
+			}
+		}
+		modifier = {
+			factor = 0.1
+			has_defensive_war = yes
+		}
+		modifier = {
+			factor = 0.3
+			has_defensive_war = no
+			check_variable = {
+				var = rpx_ai_situation_threat_max_hostility
+				value = 90
+				compare = greater_than_or_equals
+			}
+		}
+		modifier = {
+			factor = 0.5
+			has_defensive_war = no
+			check_variable = {
+				var = rpx_ai_situation_threat_max_hostility
+				value = 80
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				rpx_ai_situation_threat_max_hostility < 90
+			}
+		}
+		modifier = {
+			factor = 0.75
+			has_defensive_war = no
+			check_variable = {
+				var = rpx_ai_situation_threat_max_hostility
+				value = 30
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				rpx_ai_situation_threat_max_hostility < 80
+			}
+		}
+	}
+	immediate = {
+		var:rpx_membership_selected = {
+			save_event_target_as = rpx_membership_leader
+		}
+		rpx_membership_open = yes
+		var:rpx_membership_selected = {
+			country_event = {
+				id = rpx_membership.3
+				days = 1
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_membership.3
+	is_triggered_only = yes
+	title = rpx_membership.3.t
+	desc = rpx_membership.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	timeout_days = 30
+	immediate = {
+		rpx_membership_assess_request = yes
+	}
+	option = {
+		name = rpx_membership.decline
+		ai_chance = {
+			factor = 20
+		}
+		rpx_membership_release_request = yes
+	}
+	option = {
+		name = rpx_membership.invite
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 5
+				FROM = {
+					has_defensive_war = yes
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					check_variable = {
+						rpx_membership_common = 1
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				check_variable = {
+					rpx_membership_pressure = 1
+				}
+			}
+			modifier = {
+				factor = 3
+				check_variable = {
+					rpx_membership_pressure = 2
+				}
+			}
+		}
+		trigger = {
+			rpx_membership_request_valid = yes
+			OR = {
+				is_ai = no
+				check_variable = {
+					rpx_membership_ready^FROM.id = 1
+				}
+			}
+		}
+		FROM = {
+			set_country_flag = {
+				flag = rpx_membership_pending
+				value = 1
+				days = 30
+			}
+			country_event = {
+				id = rpx_diplomatic_requests.2
+				days = 1
+			}
+		}
+	}
+}
+country_event = {
+	id = rpx_membership.4
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		rpx_membership_accept_request = yes
+		rpx_membership_release_request = yes
+		if = {
+			limit = {
+				check_variable = {
+					rpx_membership_accepted = 1
+				}
+			}
+			FROM = {
+				country_event = {
+					id = rpx_diplomatic_requests.10
+					days = 1
+				}
+			}
+		}
+		else = {
+			FROM = {
+				country_event = {
+					id = rpx_diplomatic_requests.11
+					days = 1
+				}
+			}
+		}
+	}
+}

@@ -181,6 +181,7 @@ std::vector<DivisionTemplate> createDivisionTemplates(
       int totalRegiments = RandNum::getRandom(4, 6);
       int columnAmount = RandNum::getRandom(2, 3);
       auto templ = createInfantryTemplate(totalRegiments, columnAmount);
+      templ.type = type;
       templ.name = divisionTypeMap.at(type);
       divisionTemplates.push_back(templ);
     } else if (type == DivisionType::SupportedInfantry) {

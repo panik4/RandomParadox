@@ -1,0 +1,10 @@
+# Total dockyards include assigned capacity, so allocating production cannot
+# shrink the reserve target. Never divide by zero for countries without yards.
+rpx_refresh_convoy_reserves = {
+    set_variable = { rpx_ai_convoys_per_dockyard = 0 }
+    if = {
+        limit = { num_of_naval_factories > 0 }
+        set_variable = { rpx_ai_convoys_per_dockyard = num_equipment@convoy }
+        divide_variable = { rpx_ai_convoys_per_dockyard = num_of_naval_factories }
+    }
+}

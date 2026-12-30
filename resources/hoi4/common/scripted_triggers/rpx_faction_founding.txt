@@ -37,7 +37,12 @@ rpx_founding_leader_candidate = {
 	has_capitulated = no
 	is_faction_leader = yes
 	is_subject = no
-	rpx_founding_same_government = yes
+	OR = {
+		rpx_founding_same_government = yes
+		event_target:rpx_founding_actor = {
+			has_government = neutrality
+		}
+	}
 	NOT = {
 		has_war_with = event_target:rpx_founding_actor
 	}

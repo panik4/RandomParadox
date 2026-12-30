@@ -1,0 +1,1136 @@
+rpx_balance_snapshot = {
+	if = {
+		limit = {
+			NOT = {
+				has_global_flag = rpx_balance_snapshot_today
+			}
+		}
+		set_global_flag = {
+			flag = rpx_balance_snapshot_today
+			days = 1
+		}
+		add_to_variable = {
+			global.rpx_balance_snapshot_serial = 1
+		}
+		clear_array = global.rpx_balance_groups
+		every_country = {
+			limit = {
+				exists = yes
+			}
+			if = {
+				limit = {
+					is_in_faction = yes
+				}
+				faction_leader = {
+					if = {
+						limit = {
+							NOT = {
+								has_variable = rpx_membership_faction
+							}
+						}
+						rpx_membership_identity = yes
+					}
+					PREV = {
+						set_variable = {
+							rpx_balance_group_id = PREV.rpx_membership_faction
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							has_variable = rpx_balance_independent_identity
+						}
+					}
+					add_to_variable = {
+						global.rpx_membership_next_faction = 1
+					}
+					set_variable = {
+						rpx_balance_independent_identity = global.rpx_membership_next_faction
+					}
+				}
+				set_variable = {
+					rpx_balance_group_id = rpx_balance_independent_identity
+				}
+			}
+			set_temp_variable = {
+				rpx_balance_group = rpx_balance_group_id
+			}
+			if = {
+				limit = {
+					NOT = {
+						is_in_array = {
+							array = global.rpx_balance_groups
+							value = var:rpx_balance_group
+						}
+					}
+				}
+				add_to_array = {
+					global.rpx_balance_groups = rpx_balance_group
+				}
+				set_variable = {
+					global.rpx_balance_land^rpx_balance_group = 0
+				}
+				set_variable = {
+					global.rpx_balance_air^rpx_balance_group = 0
+				}
+				set_variable = {
+					global.rpx_balance_manpower^rpx_balance_group = 0
+				}
+				set_variable = {
+					global.rpx_balance_fleet^rpx_balance_group = 0
+				}
+				set_variable = {
+					global.rpx_balance_industry^rpx_balance_group = 0
+				}
+				set_variable = {
+					global.rpx_balance_equipment_age^rpx_balance_group = 0
+				}
+			}
+		}
+		set_variable = {
+			global.rpx_balance_world_land = 0
+		}
+		set_variable = {
+			global.rpx_balance_world_air = 0
+		}
+		set_variable = {
+			global.rpx_balance_world_manpower = 0
+		}
+		set_variable = {
+			global.rpx_balance_world_fleet = 0
+		}
+		set_variable = {
+			global.rpx_balance_world_industry = 0
+		}
+		every_country = {
+			limit = {
+				exists = yes
+			}
+			set_temp_variable = {
+				rpx_balance_group = rpx_balance_group_id
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_policy_observation_age
+						value = global.rpx_balance_equipment_age^rpx_balance_group
+						compare = greater_than
+					}
+				}
+				set_variable = {
+					global.rpx_balance_equipment_age^rpx_balance_group = rpx_policy_observation_age
+				}
+			}
+			set_variable = {
+				rpx_balance_input_land = rpx_ai_strength_land
+			}
+			set_variable = {
+				rpx_balance_input_air = rpx_ai_strength_fighter
+			}
+			add_to_variable = {
+				rpx_balance_input_air = rpx_ai_strength_support
+			}
+			multiply_variable = {
+				rpx_balance_input_air = 0.5
+			}
+			set_variable = {
+				rpx_balance_input_manpower = deployed_army_manpower_k
+			}
+			set_variable = {
+				rpx_balance_input_fleet = num_ships
+			}
+			set_variable = {
+				rpx_balance_term = num_ships_with_type@carrier
+			}
+			multiply_variable = {
+				rpx_balance_term = 7
+			}
+			add_to_variable = {
+				rpx_balance_input_fleet = rpx_balance_term
+			}
+			set_variable = {
+				rpx_balance_term = num_ships_with_type@battleship
+			}
+			multiply_variable = {
+				rpx_balance_term = 4
+			}
+			add_to_variable = {
+				rpx_balance_input_fleet = rpx_balance_term
+			}
+			set_variable = {
+				rpx_balance_term = num_ships_with_type@battle_cruiser
+			}
+			multiply_variable = {
+				rpx_balance_term = 4
+			}
+			add_to_variable = {
+				rpx_balance_input_fleet = rpx_balance_term
+			}
+			set_variable = {
+				rpx_balance_term = num_ships_with_type@heavy_cruiser
+			}
+			multiply_variable = {
+				rpx_balance_term = 2
+			}
+			add_to_variable = {
+				rpx_balance_input_fleet = rpx_balance_term
+			}
+			set_variable = {
+				rpx_balance_input_industry = 0
+			}
+			set_variable = {
+				rpx_balance_term = building_level@arms_factory
+			}
+			multiply_variable = {
+				rpx_balance_term = 1
+			}
+			add_to_variable = {
+				rpx_balance_input_industry = rpx_balance_term
+			}
+			set_variable = {
+				rpx_balance_term = building_level@industrial_complex
+			}
+			multiply_variable = {
+				rpx_balance_term = 0.75
+			}
+			add_to_variable = {
+				rpx_balance_input_industry = rpx_balance_term
+			}
+			set_variable = {
+				rpx_balance_term = building_level@dockyard
+			}
+			multiply_variable = {
+				rpx_balance_term = 0.75
+			}
+			add_to_variable = {
+				rpx_balance_input_industry = rpx_balance_term
+			}
+			clamp_variable = {
+				var = rpx_balance_input_land
+				min = 0
+			}
+			add_to_variable = {
+				global.rpx_balance_land^rpx_balance_group = rpx_balance_input_land
+			}
+			add_to_variable = {
+				global.rpx_balance_world_land = rpx_balance_input_land
+			}
+			clamp_variable = {
+				var = rpx_balance_input_air
+				min = 0
+			}
+			add_to_variable = {
+				global.rpx_balance_air^rpx_balance_group = rpx_balance_input_air
+			}
+			add_to_variable = {
+				global.rpx_balance_world_air = rpx_balance_input_air
+			}
+			clamp_variable = {
+				var = rpx_balance_input_manpower
+				min = 0
+			}
+			add_to_variable = {
+				global.rpx_balance_manpower^rpx_balance_group = rpx_balance_input_manpower
+			}
+			add_to_variable = {
+				global.rpx_balance_world_manpower = rpx_balance_input_manpower
+			}
+			clamp_variable = {
+				var = rpx_balance_input_fleet
+				min = 0
+			}
+			add_to_variable = {
+				global.rpx_balance_fleet^rpx_balance_group = rpx_balance_input_fleet
+			}
+			add_to_variable = {
+				global.rpx_balance_world_fleet = rpx_balance_input_fleet
+			}
+			clamp_variable = {
+				var = rpx_balance_input_industry
+				min = 0
+			}
+			add_to_variable = {
+				global.rpx_balance_industry^rpx_balance_group = rpx_balance_input_industry
+			}
+			add_to_variable = {
+				global.rpx_balance_world_industry = rpx_balance_input_industry
+			}
+		}
+		for_each_loop = {
+			array = global.rpx_balance_groups
+			set_temp_variable = {
+				rpx_balance_group = v
+			}
+			set_variable = {
+				rpx_balance_military = 0
+			}
+			set_variable = {
+				rpx_balance_active_weights = 0
+			}
+			if = {
+				limit = {
+					check_variable = {
+						global.rpx_balance_world_land > 0
+					}
+				}
+				set_variable = {
+					rpx_balance_term = global.rpx_balance_land^rpx_balance_group
+				}
+				divide_variable = {
+					rpx_balance_term = global.rpx_balance_world_land
+				}
+				multiply_variable = {
+					rpx_balance_term = 0.65
+				}
+				add_to_variable = {
+					rpx_balance_military = rpx_balance_term
+				}
+				add_to_variable = {
+					rpx_balance_active_weights = 0.65
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						global.rpx_balance_world_air > 0
+					}
+				}
+				set_variable = {
+					rpx_balance_term = global.rpx_balance_air^rpx_balance_group
+				}
+				divide_variable = {
+					rpx_balance_term = global.rpx_balance_world_air
+				}
+				multiply_variable = {
+					rpx_balance_term = 0.2
+				}
+				add_to_variable = {
+					rpx_balance_military = rpx_balance_term
+				}
+				add_to_variable = {
+					rpx_balance_active_weights = 0.2
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						global.rpx_balance_world_manpower > 0
+					}
+				}
+				set_variable = {
+					rpx_balance_term = global.rpx_balance_manpower^rpx_balance_group
+				}
+				divide_variable = {
+					rpx_balance_term = global.rpx_balance_world_manpower
+				}
+				multiply_variable = {
+					rpx_balance_term = 0.1
+				}
+				add_to_variable = {
+					rpx_balance_military = rpx_balance_term
+				}
+				add_to_variable = {
+					rpx_balance_active_weights = 0.1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						global.rpx_balance_world_fleet > 0
+					}
+				}
+				set_variable = {
+					rpx_balance_term = global.rpx_balance_fleet^rpx_balance_group
+				}
+				divide_variable = {
+					rpx_balance_term = global.rpx_balance_world_fleet
+				}
+				multiply_variable = {
+					rpx_balance_term = 0.05
+				}
+				add_to_variable = {
+					rpx_balance_military = rpx_balance_term
+				}
+				add_to_variable = {
+					rpx_balance_active_weights = 0.05
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						rpx_balance_active_weights > 0
+					}
+				}
+				divide_variable = {
+					rpx_balance_military = rpx_balance_active_weights
+				}
+			}
+			set_variable = {
+				rpx_balance_power = 0
+			}
+			set_variable = {
+				rpx_balance_power_weights = 0
+			}
+			if = {
+				limit = {
+					check_variable = {
+						rpx_balance_active_weights > 0
+					}
+				}
+				set_variable = {
+					rpx_balance_term = rpx_balance_military
+				}
+				multiply_variable = {
+					rpx_balance_term = 0.65
+				}
+				add_to_variable = {
+					rpx_balance_power = rpx_balance_term
+				}
+				add_to_variable = {
+					rpx_balance_power_weights = 0.65
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						global.rpx_balance_world_industry > 0
+					}
+				}
+				set_variable = {
+					rpx_balance_term = global.rpx_balance_industry^rpx_balance_group
+				}
+				divide_variable = {
+					rpx_balance_term = global.rpx_balance_world_industry
+				}
+				multiply_variable = {
+					rpx_balance_term = 0.35
+				}
+				add_to_variable = {
+					rpx_balance_power = rpx_balance_term
+				}
+				add_to_variable = {
+					rpx_balance_power_weights = 0.35
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						rpx_balance_power_weights > 0
+					}
+				}
+				divide_variable = {
+					rpx_balance_power = rpx_balance_power_weights
+				}
+			}
+			set_variable = {
+				global.rpx_balance_alarm^rpx_balance_group = 0
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_balance_power
+						value = 0.35
+						compare = greater_than_or_equals
+					}
+				}
+				set_variable = {
+					global.rpx_balance_alarm^rpx_balance_group = 4
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						var = rpx_balance_power
+						value = 0.25
+						compare = greater_than_or_equals
+					}
+				}
+				set_variable = {
+					global.rpx_balance_alarm^rpx_balance_group = 2
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						check_variable = {
+							var = global.rpx_balance_history_serial^rpx_balance_group
+							value = global.rpx_balance_previous_serial
+							compare = equals
+						}
+					}
+				}
+				set_variable = {
+					global.rpx_balance_history_count^rpx_balance_group = 0
+				}
+			}
+			set_variable = {
+				global.rpx_balance_growth_land^rpx_balance_group = 0
+			}
+			set_variable = {
+				global.rpx_balance_growth_air^rpx_balance_group = 0
+			}
+			set_variable = {
+				global.rpx_balance_growth_manpower^rpx_balance_group = 0
+			}
+			set_variable = {
+				global.rpx_balance_growth_fleet^rpx_balance_group = 0
+			}
+			set_variable = {
+				global.rpx_balance_growth_industry^rpx_balance_group = 0
+			}
+			set_variable = {
+				rpx_balance_momentum = 0
+			}
+			if = {
+				limit = {
+					check_variable = {
+						global.rpx_balance_history_count^rpx_balance_group > 2
+					}
+					check_variable = {
+						var = rpx_balance_power
+						value = 0.15
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = global.rpx_balance_history_serial^rpx_balance_group
+						value = global.rpx_balance_previous_serial
+						compare = equals
+					}
+				}
+				set_variable = {
+					rpx_balance_momentum = rpx_balance_power
+				}
+				subtract_from_variable = {
+					rpx_balance_momentum = global.rpx_balance_history_2^rpx_balance_group
+				}
+				set_variable = {
+					global.rpx_balance_growth_land^rpx_balance_group = global.rpx_balance_land^rpx_balance_group
+				}
+				subtract_from_variable = {
+					global.rpx_balance_growth_land^rpx_balance_group = global.rpx_balance_raw_land_2^rpx_balance_group
+				}
+				set_variable = {
+					global.rpx_balance_growth_air^rpx_balance_group = global.rpx_balance_air^rpx_balance_group
+				}
+				subtract_from_variable = {
+					global.rpx_balance_growth_air^rpx_balance_group = global.rpx_balance_raw_air_2^rpx_balance_group
+				}
+				set_variable = {
+					global.rpx_balance_growth_manpower^rpx_balance_group = global.rpx_balance_manpower^rpx_balance_group
+				}
+				subtract_from_variable = {
+					global.rpx_balance_growth_manpower^rpx_balance_group = global.rpx_balance_raw_manpower_2^rpx_balance_group
+				}
+				set_variable = {
+					global.rpx_balance_growth_fleet^rpx_balance_group = global.rpx_balance_fleet^rpx_balance_group
+				}
+				subtract_from_variable = {
+					global.rpx_balance_growth_fleet^rpx_balance_group = global.rpx_balance_raw_fleet_2^rpx_balance_group
+				}
+				set_variable = {
+					global.rpx_balance_growth_industry^rpx_balance_group = global.rpx_balance_industry^rpx_balance_group
+				}
+				subtract_from_variable = {
+					global.rpx_balance_growth_industry^rpx_balance_group = global.rpx_balance_raw_industry_2^rpx_balance_group
+				}
+				if = {
+					limit = {
+						check_variable = {
+							var = rpx_balance_momentum
+							value = 0.1
+							compare = greater_than_or_equals
+						}
+					}
+					add_to_variable = {
+						global.rpx_balance_alarm^rpx_balance_group = 2
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							var = rpx_balance_momentum
+							value = 0.05
+							compare = greater_than_or_equals
+						}
+					}
+					add_to_variable = {
+						global.rpx_balance_alarm^rpx_balance_group = 1
+					}
+				}
+			}
+			set_variable = {
+				global.rpx_balance_raw_land_2^rpx_balance_group = global.rpx_balance_raw_land_1^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_land_1^rpx_balance_group = global.rpx_balance_raw_land_0^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_land_0^rpx_balance_group = global.rpx_balance_land^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_air_2^rpx_balance_group = global.rpx_balance_raw_air_1^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_air_1^rpx_balance_group = global.rpx_balance_raw_air_0^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_air_0^rpx_balance_group = global.rpx_balance_air^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_manpower_2^rpx_balance_group = global.rpx_balance_raw_manpower_1^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_manpower_1^rpx_balance_group = global.rpx_balance_raw_manpower_0^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_manpower_0^rpx_balance_group = global.rpx_balance_manpower^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_fleet_2^rpx_balance_group = global.rpx_balance_raw_fleet_1^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_fleet_1^rpx_balance_group = global.rpx_balance_raw_fleet_0^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_fleet_0^rpx_balance_group = global.rpx_balance_fleet^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_industry_2^rpx_balance_group = global.rpx_balance_raw_industry_1^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_industry_1^rpx_balance_group = global.rpx_balance_raw_industry_0^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_raw_industry_0^rpx_balance_group = global.rpx_balance_industry^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_history_2^rpx_balance_group = global.rpx_balance_history_1^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_history_1^rpx_balance_group = global.rpx_balance_history_0^rpx_balance_group
+			}
+			set_variable = {
+				global.rpx_balance_history_0^rpx_balance_group = rpx_balance_power
+			}
+			add_to_variable = {
+				global.rpx_balance_history_count^rpx_balance_group = 1
+			}
+			set_variable = {
+				global.rpx_balance_history_serial^rpx_balance_group = global.rpx_balance_snapshot_serial
+			}
+			set_variable = {
+				global.rpx_balance_power^rpx_balance_group = rpx_balance_power
+			}
+			set_variable = {
+				global.rpx_balance_momentum^rpx_balance_group = rpx_balance_momentum
+			}
+		}
+		set_variable = {
+			global.rpx_balance_previous_serial = global.rpx_balance_snapshot_serial
+		}
+	}
+}
+rpx_balance_refresh_alarm = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = global.rpx_balance_snapshot_serial
+			}
+		}
+		rpx_balance_snapshot = yes
+	}
+	save_event_target_as = rpx_balance_leader
+	set_temp_variable = {
+		rpx_balance_group = rpx_balance_group_id
+	}
+	set_variable = {
+		rpx_balance_alarm = global.rpx_balance_alarm^rpx_balance_group
+	}
+	set_variable = {
+		rpx_balance_power_share = global.rpx_balance_power^rpx_balance_group
+	}
+	set_variable = {
+		rpx_balance_momentum = global.rpx_balance_momentum^rpx_balance_group
+	}
+	set_variable = {
+		rpx_balance_land_growth = global.rpx_balance_growth_land^rpx_balance_group
+	}
+	set_variable = {
+		rpx_balance_industry_growth = global.rpx_balance_growth_industry^rpx_balance_group
+	}
+	set_variable = {
+		rpx_balance_equipment_age = global.rpx_balance_equipment_age^rpx_balance_group
+	}
+	set_variable = {
+		rpx_balance_dominance = rpx_balance_alarm
+	}
+	clear_array = rpx_balance_enemies
+	clear_variable = rpx_balance_belligerent
+	set_variable = {
+		rpx_balance_best_strength = -1
+	}
+	every_country = {
+		limit = {
+			exists = yes
+			has_capitulated = no
+			OR = {
+				tag = event_target:rpx_balance_leader
+				is_in_faction_with = event_target:rpx_balance_leader
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					event_target:rpx_balance_leader = {
+						NOT = {
+							has_variable = rpx_balance_belligerent
+						}
+					}
+					check_variable = {
+						var = rpx_ai_strength_land
+						value = event_target:rpx_balance_leader.rpx_balance_best_strength
+						compare = greater_than
+					}
+				}
+			}
+			event_target:rpx_balance_leader = {
+				set_variable = {
+					rpx_balance_belligerent = PREV.id
+				}
+				set_variable = {
+					rpx_balance_best_strength = PREV.rpx_ai_strength_land
+				}
+			}
+		}
+	}
+	log = "RPX_BALANCE event=power leader=[THIS.GetTag] share=[?rpx_balance_power_share|3] momentum=[?rpx_balance_momentum|3] alarm=[?rpx_balance_alarm|0] land_growth=[?rpx_balance_land_growth|2] industry_growth=[?rpx_balance_industry_growth|2] equipment_age=[?rpx_balance_equipment_age|0]"
+}
+rpx_balance_assess = {
+	clear_variable = rpx_dip_partner_id
+	set_variable = {
+		rpx_dip_target_id = rpx_escalation_target_id
+	}
+	set_variable = {
+		rpx_dip_intervention_mode = 1
+	}
+	set_variable = {
+		rpx_dip_cached_balance = 1
+	}
+	rpx_dip_assess_prospective = yes
+	clear_variable = rpx_dip_cached_balance
+	clear_variable = rpx_dip_intervention_mode
+	set_variable = {
+		rpx_balance_min_confidence = -0.15
+	}
+	if = {
+		limit = {
+			var:rpx_balance_leader_id = {
+				check_variable = {
+					var = rpx_balance_alarm
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		set_variable = {
+			rpx_balance_min_confidence = -0.35
+		}
+	}
+	log = "RPX_BALANCE event=assessment actor=[THIS.GetTag] target=[?rpx_escalation_target_id.GetTag] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3] threshold=[?rpx_balance_min_confidence|3] friendly_land=[?rpx_dip_friendly_land|2] enemy_land=[?rpx_dip_enemy_land|2]"
+	if = {
+		limit = {
+			rpx_balance_affordable = yes
+		}
+		log = "RPX_BALANCE event=affordable actor=[THIS.GetTag] target=[?rpx_escalation_target_id.GetTag]"
+	}
+	else = {
+		log = "RPX_BALANCE event=rejected actor=[THIS.GetTag] target=[?rpx_escalation_target_id.GetTag] reason=military_or_safety_assessment"
+	}
+}
+rpx_balance_load = {
+	save_event_target_as = rpx_escalation_actor
+	clear_variable = rpx_escalation_target_id
+	clear_variable = rpx_balance_leader_id
+	every_other_country = {
+		limit = {
+			exists = yes
+			is_faction_leader = yes
+			has_capitulated = no
+			check_variable = {
+				var = rpx_membership_faction
+				value = event_target:rpx_escalation_actor.rpx_balance_target_faction
+				compare = equals
+			}
+		}
+		rpx_balance_refresh_alarm = yes
+		event_target:rpx_escalation_actor = {
+			set_variable = {
+				rpx_balance_leader_id = PREV.id
+			}
+			if = {
+				limit = {
+					PREV = {
+						has_variable = rpx_balance_belligerent
+					}
+				}
+				set_variable = {
+					rpx_escalation_target_id = PREV.rpx_balance_belligerent
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rpx_escalation_target_id
+		}
+		var:rpx_escalation_target_id = {
+			save_event_target_as = rpx_escalation_target
+		}
+	}
+}
+rpx_balance_finish = {
+	clear_variable = rpx_balance_target_faction
+	clear_variable = rpx_balance_leader_id
+	rpx_escalation_finish = yes
+}
+rpx_balance_cancel = {
+	log = "RPX_CRISIS event=cancel_balance actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] "
+	rpx_escalation_actor_log_failures = yes
+	rpx_balance_legal_log_failures = yes
+	rpx_crisis_target_log_failures = yes
+	log = "RPX_CRISIS event=cancel_assessment actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3] friendly_land=[?rpx_dip_friendly_land|2] enemy_land=[?rpx_dip_enemy_land|2] sustainment=[?rpx_dip_sustainment|3]"
+	every_country = {
+		limit = {
+			is_ai = no
+		}
+		news_event = {
+			id = rpx_balance.4
+		}
+	}
+	set_country_flag = {
+		flag = rpx_balance_cooldown
+		value = 1
+		days = 60
+	}
+	rpx_balance_finish = yes
+}
+rpx_balance_begin = {
+	add_to_variable = {
+		rpx_escalation_serial = 1
+	}
+	set_variable = {
+		rpx_escalation_motive = 3
+	}
+	set_variable = {
+		rpx_escalation_age = 0
+	}
+	set_country_flag = rpx_escalation_pending
+	log = "RPX_CRISIS event=begin_balance actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] faction=[?rpx_balance_target_faction|0] leader=[?rpx_balance_leader_id.GetTag] alarm=[?rpx_balance_best_alarm|0] chance=[?rpx_balance_chance|0]"
+	clr_country_flag = rpx_balance_second_warning
+	every_country = {
+		limit = {
+			is_ai = no
+		}
+		news_event = {
+			id = rpx_balance.1
+		}
+	}
+	var:rpx_escalation_target_id = {
+		country_event = {
+			id = rpx_balance.2
+			days = 1
+		}
+	}
+}
+rpx_balance_opportunity = {
+	save_event_target_as = rpx_escalation_actor
+	clear_variable = rpx_balance_best_faction
+	set_variable = {
+		rpx_balance_best_alarm = -1
+	}
+	set_variable = {
+		rpx_balance_best_distance = 2
+	}
+	every_other_country = {
+		limit = {
+			exists = yes
+			is_faction_leader = yes
+			has_capitulated = no
+			NOT = {
+				is_in_faction_with = event_target:rpx_escalation_actor
+			}
+		}
+		rpx_balance_refresh_alarm = yes
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_balance_alarm
+					value = 2
+					compare = greater_than_or_equals
+				}
+				has_variable = rpx_balance_belligerent
+			}
+			event_target:rpx_escalation_actor = {
+				set_variable = {
+					rpx_balance_target_faction = PREV.rpx_membership_faction
+				}
+				set_variable = {
+					rpx_balance_leader_id = PREV.id
+				}
+				set_variable = {
+					rpx_escalation_target_id = PREV.rpx_balance_belligerent
+				}
+				var:rpx_escalation_target_id = {
+					save_event_target_as = rpx_escalation_target
+				}
+				if = {
+					limit = {
+						rpx_balance_legal = yes
+					}
+					log = "RPX_BALANCE event=candidate actor=[THIS.GetTag] target=[?rpx_escalation_target_id.GetTag] alarm=[?event_target:rpx_balance_leader.rpx_balance_alarm|0] power_share=[?event_target:rpx_balance_leader.rpx_balance_power_share|3] momentum=[?event_target:rpx_balance_leader.rpx_balance_momentum|3]"
+					rpx_balance_assess = yes
+					if = {
+						limit = {
+							rpx_balance_affordable = yes
+						}
+						set_variable = {
+							rpx_balance_distance = rpx_dip_confidence
+						}
+						if = {
+							limit = {
+								check_variable = {
+									rpx_balance_distance < 0
+								}
+							}
+							multiply_variable = {
+								rpx_balance_distance = -1
+							}
+						}
+						if = {
+							limit = {
+								OR = {
+									check_variable = {
+										var = event_target:rpx_balance_leader.rpx_balance_alarm
+										value = var:rpx_balance_best_alarm
+										compare = greater_than
+									}
+									AND = {
+										check_variable = {
+											var = event_target:rpx_balance_leader.rpx_balance_alarm
+											value = var:rpx_balance_best_alarm
+											compare = equals
+										}
+										check_variable = {
+											rpx_balance_distance < rpx_balance_best_distance
+										}
+									}
+								}
+							}
+							set_variable = {
+								rpx_balance_best_alarm = event_target:rpx_balance_leader.rpx_balance_alarm
+							}
+							set_variable = {
+								rpx_balance_best_faction = rpx_balance_target_faction
+							}
+							set_variable = {
+								rpx_balance_best_distance = rpx_balance_distance
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rpx_balance_best_faction
+		}
+		set_variable = {
+			rpx_balance_target_faction = rpx_balance_best_faction
+		}
+		rpx_balance_load = yes
+		set_variable = {
+			rpx_balance_chance = 20
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_balance_best_alarm
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_balance_chance = 40
+			}
+		}
+		if = {
+			limit = {
+				rpx_balance_near_or_threatened = yes
+			}
+			multiply_variable = {
+				rpx_balance_chance = 1.5
+			}
+		}
+		clamp_variable = {
+			var = rpx_balance_chance
+			min = 0
+			max = 60
+		}
+		if = {
+			limit = {
+				check_variable = {
+					rpx_balance_chance = 20
+				}
+			}
+			random = {
+				chance = 20
+				rpx_balance_begin = yes
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					rpx_balance_chance = 30
+				}
+			}
+			random = {
+				chance = 30
+				rpx_balance_begin = yes
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					rpx_balance_chance = 40
+				}
+			}
+			random = {
+				chance = 40
+				rpx_balance_begin = yes
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					rpx_balance_chance = 60
+				}
+			}
+			random = {
+				chance = 60
+				rpx_balance_begin = yes
+			}
+		}
+	}
+}
+rpx_balance_tick = {
+	if = {
+		limit = {
+			has_country_flag = rpx_escalation_pending
+			check_variable = {
+				rpx_escalation_motive = 3
+			}
+		}
+		rpx_balance_load = yes
+		add_to_variable = {
+			rpx_escalation_age = 1
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = {
+						rpx_escalation_age = 1
+					}
+					check_variable = {
+						rpx_escalation_age = 30
+					}
+					check_variable = {
+						rpx_escalation_age = 60
+					}
+				}
+			}
+			log = "RPX_CRISIS event=progress actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] "
+		}
+		if = {
+			limit = {
+				NOT = {
+					rpx_balance_legal = yes
+				}
+			}
+			rpx_balance_cancel = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					var = rpx_escalation_age
+					value = 90
+					compare = greater_than_or_equals
+				}
+			}
+			rpx_balance_assess = yes
+			log = "RPX_CRISIS event=deadline_assessment actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3] friendly_land=[?rpx_dip_friendly_land|2] enemy_land=[?rpx_dip_enemy_land|2] sustainment=[?rpx_dip_sustainment|3]"
+			if = {
+				limit = {
+					rpx_balance_affordable = yes
+				}
+				set_variable = {
+					rpx_escalation_war_target = rpx_escalation_target_id
+				}
+				rpx_escalation_try_declaration = yes
+				if = {
+					limit = {
+						check_variable = {
+							rpx_escalation_war_started = 1
+						}
+					}
+					every_country = {
+						limit = {
+							is_ai = no
+						}
+						news_event = {
+							id = rpx_balance.5
+						}
+					}
+					set_country_flag = {
+						flag = rpx_balance_cooldown
+						value = 1
+						days = 180
+					}
+					rpx_balance_finish = yes
+				}
+				else = {
+					log = "RPX_BALANCE event=rejected actor=[THIS.GetTag] target=[?rpx_escalation_war_target.GetTag] reason=native_declaration_not_started"
+					rpx_balance_cancel = yes
+				}
+			}
+			else = {
+				rpx_balance_cancel = yes
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					var = rpx_escalation_age
+					value = 60
+					compare = greater_than_or_equals
+				}
+				NOT = {
+					has_country_flag = rpx_balance_second_warning
+				}
+			}
+			set_country_flag = rpx_balance_second_warning
+			log = "RPX_CRISIS event=second_warning actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] "
+			every_country = {
+				limit = {
+					is_ai = no
+				}
+				news_event = {
+					id = rpx_balance.3
+				}
+			}
+		}
+	}
+}

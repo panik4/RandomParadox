@@ -1,0 +1,1127 @@
+{
+  "components": {
+    "ai": {
+      "files": [
+        {
+          "destination": "common/ai_equipment/rpx_aircraft.txt",
+          "source": "common/ai_equipment/rpx_aircraft.txt"
+        },
+        {
+          "destination": "common/ai_equipment/rpx_army_flame_tanks.txt",
+          "source": "common/ai_equipment/rpx_army_flame_tanks.txt"
+        },
+        {
+          "destination": "common/ai_equipment/rpx_army_specialists.txt",
+          "source": "common/ai_equipment/rpx_army_specialists.txt"
+        },
+        {
+          "destination": "common/ai_equipment/rpx_army_tanks.txt",
+          "source": "common/ai_equipment/rpx_army_tanks.txt"
+        },
+        {
+          "destination": "common/ai_equipment/rpx_naval.txt",
+          "source": "common/ai_equipment/rpx_naval.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/ENG_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/ENG_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/FRA_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/FRA_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/GER_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/GER_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/ITA_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/ITA_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/JAP_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/JAP_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/SOV_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/SOV_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/USA_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/USA_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/fleet/generic_fleet_templates.txt",
+          "source": "common/ai_navy/fleet/generic_fleet_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_ENG.txt",
+          "source": "common/ai_navy/goals/goals_ENG.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_FRA.txt",
+          "source": "common/ai_navy/goals/goals_FRA.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_GER.txt",
+          "source": "common/ai_navy/goals/goals_GER.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_ITA.txt",
+          "source": "common/ai_navy/goals/goals_ITA.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_JAP.txt",
+          "source": "common/ai_navy/goals/goals_JAP.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_SOV.txt",
+          "source": "common/ai_navy/goals/goals_SOV.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_USA.txt",
+          "source": "common/ai_navy/goals/goals_USA.txt"
+        },
+        {
+          "destination": "common/ai_navy/goals/goals_generic.txt",
+          "source": "common/ai_navy/goals/goals_generic.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/ENG_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/ENG_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/FRA_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/FRA_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/GER_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/GER_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/ITA_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/ITA_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/JAP_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/JAP_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/SOV_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/SOV_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/USA_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/USA_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_navy/taskforce/generic_taskforce_templates.txt",
+          "source": "common/ai_navy/taskforce/generic_taskforce_templates.txt"
+        },
+        {
+          "destination": "common/ai_strategy/default.txt",
+          "source": "common/ai_strategy/default.txt"
+        },
+        {
+          "destination": "common/ai_strategy/doctrines.txt",
+          "source": "common/ai_strategy/doctrines.txt"
+        },
+        {
+          "destination": "common/ai_strategy/generic_operation_strats.txt",
+          "source": "common/ai_strategy/generic_operation_strats.txt"
+        },
+        {
+          "destination": "common/ai_strategy/operatives_default.txt",
+          "source": "common/ai_strategy/operatives_default.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_airforce_production.txt",
+          "source": "common/ai_strategy/rpx_ai_airforce_production.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_airforce_research.txt",
+          "source": "common/ai_strategy/rpx_ai_airforce_research.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_airforce_roles.txt",
+          "source": "common/ai_strategy/rpx_ai_airforce_roles.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_army_production.txt",
+          "source": "common/ai_strategy/rpx_ai_army_production.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_army_readiness.txt",
+          "source": "common/ai_strategy/rpx_ai_army_readiness.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_army_research.txt",
+          "source": "common/ai_strategy/rpx_ai_army_research.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_army_roles.txt",
+          "source": "common/ai_strategy/rpx_ai_army_roles.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_front_support.txt",
+          "source": "common/ai_strategy/rpx_ai_front_support.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_industry_construction.txt",
+          "source": "common/ai_strategy/rpx_ai_industry_construction.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_industry_oil.txt",
+          "source": "common/ai_strategy/rpx_ai_industry_oil.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_industry_research.txt",
+          "source": "common/ai_strategy/rpx_ai_industry_research.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_naval_operations.txt",
+          "source": "common/ai_strategy/rpx_ai_naval_operations.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_navy_production.txt",
+          "source": "common/ai_strategy/rpx_ai_navy_production.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_navy_research.txt",
+          "source": "common/ai_strategy/rpx_ai_navy_research.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_ai_navy_roles.txt",
+          "source": "common/ai_strategy/rpx_ai_navy_roles.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_company_research.txt",
+          "source": "common/ai_strategy/rpx_company_research.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_default.txt",
+          "source": "common/ai_strategy/rpx_default.txt"
+        },
+        {
+          "destination": "common/ai_strategy/rpx_logistics_production.txt",
+          "source": "common/ai_strategy/rpx_logistics_production.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_anti_air_infantry.txt",
+          "source": "common/ai_templates/rpx_test_anti_air_infantry.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_anti_tank_infantry.txt",
+          "source": "common/ai_templates/rpx_test_anti_tank_infantry.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_artillery_infantry.txt",
+          "source": "common/ai_templates/rpx_test_artillery_infantry.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_heavy_armor.txt",
+          "source": "common/ai_templates/rpx_test_heavy_armor.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_heavy_self_propelled_artillery.txt",
+          "source": "common/ai_templates/rpx_test_heavy_self_propelled_artillery.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_infantry.txt",
+          "source": "common/ai_templates/rpx_test_infantry.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_light_armor.txt",
+          "source": "common/ai_templates/rpx_test_light_armor.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_light_self_propelled_artillery.txt",
+          "source": "common/ai_templates/rpx_test_light_self_propelled_artillery.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_medium_armor.txt",
+          "source": "common/ai_templates/rpx_test_medium_armor.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_medium_self_propelled_artillery.txt",
+          "source": "common/ai_templates/rpx_test_medium_self_propelled_artillery.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_militia.txt",
+          "source": "common/ai_templates/rpx_test_militia.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_motorized.txt",
+          "source": "common/ai_templates/rpx_test_motorized.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_motorized_anti_air.txt",
+          "source": "common/ai_templates/rpx_test_motorized_anti_air.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_motorized_anti_tank.txt",
+          "source": "common/ai_templates/rpx_test_motorized_anti_tank.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_motorized_artillery.txt",
+          "source": "common/ai_templates/rpx_test_motorized_artillery.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_motorized_rocket_artillery.txt",
+          "source": "common/ai_templates/rpx_test_motorized_rocket_artillery.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_rocket_infantry.txt",
+          "source": "common/ai_templates/rpx_test_rocket_infantry.txt"
+        },
+        {
+          "destination": "common/ai_templates/rpx_test_tank_supported_infantry.txt",
+          "source": "common/ai_templates/rpx_test_tank_supported_infantry.txt"
+        },
+        {
+          "destination": "common/defines/rpx_naval_operations.lua",
+          "source": "common/defines/rpx_naval_operations.lua"
+        },
+        {
+          "destination": "common/defines/zzz_rpx_template_cost_diagnostic.lua",
+          "source": "common/defines/zzz_rpx_template_cost_diagnostic.lua"
+        },
+        {
+          "destination": "common/ideas/_economic.txt",
+          "source": "common/ideas/_economic.txt"
+        },
+        {
+          "destination": "common/on_actions/rpx_ai_template_discount.txt",
+          "source": "common/on_actions/rpx_ai_template_discount.txt"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/anti_air_infantry_large.png",
+          "source": "gfx/interface/rpx_army_icons/anti_air_infantry_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/anti_air_infantry_small.png",
+          "source": "gfx/interface/rpx_army_icons/anti_air_infantry_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/anti_tank_infantry_large.png",
+          "source": "gfx/interface/rpx_army_icons/anti_tank_infantry_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/anti_tank_infantry_small.png",
+          "source": "gfx/interface/rpx_army_icons/anti_tank_infantry_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/artillery_infantry_large.png",
+          "source": "gfx/interface/rpx_army_icons/artillery_infantry_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/artillery_infantry_small.png",
+          "source": "gfx/interface/rpx_army_icons/artillery_infantry_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_anti_air_large.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_anti_air_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_anti_air_small.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_anti_air_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_large.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_mixed_large.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_mixed_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_mixed_small.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_mixed_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_armor_small.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_armor_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_self_propelled_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_self_propelled_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/heavy_self_propelled_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/heavy_self_propelled_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/infantry_large.png",
+          "source": "gfx/interface/rpx_army_icons/infantry_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/infantry_small.png",
+          "source": "gfx/interface/rpx_army_icons/infantry_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_anti_air_large.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_anti_air_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_anti_air_small.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_anti_air_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_large.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_mixed_large.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_mixed_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_mixed_small.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_mixed_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_armor_small.png",
+          "source": "gfx/interface/rpx_army_icons/light_armor_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_self_propelled_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/light_self_propelled_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/light_self_propelled_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/light_self_propelled_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_anti_air_large.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_anti_air_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_anti_air_small.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_anti_air_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_anti_tank_large.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_anti_tank_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_anti_tank_small.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_anti_tank_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_large.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_rocket_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_rocket_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_rocket_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_rocket_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/mechanized_small.png",
+          "source": "gfx/interface/rpx_army_icons/mechanized_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_anti_air_large.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_anti_air_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_anti_air_small.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_anti_air_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_large.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_mixed_large.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_mixed_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_mixed_small.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_mixed_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_armor_small.png",
+          "source": "gfx/interface/rpx_army_icons/medium_armor_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_self_propelled_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/medium_self_propelled_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/medium_self_propelled_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/medium_self_propelled_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/militia_large.png",
+          "source": "gfx/interface/rpx_army_icons/militia_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/militia_small.png",
+          "source": "gfx/interface/rpx_army_icons/militia_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_anti_air_large.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_anti_air_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_anti_air_small.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_anti_air_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_anti_tank_large.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_anti_tank_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_anti_tank_small.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_anti_tank_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_large.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_rocket_artillery_large.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_rocket_artillery_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_rocket_artillery_small.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_rocket_artillery_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/motorized_small.png",
+          "source": "gfx/interface/rpx_army_icons/motorized_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/rocket_infantry_large.png",
+          "source": "gfx/interface/rpx_army_icons/rocket_infantry_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/rocket_infantry_small.png",
+          "source": "gfx/interface/rpx_army_icons/rocket_infantry_small.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/tank_supported_infantry_large.png",
+          "source": "gfx/interface/rpx_army_icons/tank_supported_infantry_large.png"
+        },
+        {
+          "destination": "gfx/interface/rpx_army_icons/tank_supported_infantry_small.png",
+          "source": "gfx/interface/rpx_army_icons/tank_supported_infantry_small.png"
+        },
+        {
+          "destination": "interface/rpx_army_icons.gfx",
+          "source": "interface/rpx_army_icons.gfx"
+        }
+      ]
+    },
+    "ai_or_decisions": {
+      "files": [
+        {
+          "destination": "common/on_actions/rpx_facilities.txt",
+          "source": "common/on_actions/rpx_facilities.txt"
+        }
+      ]
+    },
+    "ai_or_focus": {
+      "files": []
+    },
+    "any_system": {
+      "files": [
+        {
+          "destination": "common/synchronized_dynamic_tokens/rpx_query_tokens.txt",
+          "source": "common/synchronized_dynamic_tokens/rpx_query_tokens.txt"
+        }
+      ]
+    },
+    "decisions": {
+      "files": [
+        {
+          "destination": "common/decisions/categories/rpx_facilities.txt",
+          "source": "common/decisions/categories/rpx_facilities.txt"
+        },
+        {
+          "destination": "common/decisions/rpx_facilities.txt",
+          "source": "common/decisions/rpx_facilities.txt"
+        }
+      ]
+    },
+    "diplomacy_decisions": {
+      "files": [
+        {
+          "destination": "common/decisions/categories/rpx_foreign_policy.txt",
+          "source": "common/decisions/categories/rpx_foreign_policy.txt"
+        },
+        {
+          "destination": "common/decisions/rpx_foreign_policy.txt",
+          "source": "common/decisions/rpx_foreign_policy.txt"
+        }
+      ]
+    },
+    "focus": {
+      "files": [
+        {
+          "destination": "common/factions/rules/groups/rpx_membership.txt",
+          "source": "common/factions/rules/groups/rpx_membership.txt"
+        },
+        {
+          "destination": "common/factions/rules/rpx_membership.txt",
+          "source": "common/factions/rules/rpx_membership.txt"
+        },
+        {
+          "destination": "common/national_focus/rpx_airforce_1.txt",
+          "source": "common/national_focus/rpx_airforce_1.txt",
+          "without_ai": "export_components/without_ai/common/national_focus/rpx_airforce_1.txt"
+        },
+        {
+          "destination": "common/national_focus/rpx_army_1.txt",
+          "source": "common/national_focus/rpx_army_1.txt",
+          "without_ai": "export_components/without_ai/common/national_focus/rpx_army_1.txt"
+        },
+        {
+          "destination": "common/national_focus/rpx_economy_1.txt",
+          "source": "common/national_focus/rpx_economy_1.txt",
+          "without_ai": "export_components/without_ai/common/national_focus/rpx_economy_1.txt"
+        },
+        {
+          "destination": "common/national_focus/rpx_focus_template.txt",
+          "source": "common/national_focus/rpx_focus_template.txt",
+          "without_ai": "export_components/without_ai/common/national_focus/rpx_focus_template.txt"
+        },
+        {
+          "destination": "common/national_focus/rpx_foreign_policy_1.txt",
+          "source": "common/national_focus/rpx_foreign_policy_1.txt",
+          "without_ai": "export_components/without_ai/common/national_focus/rpx_foreign_policy_1.txt"
+        },
+        {
+          "destination": "common/national_focus/rpx_navy_1.txt",
+          "source": "common/national_focus/rpx_navy_1.txt",
+          "without_ai": "export_components/without_ai/common/national_focus/rpx_navy_1.txt"
+        },
+        {
+          "destination": "common/national_focus/rpx_political_1.txt",
+          "source": "common/national_focus/rpx_political_1.txt",
+          "without_ai": "export_components/without_ai/common/national_focus/rpx_political_1.txt"
+        },
+        {
+          "destination": "common/on_actions/rpx_allied_pressure.txt",
+          "source": "common/on_actions/rpx_allied_pressure.txt"
+        },
+        {
+          "destination": "common/on_actions/rpx_war_narrative.txt",
+          "source": "common/on_actions/rpx_war_narrative.txt"
+        },
+        {
+          "destination": "common/opinion_modifiers/rpx_call_to_arms.txt",
+          "source": "common/opinion_modifiers/rpx_call_to_arms.txt"
+        },
+        {
+          "destination": "common/opinion_modifiers/rpx_foreign_policy.txt",
+          "source": "common/opinion_modifiers/rpx_foreign_policy.txt"
+        },
+        {
+          "destination": "events/rpx_accommodation.txt",
+          "source": "events/rpx_accommodation.txt"
+        },
+        {
+          "destination": "events/rpx_ai_preferences_events.txt",
+          "source": "events/rpx_ai_preferences_events.txt"
+        },
+        {
+          "destination": "events/rpx_allied_pressure.txt",
+          "source": "events/rpx_allied_pressure.txt"
+        },
+        {
+          "destination": "events/rpx_balance_intervention.txt",
+          "source": "events/rpx_balance_intervention.txt"
+        },
+        {
+          "destination": "events/rpx_bloc_escalation.txt",
+          "source": "events/rpx_bloc_escalation.txt"
+        },
+        {
+          "destination": "events/rpx_border_demands.txt",
+          "source": "events/rpx_border_demands.txt"
+        },
+        {
+          "destination": "events/rpx_coalition_diplomacy.txt",
+          "source": "events/rpx_coalition_diplomacy.txt"
+        },
+        {
+          "destination": "events/rpx_diplomatic_requests_events.txt",
+          "source": "events/rpx_diplomatic_requests_events.txt"
+        },
+        {
+          "destination": "events/rpx_faction_alignment_events.txt",
+          "source": "events/rpx_faction_alignment_events.txt"
+        },
+        {
+          "destination": "events/rpx_faction_founding.txt",
+          "source": "events/rpx_faction_founding.txt"
+        },
+        {
+          "destination": "events/rpx_generic_war_events.txt",
+          "source": "events/rpx_generic_war_events.txt"
+        },
+        {
+          "destination": "events/rpx_ideological_tension_v2_events.txt",
+          "source": "events/rpx_ideological_tension_v2_events.txt"
+        },
+        {
+          "destination": "events/rpx_industrial_events.txt",
+          "source": "events/rpx_industrial_events.txt"
+        },
+        {
+          "destination": "events/rpx_membership_news.txt",
+          "source": "events/rpx_membership_news.txt"
+        },
+        {
+          "destination": "events/rpx_recurring_membership.txt",
+          "source": "events/rpx_recurring_membership.txt"
+        },
+        {
+          "destination": "events/rpx_territorial_attack.txt",
+          "source": "events/rpx_territorial_attack.txt"
+        },
+        {
+          "destination": "events/rpx_war_narrative.txt",
+          "source": "events/rpx_war_narrative.txt"
+        }
+      ]
+    },
+    "shared": {
+      "files": [
+        {
+          "destination": "common/dynamic_modifiers/rpx_ai_template_discount.txt",
+          "source": "common/dynamic_modifiers/rpx_ai_template_discount.txt"
+        },
+        {
+          "destination": "common/dynamic_modifiers/rpx_dynamic_modifiers.txt",
+          "source": "common/dynamic_modifiers/rpx_dynamic_modifiers.txt"
+        },
+        {
+          "destination": "common/ideas/rpx_companies.txt",
+          "source": "common/ideas/rpx_companies.txt"
+        },
+        {
+          "destination": "common/ideas/rpx_ideas.txt",
+          "source": "common/ideas/rpx_ideas.txt"
+        },
+        {
+          "destination": "common/ideas/rpx_national_spirits.txt",
+          "source": "common/ideas/rpx_national_spirits.txt"
+        },
+        {
+          "destination": "common/military_industrial_organization/organizations/rpx_companies.txt",
+          "source": "common/military_industrial_organization/organizations/rpx_companies.txt",
+          "without_ai": "export_components/without_ai/common/military_industrial_organization/organizations/rpx_companies.txt"
+        },
+        {
+          "destination": "common/on_actions/rpx_logistics_production.txt",
+          "source": "common/on_actions/rpx_logistics_production.txt"
+        },
+        {
+          "destination": "common/on_actions/rpx_military_advisors.txt",
+          "source": "common/on_actions/rpx_military_advisors.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_air_monthly_policy.txt",
+          "source": "common/scripted_effects/rpx_air_monthly_policy.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_allied_pressure.txt",
+          "source": "common/scripted_effects/rpx_allied_pressure.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_army_confidence.txt",
+          "source": "common/scripted_effects/rpx_army_confidence.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_army_monthly_policy.txt",
+          "source": "common/scripted_effects/rpx_army_monthly_policy.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_army_readiness.txt",
+          "source": "common/scripted_effects/rpx_army_readiness.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_balance_intervention.txt",
+          "source": "common/scripted_effects/rpx_balance_intervention.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_baseline_effects.txt",
+          "source": "common/scripted_effects/rpx_baseline_effects.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_airforce.txt",
+          "source": "common/scripted_effects/rpx_behavioral_airforce.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_army.txt",
+          "source": "common/scripted_effects/rpx_behavioral_army.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_development.txt",
+          "source": "common/scripted_effects/rpx_behavioral_development.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_economy.txt",
+          "source": "common/scripted_effects/rpx_behavioral_economy.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_foreign_policy.txt",
+          "source": "common/scripted_effects/rpx_behavioral_foreign_policy.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_industrial.txt",
+          "source": "common/scripted_effects/rpx_behavioral_industrial.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_navy.txt",
+          "source": "common/scripted_effects/rpx_behavioral_navy.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_political.txt",
+          "source": "common/scripted_effects/rpx_behavioral_political.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_social.txt",
+          "source": "common/scripted_effects/rpx_behavioral_social.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_traditions.txt",
+          "source": "common/scripted_effects/rpx_behavioral_traditions.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_valiant.txt",
+          "source": "common/scripted_effects/rpx_behavioral_valiant.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_behavioral_world.txt",
+          "source": "common/scripted_effects/rpx_behavioral_world.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_bloc_escalation.txt",
+          "source": "common/scripted_effects/rpx_bloc_escalation.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_campaign_timing.txt",
+          "source": "common/scripted_effects/rpx_campaign_timing.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_companies.txt",
+          "source": "common/scripted_effects/rpx_companies.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_corridor_logging.txt",
+          "source": "common/scripted_effects/rpx_corridor_logging.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_crisis_logging.txt",
+          "source": "common/scripted_effects/rpx_crisis_logging.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_facilities.txt",
+          "source": "common/scripted_effects/rpx_facilities.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_facility_sites.txt",
+          "source": "common/scripted_effects/rpx_facility_sites.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_faction_founding.txt",
+          "source": "common/scripted_effects/rpx_faction_founding.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_focus_rewards_air1.txt",
+          "source": "common/scripted_effects/rpx_focus_rewards_air1.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_focus_rewards_army1.txt",
+          "source": "common/scripted_effects/rpx_focus_rewards_army1.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_focus_rewards_econ1.txt",
+          "source": "common/scripted_effects/rpx_focus_rewards_econ1.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_focus_rewards_fp1.txt",
+          "source": "common/scripted_effects/rpx_focus_rewards_fp1.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_focus_rewards_navy1.txt",
+          "source": "common/scripted_effects/rpx_focus_rewards_navy1.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_focus_rewards_pol1.txt",
+          "source": "common/scripted_effects/rpx_focus_rewards_pol1.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_foreign_policy_accommodation.txt",
+          "source": "common/scripted_effects/rpx_foreign_policy_accommodation.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_foreign_policy_coalitions.txt",
+          "source": "common/scripted_effects/rpx_foreign_policy_coalitions.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_foreign_policy_demands.txt",
+          "source": "common/scripted_effects/rpx_foreign_policy_demands.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_foreign_policy_territories.txt",
+          "source": "common/scripted_effects/rpx_foreign_policy_territories.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_front_support.txt",
+          "source": "common/scripted_effects/rpx_front_support.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_fuel_forecast.txt",
+          "source": "common/scripted_effects/rpx_fuel_forecast.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_industry_construction_policy.txt",
+          "source": "common/scripted_effects/rpx_industry_construction_policy.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_logistics_production.txt",
+          "source": "common/scripted_effects/rpx_logistics_production.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_membership_support.txt",
+          "source": "common/scripted_effects/rpx_membership_support.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_naval_operations.txt",
+          "source": "common/scripted_effects/rpx_naval_operations.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_navy_monthly_policy.txt",
+          "source": "common/scripted_effects/rpx_navy_monthly_policy.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_opponent_response.txt",
+          "source": "common/scripted_effects/rpx_opponent_response.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_policy_schedule.txt",
+          "source": "common/scripted_effects/rpx_policy_schedule.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_prospective_strength.txt",
+          "source": "common/scripted_effects/rpx_prospective_strength.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_recurring_membership.txt",
+          "source": "common/scripted_effects/rpx_recurring_membership.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_territorial_attack.txt",
+          "source": "common/scripted_effects/rpx_territorial_attack.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_threat_assessment.txt",
+          "source": "common/scripted_effects/rpx_threat_assessment.txt"
+        },
+        {
+          "destination": "common/scripted_effects/rpx_war_narrative.txt",
+          "source": "common/scripted_effects/rpx_war_narrative.txt"
+        },
+        {
+          "destination": "common/scripted_localisation/rpx_company_names.txt",
+          "source": "common/scripted_localisation/rpx_company_names.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_balance_intervention.txt",
+          "source": "common/scripted_triggers/rpx_balance_intervention.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_bloc_escalation.txt",
+          "source": "common/scripted_triggers/rpx_bloc_escalation.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_campaign_timing.txt",
+          "source": "common/scripted_triggers/rpx_campaign_timing.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_company_pools.txt",
+          "source": "common/scripted_triggers/rpx_company_pools.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_facilities.txt",
+          "source": "common/scripted_triggers/rpx_facilities.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_faction_founding.txt",
+          "source": "common/scripted_triggers/rpx_faction_founding.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_foreign_policy_coalitions.txt",
+          "source": "common/scripted_triggers/rpx_foreign_policy_coalitions.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_foreign_policy_territories.txt",
+          "source": "common/scripted_triggers/rpx_foreign_policy_territories.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_membership_support.txt",
+          "source": "common/scripted_triggers/rpx_membership_support.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_prospective_strength.txt",
+          "source": "common/scripted_triggers/rpx_prospective_strength.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_recurring_membership.txt",
+          "source": "common/scripted_triggers/rpx_recurring_membership.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_territorial_attack.txt",
+          "source": "common/scripted_triggers/rpx_territorial_attack.txt"
+        },
+        {
+          "destination": "common/scripted_triggers/rpx_war_narrative.txt",
+          "source": "common/scripted_triggers/rpx_war_narrative.txt"
+        },
+        {
+          "destination": "events/compat_AcePilots.txt",
+          "source": "events/compat_AcePilots.txt"
+        },
+        {
+          "destination": "events/compat_CapitulationEvents.txt",
+          "source": "events/compat_CapitulationEvents.txt"
+        },
+        {
+          "destination": "events/compat_Decisions_Events.txt",
+          "source": "events/compat_Decisions_Events.txt"
+        },
+        {
+          "destination": "events/compat_ElectionEvents.txt",
+          "source": "events/compat_ElectionEvents.txt"
+        },
+        {
+          "destination": "events/compat_GOT_Generic_Events.txt",
+          "source": "events/compat_GOT_Generic_Events.txt"
+        },
+        {
+          "destination": "events/compat_Generic.txt",
+          "source": "events/compat_Generic.txt"
+        },
+        {
+          "destination": "events/compat_LaR_agent_events.txt",
+          "source": "events/compat_LaR_agent_events.txt"
+        },
+        {
+          "destination": "events/compat_LaR_espionage_operations.txt",
+          "source": "events/compat_LaR_espionage_operations.txt"
+        },
+        {
+          "destination": "events/compat_NSB_NewsEvents.txt",
+          "source": "events/compat_NSB_NewsEvents.txt"
+        },
+        {
+          "destination": "events/compat_NewsEvents.txt",
+          "source": "events/compat_NewsEvents.txt"
+        },
+        {
+          "destination": "events/compat_NukeEvents.txt",
+          "source": "events/compat_NukeEvents.txt"
+        },
+        {
+          "destination": "events/compat_Special_Project_Events.txt",
+          "source": "events/compat_Special_Project_Events.txt"
+        },
+        {
+          "destination": "events/compat_TestEvents.txt",
+          "source": "events/compat_TestEvents.txt"
+        },
+        {
+          "destination": "events/compat_WarJustification.txt",
+          "source": "events/compat_WarJustification.txt"
+        },
+        {
+          "destination": "events/compat_debug_events.txt",
+          "source": "events/compat_debug_events.txt"
+        },
+        {
+          "destination": "events/compat_stability_events.txt",
+          "source": "events/compat_stability_events.txt"
+        }
+      ]
+    },
+    "startup_0_0": {
+      "files": [
+        {
+          "destination": "common/on_actions/rpx_on_actions.txt",
+          "source": "export_components/on_actions_0_0.txt"
+        }
+      ]
+    },
+    "startup_0_1": {
+      "files": [
+        {
+          "destination": "common/on_actions/rpx_on_actions.txt",
+          "source": "export_components/on_actions_0_1.txt"
+        }
+      ]
+    },
+    "startup_1_0": {
+      "files": [
+        {
+          "destination": "common/on_actions/rpx_on_actions.txt",
+          "source": "export_components/on_actions_1_0.txt"
+        }
+      ]
+    },
+    "startup_1_1": {
+      "files": [
+        {
+          "destination": "common/on_actions/rpx_on_actions.txt",
+          "source": "export_components/on_actions_1_1.txt"
+        }
+      ]
+    }
+  }
+}

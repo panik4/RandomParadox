@@ -97,4 +97,62 @@ on_actions = {
 			}
 		}
 	}
+	on_daily = {
+		effect = {
+			rpx_membership_daily = yes
+		}
+	}
+	on_declare_war = {
+		effect = {
+			FROM = {
+				if = {
+					limit = {
+						is_in_faction = no
+						is_subject = no
+					}
+					set_country_flag = rpx_membership_emergency
+				}
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			rpx_territorial_membership_refresh = yes
+		}
+	}
+	on_weekly = {
+		effect = {
+			rpx_fp1_package_1_assess_attack = yes
+			rpx_fp1_package_2_assess_attack = yes
+			rpx_fp1_package_3_assess_attack = yes
+		}
+	}
+	on_daily = {
+		effect = {
+			rpx_balance_tick = yes
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				rpx_balance_refresh_alarm = yes
+			}
+		}
+	}
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = rpx_fast_diplomacy_test
+				}
+				log = "RPX_TEST_TIMING mode=accelerated regional=1936 escalation=1937 faction_wars=1937"
+			}
+			else = {
+				log = "RPX_TEST_TIMING mode=normal regional=1937 escalation=1940 faction_wars=1939"
+			}
+		}
+	}
 }

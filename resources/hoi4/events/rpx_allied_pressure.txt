@@ -1,0 +1,9 @@
+add_namespace = rpx_allied_pressure
+country_event = { id = rpx_allied_pressure.21 title = rpx_allied_pressure.21.t desc = rpx_allied_pressure.21.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes option = { name = rpx_allied_pressure.ok } }
+news_event = { id = rpx_allied_pressure.120 title = rpx_allied_pressure.120.t desc = rpx_allied_pressure.120.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes major = yes option = { name = rpx_allied_pressure.ok } }
+country_event = { id = rpx_allied_pressure.41 title = rpx_allied_pressure.41.t desc = rpx_allied_pressure.41.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes option = { name = rpx_allied_pressure.ok } }
+news_event = { id = rpx_allied_pressure.140 title = rpx_allied_pressure.140.t desc = rpx_allied_pressure.140.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes major = yes option = { name = rpx_allied_pressure.ok } }
+country_event = { id = rpx_allied_pressure.61 title = rpx_allied_pressure.61.t desc = rpx_allied_pressure.61.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes option = { name = rpx_allied_pressure.ok } }
+news_event = { id = rpx_allied_pressure.160 title = rpx_allied_pressure.160.t desc = rpx_allied_pressure.160.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes major = yes option = { name = rpx_allied_pressure.ok } }
+country_event = { id = rpx_allied_pressure.1 title = rpx_allied_pressure.1.t desc = rpx_allied_pressure.1.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes option = { name = rpx_allied_pressure.ok } }
+news_event = { id = rpx_allied_pressure.100 title = rpx_allied_pressure.100.t desc = rpx_allied_pressure.100.d picture = GFX_report_event_soldiers_marching is_triggered_only = yes major = yes option = { name = rpx_allied_pressure.ok } }

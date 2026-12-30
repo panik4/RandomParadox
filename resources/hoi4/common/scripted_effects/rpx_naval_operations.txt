@@ -1,0 +1,762 @@
+rpx_observe_naval_formations = {
+	set_variable = {
+		rpx_ai_formation_ships_carrier = num_ships_with_type@carrier
+	}
+	set_variable = {
+		rpx_ai_formation_ships_battleship = num_ships_with_type@battleship
+	}
+	set_variable = {
+		rpx_ai_formation_ships_battle_cruiser = num_ships_with_type@battle_cruiser
+	}
+	set_variable = {
+		rpx_ai_formation_ships_heavy_cruiser = num_ships_with_type@heavy_cruiser
+	}
+	set_variable = {
+		rpx_ai_formation_ships_light_cruiser = num_ships_with_type@light_cruiser
+	}
+	set_variable = {
+		rpx_ai_formation_ships_destroyer = num_ships_with_type@destroyer
+	}
+	set_variable = {
+		rpx_ai_formation_StrikeForce_1_eligible = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 4
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_StrikeForce_1_eligible = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_StrikeForce_1_preferred = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_carrier
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_battleship
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_heavy_cruiser
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_light_cruiser
+				value = 4
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 20
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_StrikeForce_1_preferred = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_PatrolReconForce_1_eligible = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_light_cruiser
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_PatrolReconForce_1_eligible = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_PatrolReconForce_1_preferred = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_heavy_cruiser
+				value = 1
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_light_cruiser
+				value = 3
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 4
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_PatrolReconForce_1_preferred = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_PatrolDominanceForce_CA_1_eligible = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 4
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_heavy_cruiser
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_PatrolDominanceForce_CA_1_eligible = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_PatrolDominanceForce_CA_1_preferred = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_heavy_cruiser
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 8
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_PatrolDominanceForce_CA_1_preferred = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_PatrolDominanceForce_BC_1_eligible = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 4
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_battle_cruiser
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_PatrolDominanceForce_BC_1_eligible = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_PatrolDominanceForce_BC_1_preferred = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_battle_cruiser
+				value = 3
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 12
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_PatrolDominanceForce_BC_1_preferred = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_RpxDestroyerPatrol_eligible = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 2
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_RpxDestroyerPatrol_eligible = 1
+		}
+	}
+	set_variable = {
+		rpx_ai_formation_RpxDestroyerPatrol_preferred = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 4
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_formation_RpxDestroyerPatrol_preferred = 1
+		}
+	}
+}
+rpx_debug_naval_formations = {
+	log = "RPX FORMATIONS [THIS.GetTag] carrier=[?rpx_ai_formation_ships_carrier] battleship=[?rpx_ai_formation_ships_battleship] battle_cruiser=[?rpx_ai_formation_ships_battle_cruiser] heavy_cruiser=[?rpx_ai_formation_ships_heavy_cruiser] light_cruiser=[?rpx_ai_formation_ships_light_cruiser] destroyer=[?rpx_ai_formation_ships_destroyer]  StrikeForce_1_eligible=[?rpx_ai_formation_StrikeForce_1_eligible] StrikeForce_1_preferred=[?rpx_ai_formation_StrikeForce_1_preferred] PatrolReconForce_1_eligible=[?rpx_ai_formation_PatrolReconForce_1_eligible] PatrolReconForce_1_preferred=[?rpx_ai_formation_PatrolReconForce_1_preferred] PatrolDominanceForce_CA_1_eligible=[?rpx_ai_formation_PatrolDominanceForce_CA_1_eligible] PatrolDominanceForce_CA_1_preferred=[?rpx_ai_formation_PatrolDominanceForce_CA_1_preferred] PatrolDominanceForce_BC_1_eligible=[?rpx_ai_formation_PatrolDominanceForce_BC_1_eligible] PatrolDominanceForce_BC_1_preferred=[?rpx_ai_formation_PatrolDominanceForce_BC_1_preferred] RpxDestroyerPatrol_eligible=[?rpx_ai_formation_RpxDestroyerPatrol_eligible] RpxDestroyerPatrol_preferred=[?rpx_ai_formation_RpxDestroyerPatrol_preferred]"
+}
+rpx_recalculate_naval_purpose = {
+	set_variable = {
+		rpx_ai_observed_naval_surface_ships = 0
+	}
+	set_variable = {
+		rpx_ai_assessed_naval_preference = 0
+	}
+	set_variable = {
+		rpx_ai_assessed_naval_capacity_ceiling = 0
+	}
+	set_variable = {
+		rpx_ai_assessed_naval_fleet_bonus = 0
+	}
+	add_to_variable = {
+		rpx_ai_observed_naval_surface_ships = num_ships_with_type@destroyer
+	}
+	add_to_variable = {
+		rpx_ai_observed_naval_surface_ships = num_ships_with_type@light_cruiser
+	}
+	add_to_variable = {
+		rpx_ai_observed_naval_surface_ships = num_ships_with_type@heavy_cruiser
+	}
+	add_to_variable = {
+		rpx_ai_observed_naval_surface_ships = num_ships_with_type@battleship
+	}
+	add_to_variable = {
+		rpx_ai_observed_naval_surface_ships = num_ships_with_type@battle_cruiser
+	}
+	add_to_variable = {
+		rpx_ai_observed_naval_surface_ships = num_ships_with_type@carrier
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_observed_naval_surface_ships
+				value = 2
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_capacity_ceiling = 3
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_fleet_bonus = 0
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_observed_naval_surface_ships
+				value = 12
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_capacity_ceiling = 6
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_fleet_bonus = 1
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_ai_observed_naval_surface_ships
+				value = 30
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_capacity_ceiling = 9
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_fleet_bonus = 2
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_power_projection
+					value = 1
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_amphibious_support
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_preference = 1
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_power_projection
+					value = 3
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_amphibious_support
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_preference = 2
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_power_projection
+					value = 5
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_amphibious_support
+					value = 5
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_preference = 3
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_power_projection
+					value = 7
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_amphibious_support
+					value = 7
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_preference = 4
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_power_projection
+					value = 9
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_ai_target_navy_pref_navy_amphibious_support
+					value = 9
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_assessed_naval_preference = 5
+		}
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_finalize_naval_invasion = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_ai_naval_test_mode
+			}
+		}
+		set_variable = {
+			rpx_ai_naval_test_mode = 2
+		}
+	}
+	set_variable = {
+		rpx_ai_target_naval_invasion_interest = 0
+	}
+	set_variable = {
+		rpx_ai_target_naval_dominance_commitment = 0
+	}
+	set_variable = {
+		rpx_ai_situation_naval_overseas_war = 0
+	}
+	set_variable = {
+		rpx_ai_situation_naval_land_war = 0
+	}
+	save_event_target_as = rpx_naval_observer
+	if = {
+		limit = {
+			any_enemy_country = {
+				is_neighbor_of = event_target:rpx_naval_observer
+			}
+		}
+		set_variable = {
+			rpx_ai_situation_naval_land_war = 1
+		}
+	}
+	if = {
+		limit = {
+			any_enemy_country = {
+				NOT = {
+					is_neighbor_of = event_target:rpx_naval_observer
+				}
+			}
+		}
+		set_variable = {
+			rpx_ai_situation_naval_overseas_war = 1
+		}
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			has_war = yes
+			has_navy_size = {
+				size > 0
+			}
+			any_owned_state = {
+				is_coastal = yes
+			}
+			check_variable = {
+				var = rpx_ai_situation_naval_overseas_war
+				value = 1
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_observed_naval_surface_ships
+				value = 2
+				compare = greater_than_or_equals
+			}
+		}
+		set_variable = {
+			rpx_ai_target_naval_invasion_interest = rpx_ai_assessed_naval_preference
+		}
+		add_to_variable = {
+			rpx_ai_target_naval_invasion_interest = 2
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_naval_land_war
+					value = 0
+					compare = equals
+				}
+			}
+			add_to_variable = {
+				rpx_ai_target_naval_invasion_interest = 2
+			}
+		}
+		set_variable = {
+			rpx_ai_target_naval_dominance_commitment = rpx_ai_assessed_naval_preference
+		}
+		add_to_variable = {
+			rpx_ai_target_naval_dominance_commitment = 2
+		}
+		add_to_variable = {
+			rpx_ai_target_naval_dominance_commitment = rpx_ai_assessed_naval_fleet_bonus
+		}
+		clamp_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			min = 0
+			max = 9
+		}
+		clamp_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			min = 0
+			max = 9
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_target_naval_dominance_commitment
+					value = var:rpx_ai_assessed_naval_capacity_ceiling
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_ai_target_naval_dominance_commitment = rpx_ai_assessed_naval_capacity_ceiling
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_naval_low_fuel
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+			subtract_from_variable = {
+				rpx_ai_target_naval_invasion_interest = 2
+			}
+			subtract_from_variable = {
+				rpx_ai_target_naval_dominance_commitment = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_threat_homeland_urgency
+					value = 3
+					compare = greater_than_or_equals
+				}
+			}
+			subtract_from_variable = {
+				rpx_ai_target_naval_invasion_interest = 4
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_ai_situation_threat_homeland_urgency
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+			set_variable = {
+				rpx_ai_target_naval_invasion_interest = 0
+			}
+		}
+		clamp_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			min = 0
+			max = 9
+		}
+		clamp_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			min = 0
+			max = 9
+		}
+	}
+}
+rpx_naval_test_baseline = {
+	set_variable = {
+		rpx_ai_naval_test_mode = 0
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_naval_test_dominance_only = {
+	set_variable = {
+		rpx_ai_naval_test_mode = 1
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_naval_test_combined = {
+	set_variable = {
+		rpx_ai_naval_test_mode = 2
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_naval_test_high_focus = {
+	set_variable = {
+		rpx_ai_naval_weight_override = 1
+	}
+	set_variable = {
+		rpx_ai_naval_override_focus = 1000
+	}
+	set_variable = {
+		rpx_ai_naval_override_dominance = 0
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_naval_test_high_dominance = {
+	set_variable = {
+		rpx_ai_naval_weight_override = 2
+	}
+	set_variable = {
+		rpx_ai_naval_override_focus = 0
+	}
+	set_variable = {
+		rpx_ai_naval_override_dominance = 1000
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_naval_test_high_combined = {
+	set_variable = {
+		rpx_ai_naval_weight_override = 3
+	}
+	set_variable = {
+		rpx_ai_naval_override_focus = 1000
+	}
+	set_variable = {
+		rpx_ai_naval_override_dominance = 1000
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_naval_test_restore = {
+	set_variable = {
+		rpx_ai_naval_weight_override = 0
+	}
+	set_variable = {
+		rpx_ai_naval_override_focus = 0
+	}
+	set_variable = {
+		rpx_ai_naval_override_dominance = 0
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_refresh_naval_operations = {
+	rpx_observe_naval_formations = yes
+	set_variable = {
+		rpx_ai_situation_naval_overseas_war = 0
+	}
+	set_variable = {
+		rpx_ai_situation_naval_quiet_convoys = 0
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			has_navy_size = {
+				size > 0
+			}
+		}
+		if = {
+			limit = {
+				fuel_ratio < 0.15
+			}
+			set_variable = {
+				rpx_ai_situation_naval_low_fuel = 1
+			}
+		}
+		else_if = {
+			limit = {
+				fuel_ratio > 0.3
+			}
+			set_variable = {
+				rpx_ai_situation_naval_low_fuel = 0
+			}
+		}
+		if = {
+			limit = {
+				convoy_threat < 0.05
+				has_war = no
+			}
+			set_variable = {
+				rpx_ai_situation_naval_quiet_convoys = 1
+			}
+		}
+		if = {
+			limit = {
+				has_war = yes
+				has_variable = rpx_ai_observed_naval_previous_subs
+			}
+			set_temp_variable = {
+				rpx_naval_sub_losses = rpx_ai_observed_naval_previous_subs
+			}
+			subtract_from_temp_variable = {
+				rpx_naval_sub_losses = num_ships_with_type@submarine
+			}
+			set_temp_variable = {
+				rpx_naval_sub_loss_percent = rpx_naval_sub_losses
+			}
+			multiply_temp_variable = {
+				rpx_naval_sub_loss_percent = 100
+			}
+			set_temp_variable = {
+				rpx_naval_sub_denominator = rpx_ai_observed_naval_previous_subs
+			}
+			clamp_temp_variable = {
+				var = rpx_naval_sub_denominator
+				min = 1
+			}
+			divide_temp_variable = {
+				rpx_naval_sub_loss_percent = rpx_naval_sub_denominator
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_naval_sub_losses
+						value = 3
+						compare = greater_than_or_equals
+					}
+					check_variable = {
+						var = rpx_naval_sub_loss_percent
+						value = 10
+						compare = greater_than_or_equals
+					}
+				}
+				set_variable = {
+					rpx_ai_situation_naval_sub_loss_brake = 1
+				}
+				set_country_flag = {
+					flag = rpx_naval_sub_loss_hold
+					value = 1
+					days = 14
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = {
+						has_country_flag = rpx_naval_sub_loss_hold
+					}
+					check_variable = {
+						var = rpx_naval_sub_loss_percent
+						value = 3
+						compare = less_than
+					}
+				}
+				set_variable = {
+					rpx_ai_situation_naval_sub_loss_brake = 0
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_war = no
+			}
+			set_variable = {
+				rpx_ai_situation_naval_sub_loss_brake = 0
+			}
+			clr_country_flag = rpx_naval_sub_loss_hold
+		}
+		set_variable = {
+			rpx_ai_observed_naval_previous_subs = num_ships_with_type@submarine
+		}
+	}
+	else = {
+		set_variable = {
+			rpx_ai_situation_naval_low_fuel = 0
+		}
+		set_variable = {
+			rpx_ai_situation_naval_sub_loss_brake = 0
+		}
+		clear_variable = rpx_ai_observed_naval_previous_subs
+		clr_country_flag = rpx_naval_sub_loss_hold
+	}
+	rpx_finalize_naval_invasion = yes
+}
+rpx_debug_naval_operations = {
+	log = "RPX NAVAL [THIS.GetTag] mode=[?rpx_ai_naval_test_mode] weight_override=[?rpx_ai_naval_weight_override] override_focus=[?rpx_ai_naval_override_focus] override_dominance=[?rpx_ai_naval_override_dominance] preference=[?rpx_ai_assessed_naval_preference] surface=[?rpx_ai_observed_naval_surface_ships] ceiling=[?rpx_ai_assessed_naval_capacity_ceiling] overseas=[?rpx_ai_situation_naval_overseas_war] land_war=[?rpx_ai_situation_naval_land_war] homeland=[?rpx_ai_situation_threat_homeland_urgency] interest=[?rpx_ai_target_naval_invasion_interest] commitment=[?rpx_ai_target_naval_dominance_commitment] low_fuel=[?rpx_ai_situation_naval_low_fuel] sub_brake=[?rpx_ai_situation_naval_sub_loss_brake] quiet_convoys=[?rpx_ai_situation_naval_quiet_convoys]"
+}

@@ -1,0 +1,343 @@
+StrikeForce_1 = {
+	keep_updated = yes
+	mission = {
+		naval_strike
+	}
+	min_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+	optimal_composition = {
+		carrier = {
+			amount = 2
+		}
+		battleship = {
+			amount = 2
+		}
+		heavy_cruiser = {
+			amount = 2
+		}
+		light_cruiser = {
+			amount = 4
+		}
+		destroyer = {
+			amount = 20
+		}
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				check_variable = {
+					var = rpx_ai_formation_ships_destroyer
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		modifier = {
+			factor = 40
+			check_variable = {
+				var = rpx_ai_formation_ships_carrier
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_battleship
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_heavy_cruiser
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_light_cruiser
+				value = 4
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 20
+				compare = greater_than_or_equals
+			}
+		}
+	}
+}
+PatrolReconForce_1 = {
+	mission = {
+		naval_patrol
+	}
+	min_composition = {
+		light_cruiser = {
+			amount = 1
+		}
+	}
+	optimal_composition = {
+		heavy_cruiser = {
+			amount = 1
+		}
+		light_cruiser = {
+			amount = 3
+		}
+		destroyer = {
+			amount = 4
+		}
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				check_variable = {
+					var = rpx_ai_formation_ships_light_cruiser
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		modifier = {
+			factor = 20
+			check_variable = {
+				var = rpx_ai_formation_ships_heavy_cruiser
+				value = 1
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_light_cruiser
+				value = 3
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 4
+				compare = greater_than_or_equals
+			}
+		}
+	}
+}
+PatrolDominanceForce_CA_1 = {
+	mission = {
+		naval_patrol
+	}
+	min_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+	optimal_composition = {
+		heavy_cruiser = {
+			amount = 2
+		}
+		destroyer = {
+			amount = 8
+		}
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				check_variable = {
+					var = rpx_ai_formation_ships_destroyer
+					value = 4
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_ai_formation_ships_heavy_cruiser
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		modifier = {
+			factor = 30
+			check_variable = {
+				var = rpx_ai_formation_ships_heavy_cruiser
+				value = 2
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 8
+				compare = greater_than_or_equals
+			}
+		}
+	}
+}
+PatrolDominanceForce_BC_1 = {
+	mission = {
+		naval_patrol
+	}
+	min_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+	optimal_composition = {
+		battle_cruiser = {
+			amount = 3
+		}
+		destroyer = {
+			amount = 12
+		}
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				check_variable = {
+					var = rpx_ai_formation_ships_destroyer
+					value = 4
+					compare = greater_than_or_equals
+				}
+				check_variable = {
+					var = rpx_ai_formation_ships_battle_cruiser
+					value = 1
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		modifier = {
+			factor = 30
+			check_variable = {
+				var = rpx_ai_formation_ships_battle_cruiser
+				value = 3
+				compare = greater_than_or_equals
+			}
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 12
+				compare = greater_than_or_equals
+			}
+		}
+	}
+}
+ConvoyRaiding_1 = {
+	ai_will_do = {
+		factor = 1
+	}
+	keep_updated = yes
+	mission = {
+		convoy_raiding
+	}
+	min_composition = {
+		submarine = {
+			amount = 4
+		}
+	}
+	optimal_composition = {
+		submarine = {
+			amount = 8
+		}
+	}
+}
+ConvoySurfaceRaiding_1 = {
+	ai_will_do = {
+		factor = 1
+	}
+	keep_updated = yes
+	mission = {
+		convoy_raiding
+	}
+	min_composition = {
+		battle_cruiser = {
+			amount = 1
+		}
+	}
+	optimal_composition = {
+		battle_cruiser = {
+			amount = 2
+		}
+	}
+}
+ConvoyEscort_1 = {
+	ai_will_do = {
+		factor = 1
+	}
+	mission = {
+		convoy_escort
+	}
+	min_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+	optimal_composition = {
+		destroyer = {
+			amount = 8
+		}
+	}
+}
+MineLaying_1 = {
+	ai_will_do = {
+		factor = 1
+	}
+	mission = {
+		mines_planting
+	}
+	min_composition = {
+		destroyer = {
+			amount = 1
+			role = 4
+		}
+	}
+	optimal_composition = {
+		destroyer = {
+			amount = 4
+			role = 4
+		}
+		light_cruiser = {
+			amount = 2
+			role = 4
+		}
+	}
+	allowed = {
+		has_dlc = "Man the Guns"
+		check_variable = {
+			var = rpx_ai_target_navy_pref_navy_mine_warfare
+			value = 1
+			compare = greater_than_or_equals
+		}
+	}
+}
+RpxDestroyerPatrol = {
+	mission = {
+		naval_patrol
+	}
+	min_composition = {
+		destroyer = {
+			amount = 2
+		}
+	}
+	optimal_composition = {
+		destroyer = {
+			amount = 4
+		}
+	}
+	ai_will_do = {
+		factor = 1
+		modifier = {
+			factor = 0
+			NOT = {
+				check_variable = {
+					var = rpx_ai_formation_ships_destroyer
+					value = 2
+					compare = greater_than_or_equals
+				}
+			}
+		}
+		modifier = {
+			factor = 5
+			check_variable = {
+				var = rpx_ai_formation_ships_destroyer
+				value = 4
+				compare = greater_than_or_equals
+			}
+		}
+	}
+}

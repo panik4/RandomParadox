@@ -3,30 +3,9 @@ focus_tree = {
 	country = { factor = 0 }
 	default = no
 	focus = {
-		id = rpx_navy1_naval_service_review
-		x = 28
-		y = 0
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_naval_service_review_reward = yes
-		}
-	}
-	focus = {
 		id = rpx_navy1_naval_service_framework
 		x = 0
-		y = 1
+		y = 0
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -43,15 +22,13 @@ focus_tree = {
 		completion_reward = {
 			rpx_navy1_naval_service_framework_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_naval_service_review }
-		relative_position_id = rpx_navy1_naval_service_review
 	}
 	focus = {
-		id = rpx_navy1_destroyer_design_office
-		x = -28
-		y = 3
+		id = rpx_navy1_fleet_exercise_program
+		x = 0
+		y = 1
 		cost = 5
-		icon = GFX_focus_generic_destroyer
+		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
 		available = {
 			any_owned_state = {
@@ -64,17 +41,17 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			rpx_navy1_destroyer_design_office_reward = yes
+			rpx_navy1_fleet_exercise_program_reward = yes
 		}
 		prerequisite = { focus = rpx_navy1_naval_service_framework }
 		relative_position_id = rpx_navy1_naval_service_framework
 	}
 	focus = {
-		id = rpx_navy1_screen_gunnery_trials
-		x = 0
-		y = 2
+		id = rpx_navy1_damage_control_schools
+		x = -2
+		y = 1
 		cost = 5
-		icon = GFX_focus_generic_destroyer
+		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
 		available = {
 			any_owned_state = {
@@ -87,15 +64,371 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			rpx_navy1_screen_gunnery_trials_reward = yes
+			rpx_navy1_damage_control_schools_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_destroyer_design_office }
-		relative_position_id = rpx_navy1_destroyer_design_office
+		prerequisite = { focus = rpx_navy1_fleet_exercise_program }
+		relative_position_id = rpx_navy1_fleet_exercise_program
+	}
+	focus = {
+		id = rpx_navy1_task_force_signals
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_task_force_signals_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_fleet_exercise_program }
+		relative_position_id = rpx_navy1_fleet_exercise_program
+	}
+	focus = {
+		id = rpx_navy1_establishment_1
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 0 compare = equals }
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { rpx_ai_pref_econ_dockyards < 0 }
+							}
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { rpx_ai_pref_econ_dockyards < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 10 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { var = rpx_ai_pref_econ_dockyards value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+								check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 25 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_dockyards_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_dockyards
+									check_variable = { var = rpx_ai_pref_econ_dockyards value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 25 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { var = rpx_ai_pref_econ_dockyards value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+								check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 40 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_industry_dockyards_construction_score
+								}
+								AND = {
+									has_variable = rpx_ai_pref_econ_dockyards
+									check_variable = { var = rpx_ai_pref_econ_dockyards value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_industry_dockyards_construction_score
+							check_variable = { var = rpx_ai_target_industry_dockyards_construction_score value = 40 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_industry_dockyards_construction_score
+							}
+							AND = {
+								has_variable = rpx_ai_pref_econ_dockyards
+								check_variable = { var = rpx_ai_pref_econ_dockyards value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_establishment_1_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_damage_control_schools }
+		prerequisite = { focus = rpx_navy1_task_force_signals }
+		relative_position_id = rpx_navy1_damage_control_schools
+	}
+	focus = {
+		id = rpx_navy1_refit_planning_office
+		x = -2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_refit_planning_office_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_establishment_1 }
+		relative_position_id = rpx_navy1_establishment_1
+	}
+	focus = {
+		id = rpx_navy1_joint_maritime_planning
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_joint_maritime_planning_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_establishment_1 }
+		relative_position_id = rpx_navy1_establishment_1
+	}
+	focus = {
+		id = rpx_navy1_fuel_management_service
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_fuel_management_service_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_refit_planning_office }
+		relative_position_id = rpx_navy1_refit_planning_office
+	}
+	focus = {
+		id = rpx_navy1_sustained_fleet_readiness
+		x = 2
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_sustained_fleet_readiness_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_fuel_management_service }
+		prerequisite = { focus = rpx_navy1_joint_maritime_planning }
+		relative_position_id = rpx_navy1_fuel_management_service
+	}
+	focus = {
+		id = rpx_navy1_local_readiness
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_local_readiness_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_sustained_fleet_readiness }
+		relative_position_id = rpx_navy1_sustained_fleet_readiness
+	}
+	focus = {
+		id = rpx_navy1_task_force_coordination
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_task_force_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_local_readiness }
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_establishment_3
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_establishment_3_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_task_force_coordination }
+		relative_position_id = rpx_navy1_task_force_coordination
+	}
+	focus = {
+		id = rpx_navy1_professional_maritime_service
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_professional_maritime_service_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_establishment_3 }
+		relative_position_id = rpx_navy1_establishment_3
 	}
 	focus = {
 		id = rpx_navy1_torpedo_attack_practice
-		x = 2
-		y = 2
+		x = -8
+		y = 1
 		cost = 5
 		icon = GFX_focus_generic_destroyer
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -108,41 +441,225 @@ focus_tree = {
 		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							check_variable = { rpx_ai_target_navy_pref_navy_surface_combat < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_surface_combat
+								check_variable = { rpx_ai_pref_navy_surface_combat < 0 }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { rpx_ai_target_navy_pref_navy_convoy_escort < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { rpx_ai_pref_navy_convoy_escort < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							check_variable = { var = rpx_ai_target_navy_pref_navy_surface_combat value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_surface_combat
+								check_variable = { var = rpx_ai_pref_navy_surface_combat value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+								check_variable = { var = rpx_ai_target_navy_pref_navy_surface_combat value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_surface_combat
+									check_variable = { var = rpx_ai_pref_navy_surface_combat value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_convoy_escort
+									check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							check_variable = { var = rpx_ai_target_navy_pref_navy_surface_combat value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_surface_combat
+								check_variable = { var = rpx_ai_pref_navy_surface_combat value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+								check_variable = { var = rpx_ai_target_navy_pref_navy_surface_combat value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_surface_combat
+									check_variable = { var = rpx_ai_pref_navy_surface_combat value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_convoy_escort
+									check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							check_variable = { var = rpx_ai_target_navy_pref_navy_surface_combat value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_surface_combat
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_surface_combat
+								check_variable = { var = rpx_ai_pref_navy_surface_combat value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_navy1_torpedo_attack_practice_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_destroyer_design_office }
-		relative_position_id = rpx_navy1_destroyer_design_office
-	}
-	focus = {
-		id = rpx_navy1_fleet_screening_stations
-		x = 0
-		y = 4
-		cost = 5
-		icon = GFX_focus_generic_destroyer
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_fleet_screening_stations_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_screen_gunnery_trials }
-		prerequisite = { focus = rpx_navy1_torpedo_attack_practice }
-		relative_position_id = rpx_navy1_destroyer_design_office
+		prerequisite = { focus = rpx_navy1_fleet_exercise_program }
+		relative_position_id = rpx_navy1_fleet_exercise_program
 	}
 	focus = {
 		id = rpx_navy1_coordinated_screen_flotillas
 		x = 0
-		y = 2
+		y = 1
 		cost = 5
 		icon = GFX_focus_generic_destroyer
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -160,597 +677,13 @@ focus_tree = {
 		completion_reward = {
 			rpx_navy1_coordinated_screen_flotillas_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_fleet_screening_stations }
-		relative_position_id = rpx_navy1_fleet_screening_stations
-	}
-	focus = {
-		id = rpx_navy1_cruiser_development_board
-		x = -23
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_cruiser
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_cruiser_development_board_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_cruiser_fire_control
-		x = 0
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_cruiser
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_cruiser_fire_control_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_cruiser_development_board }
-		relative_position_id = rpx_navy1_cruiser_development_board
-	}
-	focus = {
-		id = rpx_navy1_cruiser_protection_standards
-		x = 2
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_cruiser
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_cruiser_protection_standards_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_cruiser_development_board }
-		relative_position_id = rpx_navy1_cruiser_development_board
-	}
-	focus = {
-		id = rpx_navy1_independent_cruiser_groups
-		x = 0
-		y = 6
-		cost = 5
-		icon = GFX_goal_generic_navy_cruiser
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 4
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_independent_cruiser_groups_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_cruiser_fire_control }
-		prerequisite = { focus = rpx_navy1_cruiser_protection_standards }
-		relative_position_id = rpx_navy1_cruiser_development_board
-	}
-	focus = {
-		id = rpx_navy1_submarine_design_office
-		x = -18
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_submarine
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_submarine_design_office_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_submerged_handling_trials
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_submarine
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_submerged_handling_trials_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_submarine_design_office }
-		relative_position_id = rpx_navy1_submarine_design_office
-	}
-	focus = {
-		id = rpx_navy1_submarine_torpedo_trials
-		x = 2
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_submarine
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_submarine_torpedo_trials_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_submarine_design_office }
-		relative_position_id = rpx_navy1_submarine_design_office
-	}
-	focus = {
-		id = rpx_navy1_patrol_reporting_procedures
-		x = 0
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_submarine
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_patrol_reporting_procedures_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_submerged_handling_trials }
-		prerequisite = { focus = rpx_navy1_submarine_torpedo_trials }
-		relative_position_id = rpx_navy1_submarine_design_office
-	}
-	focus = {
-		id = rpx_navy1_submarine_group_coordination
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_submarine
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_submarine_group_coordination_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_patrol_reporting_procedures }
-		relative_position_id = rpx_navy1_patrol_reporting_procedures
-	}
-	focus = {
-		id = rpx_navy1_sustained_submarine_operations
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_submarine
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 4
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_sustained_submarine_operations_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_submarine_group_coordination }
-		relative_position_id = rpx_navy1_submarine_group_coordination
-	}
-	focus = {
-		id = rpx_navy1_capital_ship_engineering
-		x = -11
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_battleship
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_capital_ship_engineering_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_heavy_battery_trials
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_battleship
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_heavy_battery_trials_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_capital_ship_engineering }
-		relative_position_id = rpx_navy1_capital_ship_engineering
-	}
-	focus = {
-		id = rpx_navy1_capital_protection_standards
-		x = 2
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_battleship
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_capital_protection_standards_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_capital_ship_engineering }
-		relative_position_id = rpx_navy1_capital_ship_engineering
-	}
-	focus = {
-		id = rpx_navy1_fast_capital_ship_integration
-		x = 0
-		y = 4
-		cost = 5
-		icon = GFX_goal_generic_navy_battleship
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_fast_capital_ship_integration_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_heavy_battery_trials }
-		prerequisite = { focus = rpx_navy1_capital_protection_standards }
-		relative_position_id = rpx_navy1_capital_ship_engineering
-	}
-	focus = {
-		id = rpx_navy1_capital_squadron_operations
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_battleship
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 9
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_capital_squadron_operations_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_fast_capital_ship_integration }
-		relative_position_id = rpx_navy1_fast_capital_ship_integration
-	}
-	focus = {
-		id = rpx_navy1_carrier_development_office
-		x = -6
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_carrier
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_carrier_development_office_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_flight_deck_procedures
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_carrier
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_flight_deck_procedures_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_carrier_development_office }
-		relative_position_id = rpx_navy1_carrier_development_office
-	}
-	focus = {
-		id = rpx_navy1_embarked_air_group_training
-		x = 2
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_carrier
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_embarked_air_group_training_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_carrier_development_office }
-		relative_position_id = rpx_navy1_carrier_development_office
-	}
-	focus = {
-		id = rpx_navy1_carrier_strike_coordination
-		x = 0
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_carrier
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_carrier_strike_coordination_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_flight_deck_procedures }
-		prerequisite = { focus = rpx_navy1_embarked_air_group_training }
-		relative_position_id = rpx_navy1_carrier_development_office
-	}
-	focus = {
-		id = rpx_navy1_carrier_escort_integration
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_carrier
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_carrier_escort_integration_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_carrier_strike_coordination }
-		relative_position_id = rpx_navy1_carrier_strike_coordination
-	}
-	focus = {
-		id = rpx_navy1_sustained_carrier_operations
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_carrier
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 9
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_navy_size = {
-					size > 5
-				}
-			}
-		}
-		completion_reward = {
-			rpx_navy1_sustained_carrier_operations_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_carrier_escort_integration }
-		relative_position_id = rpx_navy1_carrier_escort_integration
-	}
-	focus = {
-		id = rpx_navy1_trade_route_patrols
-		x = -1
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_navy1_trade_route_patrols_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
+		prerequisite = { focus = rpx_navy1_torpedo_attack_practice }
+		relative_position_id = rpx_navy1_torpedo_attack_practice
 	}
 	focus = {
 		id = rpx_navy1_escort_contact_procedures
-		x = 0
-		y = 2
+		x = -5
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -766,45 +699,136 @@ focus_tree = {
 			modifier = {
 				factor = 1.5
 				has_war = yes
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { rpx_ai_target_navy_pref_navy_convoy_escort < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { rpx_ai_pref_navy_convoy_escort < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_convoy_escort
+									check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_convoy_escort
+									check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_escort
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_escort
+								check_variable = { var = rpx_ai_pref_navy_convoy_escort value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
 			}
 		}
 		completion_reward = {
 			rpx_navy1_escort_contact_procedures_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_trade_route_patrols }
-		relative_position_id = rpx_navy1_trade_route_patrols
-	}
-	focus = {
-		id = rpx_navy1_convoy_escort_groups
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_navy1_convoy_escort_groups_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_escort_contact_procedures }
-		relative_position_id = rpx_navy1_escort_contact_procedures
+		prerequisite = { focus = rpx_navy1_fleet_exercise_program }
+		relative_position_id = rpx_navy1_fleet_exercise_program
 	}
 	focus = {
 		id = rpx_navy1_protected_maritime_lifelines
 		x = 0
-		y = 2
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -826,122 +850,13 @@ focus_tree = {
 		completion_reward = {
 			rpx_navy1_protected_maritime_lifelines_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_convoy_escort_groups }
-		relative_position_id = rpx_navy1_convoy_escort_groups
-	}
-	focus = {
-		id = rpx_navy1_merchant_traffic_intelligence
-		x = 2
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_navy1_merchant_traffic_intelligence_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_raider_contact_coordination
-		x = 0
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_navy1_raider_contact_coordination_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_merchant_traffic_intelligence }
-		relative_position_id = rpx_navy1_merchant_traffic_intelligence
-	}
-	focus = {
-		id = rpx_navy1_sustained_commerce_interdiction
-		x = 0
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 4
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_navy1_sustained_commerce_interdiction_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_raider_contact_coordination }
-		relative_position_id = rpx_navy1_raider_contact_coordination
-	}
-	focus = {
-		id = rpx_navy1_coastal_patrol_organization
-		x = 5
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_navy1_coastal_patrol_organization_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
+		prerequisite = { focus = rpx_navy1_escort_contact_procedures }
+		relative_position_id = rpx_navy1_escort_contact_procedures
 	}
 	focus = {
 		id = rpx_navy1_controlled_minefields
-		x = 0
-		y = 2
+		x = 5
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -957,45 +872,136 @@ focus_tree = {
 			modifier = {
 				factor = 1.5
 				has_war = yes
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							check_variable = { rpx_ai_target_navy_pref_navy_mine_warfare < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_mine_warfare
+								check_variable = { rpx_ai_pref_navy_mine_warfare < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							check_variable = { var = rpx_ai_target_navy_pref_navy_mine_warfare value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_mine_warfare
+								check_variable = { var = rpx_ai_pref_navy_mine_warfare value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+								check_variable = { var = rpx_ai_target_navy_pref_navy_mine_warfare value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_mine_warfare
+									check_variable = { var = rpx_ai_pref_navy_mine_warfare value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							check_variable = { var = rpx_ai_target_navy_pref_navy_mine_warfare value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_mine_warfare
+								check_variable = { var = rpx_ai_pref_navy_mine_warfare value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+								check_variable = { var = rpx_ai_target_navy_pref_navy_mine_warfare value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_mine_warfare
+									check_variable = { var = rpx_ai_pref_navy_mine_warfare value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							check_variable = { var = rpx_ai_target_navy_pref_navy_mine_warfare value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_mine_warfare
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_mine_warfare
+								check_variable = { var = rpx_ai_pref_navy_mine_warfare value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
 			}
 		}
 		completion_reward = {
 			rpx_navy1_controlled_minefields_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_coastal_patrol_organization }
-		relative_position_id = rpx_navy1_coastal_patrol_organization
-	}
-	focus = {
-		id = rpx_navy1_minesweeping_service
-		x = 2
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 1.5
-				has_war = yes
-			}
-		}
-		completion_reward = {
-			rpx_navy1_minesweeping_service_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_coastal_patrol_organization }
-		relative_position_id = rpx_navy1_coastal_patrol_organization
+		prerequisite = { focus = rpx_navy1_fleet_exercise_program }
+		relative_position_id = rpx_navy1_fleet_exercise_program
 	}
 	focus = {
 		id = rpx_navy1_coastal_warning_network
 		x = 0
-		y = 4
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -1017,13 +1023,12 @@ focus_tree = {
 			rpx_navy1_coastal_warning_network_reward = yes
 		}
 		prerequisite = { focus = rpx_navy1_controlled_minefields }
-		prerequisite = { focus = rpx_navy1_minesweeping_service }
-		relative_position_id = rpx_navy1_coastal_patrol_organization
+		relative_position_id = rpx_navy1_controlled_minefields
 	}
 	focus = {
 		id = rpx_navy1_secure_coastal_approaches
 		x = 0
-		y = 2
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -1049,9 +1054,524 @@ focus_tree = {
 		relative_position_id = rpx_navy1_coastal_warning_network
 	}
 	focus = {
-		id = rpx_navy1_landing_transport_procedures
-		x = 10
-		y = 3
+		id = rpx_navy1_extended_reach
+		x = -6
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { rpx_ai_target_navy_pref_navy_range < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { rpx_ai_pref_navy_range < 0 }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							check_variable = { rpx_ai_target_navy_pref_navy_power_projection < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_power_projection
+								check_variable = { rpx_ai_pref_navy_power_projection < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { var = rpx_ai_pref_navy_range value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							check_variable = { var = rpx_ai_target_navy_pref_navy_power_projection value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_power_projection
+								check_variable = { var = rpx_ai_pref_navy_power_projection value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+								check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_range
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_range
+									check_variable = { var = rpx_ai_pref_navy_range value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_power_projection
+								check_variable = { var = rpx_ai_target_navy_pref_navy_power_projection value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_power_projection
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_power_projection
+									check_variable = { var = rpx_ai_pref_navy_power_projection value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { var = rpx_ai_pref_navy_range value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							check_variable = { var = rpx_ai_target_navy_pref_navy_power_projection value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_power_projection
+								check_variable = { var = rpx_ai_pref_navy_power_projection value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+								check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_range
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_range
+									check_variable = { var = rpx_ai_pref_navy_range value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_power_projection
+								check_variable = { var = rpx_ai_target_navy_pref_navy_power_projection value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_power_projection
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_power_projection
+									check_variable = { var = rpx_ai_pref_navy_power_projection value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { var = rpx_ai_pref_navy_range value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							check_variable = { var = rpx_ai_target_navy_pref_navy_power_projection value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_power_projection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_power_projection
+								check_variable = { var = rpx_ai_pref_navy_power_projection value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_extended_reach_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_refit_planning_office }
+		mutually_exclusive = { focus = rpx_navy1_rapid_turnaround }
+		relative_position_id = rpx_navy1_refit_planning_office
+	}
+	focus = {
+		id = rpx_navy1_rapid_turnaround
+		x = -4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							check_variable = { rpx_ai_target_navy_pref_navy_shipbuilding < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_shipbuilding
+								check_variable = { rpx_ai_pref_navy_shipbuilding < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							check_variable = { var = rpx_ai_target_navy_pref_navy_shipbuilding value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_shipbuilding
+								check_variable = { var = rpx_ai_pref_navy_shipbuilding value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+								check_variable = { var = rpx_ai_target_navy_pref_navy_shipbuilding value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_shipbuilding
+									check_variable = { var = rpx_ai_pref_navy_shipbuilding value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							check_variable = { var = rpx_ai_target_navy_pref_navy_shipbuilding value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_shipbuilding
+								check_variable = { var = rpx_ai_pref_navy_shipbuilding value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+								check_variable = { var = rpx_ai_target_navy_pref_navy_shipbuilding value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_shipbuilding
+									check_variable = { var = rpx_ai_pref_navy_shipbuilding value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							check_variable = { var = rpx_ai_target_navy_pref_navy_shipbuilding value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_shipbuilding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_shipbuilding
+								check_variable = { var = rpx_ai_pref_navy_shipbuilding value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_rapid_turnaround_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_refit_planning_office }
+		mutually_exclusive = { focus = rpx_navy1_extended_reach }
+		relative_position_id = rpx_navy1_refit_planning_office
+	}
+	focus = {
+		id = rpx_navy1_surface_search_trials
+		x = -8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_detection
+							check_variable = { rpx_ai_target_navy_pref_navy_detection < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_detection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_detection
+								check_variable = { rpx_ai_pref_navy_detection < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_detection
+							check_variable = { var = rpx_ai_target_navy_pref_navy_detection value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_detection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_detection
+								check_variable = { var = rpx_ai_pref_navy_detection value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_detection
+								check_variable = { var = rpx_ai_target_navy_pref_navy_detection value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_detection
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_detection
+									check_variable = { var = rpx_ai_pref_navy_detection value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_detection
+							check_variable = { var = rpx_ai_target_navy_pref_navy_detection value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_detection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_detection
+								check_variable = { var = rpx_ai_pref_navy_detection value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_detection
+								check_variable = { var = rpx_ai_target_navy_pref_navy_detection value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_detection
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_detection
+									check_variable = { var = rpx_ai_pref_navy_detection value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_detection
+							check_variable = { var = rpx_ai_target_navy_pref_navy_detection value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_detection
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_detection
+								check_variable = { var = rpx_ai_pref_navy_detection value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_surface_search_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_local_readiness }
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_shore_based_maritime_aviation
+		x = 0
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -1066,15 +1586,392 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			rpx_navy1_landing_transport_procedures_reward = yes
+			rpx_navy1_shore_based_maritime_aviation_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
+		prerequisite = { focus = rpx_navy1_surface_search_trials }
+		relative_position_id = rpx_navy1_surface_search_trials
 	}
 	focus = {
-		id = rpx_navy1_bombardment_liaison
+		id = rpx_navy1_maritime_picture_coordination
 		x = 0
-		y = 3
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_maritime_picture_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_shore_based_maritime_aviation }
+		relative_position_id = rpx_navy1_shore_based_maritime_aviation
+	}
+	focus = {
+		id = rpx_navy1_cruiser_protection_standards
+		x = -4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_cruiser
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							check_variable = { rpx_ai_target_navy_pref_navy_cruisers < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_cruisers
+								check_variable = { rpx_ai_pref_navy_cruisers < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_cruisers value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_cruisers
+								check_variable = { var = rpx_ai_pref_navy_cruisers value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_cruisers
+								check_variable = { var = rpx_ai_target_navy_pref_navy_cruisers value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_cruisers
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_cruisers
+									check_variable = { var = rpx_ai_pref_navy_cruisers value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_cruisers value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_cruisers
+								check_variable = { var = rpx_ai_pref_navy_cruisers value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_cruisers
+								check_variable = { var = rpx_ai_target_navy_pref_navy_cruisers value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_cruisers
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_cruisers
+									check_variable = { var = rpx_ai_pref_navy_cruisers value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_cruisers value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_cruisers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_cruisers
+								check_variable = { var = rpx_ai_pref_navy_cruisers value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_cruiser_protection_standards_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_local_readiness }
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_independent_cruiser_groups
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_cruiser
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_independent_cruiser_groups_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_cruiser_protection_standards }
+		relative_position_id = rpx_navy1_cruiser_protection_standards
+	}
+	focus = {
+		id = rpx_navy1_submerged_handling_trials
+		x = 4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_submarine
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_submarines
+							check_variable = { rpx_ai_target_navy_pref_navy_submarines < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_submarines
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_submarines
+								check_variable = { rpx_ai_pref_navy_submarines < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_submarines
+							check_variable = { var = rpx_ai_target_navy_pref_navy_submarines value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_submarines
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_submarines
+								check_variable = { var = rpx_ai_pref_navy_submarines value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_submarines
+								check_variable = { var = rpx_ai_target_navy_pref_navy_submarines value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_submarines
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_submarines
+									check_variable = { var = rpx_ai_pref_navy_submarines value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_submarines
+							check_variable = { var = rpx_ai_target_navy_pref_navy_submarines value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_submarines
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_submarines
+								check_variable = { var = rpx_ai_pref_navy_submarines value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_submarines
+								check_variable = { var = rpx_ai_target_navy_pref_navy_submarines value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_submarines
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_submarines
+									check_variable = { var = rpx_ai_pref_navy_submarines value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_submarines
+							check_variable = { var = rpx_ai_target_navy_pref_navy_submarines value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_submarines
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_submarines
+								check_variable = { var = rpx_ai_pref_navy_submarines value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_submerged_handling_trials_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_local_readiness }
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_patrol_reporting_procedures
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_submarine
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_patrol_reporting_procedures_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_submerged_handling_trials }
+		relative_position_id = rpx_navy1_submerged_handling_trials
+	}
+	focus = {
+		id = rpx_navy1_sustained_submarine_operations
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_submarine
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_sustained_submarine_operations_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_patrol_reporting_procedures }
+		relative_position_id = rpx_navy1_patrol_reporting_procedures
+	}
+	focus = {
+		id = rpx_navy1_quiet_boats
+		x = -1
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -1087,17 +1984,975 @@ focus_tree = {
 		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_stealth
+							check_variable = { rpx_ai_target_navy_pref_navy_stealth < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_stealth
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_stealth
+								check_variable = { rpx_ai_pref_navy_stealth < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_stealth
+							check_variable = { var = rpx_ai_target_navy_pref_navy_stealth value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_stealth
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_stealth
+								check_variable = { var = rpx_ai_pref_navy_stealth value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_stealth
+								check_variable = { var = rpx_ai_target_navy_pref_navy_stealth value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_stealth
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_stealth
+									check_variable = { var = rpx_ai_pref_navy_stealth value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_stealth
+							check_variable = { var = rpx_ai_target_navy_pref_navy_stealth value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_stealth
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_stealth
+								check_variable = { var = rpx_ai_pref_navy_stealth value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_stealth
+								check_variable = { var = rpx_ai_target_navy_pref_navy_stealth value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_stealth
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_stealth
+									check_variable = { var = rpx_ai_pref_navy_stealth value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_stealth
+							check_variable = { var = rpx_ai_target_navy_pref_navy_stealth value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_stealth
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_stealth
+								check_variable = { var = rpx_ai_pref_navy_stealth value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_quiet_boats_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_sustained_submarine_operations }
+		mutually_exclusive = { focus = rpx_navy1_patrol_boats }
+		relative_position_id = rpx_navy1_sustained_submarine_operations
+	}
+	focus = {
+		id = rpx_navy1_patrol_boats
+		x = 1
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { rpx_ai_target_navy_pref_navy_range < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { rpx_ai_pref_navy_range < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { var = rpx_ai_pref_navy_range value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+								check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_range
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_range
+									check_variable = { var = rpx_ai_pref_navy_range value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { var = rpx_ai_pref_navy_range value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+								check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_range
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_range
+									check_variable = { var = rpx_ai_pref_navy_range value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_range
+							check_variable = { var = rpx_ai_target_navy_pref_navy_range value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_range
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_range
+								check_variable = { var = rpx_ai_pref_navy_range value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_patrol_boats_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_sustained_submarine_operations }
+		mutually_exclusive = { focus = rpx_navy1_quiet_boats }
+		relative_position_id = rpx_navy1_sustained_submarine_operations
+	}
+	focus = {
+		id = rpx_navy1_raider_contact_coordination
+		x = 8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							check_variable = { rpx_ai_target_navy_pref_navy_convoy_raiding < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_raiding
+								check_variable = { rpx_ai_pref_navy_convoy_raiding < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_raiding value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_raiding
+								check_variable = { var = rpx_ai_pref_navy_convoy_raiding value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+								check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_raiding value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_convoy_raiding
+									check_variable = { var = rpx_ai_pref_navy_convoy_raiding value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_raiding value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_raiding
+								check_variable = { var = rpx_ai_pref_navy_convoy_raiding value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+								check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_raiding value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_convoy_raiding
+									check_variable = { var = rpx_ai_pref_navy_convoy_raiding value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							check_variable = { var = rpx_ai_target_navy_pref_navy_convoy_raiding value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_convoy_raiding
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_convoy_raiding
+								check_variable = { var = rpx_ai_pref_navy_convoy_raiding value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_raider_contact_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_local_readiness }
+		relative_position_id = rpx_navy1_local_readiness
+	}
+	focus = {
+		id = rpx_navy1_sustained_commerce_interdiction
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 4
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			rpx_navy1_sustained_commerce_interdiction_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_raider_contact_coordination }
+		relative_position_id = rpx_navy1_raider_contact_coordination
+	}
+	focus = {
+		id = rpx_navy1_capital_protection_standards
+		x = -8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_battleship
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { rpx_ai_target_navy_pref_navy_capital_ships < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { rpx_ai_pref_navy_capital_ships < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_pref_navy_capital_ships value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_capital_ships
+									check_variable = { var = rpx_ai_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_capital_ships
+									check_variable = { var = rpx_ai_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_capital_protection_standards_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_professional_maritime_service }
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_capital_squadron_operations
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_battleship
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 9
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_capital_squadron_operations_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_capital_protection_standards }
+		relative_position_id = rpx_navy1_capital_protection_standards
+	}
+	focus = {
+		id = rpx_navy1_flight_deck_procedures
+		x = -4
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_carrier
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { rpx_ai_target_navy_pref_navy_carriers < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { rpx_ai_pref_navy_carriers < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { var = rpx_ai_pref_navy_carriers value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+								check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_carriers
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_carriers
+									check_variable = { var = rpx_ai_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { var = rpx_ai_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+								check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_carriers
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_carriers
+									check_variable = { var = rpx_ai_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { var = rpx_ai_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_flight_deck_procedures_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_professional_maritime_service }
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_carrier_strike_coordination
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_carrier
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_carrier_strike_coordination_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_flight_deck_procedures }
+		relative_position_id = rpx_navy1_flight_deck_procedures
+	}
+	focus = {
+		id = rpx_navy1_sustained_carrier_operations
+		x = 0
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_carrier
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 9
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.5
+				has_navy_size = {
+					size > 5
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_sustained_carrier_operations_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_carrier_strike_coordination }
+		relative_position_id = rpx_navy1_carrier_strike_coordination
+	}
+	focus = {
+		id = rpx_navy1_bombardment_liaison
+		x = 8
+		y = 1
+		cost = 5
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							check_variable = { rpx_ai_target_navy_pref_navy_amphibious_support < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_amphibious_support
+								check_variable = { rpx_ai_pref_navy_amphibious_support < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							check_variable = { var = rpx_ai_target_navy_pref_navy_amphibious_support value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_amphibious_support
+								check_variable = { var = rpx_ai_pref_navy_amphibious_support value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+								check_variable = { var = rpx_ai_target_navy_pref_navy_amphibious_support value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_amphibious_support
+									check_variable = { var = rpx_ai_pref_navy_amphibious_support value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							check_variable = { var = rpx_ai_target_navy_pref_navy_amphibious_support value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_amphibious_support
+								check_variable = { var = rpx_ai_pref_navy_amphibious_support value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+								check_variable = { var = rpx_ai_target_navy_pref_navy_amphibious_support value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_amphibious_support
+									check_variable = { var = rpx_ai_pref_navy_amphibious_support value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							check_variable = { var = rpx_ai_target_navy_pref_navy_amphibious_support value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_amphibious_support
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_amphibious_support
+								check_variable = { var = rpx_ai_pref_navy_amphibious_support value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_navy1_bombardment_liaison_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_landing_transport_procedures }
-		relative_position_id = rpx_navy1_landing_transport_procedures
+		prerequisite = { focus = rpx_navy1_professional_maritime_service }
+		relative_position_id = rpx_navy1_professional_maritime_service
 	}
 	focus = {
 		id = rpx_navy1_landing_escort_coordination
 		x = 0
-		y = 3
+		y = 1
 		cost = 5
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -1119,546 +2974,9 @@ focus_tree = {
 		relative_position_id = rpx_navy1_bombardment_liaison
 	}
 	focus = {
-		id = rpx_navy1_maritime_reporting_service
-		x = 13
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_maritime_reporting_service_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_surface_search_trials
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_surface_search_trials_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_maritime_reporting_service }
-		relative_position_id = rpx_navy1_maritime_reporting_service
-	}
-	focus = {
-		id = rpx_navy1_antisubmarine_search_trials
-		x = 2
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_antisubmarine_search_trials_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_maritime_reporting_service }
-		relative_position_id = rpx_navy1_maritime_reporting_service
-	}
-	focus = {
-		id = rpx_navy1_shore_based_maritime_aviation
-		x = 0
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_shore_based_maritime_aviation_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_surface_search_trials }
-		prerequisite = { focus = rpx_navy1_antisubmarine_search_trials }
-		relative_position_id = rpx_navy1_maritime_reporting_service
-	}
-	focus = {
-		id = rpx_navy1_air_and_sea_contact_reporting
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_air_and_sea_contact_reporting_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_shore_based_maritime_aviation }
-		relative_position_id = rpx_navy1_shore_based_maritime_aviation
-	}
-	focus = {
-		id = rpx_navy1_maritime_picture_coordination
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 4
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_maritime_picture_coordination_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_air_and_sea_contact_reporting }
-		relative_position_id = rpx_navy1_air_and_sea_contact_reporting
-	}
-	focus = {
-		id = rpx_navy1_naval_training_establishment
-		x = 18
-		y = 3
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_naval_training_establishment_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_fleet_exercise_program
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_fleet_exercise_program_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_training_establishment }
-		relative_position_id = rpx_navy1_naval_training_establishment
-	}
-	focus = {
-		id = rpx_navy1_naval_staff_procedures
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_naval_staff_procedures_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_fleet_exercise_program }
-		relative_position_id = rpx_navy1_fleet_exercise_program
-	}
-	focus = {
-		id = rpx_navy1_task_force_signals
-		x = 0
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_task_force_signals_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_staff_procedures }
-		relative_position_id = rpx_navy1_naval_staff_procedures
-	}
-	focus = {
-		id = rpx_navy1_operational_lessons_office
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_operational_lessons_office_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_task_force_signals }
-		relative_position_id = rpx_navy1_task_force_signals
-	}
-	focus = {
-		id = rpx_navy1_joint_maritime_planning
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 4
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_joint_maritime_planning_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_operational_lessons_office }
-		relative_position_id = rpx_navy1_operational_lessons_office
-	}
-	focus = {
-		id = rpx_navy1_fleet_maintenance_service
-		x = 21
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_fleet_maintenance_service_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_damage_control_schools
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_damage_control_schools_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_fleet_maintenance_service }
-		relative_position_id = rpx_navy1_fleet_maintenance_service
-	}
-	focus = {
-		id = rpx_navy1_repair_dock_organization
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_repair_dock_organization_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_damage_control_schools }
-		relative_position_id = rpx_navy1_damage_control_schools
-	}
-	focus = {
-		id = rpx_navy1_refit_planning_office
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_refit_planning_office_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_repair_dock_organization }
-		relative_position_id = rpx_navy1_repair_dock_organization
-	}
-	focus = {
-		id = rpx_navy1_replenishment_procedures
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_replenishment_procedures_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_refit_planning_office }
-		relative_position_id = rpx_navy1_refit_planning_office
-	}
-	focus = {
-		id = rpx_navy1_fuel_management_service
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_fuel_management_service_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_replenishment_procedures }
-		relative_position_id = rpx_navy1_replenishment_procedures
-	}
-	focus = {
-		id = rpx_navy1_deployment_support_network
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_deployment_support_network_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_fuel_management_service }
-		relative_position_id = rpx_navy1_fuel_management_service
-	}
-	focus = {
-		id = rpx_navy1_sustained_fleet_readiness
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 4
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_sustained_fleet_readiness_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_deployment_support_network }
-		relative_position_id = rpx_navy1_deployment_support_network
-	}
-	focus = {
-		id = rpx_navy1_carrier_primacy_0
-		x = 0
-		y = 1
-		cost = 10
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 19
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_carrier_primacy_0_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_embarked_air_group_training }
-		mutually_exclusive = { focus = rpx_navy1_gun_primacy_0 }
-		relative_position_id = rpx_navy1_embarked_air_group_training
-	}
-	focus = {
-		id = rpx_navy1_carrier_primacy_1
-		x = 0
-		y = 1
-		cost = 10
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 19
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_carrier_primacy_1_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_carrier_primacy_0 }
-		relative_position_id = rpx_navy1_carrier_primacy_0
-	}
-	focus = {
-		id = rpx_navy1_carrier_primacy_2
-		x = 0
-		y = 1
-		cost = 10
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-			num_of_naval_factories > 19
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_carrier_primacy_2_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_carrier_primacy_1 }
-		relative_position_id = rpx_navy1_carrier_primacy_1
-	}
-	focus = {
 		id = rpx_navy1_gun_primacy_0
 		x = 0
-		y = 1
+		y = 3
 		cost = 10
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -1672,13 +2990,221 @@ focus_tree = {
 		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { rpx_ai_target_navy_pref_navy_capital_ships < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { rpx_ai_pref_navy_capital_ships < 0 }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							check_variable = { rpx_ai_target_navy_pref_navy_gunnery < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_gunnery
+								check_variable = { rpx_ai_pref_navy_gunnery < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_pref_navy_capital_ships value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							check_variable = { var = rpx_ai_target_navy_pref_navy_gunnery value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_gunnery
+								check_variable = { var = rpx_ai_pref_navy_gunnery value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_capital_ships
+									check_variable = { var = rpx_ai_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_gunnery
+								check_variable = { var = rpx_ai_target_navy_pref_navy_gunnery value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_gunnery
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_gunnery
+									check_variable = { var = rpx_ai_pref_navy_gunnery value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_pref_navy_capital_ships value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							check_variable = { var = rpx_ai_target_navy_pref_navy_gunnery value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_gunnery
+								check_variable = { var = rpx_ai_pref_navy_gunnery value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_capital_ships
+									check_variable = { var = rpx_ai_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_gunnery
+								check_variable = { var = rpx_ai_target_navy_pref_navy_gunnery value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_gunnery
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_gunnery
+									check_variable = { var = rpx_ai_pref_navy_gunnery value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							check_variable = { var = rpx_ai_target_navy_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_capital_ships
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_capital_ships
+								check_variable = { var = rpx_ai_pref_navy_capital_ships value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							check_variable = { var = rpx_ai_target_navy_pref_navy_gunnery value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_gunnery
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_gunnery
+								check_variable = { var = rpx_ai_pref_navy_gunnery value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
 		}
 		completion_reward = {
 			rpx_navy1_gun_primacy_0_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_capital_protection_standards }
+		prerequisite = { focus = rpx_navy1_professional_maritime_service }
 		mutually_exclusive = { focus = rpx_navy1_carrier_primacy_0 }
-		relative_position_id = rpx_navy1_capital_protection_standards
+		relative_position_id = rpx_navy1_professional_maritime_service
 	}
 	focus = {
 		id = rpx_navy1_gun_primacy_1
@@ -1729,247 +3255,9 @@ focus_tree = {
 		relative_position_id = rpx_navy1_gun_primacy_1
 	}
 	focus = {
-		id = rpx_navy1_quiet_boats
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_quiet_boats_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_submarine_torpedo_trials }
-		mutually_exclusive = { focus = rpx_navy1_patrol_boats }
-		relative_position_id = rpx_navy1_submarine_torpedo_trials
-	}
-	focus = {
-		id = rpx_navy1_patrol_boats
-		x = 2
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_patrol_boats_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_submarine_torpedo_trials }
-		mutually_exclusive = { focus = rpx_navy1_quiet_boats }
-		relative_position_id = rpx_navy1_submarine_torpedo_trials
-	}
-	focus = {
-		id = rpx_navy1_extended_reach
-		x = 2
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_extended_reach_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_refit_planning_office }
-		mutually_exclusive = { focus = rpx_navy1_rapid_turnaround }
-		relative_position_id = rpx_navy1_refit_planning_office
-	}
-	focus = {
-		id = rpx_navy1_rapid_turnaround
+		id = rpx_navy1_carrier_primacy_0
 		x = 4
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_rapid_turnaround_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_refit_planning_office }
-		mutually_exclusive = { focus = rpx_navy1_extended_reach }
-		relative_position_id = rpx_navy1_refit_planning_office
-	}
-	focus = {
-		id = rpx_navy1_establishment_0
-		x = 28
-		y = 2
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_establishment_0_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_naval_service_framework }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_establishment_1
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_establishment_1_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_establishment_0 }
-		relative_position_id = rpx_navy1_establishment_0
-	}
-	focus = {
-		id = rpx_navy1_establishment_2
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_establishment_2_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_establishment_1 }
-		relative_position_id = rpx_navy1_establishment_1
-	}
-	focus = {
-		id = rpx_navy1_establishment_3
-		x = 0
-		y = 1
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_establishment_3_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_establishment_2 }
-		relative_position_id = rpx_navy1_establishment_2
-	}
-	focus = {
-		id = rpx_navy1_local_readiness
-		x = 10
-		y = 10
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_local_readiness_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_secure_coastal_approaches focus = rpx_navy1_protected_maritime_lifelines }
-		prerequisite = { focus = rpx_navy1_joint_maritime_planning }
-		prerequisite = { focus = rpx_navy1_sustained_fleet_readiness }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_task_force_coordination
-		x = -4
-		y = 11
-		cost = 5
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		search_filters = { FOCUS_FILTER_NAVY }
-		available = {
-			any_owned_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			rpx_navy1_task_force_coordination_reward = yes
-		}
-		prerequisite = { focus = rpx_navy1_coordinated_screen_flotillas focus = rpx_navy1_independent_cruiser_groups focus = rpx_navy1_sustained_submarine_operations focus = rpx_navy1_capital_squadron_operations focus = rpx_navy1_sustained_carrier_operations }
-		prerequisite = { focus = rpx_navy1_joint_maritime_planning }
-		prerequisite = { focus = rpx_navy1_sustained_fleet_readiness }
-		relative_position_id = rpx_navy1_naval_service_framework
-	}
-	focus = {
-		id = rpx_navy1_professional_maritime_service
-		x = 8
-		y = 12
+		y = 3
 		cost = 10
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		search_filters = { FOCUS_FILTER_NAVY }
@@ -1978,21 +3266,183 @@ focus_tree = {
 				is_coastal = yes
 				is_controlled_by = ROOT
 			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.75
+				AND = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { rpx_ai_target_navy_pref_navy_carriers < 0 }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { rpx_ai_pref_navy_carriers < 0 }
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.25
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 2 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { var = rpx_ai_pref_navy_carriers value = 2 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+								check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_carriers
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_carriers
+									check_variable = { var = rpx_ai_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { var = rpx_ai_pref_navy_carriers value = 5 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+				NOT = {
+					OR = {
+						OR = {
+							AND = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+								check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+							}
+							AND = {
+								NOT = {
+									has_variable = rpx_ai_target_navy_pref_navy_carriers
+								}
+								AND = {
+									has_variable = rpx_ai_pref_navy_carriers
+									check_variable = { var = rpx_ai_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+								}
+							}
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					OR = {
+						AND = {
+							has_variable = rpx_ai_target_navy_pref_navy_carriers
+							check_variable = { var = rpx_ai_target_navy_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = {
+								has_variable = rpx_ai_target_navy_pref_navy_carriers
+							}
+							AND = {
+								has_variable = rpx_ai_pref_navy_carriers
+								check_variable = { var = rpx_ai_pref_navy_carriers value = 8 compare = greater_than_or_equals }
+							}
+						}
+					}
+				}
+			}
+		}
+		completion_reward = {
+			rpx_navy1_carrier_primacy_0_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_professional_maritime_service }
+		mutually_exclusive = { focus = rpx_navy1_gun_primacy_0 }
+		relative_position_id = rpx_navy1_professional_maritime_service
+	}
+	focus = {
+		id = rpx_navy1_carrier_primacy_1
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
 		}
 		available_if_capitulated = no
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			rpx_navy1_professional_maritime_service_reward = yes
+			rpx_navy1_carrier_primacy_1_reward = yes
 		}
-		prerequisite = { focus = rpx_navy1_protected_maritime_lifelines focus = rpx_navy1_sustained_commerce_interdiction }
-		prerequisite = { focus = rpx_navy1_sustained_commerce_interdiction focus = rpx_navy1_secure_coastal_approaches }
-		prerequisite = { focus = rpx_navy1_protected_maritime_lifelines focus = rpx_navy1_secure_coastal_approaches }
-		prerequisite = { focus = rpx_navy1_task_force_coordination }
-		prerequisite = { focus = rpx_navy1_local_readiness }
-		prerequisite = { focus = rpx_navy1_joint_maritime_planning }
-		prerequisite = { focus = rpx_navy1_sustained_fleet_readiness }
-		relative_position_id = rpx_navy1_naval_service_framework
+		prerequisite = { focus = rpx_navy1_carrier_primacy_0 }
+		relative_position_id = rpx_navy1_carrier_primacy_0
+	}
+	focus = {
+		id = rpx_navy1_carrier_primacy_2
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		search_filters = { FOCUS_FILTER_NAVY }
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			num_of_naval_factories > 19
+		}
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_navy1_carrier_primacy_2_reward = yes
+		}
+		prerequisite = { focus = rpx_navy1_carrier_primacy_1 }
+		relative_position_id = rpx_navy1_carrier_primacy_1
 	}
 }

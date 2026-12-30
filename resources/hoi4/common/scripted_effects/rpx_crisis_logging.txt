@@ -1,0 +1,680 @@
+rpx_escalation_actor_log_failures = {
+	if = {
+		limit = {
+			NOT = {
+				exists = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_actor.1.exists"
+	}
+	if = {
+		limit = {
+			NOT = {
+				is_ai = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_actor.2.is_ai"
+	}
+	if = {
+		limit = {
+			NOT = {
+				is_subject = no
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_actor.3.is_subject"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_capitulated = no
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_actor.4.has_capitulated"
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					is_faction_leader = yes
+					AND = {
+						is_in_faction = no
+						is_major = yes
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_actor.5.OR"
+	}
+}
+rpx_escalation_record_valid_log_failures = {
+	if = {
+		limit = {
+			NOT = {
+				rpx_timing_escalation = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_record_valid.1.rpx_timing_escalation"
+	}
+	if = {
+		limit = {
+			NOT = {
+				rpx_escalation_actor = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_record_valid.2.rpx_escalation_actor"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = rpx_escalation_pending
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_record_valid.3.has_country_flag"
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					AND = {
+						check_variable = {
+							rpx_escalation_motive = 1
+						}
+						rpx_escalation_ideology_valid = yes
+					}
+					AND = {
+						check_variable = {
+							rpx_escalation_motive = 2
+						}
+						rpx_escalation_corridor_valid = yes
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_record_valid.4.OR"
+	}
+	if = {
+		limit = {
+			NOT = {
+				var:rpx_escalation_reserved_id = {
+					exists = yes
+					has_country_flag = rpx_escalation_reserved
+					OR = {
+						tag = event_target:rpx_escalation_target
+						is_in_faction_with = event_target:rpx_escalation_target
+					}
+					check_variable = {
+						var = rpx_escalation_reserved_by
+						value = event_target:rpx_escalation_actor.id
+						compare = equals
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_escalation_record_valid.5.var:rpx_escalation_reserved_id"
+	}
+}
+rpx_balance_legal_log_failures = {
+	if = {
+		limit = {
+			NOT = {
+				rpx_timing_escalation = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.1.rpx_timing_escalation"
+	}
+	if = {
+		limit = {
+			NOT = {
+				rpx_escalation_actor = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.2.rpx_escalation_actor"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_balance_leader_id
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.3.has_variable"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_escalation_target_id
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.4.has_variable"
+	}
+	if = {
+		limit = {
+			NOT = {
+				NOT = {
+					has_non_aggression_pact_with = var:rpx_escalation_target_id
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.5.NOT_has_non_aggression_pact_with"
+	}
+	if = {
+		limit = {
+			NOT = {
+				NOT = {
+					has_truce_with = var:rpx_escalation_target_id
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.6.NOT_has_truce_with"
+	}
+	if = {
+		limit = {
+			NOT = {
+				var:rpx_balance_leader_id = {
+					exists = yes
+					is_faction_leader = yes
+					check_variable = {
+						var = rpx_balance_alarm
+						value = 2
+						compare = greater_than_or_equals
+					}
+					OR = {
+						check_variable = {
+							rpx_balance_enemies^num > 0
+						}
+						check_variable = {
+							rpx_balance_dominance > 0
+						}
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.7.var:rpx_balance_leader_id"
+	}
+	if = {
+		limit = {
+			NOT = {
+				var:rpx_escalation_target_id = {
+					rpx_escalation_target_allowed = yes
+					OR = {
+						has_war = yes
+						event_target:rpx_balance_leader = {
+							check_variable = {
+								rpx_balance_dominance > 0
+							}
+						}
+					}
+					NOT = {
+						any_other_country = {
+							is_in_faction_with = PREV
+							has_war_with = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_balance_legal.8.var:rpx_escalation_target_id"
+	}
+}
+rpx_crisis_motive_log_failures = {
+	if = {
+		limit = {
+			check_variable = {
+				rpx_escalation_motive = 1
+			}
+			NOT = {
+				rpx_escalation_ideology_valid = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] failed=ideology.eligibility"
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_escalation_motive = 2
+			}
+			NOT = {
+				rpx_escalation_corridor_valid = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] failed=corridor.geometry_or_enemy_eligibility"
+	}
+}
+rpx_crisis_target_log_failures = {
+	if = {
+		limit = {
+			has_variable = rpx_escalation_target_id
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						exists = yes
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.1.exists"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						has_capitulated = no
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.2.has_capitulated"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						is_subject = no
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.3.is_subject"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						NOT = {
+							tag = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.4.NOT_tag"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						NOT = {
+							is_in_faction_with = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.5.NOT_is_in_faction_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						NOT = {
+							has_war_with = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.6.NOT_has_war_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						NOT = {
+							has_non_aggression_pact_with = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.7.NOT_has_non_aggression_pact_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						NOT = {
+							has_truce_with = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.8.NOT_has_truce_with"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						NOT = {
+							is_guaranteed_by = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.9.NOT_is_guaranteed_by"
+		}
+		if = {
+			limit = {
+				NOT = {
+					var:rpx_escalation_target_id = {
+						NOT = {
+							has_guaranteed = event_target:rpx_escalation_actor
+						}
+					}
+				}
+			}
+			log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=target.10.NOT_has_guaranteed"
+		}
+	}
+}
+rpx_crisis_reservation_log = {
+	if = {
+		limit = {
+			has_variable = rpx_escalation_reserved_id
+		}
+		var:rpx_escalation_reserved_id = {
+			log = "RPX_CRISIS event=reservation_snapshot actor=[rpx_escalation_actor.GetTag] serial=[?event_target:rpx_escalation_actor.rpx_escalation_serial|0] reserved=[THIS.GetTag] reserved_by=[?rpx_escalation_reserved_by.GetTag]"
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = rpx_escalation_reserved
+					}
+				}
+				log = "RPX_CRISIS event=gate_failed actor=[rpx_escalation_actor.GetTag] failed=reservation.flag_missing"
+			}
+			if = {
+				limit = {
+					NOT = {
+						check_variable = {
+							var = rpx_escalation_reserved_by
+							value = event_target:rpx_escalation_actor.id
+							compare = equals
+						}
+					}
+				}
+				log = "RPX_CRISIS event=gate_failed actor=[rpx_escalation_actor.GetTag] failed=reservation.owner_mismatch"
+			}
+		}
+	}
+}
+rpx_fp1_package_1_war_legal_log_failures = {
+	if = {
+		limit = {
+			NOT = {
+				rpx_timing_regional = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.1.rpx_timing_regional"
+	}
+	if = {
+		limit = {
+			NOT = {
+				is_subject = no
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.2.is_subject"
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					rpx_timing_faction_wars = yes
+					is_in_faction = no
+					var:rpx_fp1_package_1_target = {
+						is_in_faction = no
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.3.OR"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = rpx_fp1_package_1_registered
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.4.has_country_flag"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = rpx_fp1_package_1_rejected
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.5.has_country_flag"
+	}
+	if = {
+		limit = {
+			NOT = {
+				NOT = {
+					has_wargoal_against = var:rpx_fp1_package_1_target
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.6.NOT_has_wargoal_against"
+	}
+	if = {
+		limit = {
+			NOT = {
+				var:rpx_fp1_package_1_target = {
+					exists = yes
+					is_subject = no
+					has_capitulated = no
+					NOT = {
+						has_government = ROOT
+					}
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+					NOT = {
+						has_war_with = ROOT
+					}
+					NOT = {
+						has_non_aggression_pact_with = ROOT
+					}
+					NOT = {
+						has_truce_with = ROOT
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.7.var:rpx_fp1_package_1_target"
+	}
+	if = {
+		limit = {
+			NOT = {
+				all_of_scopes = {
+					array = rpx_fp1_package_1_states
+					is_owned_by = var:ROOT.rpx_fp1_package_1_target
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_1.8.all_of_scopes"
+	}
+}
+rpx_fp1_package_2_war_legal_log_failures = {
+	if = {
+		limit = {
+			NOT = {
+				rpx_timing_regional = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.1.rpx_timing_regional"
+	}
+	if = {
+		limit = {
+			NOT = {
+				is_subject = no
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.2.is_subject"
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					rpx_timing_faction_wars = yes
+					is_in_faction = no
+					var:rpx_fp1_package_2_target = {
+						is_in_faction = no
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.3.OR"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = rpx_fp1_package_2_registered
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.4.has_country_flag"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = rpx_fp1_package_2_rejected
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.5.has_country_flag"
+	}
+	if = {
+		limit = {
+			NOT = {
+				NOT = {
+					has_wargoal_against = var:rpx_fp1_package_2_target
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.6.NOT_has_wargoal_against"
+	}
+	if = {
+		limit = {
+			NOT = {
+				var:rpx_fp1_package_2_target = {
+					exists = yes
+					is_subject = no
+					has_capitulated = no
+					NOT = {
+						has_government = ROOT
+					}
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+					NOT = {
+						has_war_with = ROOT
+					}
+					NOT = {
+						has_non_aggression_pact_with = ROOT
+					}
+					NOT = {
+						has_truce_with = ROOT
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.7.var:rpx_fp1_package_2_target"
+	}
+	if = {
+		limit = {
+			NOT = {
+				all_of_scopes = {
+					array = rpx_fp1_package_2_states
+					is_owned_by = var:ROOT.rpx_fp1_package_2_target
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_2.8.all_of_scopes"
+	}
+}
+rpx_fp1_package_3_war_legal_log_failures = {
+	if = {
+		limit = {
+			NOT = {
+				rpx_timing_regional = yes
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.1.rpx_timing_regional"
+	}
+	if = {
+		limit = {
+			NOT = {
+				is_subject = no
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.2.is_subject"
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					rpx_timing_faction_wars = yes
+					is_in_faction = no
+					var:rpx_fp1_package_3_target = {
+						is_in_faction = no
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.3.OR"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = rpx_fp1_package_3_registered
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.4.has_country_flag"
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_country_flag = rpx_fp1_package_3_rejected
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.5.has_country_flag"
+	}
+	if = {
+		limit = {
+			NOT = {
+				NOT = {
+					has_wargoal_against = var:rpx_fp1_package_3_target
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.6.NOT_has_wargoal_against"
+	}
+	if = {
+		limit = {
+			NOT = {
+				var:rpx_fp1_package_3_target = {
+					exists = yes
+					is_subject = no
+					has_capitulated = no
+					NOT = {
+						has_government = ROOT
+					}
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+					NOT = {
+						has_war_with = ROOT
+					}
+					NOT = {
+						has_non_aggression_pact_with = ROOT
+					}
+					NOT = {
+						has_truce_with = ROOT
+					}
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.7.var:rpx_fp1_package_3_target"
+	}
+	if = {
+		limit = {
+			NOT = {
+				all_of_scopes = {
+					array = rpx_fp1_package_3_states
+					is_owned_by = var:ROOT.rpx_fp1_package_3_target
+				}
+			}
+		}
+		log = "RPX_CRISIS event=gate_failed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] failed=rpx_fp1_package_3.8.all_of_scopes"
+	}
+}

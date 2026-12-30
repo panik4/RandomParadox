@@ -28,6 +28,9 @@ public:
   int armsFactories = 0;
   int civilianFactories = 0;
   int dockyards = 0;
+  unsigned authoredFactories = 0;
+  unsigned authoredInfrastructure = 0;
+  bool authoredResources = false;
 
   int infrastructure = 0;
   int stateCategory = 0;

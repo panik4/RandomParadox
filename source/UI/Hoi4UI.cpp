@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <map>
+#include <numeric>
 
 namespace Rpx::UI::Hoi4 {
 namespace {
@@ -202,11 +203,15 @@ int showHoi4Configure(std::shared_ptr<Hoi4Gen> generator) {
   if (previousResources != generator->modConfig.resources ||
       previousResourceFactor != generator->ardaConfig.resourceFactor)
     generator->onResourceConfigurationChanged();
-  if (previousMilitary !=
-      std::array{generator->modConfig.startingArmyStrengthFactor,
-                 generator->modConfig.startingNavyStrengthFactor,
-                 generator->modConfig.startingAirforceStrengthFactor})
-    generator->onMilitaryConfigurationChanged();
+  unsigned branches = 0;
+  if (previousMilitary[0] != generator->modConfig.startingArmyStrengthFactor)
+    branches |= Rpx::Hoi4::UpdateArmy;
+  if (previousMilitary[1] != generator->modConfig.startingNavyStrengthFactor)
+    branches |= Rpx::Hoi4::UpdateNavy;
+  if (previousMilitary[2] !=
+      generator->modConfig.startingAirforceStrengthFactor)
+    branches |= Rpx::Hoi4::UpdateAir;
+  generator->onMilitaryConfigurationChanged(branches);
   return 0;
 }
 
@@ -239,43 +244,82 @@ unsigned MapEditorModule::showCountryEditor(
     hoi4Country->gfxCulture = gfxCultureTypes[gfxCulture];
     identityChanged = true;
   }
-  bool changed = false;
-  int ideology = static_cast<int>(hoi4Country->ideology);
-  const char *ideologyNames[] = {"None", "Fascism", "Democratic", "Communism",
-                                 "Neutrality"};
-  if (grid.AddCombo("Ruling Party", &ideology, ideologyNames,
-                    IM_ARRAYSIZE(ideologyNames))) {
-    changed = true;
-    hoi4Country->ideology = static_cast<Arda::Utils::Ideology>(ideology);
-    hoi4Country->flag = Arda::Gfx::Flag(82, 52, hoi4Country->ideology);
-  }
+  return identityChanged ? IdentityChanged : NoChange;
+}
 
-  const char *partyNames[] = {"Fascism Popularity", "Democratic Popularity",
-                              "Communist Popularity", "Neutrality Popularity"};
-  for (std::size_t party = 0; party < hoi4Country->parties.size(); ++party) {
-    changed |= grid.AddInputInt(partyNames[party], &hoi4Country->parties[party],
-                                0, 100);
+void showMilitaryCountrySummary(const Rpx::Hoi4::Hoi4Country &country) {
+  showForceSummary(country);
+}
+
+bool showPoliticsEditor(
+    const std::shared_ptr<Rpx::Hoi4::Hoi4Country> &hoi4Country) {
+  bool changed = false;
+  static Rpx::Hoi4::Hoi4Country draft;
+  static int ideology = 0;
+  static std::weak_ptr<Rpx::Hoi4::Hoi4Country> edited;
+  if (edited.lock() != hoi4Country) {
+    edited = hoi4Country;
+    ideology = static_cast<int>(hoi4Country->ideology);
+    draft.parties = hoi4Country->parties;
+    draft.allowElections = hoi4Country->allowElections;
+    draft.lastElection = hoi4Country->lastElection;
+    draft.stability = hoi4Country->stability;
+    draft.warSupport = hoi4Country->warSupport;
+    draft.conscriptionLaw = hoi4Country->conscriptionLaw;
+    draft.economyLaw = hoi4Country->economyLaw;
+    draft.tradeLaw = hoi4Country->tradeLaw;
   }
-  changed |= grid.AddCheckbox("Allow Elections", &hoi4Country->allowElections);
-  grid.NextRow();
-  std::int64_t totalPopularity = 0;
-  for (const int popularity : hoi4Country->parties)
-    totalPopularity += popularity;
-  ImGui::Text("Total popularity: %lld%%",
-              static_cast<long long>(totalPopularity));
-  const bool negativePopularity =
-      std::any_of(hoi4Country->parties.begin(), hoi4Country->parties.end(),
-                  [](int popularity) { return popularity < 0; });
-  ImGui::BeginDisabled(negativePopularity);
-  if (ImGui::Button("Normalise party popularity")) {
-    const auto previousParties = hoi4Country->parties;
-    hoi4Country->normalisePartyPopularities();
-    changed |= previousParties != hoi4Country->parties;
+  {
+    {
+      Fwg::UI::Elements::GridLayout fields(2, 220.0f, 12.0f);
+      const char *ideologyNames[] = {"None", "Fascism", "Democratic",
+                                     "Communism", "Neutrality"};
+      fields.AddCombo("Ruling party", &ideology, ideologyNames,
+                      IM_ARRAYSIZE(ideologyNames));
+      const char *partyNames[] = {"Fascist popularity", "Democratic popularity",
+                                  "Communist popularity", "Neutral popularity"};
+      for (std::size_t i = 0; i < draft.parties.size(); ++i)
+        fields.AddInputInt(partyNames[i], &draft.parties[i], 0, 100);
+      fields.AddCheckbox("Allow elections", &draft.allowElections);
+      fields.AddInputText("Last election", &draft.lastElection);
+      fields.AddInputInt("Stability", &draft.stability, 0, 100);
+      fields.AddInputInt("War support", &draft.warSupport, 0, 100);
+      fields.AddInputText("Conscription law", &draft.conscriptionLaw);
+      fields.AddInputText("Economy law", &draft.economyLaw);
+      fields.AddInputText("Trade law", &draft.tradeLaw);
+    }
+    if (ImGui::Button("Normalise party popularity"))
+      draft.normalisePartyPopularities();
+    const auto total =
+        std::accumulate(draft.parties.begin(), draft.parties.end(), 0);
+    ImGui::Text("Total popularity: %d%%", total);
+    ImGui::BeginDisabled(total != 100 ||
+                         std::ranges::any_of(draft.parties, [](int value) {
+                           return value < 0 || value > 100;
+                         }));
+    if (ImGui::Button("Apply")) {
+      const auto rulingParty = static_cast<Arda::Utils::Ideology>(ideology);
+      if (hoi4Country->ideology != rulingParty) {
+        hoi4Country->ideology = rulingParty;
+        hoi4Country->flag = Arda::Gfx::Flag(82, 52, rulingParty);
+      }
+      hoi4Country->parties = draft.parties;
+      hoi4Country->allowElections = draft.allowElections;
+      hoi4Country->lastElection = draft.lastElection;
+      hoi4Country->stability = draft.stability;
+      hoi4Country->warSupport = draft.warSupport;
+      hoi4Country->conscriptionLaw = draft.conscriptionLaw;
+      hoi4Country->economyLaw = draft.economyLaw;
+      hoi4Country->tradeLaw = draft.tradeLaw;
+      changed = true;
+      edited.reset();
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button("Cancel"))
+      ImGui::CloseCurrentPopup();
   }
-  ImGui::EndDisabled();
-  showForceSummary(*hoi4Country);
-  return (changed ? PoliticsChanged : NoChange) |
-         (identityChanged ? IdentityChanged : NoChange);
+  return changed;
 }
 
 void MapEditorModule::showCountryAggregates(
@@ -353,22 +397,36 @@ MapEditorModule::showStateEditor(const std::shared_ptr<Arda::ArdaRegion> &state,
     return false;
   }
   ImGui::SeparatorText("State Details");
-  bool changed =
+  const bool arms =
       grid.AddInputInt("Arms Factories", &hoi4State->armsFactories, 0, 1000000);
-  changed |= grid.AddInputInt("Civilian Factories",
-                              &hoi4State->civilianFactories, 0, 1000000);
-  changed |= grid.AddInputInt("Dockyards", &hoi4State->dockyards, 0, 1000000);
-  changed |=
+  const bool civ = grid.AddInputInt("Civilian Factories",
+                                    &hoi4State->civilianFactories, 0, 1000000);
+  const bool docks =
+      grid.AddInputInt("Dockyards", &hoi4State->dockyards, 0, 1000000);
+  const bool infrastructure =
       grid.AddInputInt("Infrastructure", &hoi4State->infrastructure, 0, 5);
-  changed |=
+  const bool category =
       grid.AddInputInt("State Category", &hoi4State->stateCategory, 0, 9);
+  hoi4State->authoredFactories |=
+      (arms ? 1u : 0u) | (civ ? 2u : 0u) | (docks ? 4u : 0u);
+  hoi4State->authoredInfrastructure |=
+      (category ? 1u : 0u) | (infrastructure ? 2u : 0u);
+  const bool changed = arms || civ || docks || infrastructure || category;
   unsigned changes = changed ? EconomyChanged : NoChange;
+  if (arms)
+    changes |= ArmsFactoriesChanged;
+  if (civ)
+    changes |= CivilianFactoriesChanged;
+  if (docks)
+    changes |= DockyardsChanged;
   if (!hoi4State->resources.empty()) {
     ImGui::SeparatorText("State Resources");
     for (auto &[name, resource] : hoi4State->resources) {
       if (grid.AddInputDouble(name.c_str(), &resource.amount, 0.0, 1000000000.0,
-                              1, 10.0))
+                              1, 10.0)) {
         changes |= ResourcesChanged;
+        hoi4State->authoredResources = true;
+      }
     }
   }
   return changes;

@@ -1,0 +1,10 @@
+﻿l_english:
+ rpx_territorial.withheld.t: "Military Authorization Withheld"
+ rpx_territorial.withheld.d: "Our recorded border demand no longer meets the military, diplomatic or early-war restrictions. No war goal was granted. We can reassess through a renewed authorization decision."
+ rpx_territorial.ok: "Acknowledged"
+ rpx_fp1_package_1_retry_enforcement: "Renew Border Authorization 1"
+ rpx_fp1_package_1_retry_enforcement_desc: "Reassess our recorded territorial demand. Costs 50 political power; repeatable after 180 days. No target is replaced. Military authorization requires an affordable coalition conflict or a direct equipped-land advantage of at least two to one."
+ rpx_fp1_package_2_retry_enforcement: "Renew Border Authorization 2"
+ rpx_fp1_package_2_retry_enforcement_desc: "Reassess our recorded territorial demand. Costs 50 political power; repeatable after 180 days. No target is replaced. Military authorization requires an affordable coalition conflict or a direct equipped-land advantage of at least two to one."
+ rpx_fp1_package_3_retry_enforcement: "Renew Border Authorization 3"
+ rpx_fp1_package_3_retry_enforcement_desc: "Reassess our recorded territorial demand. Costs 50 political power; repeatable after 180 days. No target is replaced. Military authorization requires an affordable coalition conflict or a direct equipped-land advantage of at least two to one."

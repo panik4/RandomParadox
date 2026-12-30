@@ -556,6 +556,7 @@ rpx_observe_opponent_forces = {
 			max = 1
 		}
 	}
+	rpx_policy_record_observation = yes
 	rpx_calculate_equipped_strength = yes
 }
 rpx_assess_opponent_responses = {

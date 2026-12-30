@@ -1,13 +1,13 @@
 Select Use Climate Input Map, then drop in a PNG or BMP matching the terrain dimensions. Label unknown colours, click Apply all, then Analyze Input. Repeat until no colours need classification, then click Generate from labeled climate.
 Use a pencil instead of a soft brush to avoid too many colours to label.
-Input colours supply reference temperature and humidity. The pipeline modifies these before classifying again, so the output may differ from your labels.
+Input colours supply reference temperature and annual precipitation. The pipeline modifies these before classifying again, so the output may differ from your labels.
 
 Climate Processing Pipeline applies only to labelled climate input. Enable/disable steps, drag to reorder, add/remove steps, and select one to edit its parameters. Generate from labelled climate again to apply changes.
 Default order:
-- Randomize Humidities: Frequency controls feature size; Randomisation Factor controls variation.
+- Randomize Precipitation: Frequency controls feature size; Randomisation Factor controls multiplicative variation without whole-map normalization.
 - Randomize Temperatures: Adds Celsius variation relative to the polar-to-equatorial reference range.
-- Smooth Climate: Radius and sigma control smoothing of temperature and humidity.
-- Apply Altitude: Uses the configured elevation cooling rate and applies elevation effects on humidity. Rain shadow can be disabled; this step has its own latitude bounds in degrees.
+- Smooth Climate: Radius and sigma control smoothing of temperature and annual precipitation.
+- Apply Altitude: Uses the configured elevation cooling rate and applies elevation effects on annual precipitation. Rain shadow can be disabled; this step has its own latitude bounds in degrees.
 
 Recognised primary colours:
 tropicsrainforest = 64, 80, 41

@@ -1,0 +1,157 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				rpx_calc_world_context = yes
+			}
+			every_country = {
+				rpx_setup_industrial_base = yes
+				rpx_setup_valiant_defense = yes
+				rpx_setup_army_state = yes
+				rpx_setup_airforce_state = yes
+				rpx_setup_navy_state = yes
+				rpx_setup_political_state = yes
+			}
+			every_country = {
+				set_variable = {
+					rpx_ai_threat_initialized = 1
+				}
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			rpx_update_valiant_defense = yes
+		}
+	}
+	on_daily = {
+		effect = {
+			rpx_fp1_territory_day_elapsed = yes
+		}
+	}
+	on_state_control_changed = {
+		effect = {
+			every_country = {
+				set_temp_variable = {
+					rpx_fp1_changed_state = FROM.FROM.id
+				}
+				if = {
+					limit = {
+						has_country_flag = rpx_fp1_package_1_registered
+					}
+					if = {
+						limit = {
+							is_in_array = {
+								array = rpx_fp1_package_1_states
+								value = rpx_fp1_changed_state
+							}
+						}
+						set_variable = {
+							rpx_fp1_package_1_days^rpx_fp1_changed_state = -1
+						}
+						rpx_fp1_package_1_refresh = yes
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = rpx_fp1_package_2_registered
+					}
+					if = {
+						limit = {
+							is_in_array = {
+								array = rpx_fp1_package_2_states
+								value = rpx_fp1_changed_state
+							}
+						}
+						set_variable = {
+							rpx_fp1_package_2_days^rpx_fp1_changed_state = -1
+						}
+						rpx_fp1_package_2_refresh = yes
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = rpx_fp1_package_3_registered
+					}
+					if = {
+						limit = {
+							is_in_array = {
+								array = rpx_fp1_package_3_states
+								value = rpx_fp1_changed_state
+							}
+						}
+						set_variable = {
+							rpx_fp1_package_3_days^rpx_fp1_changed_state = -1
+						}
+						rpx_fp1_package_3_refresh = yes
+					}
+				}
+			}
+		}
+	}
+	on_annex = {
+		effect = {
+			every_country = {
+				rpx_fp1_territory_possession_changed = yes
+			}
+		}
+	}
+	on_peaceconference_ended = {
+		effect = {
+			every_country = {
+				rpx_fp1_territory_possession_changed = yes
+			}
+		}
+	}
+	on_annex = {
+		effect = {
+			FROM = {
+				rpx_fp1_territory_possession_changed = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = rpx_fp1_coalition_planning
+					is_faction_leader = yes
+				}
+				rpx_fp1_assess_coalitions = yes
+			}
+		}
+	}
+	on_startup = {
+		effect = {
+			set_temp_variable = {
+				rpx_export_slot = 0
+			}
+			every_country = {
+				set_variable = {
+					rpx_policy_phase = rpx_export_slot
+				}
+				modulo_variable = {
+					rpx_policy_phase = 28
+				}
+				add_to_temp_variable = {
+					rpx_export_slot = 1
+				}
+				rpx_policy_select_intervals = yes
+				rpx_observe_opponent_forces = yes
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			add_to_variable = {
+				rpx_policy_observation_age = 1
+			}
+			add_to_variable = {
+				rpx_policy_phase = 1
+			}
+			modulo_variable = {
+				rpx_policy_phase = 28
+			}
+		}
+	}
+}

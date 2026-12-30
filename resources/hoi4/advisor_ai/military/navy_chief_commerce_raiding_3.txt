@@ -1,0 +1,164 @@
+ai_will_do = {
+	factor = 1
+	modifier = {
+		factor = 0.5
+		NOT = {
+			has_country_flag = RPX_ADVISOR_TOKEN_active
+		}
+		check_variable = {
+			var = rpx_ai_pref_navy_convoy_raiding
+			value = -2
+			compare = less_than_or_equals
+		}
+	}
+	modifier = {
+		factor = 2
+		NOT = {
+			has_country_flag = RPX_ADVISOR_TOKEN_active
+		}
+		OR = {
+			check_variable = {
+				var = rpx_ai_pref_navy_convoy_raiding
+				value = 2
+				compare = greater_than_or_equals
+			}
+		}
+		NOT = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_pref_navy_convoy_raiding
+					value = 4
+					compare = greater_than_or_equals
+				}
+			}
+		}
+	}
+	modifier = {
+		factor = 3
+		NOT = {
+			has_country_flag = RPX_ADVISOR_TOKEN_active
+		}
+		OR = {
+			check_variable = {
+				var = rpx_ai_pref_navy_convoy_raiding
+				value = 4
+				compare = greater_than_or_equals
+			}
+		}
+		NOT = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_pref_navy_convoy_raiding
+					value = 6
+					compare = greater_than_or_equals
+				}
+			}
+		}
+	}
+	modifier = {
+		factor = 4
+		NOT = {
+			has_country_flag = RPX_ADVISOR_TOKEN_active
+		}
+		OR = {
+			check_variable = {
+				var = rpx_ai_pref_navy_convoy_raiding
+				value = 6
+				compare = greater_than_or_equals
+			}
+		}
+	}
+	modifier = {
+		factor = 0.5
+		has_country_flag = RPX_ADVISOR_TOKEN_active
+		check_variable = {
+			var = rpx_ai_pref_navy_convoy_raiding
+			value = 4
+			compare = less_than_or_equals
+		}
+	}
+	modifier = {
+		factor = 2
+		has_country_flag = RPX_ADVISOR_TOKEN_active
+		OR = {
+			check_variable = {
+				var = rpx_ai_pref_navy_convoy_raiding
+				value = 8
+				compare = greater_than_or_equals
+			}
+		}
+		NOT = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_pref_navy_convoy_raiding
+					value = 10
+					compare = greater_than_or_equals
+				}
+			}
+		}
+	}
+	modifier = {
+		factor = 3
+		has_country_flag = RPX_ADVISOR_TOKEN_active
+		OR = {
+			check_variable = {
+				var = rpx_ai_pref_navy_convoy_raiding
+				value = 10
+				compare = greater_than_or_equals
+			}
+		}
+		NOT = {
+			OR = {
+				check_variable = {
+					var = rpx_ai_pref_navy_convoy_raiding
+					value = 12
+					compare = greater_than_or_equals
+				}
+			}
+		}
+	}
+	modifier = {
+		factor = 4
+		has_country_flag = RPX_ADVISOR_TOKEN_active
+		OR = {
+			check_variable = {
+				var = rpx_ai_pref_navy_convoy_raiding
+				value = 12
+				compare = greater_than_or_equals
+			}
+		}
+	}
+}
+on_add = {
+	OWNER = {
+		custom_effect_tooltip = rpx_advisor_navy_chief_commerce_raiding_3_tt
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = RPX_ADVISOR_TOKEN_active
+				}
+			}
+			set_variable = {
+				RPX_ADVISOR_TOKEN_navy_convoy_raiding = 6
+			}
+			add_to_variable = {
+				rpx_ai_pref_navy_convoy_raiding = RPX_ADVISOR_TOKEN_navy_convoy_raiding
+			}
+			set_country_flag = RPX_ADVISOR_TOKEN_active
+		}
+	}
+}
+on_remove = {
+	OWNER = {
+		if = {
+			limit = {
+				has_country_flag = RPX_ADVISOR_TOKEN_active
+			}
+			subtract_from_variable = {
+				rpx_ai_pref_navy_convoy_raiding = RPX_ADVISOR_TOKEN_navy_convoy_raiding
+			}
+			clear_variable = RPX_ADVISOR_TOKEN_navy_convoy_raiding
+			clr_country_flag = RPX_ADVISOR_TOKEN_active
+		}
+	}
+}

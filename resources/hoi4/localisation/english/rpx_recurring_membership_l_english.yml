@@ -1,0 +1,11 @@
+﻿l_english:
+ rpx_joining_rule_compatible: "Compatible governments"
+ rpx_joining_rule_compatible_desc: "Applicants must share the faction leader's ideology, or have a non-aligned government. Before 1 June 1939, participants in unresolved territorial demands cannot join existing factions."
+ rpx_membership_ideology: "Political compatibility"
+ rpx_membership.1.t: "Seeking a Place Among Allies"
+ rpx_membership.1.d: "Our diplomats propose applying to [rpx_membership_leader.GetFactionName], led by [rpx_membership_leader.GetName]. Membership could secure support for our defensive wars, if their leadership judges that support feasible."
+ rpx_membership.3.t: "A New Security Partner"
+ rpx_membership.3.d: "Our advisers propose inviting [FROM.GetName] into [ROOT.GetFactionName]. Admission would commit us to supporting their current defensive wars, but not their offensive campaigns."
+ rpx_membership.decline: "Let us remain as we are."
+ rpx_membership.apply: "Send our application."
+ rpx_membership.invite: "Extend an invitation."

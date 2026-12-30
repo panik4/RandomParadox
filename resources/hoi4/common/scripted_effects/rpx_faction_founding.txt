@@ -132,7 +132,7 @@ rpx_founding_update_policy = {
 			rpx_membership_assess_candidate = yes
 			if = {
 				limit = {
-					rpx_dip_affordable = yes
+					rpx_membership_admissible = yes
 				}
 				event_target:rpx_founding_actor = {
 					set_temp_variable = {
@@ -217,24 +217,7 @@ rpx_founding_select_leader = {
 	}
 }
 rpx_founding_send_application = {
-	if = {
-		limit = {
-			rpx_founding_independent = yes
-		}
-		rpx_founding_choose_membership = yes
-		if = {
-			limit = {
-				has_variable = rpx_founding_selected_leader
-			}
-			rpx_membership_application_presented = yes
-			var:rpx_founding_selected_leader = {
-				country_event = {
-					id = rpx_diplomatic_requests.1
-					days = 1
-				}
-			}
-		}
-	}
+	rpx_membership_send = yes
 }
 rpx_founding_release = {
 	if = {
@@ -420,6 +403,9 @@ rpx_founding_accept_charter = {
 				if = {
 					limit = {
 						is_in_faction_with = event_target:rpx_founding_partner
+					}
+					event_target:rpx_founding_partner = {
+						rpx_membership_add_tension = yes
 					}
 					event_target:rpx_founding_partner = {
 						every_enemy_country = {

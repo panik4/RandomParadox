@@ -306,7 +306,7 @@ rpx_facilities = {
 		}
 		visible = {
 			is_ai = yes
-			date > 1939.12.31
+			date > 1941.12.31
 			rpx_facility_missing_nuclear = yes
 		}
 		available = {
@@ -315,7 +315,7 @@ rpx_facilities = {
 				hidden_trigger = {
 					is_ai = yes
 					has_capitulated = no
-					date > 1939.12.31
+					date > 1941.12.31
 					rpx_facility_missing_nuclear = yes
 					num_of_civilian_factories_available_for_projects > 9
 					NOT = {

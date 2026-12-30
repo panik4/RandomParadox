@@ -1,0 +1,5 @@
+﻿l_english:
+ rpx_membership_tension: "Faction admission"
+ rpx_membership_news.1.t: "[rpx_membership_news_member.GetNameDefCap] Joins [rpx_membership_news_leader.GetFactionName]"
+ rpx_membership_news.1.d: "[rpx_membership_news_member.GetNameDefCap] has joined [rpx_membership_news_leader.GetFactionName], led by [rpx_membership_news_leader.GetNameDef]. The agreement brings the country into a wider alliance and changes the diplomatic balance. Governments abroad are weighing what this new alignment will mean for their own security."
+ rpx_membership_news.1.a: "The alliances are shifting."

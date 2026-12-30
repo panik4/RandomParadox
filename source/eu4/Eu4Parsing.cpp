@@ -108,12 +108,12 @@ void writeClimate(
     const auto provID = std::to_string(province->ID + 1);
     auto minTemp = 400.0;
     auto maxTemp = -200.0;
-    auto maxMoisture = 0.0;
+    const auto maxMoisture = province->annualPrecipitationMm;
     for (const auto &temp : province->weatherMonths) {
       // find min and max temperatures
-      Fwg::Utils::Math::switchIfComparator(temp[1], minTemp, std::less());
-      Fwg::Utils::Math::switchIfComparator(temp[1], maxTemp, std::greater());
-      Fwg::Utils::Math::switchIfComparator(temp[2], maxMoisture,
+      Fwg::Utils::Math::switchIfComparator(temp.temperatureCelsius, minTemp,
+                                           std::less());
+      Fwg::Utils::Math::switchIfComparator(temp.temperatureCelsius, maxTemp,
                                            std::greater());
     }
     if (minTemp < severeWinterCelsius)
@@ -132,14 +132,14 @@ void writeClimate(
       tropical.append(provID + " ");
     if (province->terrainType == "desert")
       arid.append(provID + " ");
-    else if (maxTemp > aridWarmestMonthCelsius && maxMoisture < 0.5)
+    else if (maxTemp > aridWarmestMonthCelsius && maxMoisture < 1500)
       arid.append(provID + " ");
-    if (maxTemp > monsoonWarmestMonthCelsius && maxMoisture > 0.6)
-      mild_monsoon.append(provID + " ");
-    else if (maxTemp > monsoonWarmestMonthCelsius && maxMoisture > 0.7)
-      normal_monsoon.append(provID + " ");
-    else if (maxTemp > monsoonWarmestMonthCelsius && maxMoisture > 0.8)
+    if (maxTemp > monsoonWarmestMonthCelsius && maxMoisture > 2400)
       severe_monsoon.append(provID + " ");
+    else if (maxTemp > monsoonWarmestMonthCelsius && maxMoisture > 2100)
+      normal_monsoon.append(provID + " ");
+    else if (maxTemp > monsoonWarmestMonthCelsius && maxMoisture > 1800)
+      mild_monsoon.append(provID + " ");
   }
   Rpx::Parsing::replaceOccurences(content, "templateTropical", tropical);
   Rpx::Parsing::replaceOccurences(content, "templateArid", arid);

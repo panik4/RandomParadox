@@ -340,9 +340,12 @@ void evaluateCountryGoals(
 }
 
 void generateFocusFiles(
-    std::vector<std::shared_ptr<Hoi4Country>> &hoi4Countries) {
+    std::vector<std::shared_ptr<Hoi4Country>> &hoi4Countries,
+    const std::string &directory) {
   auto &cfg = Fwg::Cfg::Values();
-  std::string focusDir = cfg.resourcePath + "/hoi4/common/national_focus/";
+  std::string focusDir = directory.empty()
+                             ? cfg.resourcePath + "/hoi4/common/national_focus/"
+                             : directory;
 
   // Read template
   std::string templatePath = focusDir + "rpx_focus_template.txt";
@@ -370,11 +373,23 @@ void generateFocusFiles(
     Fwg::Utils::Logging::logLine("No focus tree files found in ", focusDir);
     return;
   }
+  std::vector<std::string> categoryOrder;
+  for (const auto *category :
+       {"political", "economy", "foreign_policy", "army", "airforce", "navy"})
+    if (categoryFiles.contains(category))
+      categoryOrder.emplace_back(category);
+  for (auto &[category, files] : categoryFiles) {
+    std::sort(files.begin(), files.end());
+    if (std::find(categoryOrder.begin(), categoryOrder.end(), category) ==
+        categoryOrder.end())
+      categoryOrder.push_back(category);
+  }
 
   for (auto &country : hoi4Countries) {
     // Randomly select one file per category
     std::vector<std::string> selectedFiles;
-    for (auto &[cat, files] : categoryFiles) {
+    for (const auto &category : categoryOrder) {
+      const auto &files = categoryFiles.at(category);
       int idx = RandNum::getRandom(static_cast<int>(files.size()) - 1);
       selectedFiles.push_back(files[idx]);
     }
@@ -385,6 +400,8 @@ void generateFocusFiles(
     int previousRightEdge = 0;
     const int BUFFER = 7;
     bool first = true;
+    int continuousX = 0;
+    int continuousY = 0;
 
     for (auto &filePath : selectedFiles) {
       std::ifstream file(filePath);
@@ -395,6 +412,7 @@ void generateFocusFiles(
       file.close();
 
       std::regex xRegex("\\bx\\s*=\\s*(-?\\d+)");
+      const std::regex yRegex("\\by\\s*=\\s*(-?\\d+)");
 
       // Extract focus = { ... } blocks by brace matching
       std::vector<std::string> focusBlocks;
@@ -421,6 +439,7 @@ void generateFocusFiles(
       const std::regex idRegex("\\bid\\s*=\\s*(\\w+)");
       const std::regex anchorRegex("\\brelative_position_id\\s*=\\s*(\\w+)");
       std::map<std::string, std::pair<int, std::string>> localPositions;
+      std::map<std::string, int> localY;
       for (const auto &block : focusBlocks) {
         std::smatch id, x, anchor;
         if (!std::regex_search(block, id, idRegex))
@@ -434,6 +453,9 @@ void generateFocusFiles(
                                                         : anchor[1].str()))
                  .second)
           throw std::runtime_error("Duplicate focus ID in " + filePath);
+        std::smatch y;
+        std::regex_search(block, y, yRegex);
+        localY[id[1].str()] = y.empty() ? 0 : std::stoi(y[1].str());
       }
       std::map<std::string, int> absoluteX;
       std::set<std::string> active;
@@ -458,6 +480,25 @@ void generateFocusFiles(
         treeMaxX = std::max(treeMaxX, x);
       }
       cumulativeX = first ? 0 : previousRightEdge + BUFFER - treeMinX;
+      if (first) {
+        std::map<std::string, int> absoluteY;
+        std::function<int(const std::string &)> resolveY =
+            [&](const std::string &id) {
+              if (absoluteY.contains(id))
+                return absoluteY.at(id);
+              const auto &anchor = localPositions.at(id).second;
+              return absoluteY[id] = localY.at(id) +
+                                     (anchor.empty() ? 0 : resolveY(anchor));
+            };
+        int bottom = 0;
+        for (const auto &[id, position] : localPositions)
+          bottom = std::max(bottom, resolveY(id));
+        // Native focus grid spacing is 96 x 130 pixels. Leave two rows
+        // below the first category, independent of taller categories to its
+        // right.
+        continuousX = (treeMinX + cumulativeX) * 96 + 50;
+        continuousY = (bottom + 2) * 130;
+      }
       first = false;
 
       // Shift absolute anchors, including focuses that have prerequisites.
@@ -500,6 +541,15 @@ void generateFocusFiles(
     std::string result = templateContent;
     Fwg::Parsing::replaceOccurences(result, "templateTag", country->tag);
     Fwg::Parsing::replaceOccurence(result, "templateFocusses", taggedFocuses);
+    const std::string continuous =
+        "continuous_focus_position = { x = " + std::to_string(continuousX) +
+        " y = " + std::to_string(continuousY) + " }";
+    const std::regex continuousRegex(
+        "continuous_focus_position\\s*=\\s*\\{[^{}]*\\}");
+    if (std::regex_search(result, continuousRegex))
+      result = std::regex_replace(result, continuousRegex, continuous);
+    else
+      result.insert(result.find('{') + 1, "\n\t" + continuous + "\n");
     country->focusTree = result;
   }
 }

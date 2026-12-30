@@ -13,22 +13,34 @@
 #include <set>
 
 namespace Rpx::Hoi4 {
+struct Hoi4ExportOptions {
+  bool generatedCountries = true;
+  bool customAiAndNationalSystems = true;
+  bool customDecisions = true;
+  bool focusTreesEventsAndDiplomacy = true;
+  template <class Archive> void serialize(Archive &ar, unsigned int) {
+    ar & generatedCountries & customAiAndNationalSystems & customDecisions &
+        focusTreesEventsAndDiplomacy;
+  }
+};
+
 struct Hoi4Config {
   // modifiers for prevalence of certain weather types
   std::map<std::string, double> weatherChances;
   // container holding the resource configurations
   std::map<std::string, std::vector<double>> resources;
   using CTI = Fwg::Climate::Detail::ClimateClassId;
+  // Raw 1936 state deposits from tools/hoi4_starting_totals.py.
   std::vector<Arda::Utils::ResConfig> resConfigs{
-      {"chromium", true, 3125.0, true, Arda::Utils::rareNoise},
-      {"steel", true, 7686.0, true, Arda::Utils::defaultNoise},
-      {"tungsten", true, 2376.0, true, Arda::Utils::semiRareNoise},
-      {"aluminium", true, 3507.0, true, Arda::Utils::semiRareNoise},
-      {"oil", true, 3660.0, true, Arda::Utils::rareLargePatch},
-      {"coal", true, 6000.0, true, Arda::Utils::defaultNoise},
+      {"chromium", true, 1345.0, true, Arda::Utils::rareNoise},
+      {"steel", true, 2596.0, true, Arda::Utils::defaultNoise},
+      {"tungsten", true, 1346.0, true, Arda::Utils::semiRareNoise},
+      {"aluminium", true, 1204.0, true, Arda::Utils::semiRareNoise},
+      {"oil", true, 1210.0, true, Arda::Utils::rareLargePatch},
+      {"coal", true, 1466.0, true, Arda::Utils::defaultNoise},
       {"rubber",
        true,
-       1029.0,
+       1032.0,
        false,
        Arda::Utils::agriNoise,
        true,
@@ -38,11 +50,16 @@ struct Hoi4Config {
   float startingArmyStrengthFactor = 1.0f;
   float startingNavyStrengthFactor = 1.0f;
   float startingAirforceStrengthFactor = 1.0f;
+  int researchSlotOverride = -1;
+  Hoi4ExportOptions exportOptions;
 };
 
 struct SupplyHub {
   int provinceID;
   int pixel;
+  template <class Archive> void serialize(Archive &ar, unsigned int) {
+    ar & provinceID & pixel;
+  }
 };
 
 struct UnitStackRecord {
@@ -67,6 +84,17 @@ struct Hoi4Data {
   std::map<Arda::Utils::Ideology,
            std::vector<std::shared_ptr<Rpx::Hoi4::Hoi4Country>>>
       greatPowerIdeologyMap;
+
+  Hoi4Data forExport(const Hoi4ExportOptions &options) const {
+    auto result = *this;
+    if (!options.generatedCountries) {
+      result.hoi4Countries.clear();
+      result.bookmarkCountries.clear();
+      result.factions.clear();
+      result.greatPowerIdeologyMap.clear();
+    }
+    return result;
+  }
 };
 
 struct Hoi4Stats {

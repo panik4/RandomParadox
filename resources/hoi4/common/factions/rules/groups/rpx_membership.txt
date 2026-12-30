@@ -1,0 +1,3 @@
+rpx_membership_ideology = {
+ rules = { rpx_joining_rule_compatible }
+}

@@ -9,8 +9,69 @@ rpx_membership_assess_request = {
 		rpx_membership_applicant = FROM.id
 	}
 	rpx_membership_assess_candidate = yes
+	if = {
+		limit = {
+			FROM = {
+				NOT = {
+					rpx_territorial_membership_allowed = yes
+				}
+			}
+		}
+		log = "RPX_MEMBERSHIP event=eligibility_failed applicant=[FROM.GetTag] leader=[THIS.GetTag] reason=early_territorial_dispute"
+	}
+	log = "RPX_MEMBERSHIP event=application_assessed applicant=[FROM.GetTag] leader=[THIS.GetTag] ready=[?rpx_membership_ready^FROM.id|0] new_wars=[?rpx_membership_new_wars|0] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3]"
+	if = {
+		limit = {
+			FROM = {
+				NOT = {
+					has_country_flag = rpx_membership_pending
+				}
+			}
+		}
+		log = "RPX_MEMBERSHIP event=eligibility_failed applicant=[FROM.GetTag] leader=[THIS.GetTag] reason=pending_flag_missing"
+	}
+}
+rpx_membership_invitation_pressure = {
+	FROM = {
+		set_variable = {
+			rpx_membership_applicant = PREV.id
+		}
+		rpx_membership_assess_candidate = yes
+	}
+	set_variable = {
+		rpx_membership_pressure = FROM.rpx_membership_pressure
+	}
 }
 rpx_membership_assess_candidate = {
+	save_event_target_as = rpx_membership_assessing_leader
+	var:rpx_membership_applicant = {
+		save_event_target_as = rpx_membership_assessing_applicant
+	}
+	set_variable = {
+		rpx_membership_new_wars = 0
+	}
+	var:rpx_membership_applicant = {
+		every_enemy_country = {
+			limit = {
+				PREV = {
+					has_defensive_war_with = PREV
+				}
+				NOT = {
+					OR = {
+						has_war_with = event_target:rpx_membership_assessing_leader
+						any_enemy_country = {
+							is_in_faction_with = event_target:rpx_membership_assessing_leader
+						}
+					}
+				}
+			}
+			event_target:rpx_membership_assessing_leader = {
+				set_variable = {
+					rpx_membership_new_wars = 1
+				}
+			}
+		}
+	}
 	set_variable = {
 		rpx_dip_target_id = rpx_membership_applicant
 	}
@@ -31,14 +92,97 @@ rpx_membership_assess_candidate = {
 	}
 	if = {
 		limit = {
-			rpx_dip_affordable = yes
+			rpx_membership_admissible = yes
 		}
 		set_variable = {
 			rpx_membership_ready^rpx_membership_applicant = 1
 		}
 	}
+	rpx_membership_measure_pressure = yes
+	set_variable = {
+		rpx_membership_pressure^rpx_membership_applicant = rpx_membership_pressure
+	}
+}
+rpx_membership_measure_pressure = {
+	set_variable = {
+		rpx_membership_pressure = 0
+	}
+	if = {
+		limit = {
+			has_war = yes
+			event_target:rpx_membership_assessing_applicant = {
+				has_government = PREV
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = event_target:rpx_membership_assessing_leader
+					AND = {
+						is_major = yes
+						is_in_faction_with = event_target:rpx_membership_assessing_leader
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = {
+							var = surrender_progress
+							value = 0.05
+							compare = greater_than_or_equals
+						}
+						check_variable = {
+							var = rpx_ai_situation_threat_war_delta
+							value = 0.005
+							compare = greater_than_or_equals
+						}
+						check_variable = {
+							var = rpx_ai_situation_threat_homeland_urgency
+							value = 2
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				event_target:rpx_membership_assessing_leader = {
+					if = {
+						limit = {
+							check_variable = {
+								rpx_membership_pressure < 1
+							}
+						}
+						set_variable = {
+							rpx_membership_pressure = 1
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						check_variable = {
+							var = surrender_progress
+							value = 0.1
+							compare = greater_than_or_equals
+						}
+						check_variable = {
+							var = rpx_ai_situation_threat_war_delta
+							value = 0.02
+							compare = greater_than_or_equals
+						}
+					}
+				}
+				event_target:rpx_membership_assessing_leader = {
+					set_variable = {
+						rpx_membership_pressure = 2
+					}
+				}
+			}
+		}
+	}
 }
 rpx_membership_record_rejection = {
+	log = "RPX_MEMBERSHIP event=application_rejected applicant=[FROM.GetTag] leader=[THIS.GetTag]"
 	FROM = {
 		set_temp_variable = {
 			rpx_founding_rejected_id = PREV.id
@@ -69,13 +213,7 @@ rpx_membership_accept_request = {
 	if = {
 		limit = {
 			rpx_membership_request_valid = yes
-			check_variable = {
-				rpx_dip_known = 1
-			}
-			OR = {
-				is_ai = no
-				rpx_dip_affordable = yes
-			}
+			rpx_membership_admissible = yes
 		}
 		add_to_faction = FROM
 		if = {
@@ -85,6 +223,10 @@ rpx_membership_accept_request = {
 			set_variable = {
 				rpx_membership_accepted = 1
 			}
+			FROM = {
+				rpx_membership_add_tension = yes
+			}
+			rpx_membership_announce_join = yes
 			FROM = {
 				every_enemy_country = {
 					limit = {
@@ -119,4 +261,225 @@ rpx_membership_accept_request = {
 			}
 		}
 	}
+	log = "RPX_MEMBERSHIP event=admission_result applicant=[FROM.GetTag] leader=[THIS.GetTag] accepted=[?rpx_membership_accepted|0] new_wars=[?rpx_membership_new_wars|0] ready=[?rpx_membership_ready^FROM.id|0]"
+}
+rpx_membership_announce_join = {
+	save_event_target_as = rpx_membership_news_leader
+	FROM = {
+		save_event_target_as = rpx_membership_news_member
+	}
+	every_country = {
+		limit = {
+			is_ai = no
+		}
+		news_event = {
+			id = rpx_membership_news.1
+		}
+	}
+	log = "RPX_MEMBERSHIP event=join_news applicant=[FROM.GetTag] leader=[THIS.GetTag] faction=[THIS.GetFactionName]"
+}
+rpx_membership_add_tension = {
+	set_temp_variable = {
+		rpx_join_strength_share = 0
+	}
+	set_temp_variable = {
+		rpx_join_active_weights = 0
+	}
+	if = {
+		limit = {
+			check_variable = {
+				global.rpx_balance_world_land > 0
+			}
+		}
+		set_temp_variable = {
+			rpx_join_term = rpx_balance_input_land
+		}
+		divide_temp_variable = {
+			rpx_join_term = global.rpx_balance_world_land
+		}
+		multiply_temp_variable = {
+			rpx_join_term = 0.75
+		}
+		add_to_temp_variable = {
+			rpx_join_strength_share = rpx_join_term
+		}
+		add_to_temp_variable = {
+			rpx_join_active_weights = 0.75
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				global.rpx_balance_world_air > 0
+			}
+		}
+		set_temp_variable = {
+			rpx_join_term = rpx_balance_input_air
+		}
+		divide_temp_variable = {
+			rpx_join_term = global.rpx_balance_world_air
+		}
+		multiply_temp_variable = {
+			rpx_join_term = 0.2
+		}
+		add_to_temp_variable = {
+			rpx_join_strength_share = rpx_join_term
+		}
+		add_to_temp_variable = {
+			rpx_join_active_weights = 0.2
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				global.rpx_balance_world_fleet > 0
+			}
+		}
+		set_temp_variable = {
+			rpx_join_term = rpx_balance_input_fleet
+		}
+		divide_temp_variable = {
+			rpx_join_term = global.rpx_balance_world_fleet
+		}
+		multiply_temp_variable = {
+			rpx_join_term = 0.05
+		}
+		add_to_temp_variable = {
+			rpx_join_strength_share = rpx_join_term
+		}
+		add_to_temp_variable = {
+			rpx_join_active_weights = 0.05
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_join_active_weights > 0
+			}
+		}
+		divide_temp_variable = {
+			rpx_join_strength_share = rpx_join_active_weights
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_join_strength_share
+				value = 0.1
+				compare = greater_than_or_equals
+			}
+		}
+		if = {
+			limit = {
+				has_defensive_war = yes
+			}
+			add_named_threat = {
+				threat = 2.5
+				name = rpx_membership_tension
+			}
+		}
+		else = {
+			add_named_threat = {
+				threat = 5
+				name = rpx_membership_tension
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				var = rpx_join_strength_share
+				value = 0.06
+				compare = greater_than_or_equals
+			}
+		}
+		if = {
+			limit = {
+				has_defensive_war = yes
+			}
+			add_named_threat = {
+				threat = 1.5
+				name = rpx_membership_tension
+			}
+		}
+		else = {
+			add_named_threat = {
+				threat = 3
+				name = rpx_membership_tension
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				var = rpx_join_strength_share
+				value = 0.03
+				compare = greater_than_or_equals
+			}
+		}
+		if = {
+			limit = {
+				has_defensive_war = yes
+			}
+			add_named_threat = {
+				threat = 1.0
+				name = rpx_membership_tension
+			}
+		}
+		else = {
+			add_named_threat = {
+				threat = 2
+				name = rpx_membership_tension
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				var = rpx_join_strength_share
+				value = 0.01
+				compare = greater_than_or_equals
+			}
+		}
+		if = {
+			limit = {
+				has_defensive_war = yes
+			}
+			add_named_threat = {
+				threat = 0.5
+				name = rpx_membership_tension
+			}
+		}
+		else = {
+			add_named_threat = {
+				threat = 1
+				name = rpx_membership_tension
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				var = rpx_join_strength_share
+				value = 0
+				compare = greater_than_or_equals
+			}
+		}
+		if = {
+			limit = {
+				has_defensive_war = yes
+			}
+			add_named_threat = {
+				threat = 0.25
+				name = rpx_membership_tension
+			}
+		}
+		else = {
+			add_named_threat = {
+				threat = 0.5
+				name = rpx_membership_tension
+			}
+		}
+	}
+	log = "RPX_MEMBERSHIP event=join_tension country=[THIS.GetTag] strength_share=[?rpx_join_strength_share]"
 }

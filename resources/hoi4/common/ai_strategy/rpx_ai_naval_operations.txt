@@ -1,0 +1,435 @@
+rpx_naval_weight_override_1 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		check_variable = {
+			var = rpx_ai_naval_weight_override
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 1000
+	}
+}
+rpx_naval_weight_override_2 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		check_variable = {
+			var = rpx_ai_naval_weight_override
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 1000
+	}
+}
+rpx_naval_weight_override_3 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		check_variable = {
+			var = rpx_ai_naval_weight_override
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 1000
+	}
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 1000
+	}
+}
+rpx_naval_invasion_interest_1 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 2
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 1
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 3
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 20
+	}
+}
+rpx_naval_dominance_commitment_1 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 1
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 1
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 3
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 40
+	}
+}
+rpx_naval_invasion_interest_3 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 2
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 3
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 5
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 40
+	}
+}
+rpx_naval_dominance_commitment_3 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 1
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 3
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 5
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 80
+	}
+}
+rpx_naval_invasion_interest_5 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 2
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 5
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 7
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 60
+	}
+}
+rpx_naval_dominance_commitment_5 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 1
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 5
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 7
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 120
+	}
+}
+rpx_naval_invasion_interest_7 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 2
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 7
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 9
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 80
+	}
+}
+rpx_naval_dominance_commitment_7 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 1
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 7
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 9
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 160
+	}
+}
+rpx_naval_invasion_interest_9 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 2
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 9
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_invasion_interest
+			value = 10
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_focus
+		value = 100
+	}
+}
+rpx_naval_dominance_commitment_9 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = {
+			check_variable = {
+				var = rpx_ai_naval_weight_override
+				value = 1
+				compare = greater_than_or_equals
+			}
+		}
+		check_variable = {
+			var = rpx_ai_naval_test_mode
+			value = 1
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 9
+			compare = greater_than_or_equals
+		}
+		check_variable = {
+			var = rpx_ai_target_naval_dominance_commitment
+			value = 10
+			compare = less_than
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 200
+	}
+}
+rpx_naval_restraint_fuel = {
+	enable = {
+		is_ai = yes
+		check_variable = {
+			var = rpx_ai_situation_naval_low_fuel
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_mission_threshold
+		id = "MISSION_TRAINING"
+		value = 100
+	}
+	ai_strategy = {
+		type = naval_mission_threshold
+		id = "MISSION_MINES_PLANTING"
+		value = 100
+	}
+}
+rpx_naval_restraint_sub_losses = {
+	enable = {
+		is_ai = yes
+		check_variable = {
+			var = rpx_ai_situation_naval_sub_loss_brake
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_mission_threshold
+		id = "MISSION_CONVOY_RAIDING"
+		value = 100
+	}
+}
+rpx_naval_restraint_quiet_convoys = {
+	enable = {
+		is_ai = yes
+		check_variable = {
+			var = rpx_ai_situation_naval_quiet_convoys
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = naval_mission_threshold
+		id = "MISSION_CONVOY_ESCORT"
+		value = 100
+	}
+}

@@ -16,6 +16,8 @@ void generateStateSpecifics(
     Hoi4Data &modData, Hoi4Stats &stats, Arda::ArdaConfig &ardaConfig,
     Fwg::Areas::AreaData &areaData, Fwg::Terrain::TerrainData &terrainData,
     std::vector<std::shared_ptr<Arda::ArdaRegion>> &ardaRegions,
-    const Fwg::Gfx::Image &provinceMap);
+    const Fwg::Gfx::Image &provinceMap, bool industry = true,
+    bool infrastructure = true, bool sites = true,
+    bool preserveIndustry = false);
 
 } // namespace Rpx::Hoi4

@@ -1,0 +1,438 @@
+rpx_front_support_release_1 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_area_defense_release
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = garrison
+		value = -15
+	}
+}
+rpx_front_support_home_1 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_home_front_support
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			controller = {
+				has_war_with = FROM.FROM
+			}
+			OR = {
+				is_owned_by = FROM.FROM
+				any_neighbor_state = {
+					is_owned_by = FROM.FROM
+					is_controlled_by = FROM.FROM
+				}
+			}
+		}
+		value = 15
+	}
+}
+rpx_front_support_borders_1 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_allied_front_support
+			value = 1
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_defend_ally_borders
+		value = 10
+	}
+}
+rpx_front_support_allied_1 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_allied_front_support
+			value = 1
+			compare = greater_than_or_equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		value = 15
+		state_trigger = {
+			controller = {
+				has_war_with = FROM.FROM
+			}
+			NOT = {
+				OR = {
+					is_owned_by = FROM.FROM
+					any_neighbor_state = {
+						is_owned_by = FROM.FROM
+						is_controlled_by = FROM.FROM
+					}
+				}
+			}
+			any_neighbor_state = {
+				controller = {
+					exists = yes
+					has_capitulated = no
+					has_war_together_with = FROM.FROM
+					NOT = {
+						has_war_with = FROM.FROM
+					}
+					has_war_with = FROM
+					is_in_array = {
+						array = FROM.FROM.rpx_ai_front_support_partners_1
+						value = THIS
+					}
+				}
+			}
+			NOT = {
+				any_neighbor_state = {
+					controller = {
+						exists = yes
+						has_capitulated = no
+						has_war_together_with = FROM.FROM
+						NOT = {
+							has_war_with = FROM.FROM
+						}
+						has_war_with = FROM
+						is_in_array = {
+							array = FROM.FROM.rpx_ai_front_support_partners_2
+							value = THIS
+						}
+					}
+				}
+			}
+			NOT = {
+				any_neighbor_state = {
+					controller = {
+						exists = yes
+						has_capitulated = no
+						has_war_together_with = FROM.FROM
+						NOT = {
+							has_war_with = FROM.FROM
+						}
+						has_war_with = FROM
+						is_in_array = {
+							array = FROM.FROM.rpx_ai_front_support_partners_3
+							value = THIS
+						}
+					}
+				}
+			}
+		}
+	}
+}
+rpx_front_support_release_2 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_area_defense_release
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = garrison
+		value = -30
+	}
+}
+rpx_front_support_home_2 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_home_front_support
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			controller = {
+				has_war_with = FROM.FROM
+			}
+			OR = {
+				is_owned_by = FROM.FROM
+				any_neighbor_state = {
+					is_owned_by = FROM.FROM
+					is_controlled_by = FROM.FROM
+				}
+			}
+		}
+		value = 30
+	}
+}
+rpx_front_support_borders_2 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_allied_front_support
+			value = 2
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_defend_ally_borders
+		value = 20
+	}
+}
+rpx_front_support_allied_2 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_allied_front_support
+			value = 2
+			compare = greater_than_or_equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		value = 30
+		state_trigger = {
+			controller = {
+				has_war_with = FROM.FROM
+			}
+			NOT = {
+				OR = {
+					is_owned_by = FROM.FROM
+					any_neighbor_state = {
+						is_owned_by = FROM.FROM
+						is_controlled_by = FROM.FROM
+					}
+				}
+			}
+			any_neighbor_state = {
+				controller = {
+					exists = yes
+					has_capitulated = no
+					has_war_together_with = FROM.FROM
+					NOT = {
+						has_war_with = FROM.FROM
+					}
+					has_war_with = FROM
+					is_in_array = {
+						array = FROM.FROM.rpx_ai_front_support_partners_2
+						value = THIS
+					}
+				}
+			}
+			NOT = {
+				any_neighbor_state = {
+					controller = {
+						exists = yes
+						has_capitulated = no
+						has_war_together_with = FROM.FROM
+						NOT = {
+							has_war_with = FROM.FROM
+						}
+						has_war_with = FROM
+						is_in_array = {
+							array = FROM.FROM.rpx_ai_front_support_partners_3
+							value = THIS
+						}
+					}
+				}
+			}
+		}
+	}
+}
+rpx_front_support_release_3 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_area_defense_release
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = garrison
+		value = -50
+	}
+}
+rpx_front_support_home_3 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_home_front_support
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			controller = {
+				has_war_with = FROM.FROM
+			}
+			OR = {
+				is_owned_by = FROM.FROM
+				any_neighbor_state = {
+					is_owned_by = FROM.FROM
+					is_controlled_by = FROM.FROM
+				}
+			}
+		}
+		value = 50
+	}
+}
+rpx_front_support_borders_3 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_allied_front_support
+			value = 3
+			compare = equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_defend_ally_borders
+		value = 30
+	}
+}
+rpx_front_support_allied_3 = {
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_capitulated = no
+		check_variable = {
+			var = rpx_ai_front_support_enabled
+			value = 1
+			compare = equals
+		}
+		check_variable = {
+			var = rpx_ai_target_army_allied_front_support
+			value = 3
+			compare = greater_than_or_equals
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_unit_request
+		value = 50
+		state_trigger = {
+			controller = {
+				has_war_with = FROM.FROM
+			}
+			NOT = {
+				OR = {
+					is_owned_by = FROM.FROM
+					any_neighbor_state = {
+						is_owned_by = FROM.FROM
+						is_controlled_by = FROM.FROM
+					}
+				}
+			}
+			any_neighbor_state = {
+				controller = {
+					exists = yes
+					has_capitulated = no
+					has_war_together_with = FROM.FROM
+					NOT = {
+						has_war_with = FROM.FROM
+					}
+					has_war_with = FROM
+					is_in_array = {
+						array = FROM.FROM.rpx_ai_front_support_partners_3
+						value = THIS
+					}
+				}
+			}
+		}
+	}
+}

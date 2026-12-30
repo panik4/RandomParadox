@@ -12,5 +12,6 @@ struct FacilityScripts {
 };
 // Select sites from already resolved map placements. No persistent model fields
 // or snapshot migration are needed; grants are guarded at native startup.
-FacilityScripts generateFacilityScripts(const Hoi4Data &data);
+FacilityScripts generateFacilityScripts(const Hoi4Data &data,
+                                        bool includeStartingGrants = true);
 } // namespace Rpx::Hoi4

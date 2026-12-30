@@ -2,5 +2,7 @@ Generate temperature or load a grayscale annual-mean map. The blue channel maps 
 Apply elevation effect when loading adds the configured cooling in Celsius per meter. Leave it off if your input already includes elevation.
 The preview shows annual or monthly temperatures in colour, not import grayscale.
 With Write Maps enabled, edit and reload Maps/climate/temperature/temperature_average_grayscale.png. The colour preview is not an input template.
-Maximum seasonal amplitude controls seasonal variation. Rebuild Seasonal Metadata updates monthly values while keeping annual means. After changing elevation cooling, generate or load temperatures again.
+Generated annual means follow Equatorial mean - (Equatorial mean - Polar mean) * sin(abs(latitude))^Annual latitude exponent. Defaults use a symmetric fit to Earth's sea-level-adjusted monthly latitude averages.
+Seasonal amplitude is Maximum seasonal amplitude * sin(abs(latitude))^Seasonal latitude exponent. Seasons peak in July in the north and January in the south. The equator has no seasonal variation in this approximation.
+Rebuild Seasonal Metadata applies amplitude and seasonal exponent changes while keeping annual means. After changing annual means, the annual exponent, or elevation cooling, generate or load temperatures again. Loaded annual means are not replaced by the latitude curve.
 Then generate Climate Zones to use the current temperatures.

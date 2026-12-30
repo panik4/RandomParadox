@@ -71,7 +71,7 @@ void generateDecisions(
     const std::vector<std::shared_ptr<Arda::ArdaRegion>> &ardaRegions) {
   decisionData.decisionNames.clear();
   decisionData.resourceDecisions.clear();
-  generateResourceDecisions(decisionData, 700, ardaRegions);
+  generateResourceDecisions(decisionData, 200, ardaRegions);
 }
 
 } // namespace Rpx::Hoi4::DecisionGen

@@ -22,7 +22,7 @@ void localisationWrite(const std::string &path, const std::string &content,
 } // namespace Detail
 namespace Map {
 
-void adj(const std::string &path);
+void adj(const std::string &path, const Fwg::Areas::AreaData &areas);
 void adjacencyRules(const std::string &path);
 void ambientObjects(const std::string &path);
 void buildings(const std::string &path,
@@ -63,14 +63,16 @@ void commonCountries(const std::string &path, const std::string &hoiPath,
                      const CountryMap &countries);
 void commonCountryTags(const std::string &path, const CountryMap &countries);
 
-void commonCharacters(const std::string &path, const CountryMap &countries);
+void commonCharacters(const std::string &path, const CountryMap &countries,
+                      bool customAi = true);
 void commonNames(const std::string &path, const CountryMap &countries);
 void foci(const std::string &path, const CountryMap &countries);
 // gfx
 void flags(const std::string &path, const CountryMap &countries);
 // history
 void states(const std::string &path,
-            const std::vector<std::shared_ptr<Region>> &regions);
+            const std::vector<std::shared_ptr<Region>> &regions,
+            bool includeGeneratedCountries = true);
 void historyCountries(
     const std::string &path, const CountryMap &countries,
     const std::string &gamePath,
@@ -93,7 +95,8 @@ void commonBookmarks(const std::string &path,
 
 void tutorials(const std::string &path);
 // copy base game countries and remove certain lines to reduce crashes
-void compatibilityHistory(const std::string &path, const std::string &hoiPath);
+void compatibilityHistory(const std::string &path, const std::string &hoiPath,
+                          bool retainReferenceCountry = true);
 void dynamicModifiers(std::string resources, std::string modPath);
 void onActions(const std::string &path);
 void scriptedEffects(std::string resources, std::string modPath);
@@ -121,6 +124,8 @@ void decisionNames(const std::string &path,
 void countryNames(const std::string &path, const CountryMap &countries,
                   const Arda::Names::NameData &nData);
 void stateNames(const std::string &path, const CountryMap &countries);
+void stateNames(const std::string &path,
+                const std::vector<std::shared_ptr<Region>> &states);
 void strategicRegionNames(
     const std::string &path,
     const std::vector<std::shared_ptr<Arda::SuperRegion>> &strategicRegions);

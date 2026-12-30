@@ -23,6 +23,7 @@ rpx_escalation_notice_cancel = {
 	}
 }
 rpx_escalation_finish = {
+	log = "RPX_CRISIS event=cleanup actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] "
 	if = {
 		limit = {
 			has_variable = rpx_escalation_reserved_id
@@ -50,14 +51,23 @@ rpx_escalation_finish = {
 	clear_variable = rpx_escalation_response
 }
 rpx_escalation_cancel = {
+	log = "RPX_CRISIS event=cancel actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] "
+	rpx_escalation_actor_log_failures = yes
+	rpx_escalation_record_valid_log_failures = yes
+	rpx_crisis_motive_log_failures = yes
+	rpx_crisis_target_log_failures = yes
+	rpx_crisis_reservation_log = yes
+	log = "RPX_CRISIS event=cancel_assessment actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3] friendly_land=[?rpx_dip_friendly_land|2] enemy_land=[?rpx_dip_enemy_land|2] sustainment=[?rpx_dip_sustainment|3]"
 	rpx_escalation_notice_cancel = yes
 	set_country_flag = {
 		flag = rpx_escalation_cooldown
+		value = 1
 		days = 90
 	}
 	rpx_escalation_finish = yes
 }
 rpx_escalation_try_declaration = {
+	log = "RPX_CRISIS event=declaration_attempt actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] executor=[THIS.GetTag] chain_actor=[rpx_escalation_actor.GetTag] war_target=[?rpx_escalation_war_target.GetTag]"
 	set_variable = {
 		rpx_escalation_war_started = 0
 	}
@@ -82,6 +92,7 @@ rpx_escalation_try_declaration = {
 		limit = {
 			can_declare_war_on = var:rpx_escalation_war_target
 		}
+		log = "RPX_CRISIS event=native_declaration_allowed actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] chain_actor=[rpx_escalation_actor.GetTag] war_target=[?rpx_escalation_war_target.GetTag]"
 		declare_war_on = {
 			type = annex_everything
 			target = var:rpx_escalation_war_target
@@ -94,6 +105,9 @@ rpx_escalation_try_declaration = {
 				rpx_escalation_war_started = 1
 			}
 		}
+	}
+	else = {
+		log = "RPX_CRISIS event=native_declaration_blocked actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] chain_actor=[rpx_escalation_actor.GetTag] war_target=[?rpx_escalation_war_target.GetTag]"
 	}
 	if = {
 		limit = {
@@ -109,6 +123,7 @@ rpx_escalation_try_declaration = {
 			target = var:rpx_escalation_war_target
 		}
 	}
+	log = "RPX_CRISIS event=declaration_result actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] chain_actor=[rpx_escalation_actor.GetTag] offer_serial=[?rpx_escalation_offer_serial|0] war_target=[?rpx_escalation_war_target.GetTag] started=[?rpx_escalation_war_started|0] created_goal=[?rpx_escalation_created_goal|0]"
 }
 rpx_escalation_begin = {
 	rpx_escalation_load_record = yes
@@ -138,15 +153,26 @@ rpx_escalation_begin = {
 	event_target:rpx_escalation_reservation = {
 		set_country_flag = {
 			flag = rpx_escalation_reserved
+			value = 1
 			days = 100
 		}
 		set_variable = {
 			rpx_escalation_reserved_by = event_target:rpx_escalation_actor.id
 		}
+		if = {
+			limit = {
+				has_country_flag = rpx_escalation_reserved
+			}
+			log = "RPX_CRISIS event=reservation_set actor=[rpx_escalation_actor.GetTag] reserved=[THIS.GetTag] reserved_by=[?rpx_escalation_reserved_by.GetTag] flag_present=1"
+		}
+		else = {
+			log = "RPX_CRISIS event=reservation_set_failed actor=[rpx_escalation_actor.GetTag] reserved=[THIS.GetTag] reserved_by=[?rpx_escalation_reserved_by.GetTag] flag_present=0"
+		}
 	}
 	set_variable = {
 		rpx_escalation_reserved_id = event_target:rpx_escalation_reservation.id
 	}
+	log = "RPX_CRISIS event=begin actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] reserved=[?rpx_escalation_reserved_id.GetTag]"
 	if = {
 		limit = {
 			check_variable = {
@@ -181,6 +207,7 @@ rpx_escalation_begin = {
 rpx_escalation_select = {
 	save_event_target_as = rpx_escalation_actor
 	clear_variable = rpx_dip_partner_id
+	rpx_corridor_log_candidates = yes
 	set_variable = {
 		rpx_escalation_ideology_best = 2
 	}
@@ -251,6 +278,23 @@ rpx_escalation_select = {
 				rpx_dip_assess_prospective = yes
 				if = {
 					limit = {
+						check_variable = {
+							rpx_escalation_candidate_corridor = 1
+						}
+					}
+					log = "RPX_CORRIDOR event=assessment actor=[THIS.GetTag] candidate=[?rpx_escalation_target_id.GetTag] enemy=[?rpx_escalation_candidate_enemy.GetTag] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3] friendly_land=[?rpx_dip_friendly_land|2] enemy_land=[?rpx_dip_enemy_land|2]"
+					if = {
+						limit = {
+							rpx_dip_affordable = yes
+						}
+						log = "RPX_CORRIDOR event=affordable actor=[THIS.GetTag] candidate=[?rpx_escalation_target_id.GetTag] enemy=[?rpx_escalation_candidate_enemy.GetTag] "
+					}
+					else = {
+						log = "RPX_CORRIDOR event=rejected actor=[THIS.GetTag] candidate=[?rpx_escalation_target_id.GetTag] enemy=[?rpx_escalation_candidate_enemy.GetTag] failed=military.affordability"
+					}
+				}
+				if = {
+					limit = {
 						rpx_dip_affordable = yes
 					}
 					set_temp_variable = {
@@ -300,6 +344,7 @@ rpx_escalation_select = {
 						set_variable = {
 							rpx_escalation_corridor_enemy_id = rpx_escalation_candidate_enemy
 						}
+						log = "RPX_CORRIDOR event=ranked_best actor=[THIS.GetTag] candidate=[?rpx_escalation_target_id.GetTag] enemy=[?rpx_escalation_candidate_enemy.GetTag] distance=[?rpx_escalation_corridor_best|3]"
 					}
 				}
 			}
@@ -307,6 +352,15 @@ rpx_escalation_select = {
 	}
 	clear_variable = rpx_escalation_target_id
 	clear_variable = rpx_escalation_enemy_id
+	log = "RPX_CORRIDOR event=candidate_pool actor=[THIS.GetTag] candidate=[?rpx_escalation_target_id.GetTag] enemy=[?rpx_escalation_candidate_enemy.GetTag] best_corridor=[?rpx_escalation_corridor_id.GetTag] best_enemy=[?rpx_escalation_corridor_enemy_id.GetTag] best_distance=[?rpx_escalation_corridor_best|3] ideology_alternative=[?rpx_escalation_ideology_id.GetTag]"
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_escalation_corridor_id
+			}
+		}
+		log = "RPX_CORRIDOR event=no_affordable_corridor actor=[THIS.GetTag] candidate=[?rpx_escalation_target_id.GetTag] enemy=[?rpx_escalation_candidate_enemy.GetTag] "
+	}
 	if = {
 		limit = {
 			has_variable = rpx_escalation_ideology_id
@@ -364,37 +418,54 @@ rpx_escalation_select = {
 		limit = {
 			has_variable = rpx_escalation_target_id
 		}
+		log = "RPX_CORRIDOR event=motive_chosen actor=[THIS.GetTag] candidate=[?rpx_escalation_target_id.GetTag] enemy=[?rpx_escalation_enemy_id.GetTag] motive=[?rpx_escalation_motive|0] corridor=[?rpx_escalation_corridor_id.GetTag] corridor_enemy=[?rpx_escalation_corridor_enemy_id.GetTag]"
 		rpx_escalation_begin = yes
 	}
 }
 rpx_escalation_monthly = {
+	rpx_balance_snapshot = yes
 	if = {
 		limit = {
-			date > 1939.12.31
-			rpx_escalation_available = yes
+			rpx_timing_escalation = yes
+			rpx_escalation_actor = yes
 		}
 		if = {
 			limit = {
-				date < 1941.1.1
+				rpx_balance_available = yes
 			}
-			random = {
-				chance = 10
-				rpx_escalation_select = yes
-			}
+			rpx_balance_opportunity = yes
 		}
-		else_if = {
+		if = {
 			limit = {
-				date < 1942.1.1
+				rpx_escalation_available = yes
 			}
-			random = {
-				chance = 20
-				rpx_escalation_select = yes
+			if = {
+				limit = {
+					NOT = {
+						rpx_timing_escalation_second_year = yes
+					}
+				}
+				random = {
+					chance = 10
+					rpx_escalation_select = yes
+				}
 			}
-		}
-		else = {
-			random = {
-				chance = 30
-				rpx_escalation_select = yes
+			else_if = {
+				limit = {
+					NOT = {
+						rpx_timing_escalation_third_year = yes
+					}
+				}
+				random = {
+					chance = 20
+					rpx_escalation_select = yes
+				}
+			}
+			else = {
+				random = {
+					chance = 30
+					rpx_escalation_select = yes
+				}
 			}
 		}
 	}
@@ -403,10 +474,31 @@ rpx_escalation_tick = {
 	if = {
 		limit = {
 			has_country_flag = rpx_escalation_pending
+			NOT = {
+				check_variable = {
+					rpx_escalation_motive = 3
+				}
+			}
 		}
 		rpx_escalation_load_record = yes
 		add_to_variable = {
 			rpx_escalation_age = 1
+		}
+		if = {
+			limit = {
+				OR = {
+					check_variable = {
+						rpx_escalation_age = 1
+					}
+					check_variable = {
+						rpx_escalation_age = 30
+					}
+					check_variable = {
+						rpx_escalation_age = 60
+					}
+				}
+			}
+			log = "RPX_CRISIS event=progress actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] "
 		}
 		if = {
 			limit = {
@@ -429,6 +521,7 @@ rpx_escalation_tick = {
 				rpx_dip_target_id = rpx_escalation_target_id
 			}
 			rpx_dip_assess_prospective = yes
+			log = "RPX_CRISIS event=deadline_assessment actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] known=[?rpx_dip_known|0] safe=[?rpx_dip_safe|0] confidence=[?rpx_dip_confidence|3] friendly_land=[?rpx_dip_friendly_land|2] enemy_land=[?rpx_dip_enemy_land|2] sustainment=[?rpx_dip_sustainment|3]"
 			if = {
 				limit = {
 					rpx_dip_affordable = yes
@@ -453,6 +546,7 @@ rpx_escalation_tick = {
 					}
 					set_country_flag = {
 						flag = rpx_escalation_cooldown
+						value = 1
 						days = 365
 					}
 					rpx_story_observe_major_war = yes
@@ -483,6 +577,7 @@ rpx_escalation_tick = {
 			set_variable = {
 				rpx_escalation_response = 1
 			}
+			log = "RPX_CRISIS event=corridor_unanswered actor=[THIS.GetTag] serial=[?rpx_escalation_serial|0] motive=[?rpx_escalation_motive|0] age=[?rpx_escalation_age|0] target=[?rpx_escalation_target_id.GetTag] "
 			every_country = {
 				limit = {
 					is_ai = no

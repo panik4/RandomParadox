@@ -119,7 +119,8 @@ void generateStateSpecifics(
     Hoi4Data &modData, Hoi4Stats &stats, Arda::ArdaConfig &ardaConfig,
     Fwg::Areas::AreaData &areaData, Fwg::Terrain::TerrainData &terrainData,
     std::vector<std::shared_ptr<Arda::ArdaRegion>> &ardaRegions,
-    const Fwg::Gfx::Image &provinceMap) {
+    const Fwg::Gfx::Image &provinceMap, bool industry, bool infrastructure,
+    bool sites, bool preserveIndustry) {
   Fwg::Utils::Logging::logLine("HOI4: Planning the economy");
   Fwg::Utils::Randomisation::resetRandomisation();
   auto &config = Fwg::Cfg::Values();
@@ -138,48 +139,59 @@ void generateStateSpecifics(
   stats.totalWorldIndustry = 0;
   // cleanup work
   for (auto &hoi4State : modData.hoi4States) {
-    hoi4State->navalBases.clear();
-    hoi4State->buildings.clear();
-    hoi4State->dockyards = 0;
-    hoi4State->civilianFactories = 0;
-    hoi4State->armsFactories = 0;
-  }
-
-  double maxImportance = 0;
-  for (auto &state : modData.hoi4States) {
-    state->resolvedPorts.clear();
-    state->portsResolved = true;
-  }
-  std::set<int> seenPorts;
-  for (const auto &source : modData.hoi4States) {
-    for (const auto &location : source->locations) {
-      if (location->type != Fwg::Civilization::LocationType::Port &&
-          location->secondaryType != Fwg::Civilization::LocationType::Port)
-        continue;
-      if (!seenPorts.insert(location->ID).second)
-        continue;
-      const auto port = resolvePort(*location, provinceMap, areaData,
-                                    terrainData.detailedHeightMap);
-      if (!port) {
-        Fwg::Utils::Logging::logLine("No ocean-adjacent site for port ",
-                                     location->ID);
-        continue;
-      }
-      for (auto &target : modData.hoi4States)
-        if (target->ID == port->stateID) {
-          target->resolvedPorts.push_back(*port);
-          maxImportance = std::max(maxImportance, port->importance);
-          break;
-        }
+    if (sites) {
+      hoi4State->navalBases.clear();
+      hoi4State->buildings.clear();
+    }
+    if (industry) {
+      if (!preserveIndustry)
+        hoi4State->authoredFactories = 0;
+      if (!(hoi4State->authoredFactories & 1u))
+        hoi4State->armsFactories = 0;
+      if (!(hoi4State->authoredFactories & 2u))
+        hoi4State->civilianFactories = 0;
+      if (!(hoi4State->authoredFactories & 4u))
+        hoi4State->dockyards = 0;
     }
   }
-  for (auto &state : modData.hoi4States)
-    for (const auto &port : state->resolvedPorts)
-      state->navalBases[port.provinceID] = std::max(
-          state->navalBases[port.provinceID],
-          static_cast<int>(std::clamp(
-              (maxImportance > 0 ? port.importance / maxImportance : 0) * 10,
-              1.0, 10.0)));
+
+  if (sites) {
+    double maxImportance = 0;
+    for (auto &state : modData.hoi4States) {
+      state->resolvedPorts.clear();
+      state->portsResolved = true;
+    }
+    std::set<int> seenPorts;
+    for (const auto &source : modData.hoi4States) {
+      for (const auto &location : source->locations) {
+        if (location->type != Fwg::Civilization::LocationType::Port &&
+            location->secondaryType != Fwg::Civilization::LocationType::Port)
+          continue;
+        if (!seenPorts.insert(location->ID).second)
+          continue;
+        const auto port = resolvePort(*location, provinceMap, areaData,
+                                      terrainData.detailedHeightMap);
+        if (!port) {
+          Fwg::Utils::Logging::logLine("No ocean-adjacent site for port ",
+                                       location->ID);
+          continue;
+        }
+        for (auto &target : modData.hoi4States)
+          if (target->ID == port->stateID) {
+            target->resolvedPorts.push_back(*port);
+            maxImportance = std::max(maxImportance, port->importance);
+            break;
+          }
+      }
+    }
+    for (auto &state : modData.hoi4States)
+      for (const auto &port : state->resolvedPorts)
+        state->navalBases[port.provinceID] = std::max(
+            state->navalBases[port.provinceID],
+            static_cast<int>(std::clamp(
+                (maxImportance > 0 ? port.importance / maxImportance : 0) * 10,
+                1.0, 10.0)));
+  }
   Fwg::Utils::Logging::logLine(config.terrainConfig.landPercentage);
   for (auto &hoi4State : modData.hoi4States) {
     // skip sea and lake states
@@ -187,26 +199,31 @@ void generateStateSpecifics(
       continue;
     if (hoi4State->topographyTypes.count(
             Arda::Civilization::TopographyType::WASTELAND)) {
-      hoi4State->stateCategory = 0; // wasteland
-      hoi4State->infrastructure = 0;
+      if (infrastructure && !(hoi4State->authoredInfrastructure & 1u))
+        hoi4State->stateCategory = 0;
+      if (infrastructure && !(hoi4State->authoredInfrastructure & 2u))
+        hoi4State->infrastructure = 0;
     } else {
 
       double ratio =
           hoi4State->worldEconomicActivityShare / averageEconomicActivity;
       double biased = std::pow(
           ratio, 0.6); // 0.6 flattens large values more than small ones
-      hoi4State->stateCategory = std::clamp((int)(1.0 + 4.0 * biased), 0, 9);
+      if (infrastructure && !(hoi4State->authoredInfrastructure & 1u))
+        hoi4State->stateCategory = std::clamp((int)(1.0 + 4.0 * biased), 0, 9);
 
-      hoi4State->infrastructure =
-          std::clamp((int)(1.0 +
-                           (hoi4State->worldEconomicActivityShare /
-                            averageEconomicActivity) *
-                               0.5 +
-                           3.0 * hoi4State->averageDevelopment),
-                     1, 5);
+      if (infrastructure && !(hoi4State->authoredInfrastructure & 2u))
+        hoi4State->infrastructure =
+            std::clamp((int)(1.0 +
+                             (hoi4State->worldEconomicActivityShare /
+                              averageEconomicActivity) *
+                                 0.5 +
+                             3.0 * hoi4State->averageDevelopment),
+                       1, 5);
 
       // one province state? Must be an island state
-      if (hoi4State->ardaProvinces.size() == 1) {
+      if (infrastructure && !(hoi4State->authoredInfrastructure & 1u) &&
+          hoi4State->ardaProvinces.size() == 1) {
         // if only one province, should be an island. Make it an island state,
         // if it isn't more developed
         hoi4State->stateCategory = std::max<int>(1, hoi4State->stateCategory);
@@ -221,7 +238,7 @@ void generateStateSpecifics(
       }
 
       // calculate total industry in this state
-      if (targetWorldIndustry != 0) {
+      if (industry && targetWorldIndustry != 0) {
         auto stateIndustry = std::min<double>(
             hoi4State->worldEconomicActivityShare * targetWorldIndustry, 12.0);
         // if we're below one, randomize if this state gets a actory or not
@@ -230,12 +247,19 @@ void generateStateSpecifics(
               RandNum::getRandom(0.0, 1.0) < stateIndustry ? 1.0 : 0.0;
         }
 
-        while (--stateIndustry >= 0) {
-          auto choice = RandNum::getRandom(0.0, 1.0);
-          if (choice < dockChance) {
+        stateIndustry -= hoi4State->armsFactories +
+                         hoi4State->civilianFactories + hoi4State->dockyards;
+        const auto editable = hoi4State->authoredFactories;
+        const auto dockWeight = editable & 4u ? 0.0 : dockChance;
+        const auto civWeight = editable & 2u ? 0.0 : civChance;
+        const auto armsWeight =
+            editable & 1u ? 0.0 : 1.0 - dockChance - civChance;
+        const auto weight = dockWeight + civWeight + armsWeight;
+        while (weight > 0.0 && --stateIndustry >= 0) {
+          auto choice = RandNum::getRandom(0.0, weight);
+          if (choice < dockWeight) {
             hoi4State->dockyards++;
-          } else if (Fwg::Utils::Math::inRange(
-                         dockChance, dockChance + civChance, choice)) {
+          } else if (choice < dockWeight + civWeight || armsWeight == 0.0) {
             hoi4State->civilianFactories++;
 
           } else {
@@ -248,7 +272,8 @@ void generateStateSpecifics(
       stats.navalIndustry += (int)hoi4State->dockyards;
     }
     // get potential building positions
-    hoi4State->calculateBuildingPositions(terrainData, provinceMap, areaData);
+    if (sites)
+      hoi4State->calculateBuildingPositions(terrainData, provinceMap, areaData);
   }
   stats.totalWorldIndustry =
       stats.militaryIndustry + stats.civilianIndustry + stats.navalIndustry;

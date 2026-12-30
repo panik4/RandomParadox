@@ -1,0 +1,1 @@
+# RPX uses the generic naval catalogue for every tag.

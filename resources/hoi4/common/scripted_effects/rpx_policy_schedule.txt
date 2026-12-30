@@ -3,23 +3,26 @@ rpx_policy_consumers = {
 	rpx_recalculate_army_policy = yes
 	rpx_recalculate_air_policy = yes
 	rpx_recalculate_navy_policy = yes
+	rpx_recalculate_naval_purpose = yes
 	rpx_recalculate_industry_construction = yes
+	rpx_recalculate_fuel_forecast = yes
 }
 rpx_policy_initialize = {
+	rpx_policy_select_intervals = yes
 	rpx_recalculate_army_readiness = yes
 	rpx_threat_war_history = yes
 	rpx_refresh_threat_full = yes
 	rpx_assess_offensive_confidence = yes
+	rpx_recalculate_front_support = yes
 	rpx_policy_consumers = yes
-	set_variable = {
-		rpx_policy_discovery_age = 0
-	}
-	set_variable = {
-		rpx_policy_assessment_age = 0
-	}
+	rpx_refresh_naval_operations = yes
+	clr_country_flag = rpx_policy_threat_due
 	set_country_flag = rpx_policy_initialized
 }
 rpx_policy_tick = {
+	set_temp_variable = {
+		rpx_policy_observed_this_tick = 0
+	}
 	add_to_variable = {
 		rpx_policy_observation_age = 1
 	}
@@ -32,22 +35,47 @@ rpx_policy_tick = {
 	if = {
 		limit = {
 			NOT = {
-				has_variable = rpx_policy_phase
+				has_variable = rpx_policy_slot
 			}
+		}
+		set_variable = {
+			rpx_policy_slot = global.rpx_policy_next_slot
 		}
 		set_variable = {
 			rpx_policy_phase = global.rpx_policy_next_slot
 		}
+		modulo_variable = {
+			rpx_policy_phase = 28
+		}
 		add_to_variable = {
 			global.rpx_policy_next_slot = 1
 		}
-		modulo_variable = {
-			global.rpx_policy_next_slot = 28
-		}
+		rpx_policy_select_intervals = yes
 		rpx_observe_opponent_forces = yes
-		set_variable = {
-			rpx_policy_observation_age = 0
+		rpx_policy_stagger_background = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					has_war = yes
+					check_variable = {
+						var = rpx_policy_wartime
+						value = 0
+						compare = equals
+					}
+				}
+				AND = {
+					has_war = no
+					check_variable = {
+						var = rpx_policy_wartime
+						value = 1
+						compare = equals
+					}
+				}
+			}
 		}
+		rpx_policy_apply_intervals = yes
 	}
 	add_to_variable = {
 		rpx_policy_phase = 1
@@ -55,17 +83,43 @@ rpx_policy_tick = {
 	modulo_variable = {
 		rpx_policy_phase = 28
 	}
+	set_temp_variable = {
+		rpx_policy_week = rpx_policy_phase
+	}
+	modulo_temp_variable = {
+		rpx_policy_week = 7
+	}
 	if = {
 		limit = {
 			check_variable = {
-				var = rpx_policy_phase
+				var = rpx_policy_week
+				value = 0
+				compare = equals
+			}
+			has_dlc = "Arms Against Tyranny"
+		}
+		rpx_sync_mio_preferences = yes
+	}
+	if = {
+		limit = {
+			check_variable = {
+				var = rpx_policy_observed_this_tick
 				value = 0
 				compare = equals
 			}
 		}
-		rpx_observe_opponent_forces = yes
-		set_variable = {
-			rpx_policy_observation_age = 0
+		subtract_from_variable = {
+			rpx_policy_observation_remaining = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_policy_observation_remaining
+					value = 0
+					compare = less_than_or_equals
+				}
+			}
+			rpx_observe_opponent_forces = yes
 		}
 	}
 	if = {
@@ -73,6 +127,13 @@ rpx_policy_tick = {
 			is_ai = no
 		}
 		clr_country_flag = rpx_policy_initialized
+		set_variable = {
+			rpx_ai_target_naval_invasion_interest = 0
+		}
+		set_variable = {
+			rpx_ai_target_naval_dominance_commitment = 0
+		}
+		rpx_clear_front_support = yes
 	}
 	if = {
 		limit = {
@@ -87,11 +148,53 @@ rpx_policy_tick = {
 			rpx_policy_initialize = yes
 		}
 		else = {
-			set_temp_variable = {
-				rpx_policy_week = rpx_policy_phase
+			subtract_from_variable = {
+				rpx_policy_discovery_remaining = 1
 			}
-			modulo_temp_variable = {
-				rpx_policy_week = 7
+			subtract_from_variable = {
+				rpx_policy_assessment_remaining = 1
+			}
+			set_temp_variable = {
+				rpx_policy_threat_refreshed = 0
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_policy_week
+						value = 0
+						compare = equals
+					}
+				}
+				rpx_threat_war_history = yes
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_policy_discovery_remaining
+						value = 0
+						compare = less_than_or_equals
+					}
+				}
+				rpx_refresh_threat_full = yes
+				set_temp_variable = {
+					rpx_policy_threat_refreshed = 1
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						check_variable = {
+							var = rpx_policy_assessment_remaining
+							value = 0
+							compare = less_than_or_equals
+						}
+						has_country_flag = rpx_policy_threat_due
+					}
+				}
+				rpx_assess_threat = yes
+				set_temp_variable = {
+					rpx_policy_threat_refreshed = 1
+				}
 			}
 			if = {
 				limit = {
@@ -108,32 +211,33 @@ rpx_policy_tick = {
 				if = {
 					limit = {
 						check_variable = {
+							var = rpx_policy_threat_refreshed
+							value = 0
+							compare = equals
+						}
+					}
+					rpx_threat_shared_diagnostics = yes
+				}
+				rpx_assess_offensive_confidence = yes
+				if = {
+					limit = {
+						check_variable = {
 							var = rpx_policy_week
 							value = 0
 							compare = equals
 						}
 					}
-					rpx_threat_war_history = yes
+					rpx_recalculate_front_support = yes
 				}
 				if = {
 					limit = {
 						check_variable = {
-							var = rpx_policy_phase
+							var = rpx_policy_week
 							value = 0
 							compare = equals
 						}
 					}
-					rpx_refresh_threat_full = yes
-					set_variable = {
-						rpx_policy_discovery_age = 0
-					}
-				}
-				else = {
-					rpx_assess_threat = yes
-				}
-				rpx_assess_offensive_confidence = yes
-				set_variable = {
-					rpx_policy_assessment_age = 0
+					rpx_refresh_naval_operations = yes
 				}
 				clr_country_flag = rpx_policy_threat_due
 			}
@@ -150,6 +254,432 @@ rpx_policy_tick = {
 		}
 	}
 }
+rpx_policy_select_intervals = {
+	set_variable = {
+		rpx_policy_band = 1939
+	}
+	set_variable = {
+		rpx_policy_observation_peace = 28
+	}
+	set_variable = {
+		rpx_policy_observation_war = 28
+	}
+	set_variable = {
+		rpx_policy_discovery_limit = 28
+	}
+	set_variable = {
+		rpx_policy_assessment_peace = 7
+	}
+	set_variable = {
+		rpx_policy_assessment_war = 7
+	}
+	if = {
+		limit = {
+			date > 1939.12.31
+		}
+		set_variable = {
+			rpx_policy_band = 1940
+		}
+		set_variable = {
+			rpx_policy_observation_peace = 79
+		}
+		set_variable = {
+			rpx_policy_observation_war = 37
+		}
+		set_variable = {
+			rpx_policy_discovery_limit = 79
+		}
+		set_variable = {
+			rpx_policy_assessment_peace = 28
+		}
+		set_variable = {
+			rpx_policy_assessment_war = 9
+		}
+	}
+	if = {
+		limit = {
+			date > 1940.12.31
+		}
+		set_variable = {
+			rpx_policy_band = 1941
+		}
+		set_variable = {
+			rpx_policy_observation_peace = 129
+		}
+		set_variable = {
+			rpx_policy_observation_war = 47
+		}
+		set_variable = {
+			rpx_policy_discovery_limit = 129
+		}
+		set_variable = {
+			rpx_policy_assessment_peace = 49
+		}
+		set_variable = {
+			rpx_policy_assessment_war = 12
+		}
+	}
+	if = {
+		limit = {
+			date > 1941.12.31
+		}
+		set_variable = {
+			rpx_policy_band = 1942
+		}
+		set_variable = {
+			rpx_policy_observation_peace = 180
+		}
+		set_variable = {
+			rpx_policy_observation_war = 56
+		}
+		set_variable = {
+			rpx_policy_discovery_limit = 180
+		}
+		set_variable = {
+			rpx_policy_assessment_peace = 70
+		}
+		set_variable = {
+			rpx_policy_assessment_war = 14
+		}
+	}
+	rpx_policy_apply_intervals = yes
+}
+rpx_policy_apply_intervals = {
+	set_variable = {
+		rpx_policy_wartime = 0
+	}
+	set_variable = {
+		rpx_policy_observation_limit = rpx_policy_observation_peace
+	}
+	set_variable = {
+		rpx_policy_assessment_limit = rpx_policy_assessment_peace
+	}
+	if = {
+		limit = {
+			has_war = yes
+		}
+		set_variable = {
+			rpx_policy_wartime = 1
+		}
+		set_variable = {
+			rpx_policy_observation_limit = rpx_policy_observation_war
+		}
+		set_variable = {
+			rpx_policy_assessment_limit = rpx_policy_assessment_war
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rpx_policy_observation_interval
+			NOT = {
+				check_variable = {
+					var = rpx_policy_observation_interval
+					value = var:rpx_policy_observation_limit
+					compare = equals
+				}
+			}
+		}
+		multiply_variable = {
+			rpx_policy_observation_remaining = rpx_policy_observation_limit
+		}
+		divide_variable = {
+			rpx_policy_observation_remaining = rpx_policy_observation_interval
+		}
+		set_temp_variable = {
+			rpx_schedule_fraction = rpx_policy_observation_remaining
+		}
+		modulo_temp_variable = {
+			rpx_schedule_fraction = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_schedule_fraction
+					value = 0
+					compare = greater_than
+				}
+			}
+			subtract_from_variable = {
+				rpx_policy_observation_remaining = rpx_schedule_fraction
+			}
+			add_to_variable = {
+				rpx_policy_observation_remaining = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_policy_observation_remaining
+					value = 1
+					compare = less_than
+				}
+			}
+			set_variable = {
+				rpx_policy_observation_remaining = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_policy_observation_remaining
+					value = var:rpx_policy_observation_limit
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_policy_observation_remaining = rpx_policy_observation_limit
+			}
+		}
+	}
+	set_variable = {
+		rpx_policy_observation_interval = rpx_policy_observation_limit
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_policy_observation_remaining
+			}
+		}
+		set_variable = {
+			rpx_policy_observation_remaining = rpx_policy_observation_interval
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rpx_policy_discovery_interval
+			NOT = {
+				check_variable = {
+					var = rpx_policy_discovery_interval
+					value = var:rpx_policy_discovery_limit
+					compare = equals
+				}
+			}
+		}
+		multiply_variable = {
+			rpx_policy_discovery_remaining = rpx_policy_discovery_limit
+		}
+		divide_variable = {
+			rpx_policy_discovery_remaining = rpx_policy_discovery_interval
+		}
+		set_temp_variable = {
+			rpx_schedule_fraction = rpx_policy_discovery_remaining
+		}
+		modulo_temp_variable = {
+			rpx_schedule_fraction = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_schedule_fraction
+					value = 0
+					compare = greater_than
+				}
+			}
+			subtract_from_variable = {
+				rpx_policy_discovery_remaining = rpx_schedule_fraction
+			}
+			add_to_variable = {
+				rpx_policy_discovery_remaining = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_policy_discovery_remaining
+					value = 1
+					compare = less_than
+				}
+			}
+			set_variable = {
+				rpx_policy_discovery_remaining = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_policy_discovery_remaining
+					value = var:rpx_policy_discovery_limit
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_policy_discovery_remaining = rpx_policy_discovery_limit
+			}
+		}
+	}
+	set_variable = {
+		rpx_policy_discovery_interval = rpx_policy_discovery_limit
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_policy_discovery_remaining
+			}
+		}
+		set_variable = {
+			rpx_policy_discovery_remaining = rpx_policy_discovery_interval
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rpx_policy_assessment_interval
+			NOT = {
+				check_variable = {
+					var = rpx_policy_assessment_interval
+					value = var:rpx_policy_assessment_limit
+					compare = equals
+				}
+			}
+		}
+		multiply_variable = {
+			rpx_policy_assessment_remaining = rpx_policy_assessment_limit
+		}
+		divide_variable = {
+			rpx_policy_assessment_remaining = rpx_policy_assessment_interval
+		}
+		set_temp_variable = {
+			rpx_schedule_fraction = rpx_policy_assessment_remaining
+		}
+		modulo_temp_variable = {
+			rpx_schedule_fraction = 1
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_schedule_fraction
+					value = 0
+					compare = greater_than
+				}
+			}
+			subtract_from_variable = {
+				rpx_policy_assessment_remaining = rpx_schedule_fraction
+			}
+			add_to_variable = {
+				rpx_policy_assessment_remaining = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_policy_assessment_remaining
+					value = 1
+					compare = less_than
+				}
+			}
+			set_variable = {
+				rpx_policy_assessment_remaining = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_policy_assessment_remaining
+					value = var:rpx_policy_assessment_limit
+					compare = greater_than
+				}
+			}
+			set_variable = {
+				rpx_policy_assessment_remaining = rpx_policy_assessment_limit
+			}
+		}
+	}
+	set_variable = {
+		rpx_policy_assessment_interval = rpx_policy_assessment_limit
+	}
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_policy_assessment_remaining
+			}
+		}
+		set_variable = {
+			rpx_policy_assessment_remaining = rpx_policy_assessment_interval
+		}
+	}
+}
+rpx_policy_stagger_background = {
+	set_variable = {
+		rpx_policy_observation_remaining = rpx_policy_slot
+	}
+	modulo_variable = {
+		rpx_policy_observation_remaining = rpx_policy_observation_interval
+	}
+	add_to_variable = {
+		rpx_policy_observation_remaining = 1
+	}
+	set_variable = {
+		rpx_policy_discovery_remaining = rpx_policy_slot
+	}
+	modulo_variable = {
+		rpx_policy_discovery_remaining = rpx_policy_discovery_interval
+	}
+	add_to_variable = {
+		rpx_policy_discovery_remaining = 1
+	}
+	set_variable = {
+		rpx_policy_assessment_remaining = rpx_policy_slot
+	}
+	modulo_variable = {
+		rpx_policy_assessment_remaining = rpx_policy_assessment_interval
+	}
+	add_to_variable = {
+		rpx_policy_assessment_remaining = 1
+	}
+}
+rpx_policy_record_observation = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_policy_observation_interval
+			}
+		}
+		rpx_policy_select_intervals = yes
+	}
+	set_variable = {
+		rpx_policy_observation_age = 0
+	}
+	set_variable = {
+		rpx_policy_observation_remaining = rpx_policy_observation_interval
+	}
+	set_temp_variable = {
+		rpx_policy_observed_this_tick = 1
+	}
+}
+rpx_policy_record_discovery = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_policy_discovery_interval
+			}
+		}
+		rpx_policy_select_intervals = yes
+	}
+	set_variable = {
+		rpx_policy_discovery_age = 0
+	}
+	set_variable = {
+		rpx_policy_discovery_remaining = rpx_policy_discovery_interval
+	}
+}
+rpx_policy_record_assessment = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_policy_assessment_interval
+			}
+		}
+		rpx_policy_select_intervals = yes
+	}
+	set_variable = {
+		rpx_policy_assessment_age = 0
+	}
+	set_variable = {
+		rpx_policy_assessment_remaining = rpx_policy_assessment_interval
+	}
+}
 rpx_debug_policy_schedule = {
-	log = "RPX POLICY [THIS.GetTag] phase=[?rpx_policy_phase] observation_age=[?rpx_policy_observation_age] discovery_age=[?rpx_policy_discovery_age] assessment_age=[?rpx_policy_assessment_age] opponents=[?rpx_ai_threat_countries^num]"
+	log = "RPX POLICY [THIS.GetTag] band=[?rpx_policy_band] wartime=[?rpx_policy_wartime] phase=[?rpx_policy_phase] opponents=[?rpx_ai_threat_countries^num]"
+	log = "observation interval=[?rpx_policy_observation_interval] remaining=[?rpx_policy_observation_remaining] age=[?rpx_policy_observation_age]"
+	log = "discovery interval=[?rpx_policy_discovery_interval] remaining=[?rpx_policy_discovery_remaining] age=[?rpx_policy_discovery_age]"
+	log = "assessment interval=[?rpx_policy_assessment_interval] remaining=[?rpx_policy_assessment_remaining] age=[?rpx_policy_assessment_age]"
 }

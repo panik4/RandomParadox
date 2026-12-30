@@ -1,6 +1,44 @@
 rpx_dip_refresh_strength = {
+	set_temp_variable = {
+		rpx_dip_use_cached_strength = 0
+	}
 	if = {
 		limit = {
+			has_event_target = rpx_dip_observer
+		}
+		if = {
+			limit = {
+				event_target:rpx_dip_observer = {
+					has_variable = rpx_dip_cached_balance
+				}
+			}
+			set_temp_variable = {
+				rpx_dip_use_cached_strength = 1
+			}
+		}
+	}
+	set_variable = {
+		rpx_dip_observation_max_age = 35
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_dip_use_cached_strength = 1
+			}
+			has_variable = rpx_policy_observation_interval
+		}
+		set_variable = {
+			rpx_dip_observation_max_age = rpx_policy_observation_interval
+		}
+		add_to_variable = {
+			rpx_dip_observation_max_age = 31
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				rpx_dip_use_cached_strength = 0
+			}
 			OR = {
 				NOT = {
 					has_variable = rpx_ai_strength_version
@@ -92,6 +130,52 @@ rpx_dip_assess_prospective = {
 							add_to_array = {
 								rpx_dip_enemy = rpx_dip_member
 							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_variable = rpx_dip_intervention_mode
+			}
+			every_other_country = {
+				limit = {
+					exists = yes
+					has_capitulated = no
+					NOT = {
+						has_war_with = event_target:rpx_dip_observer
+					}
+					NOT = {
+						any_enemy_country = {
+							OR = {
+								tag = event_target:rpx_dip_observer
+								is_in_faction_with = event_target:rpx_dip_observer
+							}
+						}
+					}
+					any_enemy_country = {
+						OR = {
+							tag = event_target:rpx_dip_target
+							is_in_faction_with = event_target:rpx_dip_target
+						}
+					}
+				}
+				event_target:rpx_dip_observer = {
+					set_temp_variable = {
+						rpx_dip_member = PREV.id
+					}
+					if = {
+						limit = {
+							NOT = {
+								is_in_array = {
+									array = rpx_dip_friendly
+									value = var:rpx_dip_member
+								}
+							}
+						}
+						add_to_array = {
+							rpx_dip_friendly = rpx_dip_member
 						}
 					}
 				}
@@ -231,6 +315,9 @@ rpx_dip_assess_prospective = {
 			limit = {
 				NOT = {
 					has_variable = rpx_dip_membership_mode
+				}
+				NOT = {
+					has_variable = rpx_dip_existing_only
 				}
 			}
 			every_country = {
@@ -378,7 +465,7 @@ rpx_dip_assess_prospective = {
 						has_variable = rpx_policy_observation_age
 						check_variable = {
 							var = rpx_policy_observation_age
-							value = 35
+							value = var:rpx_dip_observation_max_age
 							compare = less_than_or_equals
 						}
 					}
@@ -421,6 +508,18 @@ rpx_dip_assess_prospective = {
 							surrender_progress < 0.1
 						}
 					}
+					OR = {
+						NOT = {
+							has_variable = rpx_dip_intervention_mode
+						}
+						var:v = {
+							OR = {
+								tag = event_target:rpx_dip_observer
+								is_in_faction_with = event_target:rpx_dip_observer
+								is_subject_of = event_target:rpx_dip_observer
+							}
+						}
+					}
 					NOT = {
 						AND = {
 							has_variable = rpx_dip_membership_mode
@@ -459,7 +558,7 @@ rpx_dip_assess_prospective = {
 						has_variable = rpx_policy_observation_age
 						check_variable = {
 							var = rpx_policy_observation_age
-							value = 35
+							value = var:rpx_dip_observation_max_age
 							compare = less_than_or_equals
 						}
 					}

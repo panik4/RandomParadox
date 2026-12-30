@@ -4,7 +4,7 @@
 		"debugLevel": 0,
 		"writeMaps" : true,
 		"scaleFactor" : 1,
-		"seed" : 193
+		"seed" : 0
 	},
 	"paths":
 	{
@@ -17,8 +17,8 @@
 	},
 	"map": 
 	{
-		"width" : 512,
-		"height" : 512,
+		"width" : 5632,
+		"height" : 2048,
 		"landPercentage" : 40,
 		"seaLevel" : 94,
 		"accuracy": 100,
@@ -28,24 +28,33 @@
 			"fantasyClimate" : false,
 			"fantasyClimateFrequency" : 2.0
 		},
+		"crossings": { "maxDistancePercent": 1.0 },
+		"riverEcology": {
+			"maximumRiseMeters": 20,
+			"maximumSlopePercent": 5,
+			"habitabilityBonus": 0.15,
+			"canopyTarget": 0.5
+		},
 		"rivers" : 
 		{
-			"riverFactor" : 1.0,
-			"canyonEnabled" : false,
-			"canyonRange" : 3
+			"riverFactor" : 5.0,
+			"canyonEnabled" : true,
+			"canyonRange" : 20
 		},
-		"humidity" : 
-		{
+		"precipitation": {
+            "annualPrecipitationScaleMm": 3000,
+            "precipitationMapWhiteMm": 5000,
 			"latitudeLow" : -67.5,
 			"latitudeHigh" : 67.5,
-			"riverHumidityFactor" : 0.5,
-			"riverEffectRangeFactor" : 0.5,
-			"baseHumidity": 1.0
+			"riverFertilityBonus" : 0.5,
+			"riverFertilityRangePercent" : 0.5,
+			"precipitationMultiplier": 1.0
 		},
 		"trees" : 
 		{
 			"forestOpeningStrength": 1.0,
-			"forestPatchScale": 0.01,
+			"forestPatchScale": 0.03,
+			"forestDensityVariation": 1.0,
 			"borealDensity" : 1.0,
 			"temperateNeedleDensity" : 1.0,
 			"temperateMixedDensity" : 1.0,
@@ -64,8 +73,8 @@
 				"landProvinceFactor" : 1.0,
 				"seaProvinceFactor" : 1.0,
 				"minProvSize" : 20,
-				"provinceDensityEffects" : 0.5,
-				"maxProvAmount" : 20000
+				"provinceDensityEffects" : 0.9,
+				"maxProvAmount" : 16000
 			},
 			"regions" :
 			{
@@ -73,7 +82,7 @@
 				"autoSeaRegions" : true,
 				"minProvPerLandRegion" : 8,
 				"minProvPerSeaRegion" : 0,
-				"targetLandRegionAmount" : 1500,
+				"targetLandRegionAmount" : 1200,
 				"targetSeaRegionAmount" : 240
 			}
 		},
@@ -86,14 +95,14 @@
 			"hiddenReliefReferenceKm": 5.0,
 			"smoothnessLowerMeters": 25.0,
 			"smoothnessUpperMeters": 100.0,
-			"coastalTransitionKm": 73.4,
+			"coastalTransitionKm": 730.4,
 			"hiddenReliefStrength": 1.0,
 			"gentleSlopePercent": 8.0,
 			"gentleLandMajority": 0.5,
 			"uplandDominance": 0.75,
-			"lowHillsReliefMeters": 50.0,
-			"hillsReliefMeters": 150.0,
-			"mountainsReliefMeters": 500.0,
+			"lowHillsReliefMeters": 100.0,
+			"hillsReliefMeters": 300.0,
+			"mountainsReliefMeters": 1000.0,
 			"deepOceanMeters": -1000.0,
 			"valleySlopePercent": 5.0,
 			"valleyPositionMeters": 50.0,
@@ -104,11 +113,17 @@
 			"highlandsElevationMeters": 1000.0,
 			"highlandsSlopePercent": 2.0
 		},
+
 		"weather":
 		{
-			"polarAnnualMeanCelsius": -50,
-			"equatorialAnnualMeanCelsius": 31,
-			"maximumSeasonalAmplitudeCelsius": 20,
+			"polarAnnualMeanCelsius": -19.34,
+			"equatorialAnnualMeanCelsius": 26.64,
+			"maximumSeasonalAmplitudeCelsius": 15.09,
+            "coastalSeasonalMultiplier": 0.6,
+            "inlandSeasonalMultiplier": 2.0,
+            "continentalityDistanceKm": 1000.0,
+			"annualMeanLatitudeExponent": 3.275,
+			"seasonalAmplitudeLatitudeExponent": 2.423,
 			"elevationCoolingCelsiusPerMeter": 0.007,
 			"deviationFactor": 10
 		}

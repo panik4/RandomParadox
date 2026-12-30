@@ -1,0 +1,12 @@
+﻿l_english:
+ rpx_balance.ok: "Acknowledged"
+ rpx_balance.1.t: "A Warning Against Expansion"
+ rpx_balance.1.d: "[rpx_escalation_actor.GetNameDefCap] is considering intervention against [rpx_escalation_target.GetFactionName]. Its deployed military power, industrial capacity and growing share of world power have alarmed other governments. After a ninety-day crisis, containment may bring a new war alongside any conflicts already being fought. No new alliance has been signed."
+ rpx_balance.2.t: "An Intervention Warning"
+ rpx_balance.2.d: "[FROM.GetNameDefCap] warns that our faction's expansion threatens the balance of power. Its government may intervene after ninety days. Acknowledging this warning creates no concessions or diplomatic commitment."
+ rpx_balance.3.t: "Intervention Draws Closer"
+ rpx_balance.3.d: "Sixty days into the crisis, [rpx_escalation_actor.GetNameDef] has renewed its warning against [rpx_escalation_target.GetFactionName]. Its leaders will reassess both the expanding bloc and their existing enemies before deciding whether to open another front."
+ rpx_balance.4.t: "Intervention Is Called Off"
+ rpx_balance.4.d: "[rpx_escalation_actor.GetNameDefCap] has suspended its intervention warning. The remaining opposition, military balance or diplomatic circumstances no longer support proceeding."
+ rpx_balance.5.t: "The Balance-of-Power Crisis Becomes War"
+ rpx_balance.5.d: "[rpx_escalation_actor.GetNameDefCap] has entered war against [rpx_escalation_target.GetNameDef] in an effort to contain the expanding bloc. Its previous wars continue, and former enemies have not become allies. Faction memberships have not changed."

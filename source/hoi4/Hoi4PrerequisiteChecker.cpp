@@ -22,7 +22,7 @@ Fwg::Prerequisite PrerequisiteChecker::mappedCountries(const Generator &g) {
           g.hasMappedCountryData()};
 }
 Fwg::Prerequisite PrerequisiteChecker::stateEconomy(const Generator &g) {
-  return {"State Economy", "Generate state economy first",
+  return {"State Economy", "Generate state economy in Scenario > States",
           g.hasStateEconomyData()};
 }
 Fwg::Prerequisite PrerequisiteChecker::stateResources(const Generator &g) {
@@ -30,7 +30,7 @@ Fwg::Prerequisite PrerequisiteChecker::stateResources(const Generator &g) {
           g.hasStateResourcesData()};
 }
 Fwg::Prerequisite PrerequisiteChecker::countryDetails(const Generator &g) {
-  return {"Country Details", "Generate country details first",
+  return {"Country Details", "Complete the scenario in Scenario > Overview",
           g.hasCountryDetailsData()};
 }
 Fwg::PrerequisiteResult
@@ -65,7 +65,16 @@ PrerequisiteChecker::canGenerateCountryDetails(const Generator &g) {
 }
 Fwg::PrerequisiteResult
 PrerequisiteChecker::canRecalculateMilitary(const Generator &g) {
-  return Base::check({countryDetails(g), stateResources(g)});
+  return Base::check({mappedCountries(g), stateEconomy(g)});
+}
+Fwg::PrerequisiteResult
+PrerequisiteChecker::canRegenerateForces(const Generator &g) {
+  auto result = canRecalculateMilitary(g);
+  if (!g.hasMilitaryData())
+    result.missing.push_back(
+        {"Starting technologies",
+         "Generate starting military in Scenario > Military"});
+  return result;
 }
 Fwg::PrerequisiteResult
 PrerequisiteChecker::canGenerateAppearance(const Generator &g) {
@@ -85,7 +94,15 @@ PrerequisiteChecker::canApplySimulationPolitics(const Generator &g) {
 }
 Fwg::PrerequisiteResult
 PrerequisiteChecker::canRebuildFactions(const Generator &g) {
-  return Base::check({mappedCountries(g), stateEconomy(g)});
+  const bool hasGovernment =
+      std::ranges::any_of(g.modData.hoi4Countries, [](const auto &country) {
+        return country && !country->ownedRegions.empty() &&
+               country->ideology != Arda::Utils::Ideology::NONE;
+      });
+  return Base::check(
+      {mappedCountries(g),
+       {"Country politics",
+        "Generate or edit governments in Scenario > Politics", hasGovernment}});
 }
 Fwg::PrerequisiteResult
 PrerequisiteChecker::canGenerateWeather(const Generator &g) {
@@ -94,34 +111,61 @@ PrerequisiteChecker::canGenerateWeather(const Generator &g) {
                        g.hasProvinceWeatherData(Fwg::Cfg::Values())}});
 }
 Fwg::PrerequisiteResult PrerequisiteChecker::canFinalise(const Generator &g) {
+  return canFinalise(g, g.modConfig.exportOptions);
+}
+Fwg::PrerequisiteResult
+PrerequisiteChecker::canFinalise(const Generator &g,
+                                 const Hoi4ExportOptions &options) {
   const auto &cfg = Fwg::Cfg::Values();
   auto result = canGenerateWeather(g);
-  const auto mechanics = Base::check(
-      {countryDetails(g),
-       stateResources(g),
-       Base::provinceImage(g, cfg),
-       Base::heightmap(g, cfg),
-       {"HOI4 Export Readiness",
-        "Complete country data and valid ownership/faction references first",
-        g.exportReady()}});
+  std::vector<Fwg::Prerequisite> checks{
+      stateResources(g), Base::provinceImage(g, cfg), Base::heightmap(g, cfg)};
+  if (options.generatedCountries) {
+    checks.push_back(countryDetails(g));
+    checks.push_back({"HOI4 Export Readiness",
+                      "Complete country data and valid ownership/faction "
+                      "references first",
+                      g.exportReady()});
+  }
+  Fwg::PrerequisiteResult mechanics;
+  for (const auto &check : checks) {
+    auto part = Base::check({check});
+    mechanics.missing.insert(mechanics.missing.end(), part.missing.begin(),
+                             part.missing.end());
+  }
   result.missing.insert(result.missing.end(), mechanics.missing.begin(),
                         mechanics.missing.end());
   return result;
 }
 Fwg::PrerequisiteResult
 PrerequisiteChecker::canWriteTextFiles(const Generator &g) {
+  return canWriteTextFiles(g, g.modConfig.exportOptions);
+}
+Fwg::PrerequisiteResult
+PrerequisiteChecker::canWriteTextFiles(const Generator &g,
+                                       const Hoi4ExportOptions &options) {
   const auto &cfg = Fwg::Cfg::Values();
-  return Base::check(
-      {countryDetails(g),
-       stateResources(g),
-       ArdaCheck::strategicRegions(g),
-       Base::climate(g, cfg),
-       Base::forests(g, cfg),
-       {"Province Weather", "Generate province weather first",
-        g.hasProvinceWeatherData(cfg)},
-       {"HOI4 Export Readiness",
-        "Complete country data and valid ownership/faction references first",
-        g.exportReady()}});
+  std::vector<Fwg::Prerequisite> checks{stateResources(g),
+                                        ArdaCheck::strategicRegions(g),
+                                        Base::climate(g, cfg),
+                                        Base::forests(g, cfg),
+                                        {"Province Weather",
+                                         "Generate province weather first",
+                                         g.hasProvinceWeatherData(cfg)}};
+  if (options.generatedCountries) {
+    checks.push_back(countryDetails(g));
+    checks.push_back({"HOI4 Export Readiness",
+                      "Complete country data and valid ownership/faction "
+                      "references first",
+                      g.exportReady()});
+  }
+  Fwg::PrerequisiteResult result;
+  for (const auto &check : checks) {
+    auto part = Base::check({check});
+    result.missing.insert(result.missing.end(), part.missing.begin(),
+                          part.missing.end());
+  }
+  return result;
 }
 Fwg::PrerequisiteResult
 PrerequisiteChecker::canWriteImages(const Generator &g) {
@@ -140,8 +184,13 @@ PrerequisiteChecker::canWriteImages(const Generator &g) {
                        g.hasClimateImageData(cfg)}});
 }
 Fwg::PrerequisiteResult PrerequisiteChecker::canExportMod(const Generator &g) {
-  auto result = canFinalise(g);
-  for (const auto &entry : canWriteTextFiles(g).missing)
+  return canExportMod(g, g.modConfig.exportOptions);
+}
+Fwg::PrerequisiteResult
+PrerequisiteChecker::canExportMod(const Generator &g,
+                                  const Hoi4ExportOptions &options) {
+  auto result = canFinalise(g, options);
+  for (const auto &entry : canWriteTextFiles(g, options).missing)
     if (std::none_of(
             result.missing.begin(), result.missing.end(),
             [&](const auto &existing) { return existing.name == entry.name; }))

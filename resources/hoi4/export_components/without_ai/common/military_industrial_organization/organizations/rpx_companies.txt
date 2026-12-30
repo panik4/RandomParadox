@@ -1,0 +1,703 @@
+rpx_company_light_tanks_organization = {
+	include = generic_mobile_tank_organization
+	name = rpx_company_light_tanks
+	icon = GFX_idea_generic_tank_manufacturer_1
+	allowed = {
+		rpx_company_light_tanks_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	equipment_type = {
+		mio_cat_eq_all_light_tank
+	}
+	research_categories = {
+		mio_cat_tech_light_armor_and_modules
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_medium_tanks_organization = {
+	include = generic_medium_tank_organization
+	name = rpx_company_medium_tanks
+	icon = GFX_idea_generic_tank_manufacturer_2
+	allowed = {
+		rpx_company_medium_tanks_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_heavy_tanks_organization = {
+	include = generic_heavy_tank_organization
+	name = rpx_company_heavy_tanks
+	icon = GFX_idea_generic_tank_manufacturer_3
+	allowed = {
+		rpx_company_heavy_tanks_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_infantry_organization = {
+	include = generic_infantry_equipment_organization
+	name = rpx_company_infantry
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	allowed = {
+		rpx_company_infantry_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		available
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_artillery_organization = {
+	include = generic_artillery_organization
+	name = rpx_company_artillery
+	icon = GFX_idea_generic_artillery_manufacturer_1
+	allowed = {
+		rpx_company_artillery_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		available
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_support_organization = {
+	include = generic_support_equipment_organization
+	name = rpx_company_support
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+	allowed = {
+		rpx_company_support_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		available
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_motorized_organization = {
+	include = generic_motorized_mechanized_organization
+	name = rpx_company_motorized
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_1
+	allowed = {
+		rpx_company_motorized_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		available
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_fighters_organization = {
+	include = generic_high_agility_fighter_aircraft_organization
+	name = rpx_company_fighters
+	icon = GFX_idea_generic_air_manufacturer_1
+	allowed = {
+		rpx_company_fighters_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_ground_support_organization = {
+	include = generic_cas_aircraft_organization
+	name = rpx_company_ground_support
+	icon = GFX_idea_generic_air_manufacturer_2
+	allowed = {
+		rpx_company_ground_support_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_bombers_organization = {
+	include = generic_heavy_aircraft_organization
+	name = rpx_company_bombers
+	icon = GFX_idea_generic_air_manufacturer_3
+	allowed = {
+		rpx_company_bombers_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_naval_aircraft_organization = {
+	include = generic_naval_aircraft_organization
+	name = rpx_company_naval_aircraft
+	icon = GFX_idea_generic_air_manufacturer_1
+	allowed = {
+		rpx_company_naval_aircraft_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_capital_ships_organization = {
+	include = generic_battle_line_ship_organization
+	name = rpx_company_capital_ships
+	icon = GFX_idea_generic_naval_manufacturer_1
+	allowed = {
+		rpx_company_capital_ships_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_carriers_organization = {
+	include = generic_task_force_ship_organization
+	name = rpx_company_carriers
+	icon = GFX_idea_generic_naval_manufacturer_2
+	allowed = {
+		rpx_company_carriers_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		initial_trait
+	}
+	initial_trait = {
+		name = rpx_company_carriers_specialization
+		limit_to_equipment_type = {
+			mio_cat_eq_all_carrier
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			max_strength = 0.05
+			anti_air_attack = 0.05
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_escorts_organization = {
+	include = generic_escort_ship_organization
+	name = rpx_company_escorts
+	icon = GFX_idea_generic_naval_manufacturer_3
+	allowed = {
+		rpx_company_escorts_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_submarines_organization = {
+	include = generic_submarine_organization
+	name = rpx_company_submarines
+	icon = GFX_idea_generic_naval_manufacturer_1
+	allowed = {
+		rpx_company_submarines_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_general_armour_organization = {
+	include = generic_tank_organization
+	name = rpx_company_general_armour
+	icon = GFX_idea_generic_tank_manufacturer_1
+	allowed = {
+		rpx_company_general_armour_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	equipment_type = {
+		armor
+	}
+	research_categories = {
+		mio_cat_tech_all_armor_and_modules
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_infantry_tanks_organization = {
+	include = generic_infantry_tank_organization
+	name = rpx_company_infantry_tanks
+	icon = GFX_idea_generic_tank_manufacturer_2
+	allowed = {
+		rpx_company_infantry_tanks_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_assault_guns_organization = {
+	include = generic_assault_guns_organization
+	name = rpx_company_assault_guns
+	icon = GFX_idea_generic_tank_manufacturer_3
+	allowed = {
+		rpx_company_assault_guns_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_tank_destroyers_organization = {
+	include = generic_assault_guns_organization
+	name = rpx_company_tank_destroyers
+	icon = GFX_idea_generic_tank_manufacturer_2
+	allowed = {
+		rpx_company_tank_destroyers_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		initial_trait
+	}
+	initial_trait = {
+		name = rpx_company_tank_destroyers_specialization
+		equipment_bonus = {
+			hard_attack = 0.05
+			ap_attack = 0.1
+			armor_value = -0.03
+		}
+	}
+	remove_trait = {
+		generic_mio_medium_assault_gun_rocket_tubes
+	}
+	override_trait = {
+		token = generic_mio_trait_light_assault_gun_improvements
+		delete_included_values = {
+			equipment_bonus
+		}
+		limit_to_equipment_type = {
+			light_tank_destroyer_chassis
+		}
+		equipment_bonus = {
+			hard_attack = 0.03
+			maximum_speed = 0.1
+		}
+		name = rpx_company_tank_destroyers_generic_mio_trait_light_assault_gun_improvements
+	}
+	override_trait = {
+		token = generic_mio_trait_light_assault_gun_anti_tank_combo
+		limit_to_equipment_type = {
+			light_tank_destroyer_chassis
+		}
+	}
+	override_trait = {
+		token = generic_mio_trait_light_assault_gun_improved_cannon_stabilization
+		delete_included_values = {
+			equipment_bonus
+		}
+		limit_to_equipment_type = {
+			light_tank_destroyer_chassis
+		}
+		equipment_bonus = {
+			hard_attack = 0.03
+			ap_attack = 0.1
+		}
+		name = rpx_company_tank_destroyers_generic_mio_trait_light_assault_gun_improved_cannon_stabilization
+	}
+	override_trait = {
+		token = generic_mio_trait_light_assault_gun_10_5_iefh_ammunition
+		delete_included_values = {
+			equipment_bonus
+		}
+		limit_to_equipment_type = {
+			light_tank_destroyer_chassis
+		}
+		equipment_bonus = {
+			hard_attack = 0.05
+			reliability = 0.05
+		}
+		name = rpx_company_tank_destroyers_generic_mio_trait_light_assault_gun_10_5_iefh_ammunition
+	}
+	override_trait = {
+		token = generic_mio_trait_medium_assault_gun_improvements
+		limit_to_equipment_type = {
+			medium_tank_destroyer_chassis
+		}
+	}
+	override_trait = {
+		token = generic_mio_medium_assault_gun_low_slung_superstructure_and_fighting_compartment
+		limit_to_equipment_type = {
+			medium_tank_destroyer_chassis
+			modern_tank_destroyer_chassis
+		}
+	}
+	override_trait = {
+		token = generic_mio_trait_heavy_assault_gun_improvements
+		delete_included_values = {
+			equipment_bonus
+		}
+		limit_to_equipment_type = {
+			heavy_tank_destroyer_chassis
+		}
+		equipment_bonus = {
+			maximum_speed = -0.1
+			hard_attack = 0.15
+		}
+		name = rpx_company_tank_destroyers_generic_mio_trait_heavy_assault_gun_improvements
+	}
+	override_trait = {
+		token = generic_mio_trait_fully_cast_turret_assault_gun
+		limit_to_equipment_type = {
+			heavy_tank_destroyer_chassis
+			modern_tank_destroyer_chassis
+		}
+	}
+	override_trait = {
+		token = generic_mio_trait_assault_gun_improved_tracks
+		limit_to_equipment_type = {
+			heavy_tank_destroyer_chassis
+			modern_tank_destroyer_chassis
+		}
+	}
+	override_trait = {
+		token = generic_mio_medium_assault_gun_75_mm_43M_tank_gun
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			hard_attack = 0.03
+			ap_attack = 0.1
+			defense = 0.05
+		}
+		name = rpx_company_tank_destroyers_generic_mio_medium_assault_gun_75_mm_43M_tank_gun
+	}
+	equipment_type = {
+		light_tank_destroyer_chassis
+		medium_tank_destroyer_chassis
+		heavy_tank_destroyer_chassis
+		modern_tank_destroyer_chassis
+	}
+	research_categories = {
+		mio_cat_tech_all_armor_and_modules
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_tank_refurbishment_organization = {
+	include = generic_tank_refurbishment_plant_organization
+	name = rpx_company_tank_refurbishment
+	icon = GFX_idea_generic_tank_manufacturer_1
+	allowed = {
+		rpx_company_tank_refurbishment_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_heavy_fighters_organization = {
+	include = generic_medium_aircraft_organization
+	name = rpx_company_heavy_fighters
+	icon = GFX_idea_generic_air_manufacturer_2
+	allowed = {
+		rpx_company_heavy_fighters_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		initial_trait
+	}
+	initial_trait = {
+		name = rpx_company_heavy_fighters_specialization
+		equipment_bonus = {
+			air_attack = 0.05
+			air_range = 0.05
+		}
+	}
+	remove_trait = {
+		generic_mio_trait_multi_role_transport
+	}
+	override_trait = {
+		token = generic_mio_trait_reinforced_wing_braces
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_defence = 0.05
+		}
+		name = rpx_company_heavy_fighters_generic_mio_trait_reinforced_wing_braces
+	}
+	override_trait = {
+		token = generic_mio_trait_expanded_cockpit
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_attack = 0.05
+			air_range = 0.05
+		}
+		name = rpx_company_heavy_fighters_generic_mio_trait_expanded_cockpit
+	}
+	override_trait = {
+		token = generic_mio_trait_extra_machine_guns
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_attack = 0.1
+			build_cost_ic = 0.05
+		}
+		name = rpx_company_heavy_fighters_generic_mio_trait_extra_machine_guns
+	}
+	override_trait = {
+		token = generic_mio_trait_tactical_bomber_specialization
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_range = 0.05
+			air_agility = 0.05
+			air_defence = 0.05
+		}
+		name = rpx_company_heavy_fighters_generic_mio_trait_tactical_bomber_specialization
+	}
+	override_trait = {
+		token = generic_mio_trait_skip_bombing
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_attack = 0.03
+		}
+		name = rpx_company_heavy_fighters_generic_mio_trait_skip_bombing
+	}
+	override_trait = {
+		token = generic_mio_trait_high_frequency_direction_finding
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			surface_detection = 0.05
+			air_attack = 0.03
+		}
+		name = rpx_company_heavy_fighters_generic_mio_trait_high_frequency_direction_finding
+	}
+	equipment_type = {
+		medium_plane_fighter_airframe
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_tactical_bombers_organization = {
+	include = generic_medium_aircraft_organization
+	name = rpx_company_tactical_bombers
+	icon = GFX_idea_generic_air_manufacturer_3
+	allowed = {
+		rpx_company_tactical_bombers_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		initial_trait
+	}
+	initial_trait = {
+		name = rpx_company_tactical_bombers_specialization
+		equipment_bonus = {
+			air_ground_attack = 0.05
+			air_bombing = 0.05
+		}
+	}
+	remove_trait = {
+		generic_mio_trait_multi_role_transport
+	}
+	equipment_type = {
+		medium_plane_airframe
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_recon_aircraft_organization = {
+	include = generic_medium_aircraft_organization
+	name = rpx_company_recon_aircraft
+	icon = GFX_idea_generic_air_manufacturer_1
+	allowed = {
+		rpx_company_recon_aircraft_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		initial_trait
+	}
+	initial_trait = {
+		name = rpx_company_recon_aircraft_specialization
+		equipment_bonus = {
+			surface_detection = 0.1
+			air_range = 0.05
+		}
+	}
+	remove_trait = {
+		generic_mio_trait_multi_role_transport
+	}
+	override_trait = {
+		token = generic_mio_trait_reinforced_wing_braces
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_range = 0.05
+		}
+		name = rpx_company_recon_aircraft_generic_mio_trait_reinforced_wing_braces
+	}
+	override_trait = {
+		token = generic_mio_trait_expanded_cockpit
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			surface_detection = 0.05
+			air_range = 0.05
+		}
+		name = rpx_company_recon_aircraft_generic_mio_trait_expanded_cockpit
+	}
+	override_trait = {
+		token = generic_mio_trait_extra_machine_guns
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_defence = 0.1
+			build_cost_ic = 0.05
+		}
+		name = rpx_company_recon_aircraft_generic_mio_trait_extra_machine_guns
+	}
+	override_trait = {
+		token = generic_mio_trait_heavy_fighter_specialization
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_range = 0.05
+			surface_detection = 0.05
+			air_defence = 0.05
+		}
+		name = rpx_company_recon_aircraft_generic_mio_trait_heavy_fighter_specialization
+	}
+	override_trait = {
+		token = generic_mio_trait_tactical_bomber_specialization
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			air_range = 0.05
+			sub_detection = 0.05
+			air_defence = 0.05
+		}
+		name = rpx_company_recon_aircraft_generic_mio_trait_tactical_bomber_specialization
+	}
+	override_trait = {
+		token = generic_mio_trait_skip_bombing
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			surface_detection = 0.03
+		}
+		name = rpx_company_recon_aircraft_generic_mio_trait_skip_bombing
+	}
+	override_trait = {
+		token = generic_mio_trait_high_frequency_direction_finding
+		delete_included_values = {
+			equipment_bonus
+		}
+		equipment_bonus = {
+			sub_detection = 0.05
+			surface_detection = 0.03
+		}
+		name = rpx_company_recon_aircraft_generic_mio_trait_high_frequency_direction_finding
+	}
+	equipment_type = {
+		medium_plane_scout_plane_airframe
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_long_range_aircraft_organization = {
+	include = generic_range_focused_aircraft_organization
+	name = rpx_company_long_range_aircraft
+	icon = GFX_idea_generic_air_manufacturer_2
+	allowed = {
+		rpx_company_long_range_aircraft_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_raiding_cruisers_organization = {
+	include = generic_raider_ship_organization
+	name = rpx_company_raiding_cruisers
+	icon = GFX_idea_generic_naval_manufacturer_2
+	allowed = {
+		rpx_company_raiding_cruisers_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_coastal_fleet_organization = {
+	include = generic_black_sea_fleet_organization
+	name = rpx_company_coastal_fleet
+	icon = GFX_idea_generic_naval_manufacturer_3
+	allowed = {
+		rpx_company_coastal_fleet_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_long_range_fleet_organization = {
+	include = generic_task_force_ship_organization
+	name = rpx_company_long_range_fleet
+	icon = GFX_idea_generic_naval_manufacturer_1
+	allowed = {
+		rpx_company_long_range_fleet_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	delete_included_values = {
+		initial_trait
+	}
+	initial_trait = {
+		name = rpx_company_long_range_fleet_specialization
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			naval_range = 0.1
+			fuel_consumption = 0.05
+		}
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}
+rpx_company_naval_refit_organization = {
+	include = generic_refurbishment_repair_organization
+	name = rpx_company_naval_refit
+	icon = GFX_idea_generic_naval_manufacturer_2
+	allowed = {
+		rpx_company_naval_refit_eligible = yes
+		has_dlc = "Arms Against Tyranny"
+	}
+	ai_will_do = {
+		factor = 1
+	}
+}

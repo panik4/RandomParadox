@@ -1,0 +1,501 @@
+rpx_membership_identity = {
+	save_event_target_as = rpx_membership_identity_owner
+	if = {
+		limit = {
+			NOT = {
+				has_variable = rpx_membership_faction
+			}
+		}
+		every_other_country = {
+			limit = {
+				is_in_faction_with = event_target:rpx_membership_identity_owner
+				has_variable = rpx_membership_faction
+			}
+			event_target:rpx_membership_identity_owner = {
+				set_variable = {
+					rpx_membership_faction = PREV.rpx_membership_faction
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rpx_membership_faction
+				}
+			}
+			add_to_variable = {
+				global.rpx_membership_next_faction = 1
+			}
+			set_variable = {
+				rpx_membership_faction = global.rpx_membership_next_faction
+			}
+		}
+	}
+	every_other_country = {
+		limit = {
+			is_in_faction_with = event_target:rpx_membership_identity_owner
+		}
+		set_variable = {
+			rpx_membership_faction = event_target:rpx_membership_identity_owner.rpx_membership_faction
+		}
+	}
+}
+rpx_membership_find_common = {
+	set_variable = {
+		rpx_membership_candidate_common = 0
+	}
+	every_other_country = {
+		save_event_target_as = rpx_membership_threat
+		event_target:rpx_membership_actor = {
+			set_temp_variable = {
+				rpx_membership_threat_id = event_target:rpx_membership_threat.id
+			}
+			if = {
+				limit = {
+					check_variable = {
+						var = rpx_ai_threat_hostility^rpx_membership_threat_id
+						value = 30
+						compare = greater_than_or_equals
+					}
+				}
+				every_other_country = {
+					limit = {
+						OR = {
+							tag = event_target:rpx_membership_leader
+							is_in_faction_with = event_target:rpx_membership_leader
+						}
+					}
+					set_temp_variable = {
+						rpx_membership_threat_id = event_target:rpx_membership_threat.id
+					}
+					if = {
+						limit = {
+							check_variable = {
+								var = rpx_ai_threat_hostility^rpx_membership_threat_id
+								value = 30
+								compare = greater_than_or_equals
+							}
+						}
+						event_target:rpx_membership_leader = {
+							set_variable = {
+								rpx_membership_candidate_common = 1
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+rpx_membership_nominate = {
+	save_event_target_as = rpx_membership_actor
+	clear_array = rpx_membership_choices
+	clear_variable = rpx_membership_selected
+	every_other_country = {
+		limit = {
+			rpx_membership_candidate = yes
+		}
+		rpx_membership_identity = yes
+		save_event_target_as = rpx_membership_leader
+		set_temp_variable = {
+			rpx_membership_key = rpx_membership_faction
+		}
+		event_target:rpx_membership_actor = {
+			set_temp_variable = {
+				rpx_membership_key = PREV.rpx_membership_faction
+			}
+		}
+		if = {
+			limit = {
+				event_target:rpx_membership_actor = {
+					OR = {
+						NOT = {
+							check_variable = {
+								rpx_membership_wait^rpx_membership_key > 0
+							}
+						}
+						has_country_flag = rpx_membership_emergency
+					}
+				}
+			}
+			set_variable = {
+				rpx_membership_applicant = event_target:rpx_membership_actor.id
+			}
+			rpx_membership_assess_candidate = yes
+			if = {
+				limit = {
+					rpx_membership_admissible = yes
+				}
+				rpx_membership_find_common = yes
+				set_variable = {
+					rpx_membership_weight = 1
+				}
+				if = {
+					limit = {
+						rpx_membership_same = yes
+					}
+					multiply_variable = {
+						rpx_membership_weight = 2
+					}
+				}
+				if = {
+					limit = {
+						event_target:rpx_membership_actor = {
+							rpx_membership_neighbor = yes
+						}
+					}
+					multiply_variable = {
+						rpx_membership_weight = 3
+					}
+				}
+				if = {
+					limit = {
+						check_variable = {
+							rpx_membership_candidate_common = 1
+						}
+					}
+					multiply_variable = {
+						rpx_membership_weight = 2
+					}
+				}
+				while_loop_effect = {
+					limit = {
+						check_variable = {
+							rpx_membership_weight > 0
+						}
+					}
+					event_target:rpx_membership_actor = {
+						add_to_array = {
+							rpx_membership_choices = PREV.id
+						}
+					}
+					subtract_from_variable = {
+						rpx_membership_weight = 1
+					}
+				}
+			}
+		}
+	}
+	random_scope_in_array = {
+		array = rpx_membership_choices
+		save_event_target_as = rpx_membership_leader
+		event_target:rpx_membership_actor = {
+			set_variable = {
+				rpx_membership_selected = PREV.id
+			}
+			set_variable = {
+				rpx_membership_selected_faction = PREV.rpx_membership_faction
+			}
+		}
+	}
+	set_variable = {
+		rpx_membership_neighbor = 0
+	}
+	set_variable = {
+		rpx_membership_matching = 0
+	}
+	set_variable = {
+		rpx_membership_common = 0
+	}
+	set_variable = {
+		rpx_membership_pressure = 0
+	}
+	if = {
+		limit = {
+			has_variable = rpx_membership_selected
+		}
+		set_temp_variable = {
+			rpx_membership_pressure_id = THIS.id
+		}
+		set_variable = {
+			rpx_membership_pressure = event_target:rpx_membership_leader.rpx_membership_pressure^rpx_membership_pressure_id
+		}
+		if = {
+			limit = {
+				rpx_membership_neighbor = yes
+			}
+			set_variable = {
+				rpx_membership_neighbor = 1
+			}
+		}
+		if = {
+			limit = {
+				event_target:rpx_membership_leader = {
+					rpx_membership_same = yes
+				}
+			}
+			set_variable = {
+				rpx_membership_matching = 1
+			}
+		}
+		if = {
+			limit = {
+				event_target:rpx_membership_leader = {
+					check_variable = {
+						rpx_membership_candidate_common = 1
+					}
+				}
+			}
+			set_variable = {
+				rpx_membership_common = 1
+			}
+		}
+	}
+}
+rpx_membership_open = {
+	set_country_flag = {
+		flag = rpx_membership_pending
+		value = 1
+		days = 30
+	}
+	set_temp_variable = {
+		rpx_membership_key = event_target:rpx_membership_leader.rpx_membership_faction
+	}
+	set_variable = {
+		rpx_membership_wait^rpx_membership_key = 365
+	}
+	if = {
+		limit = {
+			NOT = {
+				is_in_array = {
+					array = rpx_membership_pairs
+					value = var:rpx_membership_key
+				}
+			}
+		}
+		add_to_array = {
+			rpx_membership_pairs = rpx_membership_key
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_membership_pending
+		}
+		log = "RPX_MEMBERSHIP event=proposal_opened applicant=[THIS.GetTag] leader=[?rpx_membership_selected.GetTag] pending=1 cooldown_days=365"
+	}
+	else = {
+		log = "RPX_MEMBERSHIP event=proposal_open_failed applicant=[THIS.GetTag] leader=[?rpx_membership_selected.GetTag] pending=0"
+	}
+}
+rpx_membership_send = {
+	if = {
+		limit = {
+			rpx_membership_free = yes
+		}
+		rpx_membership_nominate = yes
+		if = {
+			limit = {
+				has_variable = rpx_membership_selected
+			}
+			rpx_membership_open = yes
+			clr_country_flag = rpx_membership_emergency
+			var:rpx_membership_selected = {
+				country_event = {
+					id = rpx_diplomatic_requests.1
+					days = 1
+				}
+			}
+		}
+	}
+}
+rpx_membership_recruit = {
+	if = {
+		limit = {
+			is_faction_leader = yes
+			is_subject = no
+			has_capitulated = no
+		}
+		rpx_membership_identity = yes
+		save_event_target_as = rpx_membership_leader
+		clear_array = rpx_membership_recruits
+		every_other_country = {
+			limit = {
+				rpx_membership_free = yes
+				OR = {
+					has_government = ROOT
+					has_government = neutrality
+				}
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = {
+					any_other_country = {
+						is_in_faction_with = ROOT
+						has_war_with = PREV
+					}
+				}
+			}
+			save_event_target_as = rpx_membership_actor
+			set_temp_variable = {
+				rpx_membership_key = ROOT.rpx_membership_faction
+			}
+			if = {
+				limit = {
+					NOT = {
+						check_variable = {
+							rpx_membership_wait^rpx_membership_key > 0
+						}
+					}
+				}
+				ROOT = {
+					set_variable = {
+						rpx_membership_applicant = PREV.id
+					}
+					rpx_membership_assess_candidate = yes
+					if = {
+						limit = {
+							rpx_membership_admissible = yes
+						}
+						rpx_membership_find_common = yes
+						set_variable = {
+							rpx_membership_weight = 1
+						}
+						if = {
+							limit = {
+								rpx_membership_same = yes
+							}
+							multiply_variable = {
+								rpx_membership_weight = 2
+							}
+						}
+						if = {
+							limit = {
+								event_target:rpx_membership_actor = {
+									rpx_membership_neighbor = yes
+								}
+							}
+							multiply_variable = {
+								rpx_membership_weight = 3
+							}
+						}
+						if = {
+							limit = {
+								check_variable = {
+									rpx_membership_candidate_common = 1
+								}
+							}
+							multiply_variable = {
+								rpx_membership_weight = 2
+							}
+						}
+						while_loop_effect = {
+							limit = {
+								check_variable = {
+									rpx_membership_weight > 0
+								}
+							}
+							add_to_array = {
+								rpx_membership_recruits = event_target:rpx_membership_actor.id
+							}
+							subtract_from_variable = {
+								rpx_membership_weight = 1
+							}
+						}
+					}
+				}
+			}
+		}
+		random_scope_in_array = {
+			array = rpx_membership_recruits
+			set_variable = {
+				rpx_membership_selected = event_target:rpx_membership_leader.id
+			}
+			set_variable = {
+				rpx_membership_selected_faction = event_target:rpx_membership_leader.rpx_membership_faction
+			}
+			rpx_membership_open = yes
+			country_event = {
+				id = rpx_diplomatic_requests.2
+				days = 1
+			}
+		}
+	}
+}
+rpx_membership_confirm_invitation = {
+	FROM = {
+		country_event = {
+			id = rpx_membership.4
+			days = 1
+		}
+	}
+}
+rpx_membership_release_request = {
+	FROM = {
+		if = {
+			limit = {
+				check_variable = {
+					var = rpx_membership_selected
+					value = ROOT.id
+					compare = equals
+				}
+			}
+			clr_country_flag = rpx_membership_pending
+		}
+	}
+}
+rpx_membership_daily = {
+	for_each_loop = {
+		array = rpx_membership_pairs
+		if = {
+			limit = {
+				check_variable = {
+					rpx_membership_wait^v > 0
+				}
+			}
+			subtract_from_variable = {
+				rpx_membership_wait^v = 1
+			}
+		}
+	}
+	if = {
+		limit = {
+			is_in_faction = no
+		}
+		clear_variable = rpx_membership_faction
+	}
+	if = {
+		limit = {
+			has_defensive_war = no
+		}
+		clr_country_flag = rpx_membership_emergency
+	}
+	if = {
+		limit = {
+			has_country_flag = rpx_membership_pending
+			OR = {
+				has_capitulated = yes
+				is_in_faction = yes
+				NOT = {
+					var:rpx_membership_selected = {
+						exists = yes
+						is_faction_leader = yes
+						has_capitulated = no
+					}
+				}
+			}
+		}
+		clr_country_flag = rpx_membership_pending
+		clear_variable = rpx_membership_selected
+	}
+	if = {
+		limit = {
+			rpx_membership_free = yes
+			OR = {
+				check_variable = {
+					rpx_policy_phase = 0
+				}
+				has_country_flag = rpx_membership_emergency
+			}
+		}
+		rpx_membership_nominate = yes
+		if = {
+			limit = {
+				has_country_flag = rpx_membership_emergency
+				has_variable = rpx_membership_selected
+			}
+			country_event = {
+				id = rpx_membership.1
+			}
+		}
+	}
+}

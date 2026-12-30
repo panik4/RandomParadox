@@ -1,0 +1,1210 @@
+focus_tree = {
+	id = rpx_econ1_focus
+	country = {
+		factor = 0
+	}
+	default = no
+	focus = {
+		id = rpx_econ1_open_development_sites
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 0
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_open_development_sites_reward = yes
+		}
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = rpx_econ1_industrial_investment_board
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_industrial_investment_board_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_open_development_sites
+		}
+		relative_position_id = rpx_econ1_open_development_sites
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = rpx_econ1_regional_workshops
+		icon = GFX_focus_generic_industry_1
+		x = -5
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_regional_workshops_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_industrial_investment_board
+		}
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ1_industrial_investment_board
+	}
+	focus = {
+		id = rpx_econ1_machine_tool_plants
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -7
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_military_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_machine_tool_plants_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_industrial_investment_board
+		}
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+		relative_position_id = rpx_econ1_industrial_investment_board
+	}
+	focus = {
+		id = rpx_econ1_shipyard_construction
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = -9
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_naval_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_naval_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_shipyard_construction_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_industrial_investment_board
+		}
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = dockyard
+					size > 1
+					include_locked = yes
+				}
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ1_industrial_investment_board
+	}
+	focus = {
+		id = rpx_econ1_trunk_transport_links
+		icon = GFX_focus_generic_railroad
+		x = 5
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_trunk_transport_links_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_industrial_investment_board
+		}
+		relative_position_id = rpx_econ1_industrial_investment_board
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_production_methods_trials
+		icon = GFX_focus_generic_mass_production
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_production_methods_trials_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_industrial_investment_board
+		}
+		relative_position_id = rpx_econ1_industrial_investment_board
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_stable_production_runs
+		icon = GFX_focus_generic_mass_production
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_stable_production_runs_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_production_methods_trials
+		}
+		mutually_exclusive = {
+			focus = rpx_econ1_adaptable_production_lines
+		}
+		relative_position_id = rpx_econ1_production_methods_trials
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_adaptable_production_lines
+		icon = GFX_focus_generic_mass_production
+		x = 3
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_adaptable_production_lines_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_production_methods_trials
+		}
+		mutually_exclusive = {
+			focus = rpx_econ1_stable_production_runs
+		}
+		relative_position_id = rpx_econ1_production_methods_trials
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_quality_control_services
+		icon = GFX_focus_generic_mass_production
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_quality_control_services_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_stable_production_runs
+			focus = rpx_econ1_adaptable_production_lines
+		}
+		relative_position_id = rpx_econ1_stable_production_runs
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_construction_equipment_pools
+		icon = GFX_focus_generic_railroad
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_construction_equipment_pools_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_trunk_transport_links
+		}
+		relative_position_id = rpx_econ1_trunk_transport_links
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		relative_position_id = rpx_econ1_production_methods_trials
+		id = rpx_econ1_integrated_freight_network
+		icon = GFX_focus_generic_railroad
+		x = 0
+		y = 5
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_integrated_freight_network_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_production_methods_trials
+		}
+		prerequisite = {
+			focus = rpx_econ1_construction_supply_firms
+		}
+		available = { }
+	}
+	focus = {
+		relative_position_id = rpx_econ1_quality_control_services
+		id = rpx_econ1_industrial_process_integration
+		icon = GFX_focus_generic_mass_production
+		x = 0
+		y = 4
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_industrial_process_integration_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_quality_control_services
+		}
+		prerequisite = {
+			focus = rpx_econ1_integrated_freight_network
+		}
+		prerequisite = {
+			focus = rpx_econ1_secure_industrial_inputs
+		}
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_resource_survey
+		icon = GFX_focus_generic_resource_extraction
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_resource_survey_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_construction_equipment_pools
+		}
+		relative_position_id = rpx_econ1_construction_equipment_pools
+		available = { }
+	}
+	focus = {
+		mutually_exclusive = {
+			focus = rpx_econ1_diversified_supply_contracts
+		}
+		id = rpx_econ1_recovery_and_recycling
+		icon = GFX_focus_generic_resource_extraction
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_recovery_and_recycling_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_resource_survey
+		}
+		relative_position_id = rpx_econ1_resource_survey
+		available = { }
+	}
+	focus = {
+		mutually_exclusive = {
+			focus = rpx_econ1_recovery_and_recycling
+		}
+		id = rpx_econ1_diversified_supply_contracts
+		icon = GFX_focus_generic_resource_extraction
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_diversified_supply_contracts_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_resource_survey
+		}
+		relative_position_id = rpx_econ1_resource_survey
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_domestic_supply_priority
+		icon = GFX_focus_generic_resource_extraction
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_domestic_supply_priority_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_recovery_and_recycling
+			focus = rpx_econ1_diversified_supply_contracts
+		}
+		mutually_exclusive = {
+			focus = rpx_econ1_international_procurement_priority
+		}
+		relative_position_id = rpx_econ1_recovery_and_recycling
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_international_procurement_priority
+		icon = GFX_focus_generic_resource_extraction
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_international_procurement_priority_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_recovery_and_recycling
+			focus = rpx_econ1_diversified_supply_contracts
+		}
+		mutually_exclusive = {
+			focus = rpx_econ1_domestic_supply_priority
+		}
+		relative_position_id = rpx_econ1_recovery_and_recycling
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_secure_industrial_inputs
+		icon = GFX_focus_generic_resource_extraction
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_secure_industrial_inputs_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_domestic_supply_priority
+			focus = rpx_econ1_international_procurement_priority
+		}
+		relative_position_id = rpx_econ1_domestic_supply_priority
+		available = { }
+	}
+	focus = {
+		relative_position_id = rpx_econ1_regional_workshops
+		id = rpx_econ1_storage_and_distribution
+		icon = GFX_goal_generic_oil_refinery
+		x = -6
+		y = 0
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_storage_and_distribution_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_industrial_investment_board
+		}
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_fuel_processing_standards
+		icon = GFX_goal_generic_oil_refinery
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_fuel_processing_standards_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_storage_and_distribution
+		}
+		relative_position_id = rpx_econ1_storage_and_distribution
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = synthetic_refinery
+					size > 0
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = rpx_econ1_synthetic_process_improvement
+		icon = GFX_goal_generic_oil_refinery
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_synthetic_process_improvement_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_storage_and_distribution
+		}
+		relative_position_id = rpx_econ1_storage_and_distribution
+		available = { }
+	}
+	focus = {
+		relative_position_id = rpx_econ1_regional_workshops
+		id = rpx_econ1_emergency_repair_services
+		icon = GFX_focus_generic_worker_administration
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_emergency_repair_services_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_regional_workshops
+		}
+		prerequisite = {
+			focus = rpx_econ1_production_methods_trials
+		}
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_industrial_recovery_planning
+		icon = GFX_focus_generic_worker_administration
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_industrial_recovery_planning_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_emergency_repair_services
+		}
+		relative_position_id = rpx_econ1_emergency_repair_services
+		available = { }
+	}
+	focus = {
+		relative_position_id = rpx_econ1_industrial_process_integration
+		id = rpx_econ1_applied_engineering_institutes
+		icon = GFX_focus_generic_education
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_applied_engineering_institutes_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_industrial_process_integration
+		}
+		available = { }
+	}
+	focus = {
+		relative_position_id = rpx_econ1_applied_engineering_institutes
+		id = rpx_econ1_national_technical_university
+		icon = GFX_focus_generic_education
+		x = 0
+		y = 1
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_national_technical_university_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_applied_engineering_institutes
+		}
+		available = {
+			amount_research_slots < 5
+			custom_trigger_tooltip = {
+				tooltip = rpx_econ1_research_base_40_tt
+				hidden_trigger = {
+					set_temp_variable = {
+						rpx_econ1_research_civ_count = 0
+					}
+					set_temp_variable = {
+						rpx_econ1_research_mil_count = 0
+					}
+					all_owned_state = {
+						OR = {
+							NOT = {
+								is_controlled_by = ROOT
+							}
+							AND = {
+								add_to_temp_variable = {
+									ROOT.rpx_econ1_research_civ_count = building_level@industrial_complex
+								}
+								add_to_temp_variable = {
+									ROOT.rpx_econ1_research_mil_count = building_level@arms_factory
+								}
+							}
+						}
+					}
+					set_temp_variable = {
+						rpx_econ1_research_total = {
+							value = rpx_econ1_research_civ_count
+							add = rpx_econ1_research_mil_count
+						}
+					}
+					check_variable = {
+						rpx_econ1_research_total > 39
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		relative_position_id = rpx_econ1_regional_workshops
+		id = rpx_econ1_civilian_capital_programs
+		icon = GFX_focus_generic_industry_1
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_civilian_capital_programs_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_regional_workshops
+		}
+		available = { }
+		mutually_exclusive = {
+			focus = rpx_econ1_factory_conversion_preparations
+		}
+	}
+	focus = {
+		relative_position_id = rpx_econ1_machine_tool_plants
+		id = rpx_econ1_factory_conversion_preparations
+		icon = GFX_focus_generic_industry_1
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_factory_conversion_preparations_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_machine_tool_plants
+		}
+		available = { }
+		mutually_exclusive = {
+			focus = rpx_econ1_civilian_capital_programs
+		}
+	}
+	focus = {
+		id = rpx_econ1_construction_supply_firms
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_civilian_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_civilian_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_construction_supply_firms_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_regional_workshops
+		}
+		relative_position_id = rpx_econ1_regional_workshops
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = industrial_complex
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = rpx_econ1_mature_civilian_industry
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_mature_civilian_industry_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_construction_supply_firms
+		}
+		relative_position_id = rpx_econ1_construction_supply_firms
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_component_suppliers
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_military_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_military_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_component_suppliers_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_machine_tool_plants
+		}
+		relative_position_id = rpx_econ1_machine_tool_plants
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = rpx_econ1_mature_armament_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_mature_armament_industry_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_component_suppliers
+		}
+		relative_position_id = rpx_econ1_component_suppliers
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_dockside_suppliers
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				has_war = no
+				num_of_naval_factories < 10
+			}
+			modifier = {
+				factor = 1.5
+				has_war = no
+				num_of_naval_factories > 9
+			}
+		}
+		completion_reward = {
+			rpx_econ1_dockside_suppliers_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_shipyard_construction
+		}
+		available = {
+			any_owned_state = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = dockyard
+					size > 1
+					include_locked = yes
+				}
+				is_coastal = yes
+			}
+			any_owned_state = {
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ1_shipyard_construction
+	}
+	focus = {
+		id = rpx_econ1_mature_maritime_industry
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_mature_maritime_industry_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_dockside_suppliers
+		}
+		available = {
+			any_owned_state = {
+				is_coastal = yes
+			}
+		}
+		relative_position_id = rpx_econ1_dockside_suppliers
+	}
+	focus = {
+		id = rpx_econ1_consumer_supply_investment
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_consumer_supply_investment_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_civilian_capital_programs
+		}
+		prerequisite = {
+			focus = rpx_econ1_construction_supply_firms
+		}
+		relative_position_id = rpx_econ1_civilian_capital_programs
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_sustained_rearmament_investment
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_sustained_rearmament_investment_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_factory_conversion_preparations
+		}
+		relative_position_id = rpx_econ1_factory_conversion_preparations
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_national_industrial_coordination
+		icon = GFX_focus_generic_industry_1
+		x = -2
+		y = 2
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_national_industrial_coordination_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_mature_civilian_industry
+			focus = rpx_econ1_mature_armament_industry
+		}
+		prerequisite = {
+			focus = rpx_econ1_mature_civilian_industry
+			focus = rpx_econ1_mature_maritime_industry
+		}
+		prerequisite = {
+			focus = rpx_econ1_mature_armament_industry
+			focus = rpx_econ1_mature_maritime_industry
+		}
+		relative_position_id = rpx_econ1_mature_civilian_industry
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_large_scale_industrial_integration
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 1
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_large_scale_industrial_integration_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_national_industrial_coordination
+		}
+		relative_position_id = rpx_econ1_national_industrial_coordination
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_advanced_industrial_economy
+		icon = GFX_focus_generic_industry_1
+		x = 4
+		y = 1
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_advanced_industrial_economy_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_large_scale_industrial_integration
+		}
+		prerequisite = {
+			focus = rpx_econ1_applied_engineering_institutes
+		}
+		relative_position_id = rpx_econ1_large_scale_industrial_integration
+		available = { }
+	}
+	focus = {
+		id = rpx_econ1_industrial_research_federation
+		icon = GFX_focus_generic_industry_1
+		x = 0
+		y = 2
+		cost = 12
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			rpx_econ1_industrial_research_federation_reward = yes
+		}
+		prerequisite = {
+			focus = rpx_econ1_advanced_industrial_economy
+		}
+		prerequisite = {
+			focus = rpx_econ1_national_technical_university
+		}
+		available = {
+			amount_research_slots < 6
+			custom_trigger_tooltip = {
+				tooltip = rpx_econ1_research_base_200_tt
+				hidden_trigger = {
+					set_temp_variable = {
+						rpx_econ1_research_civ_count = 0
+					}
+					set_temp_variable = {
+						rpx_econ1_research_mil_count = 0
+					}
+					all_owned_state = {
+						OR = {
+							NOT = {
+								is_controlled_by = ROOT
+							}
+							AND = {
+								add_to_temp_variable = {
+									ROOT.rpx_econ1_research_civ_count = building_level@industrial_complex
+								}
+								add_to_temp_variable = {
+									ROOT.rpx_econ1_research_mil_count = building_level@arms_factory
+								}
+							}
+						}
+					}
+					set_temp_variable = {
+						rpx_econ1_research_total = {
+							value = rpx_econ1_research_civ_count
+							add = rpx_econ1_research_mil_count
+						}
+					}
+					check_variable = {
+						rpx_econ1_research_total > 199
+					}
+					check_variable = {
+						rpx_econ1_research_civ_count > 79
+					}
+					check_variable = {
+						rpx_econ1_research_mil_count > 79
+					}
+				}
+			}
+		}
+		relative_position_id = rpx_econ1_advanced_industrial_economy
+	}
+}

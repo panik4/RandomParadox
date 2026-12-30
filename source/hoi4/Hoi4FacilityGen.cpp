@@ -50,7 +50,8 @@ int focusWeight(double focus) {
 }
 } // namespace
 
-FacilityScripts generateFacilityScripts(const Hoi4Data &data) {
+FacilityScripts generateFacilityScripts(const Hoi4Data &data,
+                                        bool includeStartingGrants) {
   FacilityScripts out;
   out.effects = "# Generated facility sites and AI-only starting allocations\n"
                 "rpx_facility_initialize_scenario = {\n";
@@ -78,8 +79,11 @@ FacilityScripts generateFacilityScripts(const Hoi4Data &data) {
                      std::to_string(site.naval + 1) + " }\n";
     out.effects += "}\n";
   }
-  constexpr std::array<const char *, 4> types{"land", "air", "naval",
-                                              "nuclear"};
+  constexpr std::array<const char *, 3> types{"land", "air", "naval"};
+  if (!includeStartingGrants) {
+    out.effects += "}\n";
+    return out;
+  }
   for (const auto &country : countries) {
     if (country->rank != Arda::Rank::GreatPower || country->tag.empty())
       continue;
@@ -96,13 +100,13 @@ FacilityScripts generateFacilityScripts(const Hoi4Data &data) {
                                   return a.state->ID == b.state->ID;
                                 }),
                     available.end());
-    std::array<int, 4> weights{focusWeight(country->landFocus),
+    std::array<int, 3> weights{focusWeight(country->landFocus),
                                focusWeight(country->airFocus),
-                               focusWeight(country->navalFocus), 25};
+                               focusWeight(country->navalFocus)};
     const int count = RandNum::getRandom(1, 3);
     for (int grant = 0; grant < count && !available.empty(); ++grant) {
       auto eligible = weights;
-      for (int type = 0; type < 4; ++type)
+      for (std::size_t type = 0; type < types.size(); ++type)
         if (std::none_of(available.begin(), available.end(),
                          [&](const auto &s) {
                            return (type == 2 ? s.naval : s.ordinary) >= 0;
@@ -114,7 +118,8 @@ FacilityScripts generateFacilityScripts(const Hoi4Data &data) {
       if (!total)
         break;
       int choice = RandNum::getRandom(1, total), type = 0;
-      while (type < 3 && (choice -= eligible[type]) > 0)
+      while (type + 1 < static_cast<int>(types.size()) &&
+             (choice -= eligible[type]) > 0)
         ++type;
       weights[type] = 0;
       // Developed states and the capital are preferred, but selection is

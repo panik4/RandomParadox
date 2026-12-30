@@ -36,6 +36,8 @@ templateNavalBlock
 
 templateCharacters
 
+templateIntelligenceAgency
+
 if = {
 	limit = {
 		has_dlc = "La Resistance"

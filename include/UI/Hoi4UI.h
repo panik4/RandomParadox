@@ -6,6 +6,10 @@
 using Hoi4Gen = Rpx::Hoi4::Generator;
 namespace Rpx::UI::Hoi4 {
 int showHoi4Configure(std::shared_ptr<Hoi4Gen> generator);
+void showMilitaryCountrySummary(const Rpx::Hoi4::Hoi4Country &country);
+bool showPoliticsEditor(const std::shared_ptr<Rpx::Hoi4::Hoi4Country> &country);
+void showFactionEditor(Hoi4Gen &generator, const std::string &selectedCountry,
+                       float selectionWidth = 200.0f);
 
 class MapEditorModule final : public Rpx::UI::MapEditorModule {
 public:

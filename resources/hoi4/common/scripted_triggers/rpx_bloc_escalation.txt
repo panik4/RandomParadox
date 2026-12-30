@@ -166,16 +166,6 @@ rpx_escalation_ideology_valid = {
 			}
 		}
 	}
-	any_country = {
-		exists = yes
-		has_capitulated = no
-		OR = {
-			tag = event_target:rpx_escalation_target
-			is_in_faction_with = event_target:rpx_escalation_target
-			is_subject_of = event_target:rpx_escalation_target
-		}
-		rpx_escalation_borders_actor = yes
-	}
 }
 rpx_escalation_corridor_valid = {
 	var:rpx_escalation_target_id = {
@@ -188,6 +178,7 @@ rpx_escalation_corridor_valid = {
 	}
 }
 rpx_escalation_record_valid = {
+	rpx_timing_escalation = yes
 	rpx_escalation_actor = yes
 	has_country_flag = rpx_escalation_pending
 	OR = {

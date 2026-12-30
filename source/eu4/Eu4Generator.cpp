@@ -81,7 +81,7 @@ void Generator::configureModGen(const std::string &configSubFolder,
   //  passed to generic ScenarioGenerator
   ardaConfig.numCountries = eu4Conf.get<int>("scenario.numCountries");
   ardaConfig.generationAge = Arda::Utils::GenerationAge::Renaissance;
-  ardaConfig.targetWorldPopulation = 500'000'000;
+  ardaConfig.calculateTargetWorldPopulation();
   ardaConfig.targetWorldGdp = 50'000'000'000;
   config.resolutionConstraints.maxImageArea = 5632 * 2304;
   config.resolutionConstraints.resolutionBase = 256;

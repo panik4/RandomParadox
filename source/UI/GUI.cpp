@@ -33,8 +33,7 @@ void GUI::gameSpecificTabs(Fwg::Cfg &cfg) {
   switch (activeGenerator->gameType) {
   case GameType::Hoi4:
     showStrategicRegionTab(cfg);
-    showCountryTab(cfg);
-    showHoi4Finalise();
+    showHoi4Scenario(cfg);
     break;
   case GameType::Vic3:
     showStrategicRegionTab(cfg);
@@ -76,7 +75,7 @@ bool setWindowIcon(GLFWwindow *window, const std::string &path) {
 
 Rpx::ModGenerator &GUI::currentGenerator() { return *activeGenerator; }
 
-std::string GUI::windowTitle() const { return "RandomParadox 0.11.1"; }
+std::string GUI::windowTitle() const { return "RandomParadox 0.12.0"; }
 std::string GUI::frameTitle() const { return "RandomParadox"; }
 
 void GUI::onWindowReady() {
@@ -85,13 +84,33 @@ void GUI::onWindowReady() {
 }
 
 void GUI::renderTopBar() {
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
   const ImVec2 buttonSize(50, 30);
-  const ImVec2 windowSize = ImGui::GetWindowSize();
-  ImGui::SetCursorPos(ImVec2(windowSize.x - buttonSize.x - 10, 20));
-  if (ImGui::Button("Exit", buttonSize))
-    glfwSetWindowShouldClose(window, true);
-  ImGui::PopStyleVar();
+  const float selectorWidth = scaled(200.0f);
+  const auto imageSelector = [&] {
+    const char *modes[] = {"Hide image", "Show image", "Focus image"};
+    auto selection = static_cast<int>(uiContext.layoutContext.imageDisplayMode);
+    ImGui::SetNextItemWidth(
+        std::min(selectorWidth, ImGui::GetContentRegionAvail().x));
+    if (ImGui::Combo("##ImageDisplayMode", &selection, modes,
+                     IM_ARRAYSIZE(modes)))
+      uiContext.layoutContext.imageDisplayMode =
+          static_cast<Fwg::UI::ImageDisplayMode>(selection);
+  };
+  const float toolbarWidth =
+      selectorWidth + ImGui::GetStyle().ItemSpacing.x + buttonSize.x;
+  const float availableWidth = ImGui::GetContentRegionAvail().x;
+  if (availableWidth >= toolbarWidth) {
+    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + availableWidth -
+                         toolbarWidth);
+    imageSelector();
+    ImGui::SameLine();
+    if (ImGui::Button("Exit", buttonSize))
+      glfwSetWindowShouldClose(window, true);
+  } else {
+    if (ImGui::Button("Exit", buttonSize))
+      glfwSetWindowShouldClose(window, true);
+    imageSelector();
+  }
 
   if (!validatedPaths) {
     ImGui::TextColored({255, 0, 100, 255},
@@ -152,9 +171,10 @@ int GUI::showModuleGeneric() {
       activeGenerator->hasClimateImageData(Fwg::Cfg::Values()) &&
       activeGenerator->provinceMap.initialised() &&
       activeGenerator->regionMap.initialised()) {
-    if (ImGui::Button(
-            std::string("Generate " + activeGameConfig().gameName + " mod")
-                .c_str())) {
+    if (ImGui::Button(std::string("Generate new " +
+                                  activeGameConfig().gameName +
+                                  " scenario and export")
+                          .c_str())) {
 
       auto generator = activeGenerator;
       uiContext.asyncContext.runAsync(
@@ -166,9 +186,7 @@ int GUI::showModuleGeneric() {
     }
   }
   ImGui::SameLine();
-  if (ImGui::Button(std::string("Generate world + " +
-                                activeGameConfig().gameName + " mod in one go")
-                        .c_str())) {
+  if (ImGui::Button("Generate new world and export")) {
     auto generator = activeGenerator;
     generationPreviewActive = uiContext.asyncContext.runAsync(
         [generator]() {

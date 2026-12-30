@@ -1,4 +1,5 @@
 #include "hoi4/Hoi4Parsing.h"
+#include "hoi4/Hoi4MilitaryAdvisors.h"
 #include "hoi4/Hoi4Weather.h"
 #include <regex>
 using namespace Fwg;
@@ -26,14 +27,55 @@ void localisationWrite(const std::string &templatepath,
 } // namespace Detail
 
 namespace Map {
-void adj(const std::string &path) {
-  Logging::logLine("HOI4 Parser: Map: Writing Adjacencies");
-  // From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
-  // empty file for now
-  std::string content;
-  content.append("From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_"
-                 "rule_name;Comment");
+static void adjValidated(const std::string &path, const Fwg::Areas::AreaData &areas) {
+  const auto &graph = Fwg::Areas::Crossings::provinceCrossings(areas);
+  if (!graph.provincesAvailable)
+    throw std::runtime_error("Resolve land crossings before HOI4 export");
+  Fwg::Areas::Crossings::validate(areas);
+  std::vector<int> owners(graph.width * graph.height, -1);
+  for (const auto &province : areas.provinces)
+    for (int pixel : province->pixels)
+      owners.at(pixel) = province->ID;
+  std::string content = "From;To;Type;Through;start_x;start_y;stop_x;stop_y;"
+                        "adjacency_rule_name;Comment\n";
+  for (const auto &resolved :
+       Fwg::Areas::Crossings::selectedProvinceConnections(areas)) {
+    const auto &c = graph.candidates.at(resolved.candidate);
+    if (c.route.size() < 3)
+      throw std::runtime_error("Crossing has no water route");
+    for (size_t i = 1; i + 1 < c.route.size(); ++i) {
+      const int owner = owners.at(c.route[i]);
+      if (owner < 0)
+        throw std::runtime_error("Crossing water pixel has no province");
+    }
+    // Choose one province along the route for initial in-game testing, even
+    // when the crossing traverses several water provinces.
+    const int through = owners.at(c.route[c.route.size() / 2]);
+    auto coordinate = [&](int pixel) {
+      // Adjacency endpoints use raster Y directly, unlike several position
+      // exports which require a height-minus-Y conversion.
+      return std::to_string(pixel % graph.width) + ";" +
+             std::to_string(pixel / graph.width);
+    };
+    content += std::to_string(resolved.sourceProvince + 1) + ";" +
+               std::to_string(resolved.targetProvince + 1) + ";sea;" +
+               std::to_string(through + 1) + ";" + coordinate(c.sourcePixel) +
+               ";" + coordinate(c.targetPixel) + ";;Generated crossing\n";
+  }
+  content += "-1;-1;;-1;-1;-1;-1;-1;-1\n";
   pU::writeFile(path, content);
+}
+void adj(const std::string &path, const Fwg::Areas::AreaData &areas) {
+  try {
+    adjValidated(path, areas);
+  } catch (const std::exception &error) {
+    if (Fwg::Areas::CrossingConfig::strictValidation)
+      throw;
+    Logging::logLine("WARNING: HOI4 extra crossings omitted: ", error.what());
+    pU::writeFile(path, "From;To;Type;Through;start_x;start_y;stop_x;stop_y;"
+                        "adjacency_rule_name;Comment\n"
+                        "-1;-1;;-1;-1;-1;-1;-1;-1\n");
+  }
 }
 void adjacencyRules(const std::string &path) {
   Logging::logLine("HOI4 Parser: Map: Writing Adjacency Rules");
@@ -389,6 +431,7 @@ void commonCountries(const std::string &path, const std::string &hoiPath,
   for (const auto &country : countries) {
     auto tempPath = path + country->name + ".txt";
     auto countryText{content};
+
     auto col = Fwg::Utils::varsToString(country->colour);
     auto colourString = Rpx::Parsing::replaceOccurences(col, ";", " ");
     Rpx::Parsing::replaceOccurences(countryText, "templateCulture",
@@ -414,11 +457,12 @@ void commonCountryTags(const std::string &path, const CountryMap &countries) {
   pU::writeFile(path, content);
 }
 
-void commonCharacters(const std::string &path, const CountryMap &countries) {
+void commonCharacters(const std::string &path, const CountryMap &countries,
+                      bool customAi) {
   Logging::logLine("HOI4 Parser: Common: Writing Characters");
-  // Hiring policy is authored by rpxtool. Keep trait classification and weights
-  // in those assets, rather than duplicating game rules in the character
-  // writer.
+  // Hiring policy is authored by rpxtool. Keep trait classification and
+  // weights in those assets, rather than duplicating game rules in the
+  // character writer.
   const auto aiPath = std::filesystem::path(Fwg::Cfg::Values().resourcePath) /
                       "hoi4/advisor_ai";
   auto readRequired = [](const std::filesystem::path &asset) {
@@ -442,6 +486,7 @@ void commonCharacters(const std::string &path, const CountryMap &countries) {
     traitConditions.emplace(asset.stem().string(), readRequired(asset));
   }
   std::set<std::string> unknownTraits;
+  const auto militaryRules = loadMilitaryAdvisorRules(aiPath / "military");
   Fwg::IO::Utils::clearFilesOfType(path, ".txt");
   const auto characterTemplate =
       pU::readFile(Fwg::Cfg::Values().resourcePath +
@@ -480,7 +525,26 @@ void commonCharacters(const std::string &path, const CountryMap &countries) {
     auto tempPath = path + country->tag + ".txt";
     for (const auto &character : country->characters) {
       auto characterText = characterTemplate;
-      if (character.type == Arda::Type::Leader) {
+      const bool commander = character.type == Arda::Type::ArmyGeneral ||
+                             character.type == Arda::Type::FieldMarshal;
+      if (commander) {
+        std::string block = character.type == Arda::Type::FieldMarshal
+                                ? "field_marshal"
+                                : "corps_commander";
+        block += " = { traits = { templateTraits }\n";
+        block += "skill = " + std::to_string(character.skill) + "\n";
+        block +=
+            "attack_skill = " + std::to_string(character.attackSkill) + "\n";
+        block +=
+            "defense_skill = " + std::to_string(character.defenseSkill) + "\n";
+        block += "planning_skill = " + std::to_string(character.planningSkill) +
+                 "\n";
+        block +=
+            "logistics_skill = " + std::to_string(character.logisticsSkill) +
+            "\n}\n";
+        Rpx::Parsing::replaceOccurences(characterText, "templateCharacterType",
+                                        block + "templatePortraitBlock");
+      } else if (character.type == Arda::Type::Leader) {
         Rpx::Parsing::replaceOccurences(characterText, "templateCharacterType",
                                         leaderTemplate);
       } else if (character.type != Arda::Type::ArmyGeneral &&
@@ -503,7 +567,9 @@ void commonCharacters(const std::string &path, const CountryMap &countries) {
                                       slotTypes[character.type]);
       Rpx::Parsing::replaceOccurences(
           characterText, "templateIdeology",
-          Fwg::Utils::Random::selectRandom(ideologyMap[character.ideology]));
+          commander ? ""
+                    : Fwg::Utils::Random::selectRandom(
+                          ideologyMap[character.ideology]));
 
       std::string traits = "";
       for (const auto &trait : character.traits) {
@@ -530,12 +596,40 @@ void commonCharacters(const std::string &path, const CountryMap &countries) {
           Rpx::Parsing::replaceOccurences(
               advisorAI, "templateConflictConditions", conditions);
         }
+      } else if (const auto slot = militaryAdvisorSlot(character.type);
+                 !slot.empty()) {
+        const MilitaryAdvisorRule *rule = nullptr;
+        for (const auto &trait : character.traits) {
+          const auto found = std::find_if(
+              militaryRules.begin(), militaryRules.end(),
+              [&](const auto &candidate) {
+                return candidate.trait == trait && candidate.slot == slot;
+              });
+          if (found != militaryRules.end()) {
+            if (rule)
+              throw std::runtime_error(
+                  "Multiple military specializations on advisor " +
+                  character.name);
+            rule = &*found;
+          } else if (unknownTraits.insert(trait).second) {
+            Logging::logLine("Warning: No military advisor AI rule for trait " +
+                             trait + "; using neutral hiring weight");
+          }
+        }
+        advisorAI = rule ? militaryAdvisorScript(
+                               *rule, country->tag + "_" + name + "_" + surname)
+                         : defaultAI;
       }
+      if (!customAi)
+        advisorAI = "ai_will_do = { factor = 1 }";
       Rpx::Parsing::replaceOccurences(characterText, "templateAdvisorAI",
                                       advisorAI);
       if (character.portraitPath != "") {
-        Rpx::Parsing::replaceOccurences(characterText, "templatePortraitBlock",
-                                        civilianTemplate);
+        Rpx::Parsing::replaceOccurences(
+            characterText, "templatePortraitBlock",
+            commander
+                ? "portraits = { army = { large = templatePortraitName } }"
+                : civilianTemplate);
         Rpx::Parsing::replaceOccurences(characterText, "templatePortraitName",
                                         character.portraitPath);
       } else {
@@ -595,11 +689,7 @@ void ideas(const std::string &path, const CountryMap &countries) {
     pU::writeFile(path + country->name + ".txt", country->ideas);
   }
 
-  Fwg::Utils::Logging::logLine("HOI4 Parser: Ideas: Copying Files");
-  // copy all files from resources to modPath
-  std::filesystem::copy(Fwg::Cfg::Values().resourcePath + "hoi4/common/ideas",
-                        path,
-                        std::filesystem::copy_options::overwrite_existing);
+  // Shared idea definitions are selected by ExportResources.
 }
 
 void flags(const std::string &path, const CountryMap &countries) {
@@ -625,7 +715,7 @@ void historyCountries(
   Logging::logLine("HOI4 Parser: History: Writing Country History");
   Fwg::IO::Utils::clearFilesOfType(path, ".txt");
   // now compat countries
-  compatibilityHistory(path, gamePath);
+  compatibilityHistory(path, gamePath, !countries.empty());
 
   const auto content = pU::readFile(Fwg::Cfg::Values().resourcePath +
                                     "hoi4/history/country_template.txt");
@@ -645,6 +735,18 @@ void historyCountries(
   for (const auto &country : countries) {
     auto tempPath = path + country->tag + " - " + country->name + ".txt";
     auto countryText{content};
+
+    const bool startingAgency = !country->ownedRegions.empty() &&
+                                (country->rank == Arda::Rank::GreatPower ||
+                                 country->rank == Arda::Rank::SecondaryPower ||
+                                 country->rank == Arda::Rank::RegionalPower);
+    Rpx::Parsing::replaceOccurences(
+        countryText, "templateIntelligenceAgency",
+        startingAgency
+            ? "if = {\n\tlimit = {\n\t\thas_dlc = \"La Resistance\"\n"
+              "\t\thas_intelligence_agency = no\n\t}\n"
+              "\tcreate_intelligence_agency = yes\n}\n"
+            : "");
 
     Rpx::Parsing::replaceOccurences(
         countryText, "templateCapital",
@@ -723,22 +825,20 @@ void historyCountries(
     Rpx::Parsing::replaceOccurences(countryText, "templateNeuPop",
                                     std::to_string(country->parties[3]));
 
-    if (country->faction != nullptr) {
-      if (country->tag == country->faction->factionLeader) {
-        ////    factionsContent.append(
-        ////        "create_faction_from_template = " +
-        /// faction->faction_template +
-        Rpx::Parsing::replaceOccurences(countryText, "templateFactionTemplate",
-                                        "create_faction_from_template = " +
-                                            country->faction->faction_template);
-      }
-      Rpx::Parsing::replaceOccurences(countryText, "templateFactionAdd",
-                                      "add_to_faction = " + country->tag);
-    } else {
-      Rpx::Parsing::replaceOccurences(countryText, "templateFactionTemplate",
-                                      "");
-      Rpx::Parsing::replaceOccurences(countryText, "templateFactionAdd", "");
+    std::string factionCreation;
+    std::string factionMembers;
+    if (country->faction && country->tag == country->faction->factionLeader) {
+      factionCreation = "create_faction_from_template = " +
+                        country->faction->faction_template;
+      std::set<std::string> written;
+      for (const auto &tag : country->faction->memberTags)
+        if (written.insert(tag).second)
+          factionMembers += "add_to_faction = " + tag + "\n";
     }
+    Rpx::Parsing::replaceOccurences(countryText, "templateFactionTemplate",
+                                    factionCreation);
+    Rpx::Parsing::replaceOccurences(countryText, "templateFactionAdd",
+                                    factionMembers);
 
     // to map from bba techs to vanilla air techs
     std::map<std::string, std::string> airTechMap{
@@ -1196,7 +1296,8 @@ void historyUnits(const std::string &path, const CountryMap &countries) {
   }
 }
 void states(const std::string &path,
-            const std::vector<std::shared_ptr<Region>> &regions) {
+            const std::vector<std::shared_ptr<Region>> &regions,
+            bool includeGeneratedCountries) {
   Logging::logLine("HOI4 Parser: History: Drawing State Borders");
   Fwg::IO::Utils::clearFilesOfType(path, ".txt");
   auto templateContent =
@@ -1226,7 +1327,7 @@ void states(const std::string &path,
     Rpx::Parsing::replaceOccurences(content, "template_provinces", provString);
     Rpx::Parsing::replaceOccurences(content, "templateVictoryPoints",
                                     victoryPoints);
-    if (region->owner)
+    if (includeGeneratedCountries && region->owner)
       Rpx::Parsing::replaceOccurences(content, "templateOwner",
                                       region->owner->tag);
     else {
@@ -1234,10 +1335,11 @@ void states(const std::string &path,
       Rpx::Parsing::replaceOccurences(content, "templateCores", "");
     }
     std::string coresString{""};
-    for (auto &core : region->cores) {
-      coresString.append("add_core_of = " + core->tag);
-      coresString.append("\n\t\t");
-    }
+    if (includeGeneratedCountries)
+      for (auto &core : region->cores) {
+        coresString.append("add_core_of = " + core->tag);
+        coresString.append("\n\t\t");
+      }
     Rpx::Parsing::replaceOccurences(content, "templateCores", coresString);
     Rpx::Parsing::replaceOccurences(
         content, "templateInfrastructure",
@@ -1430,17 +1532,6 @@ void aiStrategy(
   pU::writeFile(path + "/ai_areas/default.txt", aiAreasFile);
   pU::writeFile(path + "/ai_strategy/default.txt", aiStrategyFile);
 
-  // copy all rpx_* .txt files from resourcePath + "hoi4/common/ai_areas_utils/"
-  // to path + "/ai_strategy/"
-
-  std::filesystem::copy(Fwg::Cfg::Values().resourcePath +
-                            "hoi4/common/ai_strategy/rpx_ai_strategy.txt",
-                        path + "/ai_strategy/rpx_ai_strategy.txt",
-                        std::filesystem::copy_options::overwrite_existing);
-  // Domain strategies replace the retired focus-strategy bucket.
-  const auto legacyTarget =
-      std::filesystem::path(path) / "ai_strategy" / "rpx_focus_strategy.txt";
-  std::filesystem::remove(legacyTarget);
   std::filesystem::copy(Fwg::Cfg::Values().resourcePath +
                             "hoi4/common/ai_strategy/rpx_default.txt",
                         path + "/ai_strategy/rpx_default.txt",
@@ -1470,15 +1561,17 @@ void aiStrategy(
   const auto resourceRoot =
       std::filesystem::path(Fwg::Cfg::Values().resourcePath + "hoi4");
   const auto modRoot = (std::filesystem::path(path) / "..").lexically_normal();
-  // Ship a minimal override, never a modified copy of vanilla's defines.
-  const auto defineOverride = std::filesystem::path("common/defines") /
-                              "zzz_rpx_template_cost_diagnostic.lua";
-  if (std::filesystem::is_regular_file(resourceRoot / defineOverride)) {
-    std::filesystem::create_directories(
-        (modRoot / defineOverride).parent_path());
-    std::filesystem::copy_file(
-        resourceRoot / defineOverride, modRoot / defineOverride,
-        std::filesystem::copy_options::overwrite_existing);
+  for (const auto *family : {"common/ai_navy", "common/defines",
+                             "common/military_industrial_organization",
+                             "common/scripted_localisation"}) {
+    const auto source = resourceRoot / family;
+    if (std::filesystem::is_directory(source)) {
+      std::filesystem::create_directories(modRoot / family);
+      std::filesystem::copy(
+          source, modRoot / family,
+          std::filesystem::copy_options::recursive |
+              std::filesystem::copy_options::overwrite_existing);
+    }
   }
   for (const auto &relative :
        {"interface/rpx_army_icons.gfx", "gfx/interface/rpx_army_icons"}) {
@@ -1559,8 +1652,10 @@ void onActions(const std::string &path) {
       Fwg::Cfg::Values().resourcePath + "hoi4/common/on_actions";
   try {
     // Copy on_actions folder
-    std::filesystem::copy(sourceOnActions, path + "/common/on_actions",
-                          std::filesystem::copy_options::recursive);
+    std::filesystem::copy(
+        sourceOnActions, path + "/common/on_actions",
+        std::filesystem::copy_options::recursive |
+            std::filesystem::copy_options::overwrite_existing);
   } catch (const std::filesystem::filesystem_error &e) {
     Logging::logLine("HOI4 Parser: Error copying on_actions: " +
                      std::string(e.what()));
@@ -1604,7 +1699,8 @@ void tutorials(const std::string &path) {
   pU::writeFile(path, "tutorial = { }");
 }
 
-void compatibilityHistory(const std::string &path, const std::string &hoiPath) {
+void compatibilityHistory(const std::string &path, const std::string &hoiPath,
+                          bool retainReferenceCountry) {
   Logging::logLine("HOI4 Parser: History: Writing Compatibility Files");
   const std::filesystem::path hoiDir{hoiPath + "/history/countries/"};
   Logging::logLine("HOI4 Parser: History: Reading Files from " +
@@ -1619,6 +1715,11 @@ void compatibilityHistory(const std::string &path, const std::string &hoiPath) {
     std::string filename = dir_entry.path().filename().string();
     if (filename[0] == '.')
       continue;
+    if (!retainReferenceCountry) {
+      pU::writeFile(path + filename,
+                    "# No starting country history in this export.\n");
+      continue;
+    }
     auto content = pU::readFile(pathString);
     while (content.find("start_resistance = yes") != std::string::npos) {
       Rpx::Parsing::removeSurroundingBracketBlockFromLineBreak(
@@ -1780,14 +1881,20 @@ void countryNames(const std::string &path, const CountryMap &countries,
 }
 
 void stateNames(const std::string &path, const CountryMap &countries) {
+  std::vector<std::shared_ptr<Region>> states;
+  for (const auto &country : countries)
+    states.insert(states.end(), country->hoi4Regions.begin(),
+                  country->hoi4Regions.end());
+  stateNames(path, states);
+}
+void stateNames(const std::string &path,
+                const std::vector<std::shared_ptr<Region>> &states) {
   Logging::logLine("HOI4 Parser: Localisation: Writing State Names");
   std::string content = "l_language:\n";
 
-  for (const auto &country : countries) {
-    for (const auto &region : country->hoi4Regions) {
-      content += " STATE_" + std::to_string(region->ID + 1) + ":0 \"" +
-                 Arda::Language::capitalisedWord(region->name) + "\"\n";
-    }
+  for (const auto &region : states) {
+    content += " STATE_" + std::to_string(region->ID + 1) + ":0 \"" +
+               Arda::Language::capitalisedWord(region->name) + "\"\n";
   }
   Detail::localisationWrite(path + "state_names_l_language.yml", content, true);
 }
